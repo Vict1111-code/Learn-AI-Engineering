@@ -10,35 +10,35 @@ from ..content import ContentStore
 from ..models import ConceptRead, ExerciseAttempt, ProjectSubmission, StudyLog
 
 
-def best_submission(db: Session, module_id: str) -> ProjectSubmission | None:
+def best_submission(db: Session, user_id: str, module_id: str) -> ProjectSubmission | None:
     return db.scalars(
-        select(ProjectSubmission).where(ProjectSubmission.module_id == module_id)
+        select(ProjectSubmission).where(ProjectSubmission.user_id == user_id, ProjectSubmission.module_id == module_id)
         .order_by(ProjectSubmission.score.desc(), ProjectSubmission.id.desc())
     ).first()
 
 
-def module_passed(db: Session, module_id: str) -> bool:
+def module_passed(db: Session, user_id: str, module_id: str) -> bool:
     return db.scalar(select(func.count()).select_from(ProjectSubmission)
-                     .where(ProjectSubmission.module_id == module_id, ProjectSubmission.passed.is_(True))) > 0
+                     .where(ProjectSubmission.user_id == user_id, ProjectSubmission.module_id == module_id, ProjectSubmission.passed.is_(True))) > 0
 
 
-def passed_exercises(db: Session, module_id: str) -> set[str]:
+def passed_exercises(db: Session, user_id: str, module_id: str) -> set[str]:
     return set(db.scalars(select(ExerciseAttempt.exercise_id)
-                          .where(ExerciseAttempt.module_id == module_id, ExerciseAttempt.passed.is_(True))))
+                          .where(ExerciseAttempt.user_id == user_id, ExerciseAttempt.module_id == module_id, ExerciseAttempt.passed.is_(True))))
 
 
-def failed_attempts(db: Session, module_id: str, exercise_id: str) -> int:
+def failed_attempts(db: Session, user_id: str, module_id: str, exercise_id: str) -> int:
     return db.scalar(select(func.count()).select_from(ExerciseAttempt).where(
-        ExerciseAttempt.module_id == module_id, ExerciseAttempt.exercise_id == exercise_id,
+        ExerciseAttempt.user_id == user_id, ExerciseAttempt.module_id == module_id, ExerciseAttempt.exercise_id == exercise_id,
         ExerciseAttempt.passed.is_(False))) or 0
 
 
-def is_unlocked(db: Session, content: ContentStore, module_id: str) -> bool:
+def is_unlocked(db: Session, user_id: str, content: ContentStore, module_id: str) -> bool:
     """A unit unlocks only when the previous unit's project has passed (score >= pass mark)."""
     units = content.units()
     for i, u in enumerate(units):
         if u["id"] == module_id:
-            return i == 0 or module_passed(db, units[i - 1]["id"])
+            return i == 0 or module_passed(db, user_id, units[i - 1]["id"])
     return False
 
 
@@ -46,7 +46,7 @@ class Snapshot:
     """All progress needed for whole-course views, read in a fixed number of queries.
     Asking per module costs hundreds of round trips, which is seconds when the database is remote."""
 
-    def __init__(self, db: Session, content: ContentStore):
+    def __init__(self, db: Session, user_id: str, content: ContentStore):
         self.content = content
         self.units = content.units()
         self.best: dict[str, float] = {}
@@ -54,15 +54,16 @@ class Snapshot:
         self.passed: set[str] = set()
         for mid, best, n, n_passed in db.execute(select(
                 ProjectSubmission.module_id, func.max(ProjectSubmission.score), func.count(),
-                func.sum(case((ProjectSubmission.passed.is_(True), 1), else_=0))).group_by(ProjectSubmission.module_id)):
+                func.sum(case((ProjectSubmission.passed.is_(True), 1), else_=0)))
+                .where(ProjectSubmission.user_id == user_id).group_by(ProjectSubmission.module_id)):
             self.best[mid], self.submissions[mid] = best, n
             if n_passed:
                 self.passed.add(mid)
         self.exercises: dict[str, set[str]] = {}
         for mid, ex in db.execute(select(ExerciseAttempt.module_id, ExerciseAttempt.exercise_id)
-                                  .where(ExerciseAttempt.passed.is_(True)).distinct()):
+                                  .where(ExerciseAttempt.user_id == user_id, ExerciseAttempt.passed.is_(True)).distinct()):
             self.exercises.setdefault(mid, set()).add(ex)
-        self.read = set(db.scalars(select(ConceptRead.module_id).distinct()))
+        self.read = set(db.scalars(select(ConceptRead.module_id).where(ConceptRead.user_id == user_id).distinct()))
         ids = [u["id"] for u in self.units]
         self.unlocked = {m for i, m in enumerate(ids) if i == 0 or ids[i - 1] in self.passed}
 
@@ -81,8 +82,8 @@ class Snapshot:
                              for u in self.units if u["id"] in self.passed)))
 
 
-def curriculum_view(db: Session, content: ContentStore) -> dict:
-    snap = Snapshot(db, content)
+def curriculum_view(db: Session, user_id: str, content: ContentStore) -> dict:
+    snap = Snapshot(db, user_id, content)
     phases = []
     for ph in content.phases():
         mods = []
@@ -101,8 +102,8 @@ def curriculum_view(db: Session, content: ContentStore) -> dict:
     return {"pass_mark": content.pass_mark, "phases": phases}
 
 
-def streak_days(db: Session, today: date) -> int:
-    days = set(db.scalars(select(StudyLog.day).where(StudyLog.minutes > 0)))
+def streak_days(db: Session, user_id: str, today: date) -> int:
+    days = set(db.scalars(select(StudyLog.day).where(StudyLog.user_id == user_id, StudyLog.minutes > 0)))
     cursor = today if today in days else today - timedelta(days=1)
     n = 0
     while cursor in days:
@@ -111,19 +112,19 @@ def streak_days(db: Session, today: date) -> int:
     return n
 
 
-def dashboard(db: Session, content: ContentStore, today: date) -> dict:
-    snap = Snapshot(db, content)
+def dashboard(db: Session, user_id: str, content: ContentStore, today: date) -> dict:
+    snap = Snapshot(db, user_id, content)
     units = snap.units
     passed = [u for u in units if u["id"] in snap.passed]
     next_unit = next((u for u in units if u["id"] not in snap.passed), None)
-    minutes_total = db.scalar(select(func.coalesce(func.sum(StudyLog.minutes), 0))) or 0
-    minutes_today = db.scalar(select(func.coalesce(func.sum(StudyLog.minutes), 0)).where(StudyLog.day == today)) or 0
+    minutes_total = db.scalar(select(func.coalesce(func.sum(StudyLog.minutes), 0)).where(StudyLog.user_id == user_id)) or 0
+    minutes_today = db.scalar(select(func.coalesce(func.sum(StudyLog.minutes), 0)).where(StudyLog.user_id == user_id, StudyLog.day == today)) or 0
     week_start = today - timedelta(days=6)
     week = {d: m for d, m in db.execute(select(StudyLog.day, func.sum(StudyLog.minutes))
-                                         .where(StudyLog.day >= week_start).group_by(StudyLog.day))}
+                                         .where(StudyLog.user_id == user_id, StudyLog.day >= week_start).group_by(StudyLog.day))}
     return {
         "today": today.isoformat(),
-        "streak_days": streak_days(db, today),
+        "streak_days": streak_days(db, user_id, today),
         "xp": snap.xp(),
         "units_passed": len(passed), "units_total": len(units),
         "hours_passed": sum(u["hours"] for u in passed), "hours_total": sum(u["hours"] for u in units),

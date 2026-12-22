@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, post } from "../api";
+import { api, draftKeyFor, post } from "../api";
+import { useAuth } from "../auth";
 import Markdown from "../components/Markdown";
 import VideoCard from "../components/Video";
 import { Button, Card, ErrorBox, Progress } from "../components/ui";
@@ -81,7 +82,9 @@ function Practice({ m, reload }: { m: ModuleDetail; reload: () => void }) {
 }
 
 function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercise; reload: () => void }) {
-  const draftKey = `lae.draft.${moduleId}.${ex.id}`;
+  const draftKey = draftKeyFor(moduleId, ex.id);
+  const { state } = useAuth();
+  const isOwner = state.kind === "ready" && state.me.role === "owner";
   const [code, setCode] = useState(() => { try { return localStorage.getItem(draftKey) ?? ex.starter_code; } catch { return ex.starter_code; } });
   const [res, setRes] = useState<RunResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -122,7 +125,7 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Button onClick={run} disabled={busy}>{busy ? "Running…" : "Run tests"}</Button>
           <Button variant="ghost" onClick={() => setCode(ex.starter_code)}>Reset to starter</Button>
-          <Button variant="ghost" onClick={sync} disabled={!ex.passed}>Push to GitHub</Button>
+          {isOwner && <Button variant="ghost" onClick={sync} disabled={!ex.passed}>Push to GitHub</Button>}
           <Button variant="ghost" onClick={reveal} disabled={!ex.solution_unlocked}>{ex.solution_unlocked ? "Show reference solution" : `Solution unlocks after 2 failed tries (${ex.failed_attempts}/2)`}</Button>
           {status && <span className="text-xs text-slate-500">{status}</span>}
         </div>

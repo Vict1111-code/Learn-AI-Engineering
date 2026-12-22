@@ -21,3 +21,7 @@ class StudyLogIn(BaseModel):
 
 class SubmitIn(BaseModel):
     repo_url: str = Field(max_length=300)
+
+
+class InviteIn(BaseModel):
+    email: str = Field(min_length=3, max_length=320, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")

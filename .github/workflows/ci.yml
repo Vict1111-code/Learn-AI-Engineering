@@ -5,6 +5,12 @@ on:
 jobs:
   content-and-backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,8 +24,9 @@ jobs:
         run: python scripts/check_snippets.py
       - name: Backend tests
         run: cd backend && python -m pytest -q
-      - name: Postgres schema is up to date
-        run: python scripts/gen_postgres_ddl.py && git diff --exit-code supabase/migrations/0001_init.sql
+      - name: Migrations produce the schema the code expects
+        run: pip install "psycopg[binary]" && python scripts/check_migrations.py
+        env: { DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/postgres" }
   frontend:
     runs-on: ubuntu-latest
     steps:
