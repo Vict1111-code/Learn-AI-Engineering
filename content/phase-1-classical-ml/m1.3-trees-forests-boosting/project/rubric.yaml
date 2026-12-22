@@ -1,0 +1,43 @@
+pass_mark: 80
+criteria:
+  - id: tree_from_scratch
+    points: 15
+    description: >
+      Correct Gini, best_split and build_tree in NumPy with depth and min_samples_leaf control, plus a passing test that
+      agrees with scikit-learn on a small tie-free dataset and an explanation of any tie-breaking difference.
+  - id: fair_comparison
+    points: 25
+    description: >
+      All models evaluated on identical grouped, stratified folds; baselines and a logistic regression pipeline included;
+      tuning of at most two settings per model done on inner validation data only; mean and standard deviation of log
+      loss, recall and accuracy reported.
+  - id: leakage_and_validation
+    points: 15
+    description: >
+      Scalers and early stopping fitted without test or validation-fold leakage, no test-set use before the final
+      evaluation, grouping respected, and tests that prove it.
+  - id: traps
+    points: 15
+    description: >
+      Extrapolation experiment on held-out high tenure with a clear explanation, and permutation versus impurity
+      importance comparison that calls out the useless high-cardinality column.
+  - id: report_and_judgement
+    points: 15
+    description: >
+      report.md has all required sections, chooses a model using the simplest-within-noise rule, interprets differences
+      against the cross-validation spread, and states honest limitations including synthetic data.
+  - id: tests_and_repro
+    points: 10
+    description: >
+      At least 10 meaningful passing pytest tests, seeded data and folds, pinned dependencies and a README with exact
+      run instructions.
+  - id: code_quality
+    points: 5
+    description: >
+      Typed, readable functions, no copy-pasted blocks, no secrets, sensible layout.
+red_flags:
+  - Different splits or metrics for different models.
+  - Choosing settings or the number of boosting rounds using the test set.
+  - Reporting only accuracy on imbalanced data.
+  - Interpreting impurity importance as causal or as proof the model is sound.
+  - Using scikit-learn's tree to produce Part A instead of your own implementation.

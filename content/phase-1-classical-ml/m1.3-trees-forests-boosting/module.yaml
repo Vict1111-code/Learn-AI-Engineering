@@ -1,0 +1,52 @@
+id: m1.3
+title: Trees, forests and boosting
+hours: 12
+summary: >
+  The models that win most tabular problems: decision trees, random forests and gradient boosting. You build the core
+  of each from scratch, then learn when they fail: overfitting, no extrapolation and misleading feature importance.
+objectives:
+  - Compute impurity and find the best split for a feature, and grow a depth-limited tree.
+  - Explain bagging, out-of-bag error and why forests are steadier than single trees.
+  - Explain gradient boosting, the learning rate and early stopping, and recognise boosting overfit.
+  - Compare linear, tree, forest and boosted models fairly on the same folds.
+  - Detect the two big traps: extrapolation failure and biased impurity importance.
+prerequisites:
+  - Modules 1.1 and 1.2 (splits, baselines, cross-validation, thresholds and costs).
+videos:
+  - title: "Decision and Classification Trees, Clearly Explained!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: _L39rN6gz7Y
+    duration: about 17 minutes
+    why: Builds a tree step by step and shows how Gini impurity picks each question. Watch before concept 1.
+    use_with: [c01]
+  - title: "StatQuest: Random Forests Part 1 - Building, Using and Evaluating"
+    channel: StatQuest with Josh Starmer
+    youtube_id: J4Wdy0Wc_xQ
+    duration: about 10 minutes
+    why: Bootstrap samples, random feature subsets and out-of-bag error, exactly what concept 2 builds on.
+    use_with: [c02]
+  - title: StatQuest video index (search for Gradient Boost and AdaBoost)
+    channel: StatQuest with Josh Starmer
+    url: https://statquest.org/video-index/
+    duration: several short videos
+    why: Gradient boosting is a series of videos. Find the part 1 to part 4 sequence for concept 3.
+    use_with: [c03]
+resources:
+  - title: scikit-learn, Ensembles (gradient boosting, random forests, bagging)
+    url: https://scikit-learn.org/stable/modules/ensemble.html
+    type: official docs
+    why: Authoritative description of forests and of histogram-based gradient boosting, including early stopping and missing values. Read for concepts 2 and 3.
+github_examples: []
+related_practice:
+  - title: forest-cover-type-prediction (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/forest-cover-type-prediction
+    type: extra practice
+    why: A larger tree-ensemble classification task to try after the project.
+  - title: kaggle-titanic (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/kaggle-titanic
+    type: extra practice
+    why: A classic small tabular problem for comparing logistic regression, trees and forests.
+project:
+  title: Tabular Showdown
+  hours_budget: 5
+  pass_mark: 80
