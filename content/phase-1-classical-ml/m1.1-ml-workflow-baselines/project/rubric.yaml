@@ -1,0 +1,39 @@
+pass_mark: 80
+criteria:
+  - id: split_and_leakage
+    points: 20
+    description: >
+      Group-aware seeded split by customer with a passing test that no customer appears on both sides; the target-leakage
+      column is excluded and guarded by a test; every fitted step (scaler, model) is fitted on training data only,
+      preferably via a Pipeline inside cross-validation.
+  - id: baselines
+    points: 15
+    description: >
+      Majority baseline and one sensible heuristic baseline computed from training labels only, evaluated on validation
+      data, with both accuracy and churner recall reported, and the report explains why accuracy alone is misleading.
+  - id: cross_validation
+    points: 20
+    description: >
+      Grouped k-fold cross-validation with k of at least 5 applied to baselines and model, reporting mean and standard
+      deviation for accuracy and recall, and a final single evaluation on the untouched test set.
+  - id: report_and_judgement
+    points: 20
+    description: >
+      report.md has every required section, a results table, and an honest conclusion about whether the model beats the
+      baselines by more than the cross-validation noise, plus a limitations paragraph that mentions synthetic data.
+  - id: tests_and_repro
+    points: 15
+    description: >
+      At least 8 meaningful passing pytest tests, seeded data generation, pinned dependencies, README with exact run
+      instructions and a statement that the data is synthetic.
+  - id: code_quality
+    points: 10
+    description: >
+      Typed, readable functions, no copy-pasted blocks, no secrets, sensible file layout, no test-set use before the
+      final evaluation.
+red_flags:
+  - The leakage column is used as a feature.
+  - Random row-level split with the same customer on both sides.
+  - Fitting the scaler on all data before splitting.
+  - Reporting only accuracy on imbalanced data.
+  - Choosing the model using the test set.

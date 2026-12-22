@@ -1,0 +1,50 @@
+id: m1.1
+title: ML workflow and baselines
+hours: 10
+summary: >
+  How a machine learning project is actually run: frame the decision, split the data without leaking, set a baseline
+  before any clever model, and measure with cross-validation so one lucky split cannot fool you.
+objectives:
+  - Turn a business question into a target, a unit of prediction and a metric.
+  - Split data reproducibly, with stratification, by group or by time as the problem requires.
+  - Recognise and prevent preprocessing, group and target leakage.
+  - Compute honest baselines and judge whether a model really beats them.
+  - Run k-fold cross-validation and report mean and spread.
+prerequisites:
+  - Phase 0, especially M0.1 (NumPy and pandas) and M0.4 (loss, gradient descent).
+videos:
+  - title: "Machine Learning Fundamentals: Cross Validation"
+    channel: StatQuest with Josh Starmer
+    youtube_id: fSytzGwwBVw
+    duration: about 6 minutes
+    why: The clearest short explanation of why we split, and how k-fold repeats the split. Watch before concept 4.
+    use_with: [c02, c04]
+  - title: StatQuest machine learning fundamentals (video index)
+    channel: StatQuest with Josh Starmer
+    url: https://statquest.org/video-index/
+    duration: many short videos
+    why: Find the confusion matrix, bias and variance videos here. They preview Module 1.4.
+    use_with: [c03, c04]
+resources:
+  - title: scikit-learn, Common pitfalls and recommended practices
+    url: https://scikit-learn.org/stable/common_pitfalls.html
+    type: official docs
+    why: The authoritative short description of data leakage and how pipelines prevent it. Read for concept 2.
+  - title: scikit-learn, DummyClassifier
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html
+    type: official docs
+    why: The standard baseline classifier and its strategies. Read for concept 3.
+  - title: Google Machine Learning Crash Course, Datasets, generalization and overfitting
+    url: https://developers.google.com/machine-learning/crash-course/overfitting
+    type: course
+    why: Free, careful treatment of data splits, overfitting and loss curves.
+  - title: Google Machine Learning Crash Course, Dividing the original dataset
+    url: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    type: course
+    why: Why a separate test set matters and how to partition.
+github_examples: []
+related_practice: []
+project:
+  title: Churn Baseline Report
+  hours_budget: 4
+  pass_mark: 80
