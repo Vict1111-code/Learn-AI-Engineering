@@ -27,6 +27,7 @@ An **API** built on HTTP exposes operations as URLs. Most return **JSON**, a tex
 ## Technical example
 
 ```python
+# not runnable: fragment
 import httpx
 
 resp = httpx.get(

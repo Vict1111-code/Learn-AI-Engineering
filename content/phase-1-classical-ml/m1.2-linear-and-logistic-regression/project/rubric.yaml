@@ -1,0 +1,38 @@
+pass_mark: 80
+criteria:
+  - id: regression_and_collinearity
+    points: 20
+    description: >
+      Correct OLS and ridge implemented in NumPy with unpenalised intercept and training-only standardisation; the
+      collinearity demonstration across resamples shows OLS weights unstable and ridge stable; a residual plot is
+      included and interpreted.
+  - id: logistic_implementation
+    points: 20
+    description: >
+      Stable sigmoid, clipped log loss, gradient-descent logistic regression with L2 and unpenalised intercept, matching
+      scikit-learn closely and asserted by a test; no divergence at the chosen learning rate.
+  - id: decisions_and_costs
+    points: 20
+    description: >
+      Cost-based threshold chosen on validation data only, configurable costs, test cost reported at the chosen
+      threshold, at 0.5 and for approve-everyone and decline-everyone, with confusion counts.
+  - id: report_and_interpretation
+    points: 20
+    description: >
+      report.md has all required sections, reads coefficients correctly as odds ratios without confusing odds with
+      probability, compares with the baselines from Module 1.1, and states honest limitations including synthetic data.
+  - id: tests_and_repro
+    points: 12
+    description: >
+      At least 10 meaningful passing pytest tests, seeded data and splits, pinned dependencies and a README with exact
+      run instructions.
+  - id: code_quality
+    points: 8
+    description: >
+      Typed, readable functions, no copy-pasted blocks, no secrets, no test-set use before the final evaluation.
+red_flags:
+  - Threshold or alpha chosen using the test set.
+  - Scaler fitted on all rows before splitting.
+  - Reporting accuracy as the main result on imbalanced data.
+  - Reading an odds ratio as a probability ratio.
+  - Using scikit-learn to produce the reported model instead of only to validate it.

@@ -38,6 +38,7 @@ Sending this twice with the same key makes the server return the first result in
 ## Example 4. A fake clock in a test
 
 ```python
+# not runnable: fragment
 class FakeClock:
     def __init__(self): self.t = 0.0
     def __call__(self): return self.t
