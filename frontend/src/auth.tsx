@@ -13,14 +13,18 @@ export type AuthState =
   | { kind: "refused"; message: string }
   | { kind: "ready"; me: Me };
 
-interface AuthValue { state: AuthState; client: SupabaseClient | null; github: boolean; signOut: () => Promise<void>; refresh: () => Promise<void>; passwordSaved: () => void }
+/** Shown in this order, and only when switched on in Supabase. */
+const PROVIDERS = [{ id: "google", name: "Google" }, { id: "github", name: "GitHub" }] as const;
+export type Provider = (typeof PROVIDERS)[number];
+
+interface AuthValue { state: AuthState; client: SupabaseClient | null; providers: Provider[]; signOut: () => Promise<void>; refresh: () => Promise<void>; passwordSaved: () => void }
 const Ctx = createContext<AuthValue | null>(null);
 export const useAuth = () => { const v = useContext(Ctx); if (!v) throw new Error("useAuth outside AuthProvider"); return v; };
 
-/** Where Supabase sends people back after an email link or GitHub. */
+/** Where Supabase sends people back after an email link or another sign-in service. */
 export const returnUrl = (reset = false) => `${location.origin}/${reset ? "?reset=1" : ""}`;
 
-/** Errors from an expired email link or a cancelled GitHub sign-in come back in the address bar. */
+/** Errors from an expired email link or a cancelled Google or GitHub sign-in come back in the address bar. */
 function takeUrlError(): string | undefined {
   const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
   const msg = q.get("error_description") ?? h.get("error_description") ?? undefined;
@@ -32,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>({ kind: "loading" });
   const [client, setClient] = useState<SupabaseClient | null>(null);
   const [mode, setMode] = useState<AuthConfig["mode"]>("none");
-  const [github, setGithub] = useState(false);
+  const [providers, setProviders] = useState<Provider[]>([]);
 
   const loadMe = useCallback(async () => {
     try {
@@ -67,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setTokenSource(async () => (await sb.auth.getSession()).data.session?.access_token ?? "");
       setClient(sb);
       fetch(`${cfg.url}/auth/v1/settings`, { headers: { apikey: cfg.key } }).then((r) => r.json())
-        .then((s) => setGithub(Boolean(s?.external?.github))).catch(() => {});
+        .then((s) => setProviders(PROVIDERS.filter((p) => s?.external?.[p.id]))).catch(() => {});
       let resetting = wantsReset;
       let current = "";
       const sub = sb.auth.onAuthStateChange((event, session) => {
@@ -92,5 +96,5 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (client) await client.auth.signOut({ scope: "local" });
     location.hash = "/";
   };
-  return <Ctx.Provider value={{ state, client: mode === "supabase" ? client : null, github, signOut, refresh: loadMe, passwordSaved: () => { loadMe(); } }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ state, client: mode === "supabase" ? client : null, providers, signOut, refresh: loadMe, passwordSaved: () => { loadMe(); } }}>{children}</Ctx.Provider>;
 }

@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { setToken } from "../api";
-import { returnUrl, useAuth } from "../auth";
+import { returnUrl, useAuth, type Provider } from "../auth";
 import { Button, Card, ErrorBox } from "../components/ui";
 
 const field = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-slate-900 focus:outline-none";
@@ -17,11 +17,11 @@ type View = "in" | "up" | "forgot";
 const friendly = (m: string) =>
   /invalid login credentials/i.test(m) ? "Wrong email or password." :
   /email not confirmed/i.test(m) ? "Confirm your email first: open the link we sent you." :
-  /not authorized/i.test(m) ? "This server can't send email to that address yet. Use GitHub, or ask the owner to set up email sending." :
+  /not authorized/i.test(m) ? "This server can't send email to that address yet. Use another sign-in option, or ask the owner to set up email sending." :
   /rate limit/i.test(m) ? "Too many emails were sent. Wait an hour, then try again." : m;
 
 export function SignIn({ notice }: { notice?: string }) {
-  const { client, github } = useAuth();
+  const { client, providers } = useAuth();
   const [view, setView] = useState<View>("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -50,17 +50,18 @@ export function SignIn({ notice }: { notice?: string }) {
       }
     } catch (x) { setErr(friendly((x as Error).message)); } finally { setBusy(false); }
   };
-  const withGithub = async () => {
+  const withProvider = async (provider: Provider["id"]) => {
     setErr("");
-    const { error } = await client.auth.signInWithOAuth({ provider: "github", options: { redirectTo: returnUrl() } });
+    const { error } = await client.auth.signInWithOAuth({ provider, options: { redirectTo: returnUrl() } });
     if (error) setErr(error.message);
   };
   const link = (v: View, text: string) => <button type="button" onClick={() => go(v)} className="text-sky-700 underline">{text}</button>;
   return (
     <Shell title={view === "in" ? "Sign in" : view === "up" ? "Create your account" : "Reset your password"}>
       {notice && !err && !info && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">{notice}</p>}
-      {view !== "forgot" && github && <>
-        <button type="button" onClick={withGithub} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">Continue with GitHub</button>
+      {view !== "forgot" && providers.length > 0 && <>
+        <div className="space-y-2">{providers.map((p) => (
+          <button key={p.id} type="button" onClick={() => { withProvider(p.id); }} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50">Continue with {p.name}</button>))}</div>
         <p className="my-4 text-center text-xs text-slate-500">or use your email</p>
       </>}
       <form onSubmit={submit} className="space-y-3">
