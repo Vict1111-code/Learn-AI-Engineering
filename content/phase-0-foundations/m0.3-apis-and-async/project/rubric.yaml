@@ -1,0 +1,26 @@
+pass_mark: 80
+criteria:
+  - id: retry_logic
+    points: 25
+    description: >
+      Retries only transient failures with exponential backoff and jitter, honours Retry-After, caps attempts, and enforces a total deadline.
+  - id: rate_and_concurrency
+    points: 20
+    description: >
+      Token bucket rate limiting with an injectable monotonic clock, and fetch_many with a true concurrency limit, ordered results and per-call error isolation.
+  - id: errors_and_security
+    points: 15
+    description: >
+      Distinct TransientError and PermanentError types with useful context. Authorization values never appear in logs or messages. Timeouts are always set.
+  - id: tests
+    points: 25
+    description: >
+      At least 12 deterministic tests with no real network, covering the listed behaviours, using injected sleep and clock. All pass.
+  - id: structure_and_docs
+    points: 15
+    description: >
+      Clean package layout with type hints, README with run instructions and the demo output, demo takes the base URL as an argument, dependencies pinned.
+red_flags:
+  - Tests that sleep for real or hit a real API.
+  - Retrying 4xx errors other than 429.
+  - Blocking calls (time.sleep, requests) inside async code.

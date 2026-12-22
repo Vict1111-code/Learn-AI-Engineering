@@ -1,0 +1,30 @@
+pass_mark: 80
+criteria:
+  - id: package
+    points: 20
+    description: >
+      vat.py and settings.py behave as specified, including validation errors, and read configuration from the passed mapping, not from global state.
+  - id: tests
+    points: 20
+    description: >
+      At least 10 meaningful pytest tests covering normal, edge and failing cases. They do not depend on the real environment, network or clock.
+  - id: ci
+    points: 20
+    description: >
+      A valid GitHub Actions workflow runs the tests and the secret scan on push and pull request using the pinned requirements.
+  - id: container
+    points: 15
+    description: >
+      Dockerfile uses a slim base image, copies requirements before code, runs as a non-root user, and a .dockerignore excludes .git, .venv and .env.
+  - id: secrets_and_repro
+    points: 15
+    description: >
+      requirements are pinned, .gitignore covers env and cache files, .env.example exists, no real secrets are committed, and the scanner is wired into CI.
+  - id: git_and_docs
+    points: 10
+    description: >
+      README has working setup, test and Docker instructions. History shows multiple conventional commits and a pull request.
+red_flags:
+  - Any real secret or key committed, even a revoked one.
+  - Tests that only pass on the author's machine.
+  - Unpinned dependencies in the application requirements.

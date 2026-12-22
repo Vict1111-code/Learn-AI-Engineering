@@ -1,0 +1,50 @@
+id: m0.3
+title: APIs and async
+hours: 6
+summary: >
+  Almost every AI product calls a model over HTTP, and those calls are slow, rate-limited and sometimes fail.
+  Learn how HTTP APIs work, how async Python lets you wait on many calls at once, and how to build clients that
+  retry, time out and respect rate limits instead of falling over.
+objectives:
+  - Read an HTTP request and response, including methods, status codes and headers.
+  - Explain what the async event loop does, and when async helps and when it does not.
+  - Run many requests concurrently with a bounded limit.
+  - Add retries with backoff, timeouts and rate limiting to an API client.
+  - Test network code without a network by injecting fakes.
+prerequisites:
+  - Python functions and exceptions.
+  - M0.2 concepts on testing.
+videos:
+  - title: Python Asynchronous Programming, asyncio and async/await
+    channel: Tech With Tim
+    url: https://classcentral.com/course/youtube-python-asynchronous-programming-asyncio-async-await-117084
+    duration: about 30 minutes
+    why: A clear first explanation of coroutines, tasks and the event loop. Watch before concept 2.
+    use_with: [c02]
+resources:
+  - title: MDN, Overview of HTTP
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+    type: reference
+    why: The clearest short explanation of clients, servers, requests, responses and statelessness.
+  - title: Python docs, Coroutines and Tasks (asyncio)
+    url: https://docs.python.org/3/library/asyncio-task.html
+    type: official docs
+    why: The authoritative reference for async/await, tasks, gather, wait_for and timeouts.
+  - title: Real Python, Async IO in Python
+    url: https://realpython.com/async-io-python/
+    type: article
+    why: A long, careful walk-through with diagrams of how coroutines are scheduled.
+  - title: Real Python, Python asyncio
+    url: https://realpython.com/python-asyncio/
+    type: article
+    why: A shorter, practical companion.
+  - title: HTTPX documentation
+    url: https://www.python-httpx.org/
+    type: official docs
+    why: The HTTP client library used for the project. Read the quickstart and the async section.
+github_examples: []
+related_practice: []
+project:
+  title: Resilient Async API Client
+  hours_budget: 2
+  pass_mark: 80

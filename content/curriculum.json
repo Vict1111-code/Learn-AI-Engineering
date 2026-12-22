@@ -1,0 +1,124 @@
+{
+  "pass_mark": 80,
+  "phases": [
+    {
+      "id": "phase-0",
+      "number": 0,
+      "title": "Foundations",
+      "hours": 33,
+      "goal": "Close the gaps between general software engineering and the scientific Python stack, and get fluent in the math the rest of the curriculum leans on.",
+      "dir": "phase-0-foundations",
+      "modules": [
+        {"id": "m0.1", "title": "Python for data work", "hours": 10, "kind": "module", "dir": "m0.1-python-data-work", "status": "ready"},
+        {"id": "m0.2", "title": "Dev tooling", "hours": 8, "kind": "module", "dir": "m0.2-dev-tooling", "status": "ready"},
+        {"id": "m0.3", "title": "APIs and async", "hours": 6, "kind": "module", "dir": "m0.3-apis-and-async", "status": "ready"},
+        {"id": "m0.4", "title": "Math foundations", "hours": 9, "kind": "module", "dir": "m0.4-math-foundations", "status": "ready"}
+      ]
+    },
+    {
+      "id": "phase-1",
+      "number": 1,
+      "title": "Data and classical machine learning",
+      "hours": 77,
+      "goal": "Understand the full supervised learning loop on tabular data, because every later phase reuses it.",
+      "dir": "phase-1-classical-ml",
+      "modules": [
+        {"id": "m1.1", "title": "ML workflow and baselines", "hours": 10, "kind": "module", "status": "planned"},
+        {"id": "m1.2", "title": "Linear and logistic regression", "hours": 12, "kind": "module", "status": "planned"},
+        {"id": "m1.3", "title": "Trees, forests and boosting", "hours": 12, "kind": "module", "status": "planned"},
+        {"id": "m1.4", "title": "Evaluation and error analysis", "hours": 12, "kind": "module", "status": "planned"},
+        {"id": "m1.5", "title": "Unsupervised learning", "hours": 6, "kind": "module", "status": "planned"},
+        {"id": "m1.6", "title": "Features, pipelines and tracking", "hours": 10, "kind": "module", "status": "planned"},
+        {"id": "m1.7", "title": "Data labeling and quality", "hours": 7, "kind": "module", "status": "planned"},
+        {"id": "p1", "title": "Project 1: Tabular predictor", "hours": 8, "kind": "project", "status": "planned"}
+      ]
+    },
+    {
+      "id": "phase-2",
+      "number": 2,
+      "title": "Deep learning",
+      "hours": 99,
+      "goal": "Train neural networks in PyTorch, understand why they train or fail to train, and write a training loop without a framework doing it for you.",
+      "dir": "phase-2-deep-learning",
+      "modules": [
+        {"id": "m2.1", "title": "Neural networks and backpropagation", "hours": 14, "kind": "module", "status": "planned"},
+        {"id": "m2.2", "title": "Optimization and training stability", "hours": 12, "kind": "module", "status": "planned"},
+        {"id": "m2.3", "title": "PyTorch fundamentals", "hours": 14, "kind": "module", "status": "planned"},
+        {"id": "m2.4", "title": "CNNs and image classification", "hours": 14, "kind": "module", "status": "planned"},
+        {"id": "m2.5", "title": "Sequences and embeddings", "hours": 10, "kind": "module", "status": "planned"},
+        {"id": "m2.6", "title": "Regularization and debugging", "hours": 10, "kind": "module", "status": "planned"},
+        {"id": "m2.7", "title": "GPU and compute practice", "hours": 9, "kind": "module", "status": "planned"},
+        {"id": "p2", "title": "Project 2: Character-level language model", "hours": 16, "kind": "project", "status": "planned"}
+      ]
+    },
+    {
+      "id": "phase-3",
+      "number": 3,
+      "title": "Transformers and large language models",
+      "hours": 99,
+      "goal": "Know how a modern LLM is built, trained, aligned and run, well enough to predict its behavior and reason about its limits.",
+      "dir": "phase-3-transformers-llms",
+      "modules": [
+        {"id": "m3.1", "title": "Tokenization", "hours": 10, "kind": "module", "status": "planned"},
+        {"id": "m3.2", "title": "Attention and the transformer block", "hours": 16, "kind": "module", "status": "planned"},
+        {"id": "m3.3", "title": "Build GPT from scratch", "hours": 20, "kind": "module", "status": "planned"},
+        {"id": "m3.4", "title": "Pretraining and scaling", "hours": 10, "kind": "module", "status": "planned"},
+        {"id": "m3.5", "title": "Post-training", "hours": 14, "kind": "module", "status": "planned"},
+        {"id": "m3.6", "title": "Inference", "hours": 11, "kind": "module", "status": "planned"},
+        {"id": "m3.7", "title": "Hugging Face and open-weight models", "hours": 8, "kind": "module", "status": "planned"},
+        {"id": "m3.8", "title": "Paper reading (seven papers)", "hours": 10, "kind": "project", "status": "planned"}
+      ]
+    },
+    {
+      "id": "phase-4",
+      "number": 4,
+      "title": "Applied AI engineering",
+      "hours": 110,
+      "goal": "Build reliable products on top of foundation models: prompts, structured output, retrieval, tool use and agents.",
+      "dir": "phase-4-applied-ai",
+      "modules": [
+        {"id": "m4.1", "title": "Model APIs, prompting and structured output", "hours": 14, "kind": "module", "status": "planned"},
+        {"id": "m4.2", "title": "Embeddings and vector search", "hours": 14, "kind": "module", "status": "planned"},
+        {"id": "m4.3", "title": "RAG pipeline and retrieval quality", "hours": 18, "kind": "module", "status": "planned"},
+        {"id": "m4.4", "title": "Tool use and function calling", "hours": 12, "kind": "module", "status": "planned"},
+        {"id": "m4.5", "title": "Agents", "hours": 18, "kind": "module", "status": "planned"},
+        {"id": "m4.6", "title": "Model Context Protocol", "hours": 10, "kind": "module", "status": "planned"},
+        {"id": "m4.7", "title": "Context engineering and multimodal inputs", "hours": 8, "kind": "module", "status": "planned"},
+        {"id": "p4", "title": "Project 4: RAG assistant and tool agent", "hours": 16, "kind": "project", "status": "planned"}
+      ]
+    },
+    {
+      "id": "phase-5",
+      "number": 5,
+      "title": "Evaluation, observability and safety",
+      "hours": 55,
+      "goal": "Turn 'it seems to work' into measured quality.",
+      "dir": "phase-5-evaluation-safety",
+      "modules": [
+        {"id": "m5.1", "title": "Eval design and golden datasets", "hours": 12, "kind": "module", "status": "planned"},
+        {"id": "m5.2", "title": "Scoring methods", "hours": 12, "kind": "module", "status": "planned"},
+        {"id": "m5.3", "title": "Component and agent evals", "hours": 8, "kind": "module", "status": "planned"},
+        {"id": "m5.4", "title": "Observability", "hours": 7, "kind": "module", "status": "planned"},
+        {"id": "m5.5", "title": "Security and red-teaming", "hours": 10, "kind": "module", "status": "planned"},
+        {"id": "p5", "title": "Project 5: Eval harness and CI gate", "hours": 6, "kind": "project", "status": "planned"}
+      ]
+    },
+    {
+      "id": "phase-6",
+      "number": 6,
+      "title": "Production systems",
+      "hours": 77,
+      "goal": "Run AI systems reliably, cheaply and securely for real users.",
+      "dir": "phase-6-production",
+      "modules": [
+        {"id": "m6.1", "title": "Service architecture and data stores", "hours": 14, "kind": "module", "status": "planned"},
+        {"id": "m6.2", "title": "Cost and latency control", "hours": 10, "kind": "module", "status": "planned"},
+        {"id": "m6.3", "title": "Serving open-weight models", "hours": 14, "kind": "module", "status": "planned"},
+        {"id": "m6.4", "title": "CI/CD, containers and releases", "hours": 12, "kind": "module", "status": "planned"},
+        {"id": "m6.5", "title": "MLOps", "hours": 8, "kind": "module", "status": "planned"},
+        {"id": "m6.6", "title": "Reliability", "hours": 7, "kind": "module", "status": "planned"},
+        {"id": "p6", "title": "Project 6: Deployed AI service", "hours": 12, "kind": "project", "status": "planned"}
+      ]
+    }
+  ]
+}

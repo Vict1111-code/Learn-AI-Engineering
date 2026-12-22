@@ -1,1 +1,66 @@
-# Learn-AI-Engineering
+# Learn AI Engineering
+
+A personal learning platform that turns the AI Engineering roadmap and curriculum into a daily workflow:
+read in-depth lessons, watch the linked videos, do exercises in an in-browser playground, build a real project,
+and get it audited by AI. **You cannot start the next module until your project scores at least 80/100.**
+
+> Status: v0 (Phase 0 content). Single user first; multi-user later.
+
+## What is in the box
+
+| Part | Where | Notes |
+|---|---|---|
+| Curriculum map (7 phases, 43 units) | `content/curriculum.json` | Phase 0 is written; later phases show as "content coming" |
+| Lessons, examples, exercises, project briefs | `content/phase-*/m*/` | Written in plain Markdown/YAML, see `docs/CONTENT_GUIDE.md` |
+| API (FastAPI + SQLAlchemy) | `backend/` | Progress, gate, study log, GitHub sync, AI audit |
+| Web app (React + TypeScript + Tailwind) | `frontend/` | Dashboard, curriculum, lessons, playground, project submit |
+| Postgres schema | `supabase/migrations/0001_init.sql` | Generated from the models |
+| Checks | `scripts/` | Content validator, exercise verifier, DDL generator |
+
+## Run it
+
+```bash
+# 1. backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r backend/requirements.txt
+cp .env.example .env            # fill in keys (see below), then export them or use your process manager
+cd backend && uvicorn app.main:app_factory --factory --reload   # http://localhost:8000
+
+# 2. frontend (new terminal)
+cd frontend && npm install && npm run dev                          # http://localhost:5173
+```
+
+Settings (environment variables, see `.env.example`):
+
+- `ANTHROPIC_API_KEY`: required for the AI audit. Without it, submitting a project returns a clear 503.
+- `GITHUB_TOKEN` and `SOLUTIONS_REPO` (`owner/repo`): required to push exercise solutions to your solutions repo, and to audit private repos. Use a fine-grained token limited to that repo.
+- `PLATFORM_API_TOKEN`: optional. If set, every API call needs `Authorization: Bearer <token>` (set it in the app's Settings page). **Set this before exposing the API on the internet.**
+- `DATABASE_URL`: defaults to local SQLite. For Postgres/Supabase, run `supabase/migrations/0001_init.sql` and use the Postgres URL.
+
+## How the learning loop works
+
+1. **Concepts**: read each lesson (concept, deep dive, technical example, real-life scenario with "what if" consequences).
+2. **Videos and links**: embedded or linked per module.
+3. **Exercises**: edit code in the browser, press *Run tests*. Tests execute in your browser (Pyodide), not on the server.
+   After 2 failed tries you can reveal the reference solution. Passing exercises can be pushed to your solutions repo.
+4. **Project**: build it in your own IDE, push to GitHub, paste the repo URL and press *Submit project*.
+5. **Audit**: the server reads the repo, Claude scores each rubric criterion, the server recomputes the total
+   (clamped to rubric maximums) and reports what was expected, covered and missing.
+6. **Gate**: score >= 80 unlocks the next module. Otherwise fix and resubmit; all attempts are kept.
+
+## Known limits (read this)
+
+- Exercise results are **self-reported by the browser**. They are practice, not proof; the audited project is the gate.
+- The browser playground covers pure-Python / NumPy / pandas work. PyTorch and GPU phases will use local or Colab work pushed to GitHub and graded by the audit.
+- The audit reads at most 60 files / 150k characters. Large repos are truncated and the report says so.
+- AI scoring is a rubric-guided judgement, not a test run. It cannot execute your code.
+- The Pyodide playground and the live GitHub / Anthropic calls are not covered by automated tests in CI (they need a browser and real keys). Backend logic is tested with fakes.
+
+## Tests
+
+```bash
+python scripts/validate_content.py     # content structure
+python scripts/verify_exercises.py     # every reference passes, every starter fails
+cd backend && python -m pytest -q      # API, gate, audit scoring
+cd frontend && npm run build           # type-check and bundle
+```

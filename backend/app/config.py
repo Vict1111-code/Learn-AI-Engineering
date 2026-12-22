@@ -1,0 +1,21 @@
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+@dataclass
+class Settings:
+    database_url: str = field(default_factory=lambda: os.environ.get("DATABASE_URL", "sqlite:///./platform.db"))
+    content_dir: Path = field(default_factory=lambda: Path(os.environ.get("CONTENT_DIR", REPO_ROOT / "content")))
+    api_token: str | None = field(default_factory=lambda: os.environ.get("PLATFORM_API_TOKEN") or None)
+    pass_mark: int = 80
+    github_token: str | None = field(default_factory=lambda: os.environ.get("GITHUB_TOKEN") or None)
+    solutions_repo: str | None = field(default_factory=lambda: os.environ.get("SOLUTIONS_REPO") or None)  # "owner/repo"
+    anthropic_api_key: str | None = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY") or None)
+    anthropic_model: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"))
+    cors_origins: list[str] = field(default_factory=lambda: os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(","))
+    solution_reveal_after_failures: int = 2
