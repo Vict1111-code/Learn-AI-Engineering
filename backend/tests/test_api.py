@@ -238,3 +238,14 @@ def test_database_url_normalisation_and_serverless_default(monkeypatch):
     assert default_database_url() == "sqlite:///./platform.db"
     monkeypatch.setenv("VERCEL", "1")
     assert default_database_url() == "sqlite:////tmp/platform.db"
+
+
+def test_postgres_engine_is_safe_behind_a_transaction_pooler(monkeypatch):
+    import app.db as db
+
+    seen = {}
+    monkeypatch.setattr(db, "create_engine", lambda url, **kw: seen.update(url=url, **kw))
+    db.make_engine("postgresql://u:p@pooler:6543/postgres")
+    assert seen["url"].startswith("postgresql+psycopg://")
+    assert seen["poolclass"].__name__ == "NullPool"
+    assert seen["connect_args"] == {"prepare_threshold": None}
