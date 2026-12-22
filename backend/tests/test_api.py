@@ -249,3 +249,25 @@ def test_postgres_engine_is_safe_behind_a_transaction_pooler(monkeypatch):
     assert seen["url"].startswith("postgresql+psycopg://")
     assert seen["poolclass"].__name__ == "NullPool"
     assert seen["connect_args"] == {"prepare_threshold": None}
+
+
+def test_course_views_use_a_fixed_number_of_queries(tmp_path):
+    """Per-module queries made the curriculum page take 15 s against a remote database."""
+    from fastapi.testclient import TestClient
+    from sqlalchemy import event
+    from sqlalchemy.engine import Engine
+
+    from app.config import Settings
+    from app.main import create_app
+
+    client = TestClient(create_app(Settings(database_url=f"sqlite:///{tmp_path}/q.db", api_token=None)))
+    seen = []
+    listener = lambda *a: seen.append(a[2])  # noqa: E731
+    event.listen(Engine, "before_cursor_execute", listener)
+    try:
+        for path in ("/api/curriculum", "/api/dashboard"):
+            seen.clear()
+            assert client.get(path).status_code == 200
+            assert len(seen) <= 8, f"{path} ran {len(seen)} queries"
+    finally:
+        event.remove(Engine, "before_cursor_execute", listener)
