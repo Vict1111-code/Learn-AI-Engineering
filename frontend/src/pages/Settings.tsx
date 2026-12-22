@@ -24,7 +24,7 @@ export default function Settings() {
           <h2 className="mb-2 text-lg font-semibold">Server status</h2>
           <ul className="space-y-1 text-sm">
             {row(true, `Pass mark: ${cfg.pass_mark}/100`)}
-            {row(cfg.audit_configured, cfg.audit_configured ? "AI project audit is configured" : "AI audit not configured: the server needs ANTHROPIC_API_KEY")}
+            {row(cfg.audit_configured, cfg.audit_configured ? "AI project audit is configured" : "AI audit not configured: the server needs OPENAI_API_KEY")}
             {row(cfg.github_sync_configured, cfg.github_sync_configured ? `Exercise sync to ${cfg.solutions_repo}` : "GitHub sync not configured: the server needs GITHUB_TOKEN and SOLUTIONS_REPO")}
           </ul>
         </Card>
