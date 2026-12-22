@@ -72,7 +72,8 @@
           "title": "Trees, forests and boosting",
           "hours": 12,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m1.3-trees-forests-boosting"
         },
         {
           "id": "m1.4",
