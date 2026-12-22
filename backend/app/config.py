@@ -7,6 +7,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+def parse_emails(raw: str) -> frozenset[str]:
+    return frozenset(e.strip().lower() for e in raw.split(",") if e.strip())
+
+
 def default_database_url() -> str:
     # Serverless filesystems are read-only except /tmp, and /tmp is not shared between instances:
     # set DATABASE_URL (Postgres) for progress that survives. SQLite in /tmp is only a demo fallback.
@@ -18,6 +22,11 @@ class Settings:
     database_url: str = field(default_factory=lambda: os.environ.get("DATABASE_URL") or default_database_url())
     content_dir: Path = field(default_factory=lambda: Path(os.environ.get("CONTENT_DIR", REPO_ROOT / "content")))
     api_token: str | None = field(default_factory=lambda: os.environ.get("PLATFORM_API_TOKEN") or None)
+    supabase_url: str | None = field(default_factory=lambda: (os.environ.get("SUPABASE_URL") or "").rstrip("/") or None)
+    supabase_publishable_key: str | None = field(default_factory=lambda: os.environ.get("SUPABASE_PUBLISHABLE_KEY") or None)
+    owner_emails: frozenset[str] = field(default_factory=lambda: parse_emails(os.environ.get("OWNER_EMAILS", "")))
+    member_audits_per_day: int = field(default_factory=lambda: int(os.environ.get("MEMBER_AUDITS_PER_DAY") or 5))
+    hosted: bool = field(default_factory=lambda: bool(os.environ.get("VERCEL")))
     pass_mark: int = 80
     github_token: str | None = field(default_factory=lambda: os.environ.get("GITHUB_TOKEN") or None)
     solutions_repo: str | None = field(default_factory=lambda: os.environ.get("SOLUTIONS_REPO") or None)  # "owner/repo"

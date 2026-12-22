@@ -34,7 +34,10 @@ Settings (environment variables, see `.env.example`):
 
 - `OPENAI_API_KEY`: required for the AI audit. Without it, submitting a project returns a clear 503.
 - `GITHUB_TOKEN` and `SOLUTIONS_REPO` (`owner/repo`): required to push exercise solutions to your solutions repo, and to audit private repos. Use a fine-grained token limited to that repo.
-- `PLATFORM_API_TOKEN`: optional. If set, every API call needs `Authorization: Bearer <token>` (set it in the app's Settings page). **Set this before exposing the API on the internet.**
+- **Sign-in (hosted):** `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (public by design) and `OWNER_EMAILS` (comma-separated). Owners invite others on the Settings page. In Supabase, keep **Confirm email** on: access is granted by email address, so an unconfirmed address must never get a session.
+- `MEMBER_AUDITS_PER_DAY`: AI audits each invited person may run per day (default 5). Owners are not limited.
+- `PLATFORM_API_TOKEN`: a shared token, used only when Supabase sign-in is not configured. A hosted server with neither refuses every request. Locally, with neither set, there is no sign-in.
+- **Database changes:** Postgres tables come only from `supabase/migrations`. Add a new numbered file and apply it before deploying; `scripts/check_migrations.py` verifies the result against the models.
 - `DATABASE_URL`: defaults to local SQLite. For Postgres/Supabase, run `supabase/migrations/0001_init.sql` and use the Postgres URL.
 
 ## How the learning loop works

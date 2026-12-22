@@ -16,7 +16,9 @@ React app (Vite)  --/api-->  FastAPI  --SQLAlchemy-->  SQLite (local) / Postgres
 - **Exercises are practice; projects are the gate.** Exercise results come from the browser and could be faked by the user. Because this is a personal tool that is acceptable. Projects are audited from GitHub content the server reads itself.
 - **Audit safety.** Repository files are untrusted input: they are sent inside delimiters with an instruction to ignore embedded instructions; secrets files (`.env`) and binaries are never read; only `github.com` URLs are accepted (no SSRF); the final score is recomputed server-side from per-criterion points clamped to each criterion's maximum; malformed model output returns 502 and is not stored as a score.
 - **Solutions repo is separate** from the platform repo so reference material and learner work never mix.
-- **Single user, seam for more.** `current_user` is one dependency. To go multi-user: add a `user_id` column to each table, derive it in `current_user` from an OAuth session, filter every query by it, and tighten the row-level security policies in the generated SQL.
+- **Accounts.** The browser signs in with Supabase Auth (email or GitHub) and sends the access token. The API verifies it locally against the project's public keys, then checks the email against `OWNER_EMAILS` and the `members` table on every request, so removing someone is immediate. Every progress row has a `user_id` and every query filters by it.
+- **What members cannot do.** Sync to GitHub (it writes to the owner's repo), have the server's GitHub token used on their repo URLs (it can read the owner's private repos), manage people, or run unlimited audits.
+- **Row-level security is on with no policies.** The browser never queries the database; only the API's connection can.
 - **Postgres schema is generated** from the models (`scripts/gen_postgres_ddl.py`); CI fails if the committed SQL is stale.
 
 ## Data model

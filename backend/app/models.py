@@ -15,6 +15,7 @@ def utcnow() -> datetime:
 class ExerciseAttempt(Base):
     __tablename__ = "exercise_attempts"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(64), index=True)
     module_id: Mapped[str] = mapped_column(String(32), index=True)
     exercise_id: Mapped[str] = mapped_column(String(96), index=True)
     code: Mapped[str] = mapped_column(Text)
@@ -27,8 +28,9 @@ class ExerciseAttempt(Base):
 
 class ConceptRead(Base):
     __tablename__ = "concept_reads"
-    __table_args__ = (UniqueConstraint("module_id", "concept_id"),)
+    __table_args__ = (UniqueConstraint("user_id", "module_id", "concept_id"),)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(64), index=True)
     module_id: Mapped[str] = mapped_column(String(32), index=True)
     concept_id: Mapped[str] = mapped_column(String(32))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -37,6 +39,7 @@ class ConceptRead(Base):
 class StudyLog(Base):
     __tablename__ = "study_logs"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(64), index=True)
     day: Mapped[date] = mapped_column(Date, index=True)
     minutes: Mapped[int] = mapped_column(Integer)
     module_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
@@ -47,9 +50,18 @@ class StudyLog(Base):
 class ProjectSubmission(Base):
     __tablename__ = "project_submissions"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(64), index=True)
     module_id: Mapped[str] = mapped_column(String(32), index=True)
     repo_url: Mapped[str] = mapped_column(String(300))
     score: Mapped[float] = mapped_column(Float)
     passed: Mapped[bool] = mapped_column(Boolean)
     report: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Member(Base):
+    """People the owner invited, by verified sign-in email. Owners come from OWNER_EMAILS, not from this table."""
+    __tablename__ = "members"
+    email: Mapped[str] = mapped_column(String(320), primary_key=True)
+    invited_by: Mapped[str] = mapped_column(String(320))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
