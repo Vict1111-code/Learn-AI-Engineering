@@ -1,0 +1,43 @@
+pass_mark: 80
+criteria:
+  - id: metrics_from_scratch
+    points: 15
+    description: >
+      Correct from-scratch confusion counts, precision, recall, F-beta, rank-based ROC AUC, Brier score, reliability bins,
+      ECE, bootstrap interval and slice report, with tests proving agreement with scikit-learn on random data.
+  - id: honest_protocol
+    points: 20
+    description: >
+      Train, validation and test used correctly: threshold chosen and calibration fitted without test rows, the test set
+      touched only for the final report, seeds fixed, and tests that prove it.
+  - id: threshold_and_costs
+    points: 10
+    description: >
+      Stated, labelled cost assumptions; threshold chosen from validation by expected cost; test-set precision, recall and
+      cost compared against the default 0.5.
+  - id: calibration
+    points: 10
+    description: >
+      Reliability table and ECE for both models, a calibrated version of the overconfident model, and a correct judgement
+      about whether the probabilities can be used for pricing.
+  - id: uncertainty_and_comparison
+    points: 15
+    description: >
+      Bootstrap intervals with counts for every headline number and a paired bootstrap for the model difference, with a
+      verdict that reads the interval correctly rather than the point estimate.
+  - id: error_analysis
+    points: 20
+    description: >
+      Slice report with counts and share-of-errors against share-of-rows, both planted problems identified and explained,
+      and at least three named error buckets from the confident errors with a proposed fix for each.
+  - id: report_and_code
+    points: 10
+    description: >
+      Report has all seven sections and a clear decision paragraph; at least 10 meaningful passing tests; typed readable
+      code; README with exact run steps; no secrets.
+red_flags:
+  - Choosing the threshold or fitting the calibrator on the test set.
+  - Reporting accuracy without precision and recall on imbalanced data.
+  - Declaring a winner from point estimates without intervals.
+  - Acting on a slice with a handful of rows without saying so.
+  - Using scikit-learn metrics inside the from-scratch module instead of your own implementations.

@@ -80,7 +80,8 @@
           "title": "Evaluation and error analysis",
           "hours": 12,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m1.4-evaluation-and-error-analysis"
         },
         {
           "id": "m1.5",
