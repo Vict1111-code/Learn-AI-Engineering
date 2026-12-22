@@ -1,0 +1,30 @@
+pass_mark: 80
+criteria:
+  - id: pipeline
+    points: 25
+    description: >
+      CLI runs end to end on the generated raw file and produces clean_sales.csv, rejected.csv and report.json with the required columns.
+  - id: correctness
+    points: 25
+    description: >
+      Cleaning behaviour is correct: prices parsed, names normalised, duplicates removed by order_id, returns kept with is_return, dates parsed with an explicit format.
+  - id: transparency
+    points: 15
+    description: >
+      Nothing is silently dropped. The report counts add up and are verified by a test. Total revenue before and after is explained.
+  - id: tests
+    points: 15
+    description: >
+      At least 8 meaningful pytest tests including the edge cases listed in the brief. Tests pass.
+  - id: structure
+    points: 10
+    description: >
+      Pure typed functions in clean.py, I/O isolated in cli.py, seeded data generator present, no secrets or large generated files committed beyond the sample data.
+  - id: docs
+    points: 10
+    description: >
+      README with run instructions and DECISIONS.md with justified, honest decisions.
+red_flags:
+  - Real customer data committed to the repo.
+  - Rows silently dropped without being counted.
+  - Hard-coded absolute paths.

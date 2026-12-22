@@ -1,0 +1,30 @@
+pass_mark: 80
+criteria:
+  - id: gradient_descent
+    points: 25
+    description: >
+      Correct vectorised gradient descent with standardisation inside, parameters returned in original units, loss history returned, and sensible handling of a diverging learning rate.
+  - id: closed_form_and_agreement
+    points: 15
+    description: >
+      Hand-written least squares solution (no np.polyfit) that agrees closely with gradient descent, and this agreement is demonstrated in the report or a test.
+  - id: gradient_check_and_metrics
+    points: 15
+    description: >
+      A numerical gradient check that validates the analytic gradient, and MSE, MAE and R2 implemented by hand and tested on small known inputs.
+  - id: analysis_and_honesty
+    points: 20
+    description: >
+      report.md contains the required sections: learned versus true parameters, held-out MAE, loss curve, residual analysis of the largest errors, and an honest reliability paragraph that mentions outliers, extrapolation and synthetic data.
+  - id: tests_and_repro
+    points: 15
+    description: >
+      At least 8 meaningful passing pytest tests, seeded data generation and split, pinned dependencies, README with run instructions.
+  - id: code_quality
+    points: 10
+    description: >
+      Typed, readable functions with no copy-pasted blocks, no use of scikit-learn for the model, data marked as synthetic.
+red_flags:
+  - Using scikit-learn or np.polyfit to produce the reported model.
+  - Presenting synthetic data as real.
+  - A report that claims accuracy without a held-out test set.

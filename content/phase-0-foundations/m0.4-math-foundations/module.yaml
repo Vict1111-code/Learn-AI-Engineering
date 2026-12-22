@@ -1,0 +1,78 @@
+id: m0.4
+title: Math foundations
+hours: 9
+summary: >
+  Only the math that the rest of the course leans on: shapes and matrix multiplication, derivatives and the chain rule,
+  probability and Bayes' rule, maximum likelihood, and gradient descent. Every idea is tied to code you write.
+objectives:
+  - Predict the shape of a matrix product and explain what a linear layer computes.
+  - Compute and check a gradient, using the chain rule and a numerical estimate.
+  - Update a belief with Bayes' rule and explain why the prior matters.
+  - Derive the maximum likelihood estimate for a coin and a Gaussian.
+  - Fit a line with gradient descent and diagnose a bad learning rate.
+prerequisites:
+  - School algebra. Comfort with NumPy arrays from M0.1.
+videos:
+  - title: Essence of Linear Algebra (playlist)
+    channel: 3Blue1Brown
+    url: https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab
+    duration: 16 short videos
+    why: Builds a visual intuition for vectors, matrices and what multiplying by one does. Watch the first four before concept 1.
+    use_with: [c01]
+  - title: Essence of Calculus (playlist)
+    channel: 3Blue1Brown
+    url: https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr
+    duration: 12 short videos
+    why: Derivatives as slopes and rates of change. Needed for concept 2.
+    use_with: [c02]
+  - title: Visualizing the chain rule and product rule
+    channel: 3Blue1Brown
+    youtube_id: YG15m2VwSjA
+    duration: about 15 minutes
+    why: The chain rule is the engine of backpropagation in Phase 2.
+    use_with: [c02]
+  - title: Bayes theorem, the geometry of changing beliefs
+    channel: 3Blue1Brown
+    youtube_id: HZGCoVF3YvM
+    duration: about 15 minutes
+    why: Shows why a positive test result is less alarming than it feels when the condition is rare.
+    use_with: [c03]
+  - title: Gradient descent, how neural networks learn
+    channel: 3Blue1Brown
+    youtube_id: IHZwWFHWa-w
+    duration: about 20 minutes
+    why: Previews exactly how Phase 2 trains networks.
+    use_with: [c04]
+  - title: StatQuest (statistics playlists)
+    channel: StatQuest with Josh Starmer
+    url: https://www.classcentral.com/course/youtube-statquest-90294
+    duration: many short videos
+    why: Calm, careful explanations of likelihood, distributions and regression. Search the list for "maximum likelihood".
+    use_with: [c03, c04]
+resources:
+  - title: 3Blue1Brown, Essence of Linear Algebra (lessons)
+    url: https://3blue1brown.com/topics/linear-algebra
+    type: lessons
+    why: Same series as the playlist, with text.
+  - title: 3Blue1Brown, Chain rule and product rule
+    url: https://3blue1brown.com/lessons/chain-rule-and-product-rule
+    type: lesson
+    why: Companion text to the video.
+  - title: 3Blue1Brown, Bayes theorem
+    url: https://3blue1brown.com/lessons/bayes-theorem
+    type: lesson
+    why: Companion text to the video.
+  - title: 3Blue1Brown, Gradient descent
+    url: https://www.3blue1brown.com/lessons/gradient-descent
+    type: lesson
+    why: Companion text to the video.
+  - title: NumPy user guide, Broadcasting
+    url: https://numpy.org/doc/stable/user/basics.broadcasting.html
+    type: official docs
+    why: Needed again when you write matrix code.
+github_examples: []
+related_practice: []
+project:
+  title: Delivery Cost Estimator
+  hours_budget: 3
+  pass_mark: 80

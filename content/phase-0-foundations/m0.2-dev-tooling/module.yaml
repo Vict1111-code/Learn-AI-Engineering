@@ -1,0 +1,54 @@
+id: m0.2
+title: Dev tooling
+hours: 8
+summary: >
+  The habits that keep AI projects reproducible and safe: a clean Git workflow, isolated environments,
+  secrets that never reach a repository, automated tests in CI, and a first container image.
+objectives:
+  - Use branches, commits and pull requests so every change is reviewable and reversible.
+  - Create isolated Python environments and pin dependencies so a project runs the same on another machine.
+  - Keep secrets out of Git, and recognise the signs of a leaked key.
+  - Write a CI workflow that runs tests on every push.
+  - Explain images, containers and Dockerfiles, and containerise a small service.
+prerequisites:
+  - Terminal basics (cd, ls, running Python scripts).
+videos:
+  - title: Git and GitHub for Beginners (crash course)
+    channel: freeCodeCamp.org (Gwen Faraday)
+    youtube_id: RGOj5yH7evk
+    duration: about 1 hour
+    why: Walks through repositories, commits, branches, pull requests and merge conflicts. Watch before concept 1.
+    use_with: [c01]
+  - title: Docker Tutorial for Beginners (full course)
+    channel: TechWorld with Nana
+    url: https://classcentral.com/course/youtube-docker-tutorial-for-beginners-full-course-in-3-hours-108867
+    duration: about 3 hours
+    why: A complete first course on images, containers, volumes and Compose. Use the first hour for concept 4.
+    use_with: [c04]
+resources:
+  - title: Pro Git (free book)
+    url: https://git-scm.com/book/en/v2
+    type: book
+    why: The reference on how Git actually works. Chapters 1 to 3 cover everything in concept 1.
+  - title: GitHub Docs, Hello World
+    url: https://docs.github.com/en/get-started/using-github/hello-world
+    type: official docs
+    why: A short hands-on tour of repositories, branches, commits and pull requests.
+  - title: Docker Docs, What is Docker?
+    url: https://docs.docker.com/get-started/docker-overview/
+    type: official docs
+    why: Explains the daemon, client, images, containers and registries in one page.
+  - title: Docker Docs, Get started
+    url: https://docs.docker.com/get-started/
+    type: official docs
+    why: Hands-on tutorials once you have read the overview.
+  - title: freeCodeCamp Git and GitHub crash course (article)
+    url: https://www.freecodecamp.org/news/git-and-github-crash-course-for-beginners/
+    type: article
+    why: Written companion to the video.
+github_examples: []
+related_practice: []
+project:
+  title: Reproducible Python Service with CI
+  hours_budget: 3
+  pass_mark: 80

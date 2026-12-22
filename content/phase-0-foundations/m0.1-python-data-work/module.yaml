@@ -1,0 +1,63 @@
+id: m0.1
+title: Python for data work
+hours: 10
+summary: >
+  Learn to think in arrays and tables. You will use NumPy and pandas to replace
+  slow Python loops with vectorized operations, clean a messy real-world dataset,
+  and package your cleaning steps as small, typed, tested functions.
+objectives:
+  - Explain why vectorized NumPy code is faster than a Python loop, and rewrite loops as array operations.
+  - Predict the output shape of any broadcasting operation before running it.
+  - Select, filter, group, join and reshape data with pandas without looping over rows.
+  - Clean text, numbers, dates, duplicates and missing values in a messy CSV.
+  - Write data functions that are pure, typed and covered by pytest tests.
+prerequisites:
+  - Comfortable with Python functions, lists, dictionaries and imports.
+videos:
+  - title: Python NumPy Tutorial for Beginners
+    channel: freeCodeCamp.org (Keith Galli)
+    youtube_id: QUT1VHiLmmI
+    duration: about 1 hour
+    why: A fast, practical tour of arrays, indexing, math, reshaping and boolean masks. Watch it before the first two concepts.
+    use_with: [c01, c02, c03]
+  - title: Pandas Tutorials (11-part playlist)
+    channel: Corey Schafer
+    url: https://classcentral.com/course/youtube-pandas-tutorials-54939
+    duration: 11 short parts
+    why: Clear walkthrough of loading data, filtering, sorting, grouping and aggregating. Parts 1 to 8 match concepts 4 and 5.
+    use_with: [c04, c05]
+resources:
+  - title: NumPy user guide, Broadcasting
+    url: https://numpy.org/doc/stable/user/basics.broadcasting.html
+    type: official docs
+    why: The authoritative statement of the broadcasting rules with diagrams.
+  - title: pandas getting started tutorials
+    url: https://pandas.pydata.org/docs/getting_started/intro_tutorials/
+    type: official docs
+    why: Ten short tutorials that cover reading data, selecting, creating columns, summary statistics, reshaping, combining tables, time series and text.
+  - title: Python for Data Analysis (Wes McKinney)
+    url: https://pandas.pydata.org/getting_started.html
+    type: book
+    why: The book the pandas project itself recommends for learning pandas, written by its creator.
+  - title: freeCodeCamp NumPy article with the full video
+    url: https://www.freecodecamp.org/news/numpy-python-tutorial/
+    type: article
+    why: Written outline of the video above, useful for revision.
+github_examples: []
+related_practice:
+  - title: numpy (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/numpy
+    type: extra practice
+    why: A separate set of NumPy tasks to try after finishing the exercises here.
+  - title: pandas (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/pandas
+    type: extra practice
+    why: Core pandas tasks that complement concepts 4 and 5.
+  - title: data-wrangling-with-pandas (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/data-wrangling-with-pandas
+    type: extra practice
+    why: A larger cleaning task, good preparation for the Market Sales Cleaner project.
+project:
+  title: Market Sales Cleaner
+  hours_budget: 3
+  pass_mark: 80
