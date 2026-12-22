@@ -7,9 +7,15 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+def default_database_url() -> str:
+    # Serverless filesystems are read-only except /tmp, and /tmp is not shared between instances:
+    # set DATABASE_URL (Postgres) for progress that survives. SQLite in /tmp is only a demo fallback.
+    return "sqlite:////tmp/platform.db" if os.environ.get("VERCEL") else "sqlite:///./platform.db"
+
+
 @dataclass
 class Settings:
-    database_url: str = field(default_factory=lambda: os.environ.get("DATABASE_URL", "sqlite:///./platform.db"))
+    database_url: str = field(default_factory=lambda: os.environ.get("DATABASE_URL") or default_database_url())
     content_dir: Path = field(default_factory=lambda: Path(os.environ.get("CONTENT_DIR", REPO_ROOT / "content")))
     api_token: str | None = field(default_factory=lambda: os.environ.get("PLATFORM_API_TOKEN") or None)
     pass_mark: int = 80
