@@ -22,6 +22,11 @@ def make_engine(url: str):
     if url.startswith("sqlite") and ":memory:" in url:
         from sqlalchemy.pool import StaticPool
         kwargs["poolclass"] = StaticPool
+    if url.startswith("postgresql+psycopg://"):
+        # A transaction pooler (Supabase port 6543) can hand each transaction a different server connection,
+        # so server-side prepared statements must be off, and pooling is left to the pooler.
+        from sqlalchemy.pool import NullPool
+        kwargs = {"poolclass": NullPool, "connect_args": {"prepare_threshold": None}}
     return create_engine(url, **kwargs)
 
 
