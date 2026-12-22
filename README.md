@@ -32,7 +32,7 @@ cd frontend && npm install && npm run dev                          # http://loca
 
 Settings (environment variables, see `.env.example`):
 
-- `ANTHROPIC_API_KEY`: required for the AI audit. Without it, submitting a project returns a clear 503.
+- `OPENAI_API_KEY`: required for the AI audit. Without it, submitting a project returns a clear 503.
 - `GITHUB_TOKEN` and `SOLUTIONS_REPO` (`owner/repo`): required to push exercise solutions to your solutions repo, and to audit private repos. Use a fine-grained token limited to that repo.
 - `PLATFORM_API_TOKEN`: optional. If set, every API call needs `Authorization: Bearer <token>` (set it in the app's Settings page). **Set this before exposing the API on the internet.**
 - `DATABASE_URL`: defaults to local SQLite. For Postgres/Supabase, run `supabase/migrations/0001_init.sql` and use the Postgres URL.

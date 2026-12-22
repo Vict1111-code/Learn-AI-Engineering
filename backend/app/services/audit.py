@@ -48,6 +48,19 @@ class AnthropicLLM:
         return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
 
 
+class OpenAILLM:
+    def __init__(self, api_key: str, model: str):
+        import openai
+        self._client = openai.AsyncOpenAI(api_key=api_key)
+        self._model = model
+
+    async def complete(self, system: str, user: str) -> str:
+        r = await self._client.chat.completions.create(
+            model=self._model,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+        return r.choices[0].message.content or ""
+
+
 @dataclass
 class RepoRef:
     owner: str

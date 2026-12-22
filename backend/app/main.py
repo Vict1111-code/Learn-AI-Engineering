@@ -33,9 +33,11 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
     def get_llm():
         if llm_factory:
             return llm_factory()
-        if not s.anthropic_api_key:
-            raise HTTPException(503, "AI audit is not configured. Set ANTHROPIC_API_KEY on the server.")
-        return audit_svc.AnthropicLLM(s.anthropic_api_key, s.anthropic_model)
+        if s.openai_api_key:
+            return audit_svc.OpenAILLM(s.openai_api_key, s.openai_model)
+        if s.anthropic_api_key:
+            return audit_svc.AnthropicLLM(s.anthropic_api_key, s.anthropic_model)
+        raise HTTPException(503, "AI audit is not configured. Set OPENAI_API_KEY on the server.")
 
     def new_http() -> httpx.AsyncClient:
         return http_client_factory() if http_client_factory else httpx.AsyncClient(timeout=30)
@@ -73,7 +75,7 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
 
     @app.get("/api/config", dependencies=[api()])
     def config():
-        return {"pass_mark": s.pass_mark, "audit_configured": bool(s.anthropic_api_key or llm_factory),
+        return {"pass_mark": s.pass_mark, "audit_configured": bool(s.openai_api_key or s.anthropic_api_key or llm_factory),
                 "github_sync_configured": bool(s.github_token and s.solutions_repo),
                 "solutions_repo": s.solutions_repo, "auth_required": bool(s.api_token)}
 
