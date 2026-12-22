@@ -225,3 +225,16 @@ def test_solution_path_rejects_traversal_components():
             solution_path(bad, "e01")
         with pytest.raises(SyncError):
             solution_path("m0.1", bad)
+
+
+def test_database_url_normalisation_and_serverless_default(monkeypatch):
+    from app.config import default_database_url
+    from app.db import normalize_url
+
+    assert normalize_url("postgres://u:p@h:5432/d") == "postgresql+psycopg://u:p@h:5432/d"
+    assert normalize_url("postgresql://u:p@h/d") == "postgresql+psycopg://u:p@h/d"
+    assert normalize_url("sqlite:///x.db") == "sqlite:///x.db"
+    monkeypatch.delenv("VERCEL", raising=False)
+    assert default_database_url() == "sqlite:///./platform.db"
+    monkeypatch.setenv("VERCEL", "1")
+    assert default_database_url() == "sqlite:////tmp/platform.db"
