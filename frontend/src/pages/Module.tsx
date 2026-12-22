@@ -171,7 +171,7 @@ function Project({ m, reload }: { m: ModuleDetail; reload: () => void }) {
         <h3 className="mb-2 font-medium">Submit for audit</h3>
         <p className="mb-3 text-sm text-slate-600">Push your project to GitHub, then paste the repo (or folder) URL, e.g. <code>https://github.com/you/solutions/tree/main/m0.1-market-sales-cleaner</code>.</p>
         {left > 0 && <p className="mb-3 text-sm text-amber-700">Finish the {left} remaining exercise{left > 1 ? "s" : ""} first.</p>}
-        {cfg && !cfg.audit_configured && <p className="mb-3 text-sm text-amber-700">The server has no ANTHROPIC_API_KEY, so audits will be refused until it is set.</p>}
+        {cfg && !cfg.audit_configured && <p className="mb-3 text-sm text-amber-700">The server has no OPENAI_API_KEY, so audits will be refused until it is set.</p>}
         <div className="flex gap-2">
           <input aria-label="repository url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://github.com/owner/repo" className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           <Button onClick={submit} disabled={busy || !url.trim() || left > 0}>{busy ? "Auditing… (up to a minute)" : "Submit project"}</Button>
