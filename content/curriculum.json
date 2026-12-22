@@ -64,7 +64,8 @@
           "title": "Linear and logistic regression",
           "hours": 12,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m1.2-linear-and-logistic-regression"
         },
         {
           "id": "m1.3",

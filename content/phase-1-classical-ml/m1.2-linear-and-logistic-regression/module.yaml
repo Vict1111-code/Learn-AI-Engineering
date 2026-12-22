@@ -1,0 +1,54 @@
+id: m1.2
+title: Linear and logistic regression
+hours: 12
+summary: >
+  The two workhorse models of applied ML, built from first principles: least squares, what goes wrong with correlated
+  features and how ridge fixes it, logistic regression with log loss, and how to turn probabilities into decisions
+  using real costs.
+objectives:
+  - Fit and interpret a linear regression, and read residuals instead of trusting R2 alone.
+  - Explain collinearity and use ridge regularisation, with features standardised on training data only.
+  - Implement logistic regression with gradient descent and interpret coefficients as odds ratios.
+  - Choose a decision threshold from error costs on validation data and report the result honestly.
+prerequisites:
+  - Module 1.1 (splits, baselines, cross-validation) and Module 0.4 (gradient descent).
+videos:
+  - title: "StatQuest: Logistic Regression"
+    channel: StatQuest with Josh Starmer
+    youtube_id: yIYKR4sgzI8
+    duration: about 9 minutes
+    why: A calm walk through why a sigmoid is used and how log-odds relate to probability. Watch before concept 3.
+    use_with: [c03]
+  - title: StatQuest video index (search for Linear Regression and Ridge Regression)
+    channel: StatQuest with Josh Starmer
+    url: https://statquest.org/video-index/
+    duration: many short videos
+    why: Find "Linear Regression, Clearly Explained" and the regularisation videos for concepts 1 and 2.
+    use_with: [c01, c02]
+resources:
+  - title: scikit-learn, Linear Models (user guide)
+    url: https://scikit-learn.org/stable/modules/linear_model.html
+    type: official docs
+    why: Ordinary least squares, ridge, lasso and logistic regression with the exact objectives. Read for concepts 1 to 3.
+  - title: Google Machine Learning Crash Course, Linear regression
+    url: https://developers.google.com/machine-learning/crash-course/linear-regression
+    type: course
+    why: Weights, bias, loss and gradient descent for linear models, with interactive exercises.
+  - title: Google Machine Learning Crash Course, Logistic regression
+    url: https://developers.google.com/machine-learning/crash-course/logistic-regression
+    type: course
+    why: Sigmoid, log loss and why regularisation matters. About 35 minutes. Read for concept 3.
+github_examples: []
+related_practice:
+  - title: linear-regression-with-scikit-learn (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/linear-regression-with-scikit-learn
+    type: extra practice
+    why: Extra regression tasks with scikit-learn to try after the exercises here.
+  - title: classification-with-scikit-learn (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/classification-with-scikit-learn
+    type: extra practice
+    why: Classification practice that complements concepts 3 and 4.
+project:
+  title: Loan Default Scorer
+  hours_budget: 5
+  pass_mark: 80
