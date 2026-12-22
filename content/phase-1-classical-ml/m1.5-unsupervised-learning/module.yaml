@@ -1,0 +1,43 @@
+id: m1.5
+title: Unsupervised learning
+hours: 6
+summary: >
+  Finding structure without labels. You build k-means and the silhouette score from scratch, learn why scale and
+  initialisation decide the result, how to judge a clustering against a structureless baseline, and how PCA compresses
+  correlated columns.
+objectives:
+  - Implement k-means with k-means++ initialisation and explain why it converges to a local minimum.
+  - Explain why unscaled features and single random starts give misleading clusters.
+  - Choose k using inertia, silhouette and stability, and compare against a structureless baseline.
+  - Compute PCA through the SVD, read an explained-variance table and reconstruct data from fewer components.
+  - Place PCA inside a pipeline so it is fitted on training rows only.
+prerequisites:
+  - Modules 1.1 to 1.4 (splits and leakage, pipelines basics, evaluation habits). Comfort with NumPy arrays.
+videos:
+  - title: "StatQuest: K-means clustering"
+    channel: StatQuest with Josh Starmer
+    youtube_id: 4b5d3muPQmA
+    duration: about 9 minutes
+    why: Shows the assign and update loop on small data and the elbow plot. Watch before concept 1.
+    use_with: [c01, c02]
+  - title: "StatQuest: Principal Component Analysis (PCA), Step-by-Step"
+    channel: StatQuest with Josh Starmer
+    youtube_id: FgakZw6K1QQ
+    duration: about 22 minutes
+    why: Builds PCA from the SVD with a worked example and explains variance per component. Watch before concept 3.
+    use_with: [c03]
+resources:
+  - title: scikit-learn, Clustering
+    url: https://scikit-learn.org/stable/modules/clustering.html
+    type: official docs
+    why: Overview of clustering methods and when each fits, plus the k-means section with its stated drawbacks and k-means++ initialisation. Read for concepts 1 and 2.
+  - title: scikit-learn, silhouette_score
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html
+    type: official docs
+    why: The reference definition of the silhouette coefficient you implement in Exercise E02.
+github_examples: []
+related_practice: []
+project:
+  title: Customer Segments Audit
+  hours_budget: 3
+  pass_mark: 80

@@ -1,0 +1,43 @@
+pass_mark: 80
+criteria:
+  - id: from_scratch_code
+    points: 20
+    description: >
+      Correct from-scratch k-means with k-means++ and empty-cluster handling, silhouette and PCA through the SVD, with
+      tests proving agreement with scikit-learn on well-separated data.
+  - id: fixes_measured
+    points: 20
+    description: >
+      The naive, scaled and multi-start results are reported separately with inertia and ARI, showing the measured
+      effect of each fix, and the explanation of why each fix works is correct.
+  - id: choosing_k
+    points: 20
+    description: >
+      Inertia, silhouette and bootstrap stability for a range of k, the same table for structureless data of matching
+      size and range, and a recommendation that uses all the evidence and does not claim structure the baseline cannot support.
+  - id: pca_section
+    points: 10
+    description: >
+      Explained-variance and reconstruction tables, a justified number of components, and a comparison of clustering in
+      the reduced space.
+  - id: interpretation
+    points: 10
+    description: >
+      One-sentence description per segment in original units with sizes, and an honest paragraph on what can and
+      cannot be concluded.
+  - id: tests_and_repro
+    points: 10
+    description: >
+      At least 8 meaningful passing pytest tests, seeded data and runs, pinned dependencies and a README with exact run
+      instructions.
+  - id: code_quality
+    points: 10
+    description: >
+      Typed, readable functions, no duplicated blocks, no secrets, clear layout, and a report generator that fails
+      loudly on an empty section.
+red_flags:
+  - Clustering unscaled columns and presenting the result as final.
+  - Choosing k from the highest silhouette alone.
+  - Skipping the structureless baseline.
+  - Fitting scaling or PCA on data that will later be treated as unseen.
+  - Using scikit-learn's KMeans or PCA inside the from-scratch modules.
