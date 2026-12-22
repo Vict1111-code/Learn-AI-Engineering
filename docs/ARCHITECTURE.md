@@ -19,7 +19,7 @@ React app (Vite)  --/api-->  FastAPI  --SQLAlchemy-->  SQLite (local) / Postgres
 - **Accounts.** The browser signs in with Supabase Auth (email or GitHub) and sends the access token. The API verifies it locally against the project's public keys, then checks the email against `OWNER_EMAILS` and the `members` table on every request, so removing someone is immediate. Every progress row has a `user_id` and every query filters by it.
 - **What members cannot do.** Sync to GitHub (it writes to the owner's repo), have the server's GitHub token used on their repo URLs (it can read the owner's private repos), manage people, or run unlimited audits.
 - **Row-level security is on with no policies.** The browser never queries the database; only the API's connection can.
-- **Postgres schema is generated** from the models (`scripts/gen_postgres_ddl.py`); CI fails if the committed SQL is stale.
+- **Postgres schema comes from `supabase/migrations`.** CI applies every migration to an empty Postgres and fails if the result differs from the SQLAlchemy models (`scripts/check_migrations.py`).
 
 ## Data model
 
