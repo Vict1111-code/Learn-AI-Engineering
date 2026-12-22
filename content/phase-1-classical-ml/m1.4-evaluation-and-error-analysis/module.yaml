@@ -1,0 +1,43 @@
+id: m1.4
+title: Evaluation and error analysis
+hours: 12
+summary: >
+  How to know whether a model is actually good. You build the core metrics from scratch, learn when accuracy and ROC AUC
+  mislead, check that probabilities mean what they say, put honest intervals on every number, and take a model's mistakes
+  apart by slice.
+objectives:
+  - Compute a confusion matrix, precision, recall, F-beta and ROC AUC without a library, and choose a threshold from costs.
+  - Explain why accuracy fails on imbalanced data and when average precision is more informative than ROC AUC.
+  - Measure calibration with Brier score and a reliability table, and repair it with isotonic or Platt calibration.
+  - Attach a bootstrap interval to a metric and compare two models with a paired bootstrap.
+  - Slice a metric by group, rank slices by share of errors, and sort errors into fixable buckets.
+prerequisites:
+  - Modules 1.1 to 1.3 (splits, baselines, cross-validation, logistic regression, tree ensembles).
+videos:
+  - title: "ROC and AUC, Clearly Explained!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: 4jRBRDbJemM
+    duration: about 17 minutes
+    why: Builds a ROC curve threshold by threshold and shows what the area means. Watch before concept 1.
+    use_with: [c01]
+  - title: StatQuest video index (search for Confusion Matrix, Sensitivity and Specificity)
+    channel: StatQuest with Josh Starmer
+    url: https://statquest.org/video-index/
+    duration: two short videos
+    why: The confusion matrix and sensitivity and specificity videos are the prerequisites for the ROC video. Find them in the index.
+    use_with: [c01]
+resources:
+  - title: scikit-learn, Probability calibration
+    url: https://scikit-learn.org/stable/modules/calibration.html
+    type: official docs
+    why: Defines calibration, shows reliability curves, explains why some model families are over or underconfident, and documents CalibratedClassifierCV. Read for concept 2.
+  - title: Google Machine Learning Crash Course, ROC and AUC
+    url: https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc
+    type: course page
+    why: A short, careful second explanation of the ROC curve and AUC to read next to concept 1.
+github_examples: []
+related_practice: []
+project:
+  title: Model Report Card
+  hours_budget: 5
+  pass_mark: 80
