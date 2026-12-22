@@ -88,7 +88,8 @@
           "title": "Unsupervised learning",
           "hours": 6,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m1.5-unsupervised-learning"
         },
         {
           "id": "m1.6",
