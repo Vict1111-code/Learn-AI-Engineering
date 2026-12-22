@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Confirm your email</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f8fafc;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">One click and you can start learning.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8fafc;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+<tr><td style="padding:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;color:#0f172a;">Learn AI Engineering</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:32px;font-family:Arial,Helvetica,sans-serif;color:#334155;font-size:16px;line-height:24px;">
+<h1 style="margin:0 0 16px 0;font-size:22px;line-height:28px;color:#0f172a;">Confirm your email</h1>
+<p style="margin:0 0 24px 0;">Thanks for signing up to Learn AI Engineering. Confirm your email address to open your account and start the first module.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background-color:#0f172a;border-radius:8px;">
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;">Confirm my email</a>
+</td></tr></table>
+<p style="margin:24px 0 0 0;">Open it in the same browser where you signed up. The link works once and expires, so use it soon.</p>
+<p style="margin:24px 0 0 0;padding-top:16px;border-top:1px solid #e2e8f0;font-size:13px;line-height:20px;color:#64748b;">Button not working? Copy this link into your browser:<br><a href="{{ .ConfirmationURL }}" style="color:#0369a1;word-break:break-all;">{{ .ConfirmationURL }}</a></p>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#64748b;">Sent to {{ .Email }}. If you didn't sign up, ignore this email and no account will be opened.</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
