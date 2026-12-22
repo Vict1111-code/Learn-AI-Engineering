@@ -213,3 +213,15 @@ def test_concept_read_is_idempotent(make_client):
         assert c.post("/api/modules/m0.1/concepts/c01/read").status_code == 200
     assert c.get("/api/modules/m0.1").json()["concepts_read"] == ["c01"]
     assert c.post("/api/modules/m0.1/concepts/zz/read").status_code == 404
+
+
+def test_solution_path_rejects_traversal_components():
+    import pytest
+    from app.services.github_sync import SyncError, solution_path
+
+    assert solution_path("m0.1", "e01-x") == "m0.1/e01-x/solution.py"
+    for bad in ("..", ".", "a/b", "", "a b"):
+        with pytest.raises(SyncError):
+            solution_path(bad, "e01")
+        with pytest.raises(SyncError):
+            solution_path("m0.1", bad)

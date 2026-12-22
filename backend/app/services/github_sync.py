@@ -23,7 +23,7 @@ def _headers(token: str) -> dict:
 
 def solution_path(module_id: str, exercise_id: str) -> str:
     for part in (module_id, exercise_id):
-        if not _SAFE.match(part):
+        if not _SAFE.match(part) or part in {".", ".."}:
             raise SyncError("invalid path component", 400)
     return f"{module_id}/{exercise_id}/solution.py"
 
