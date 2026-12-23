@@ -33,7 +33,9 @@ const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
   "content/phase-3-transformers-llms/m3.1-tokenization/exercises/e03-chunks-and-special-tokens",
   "content/phase-3-transformers-llms/m3.1-tokenization/exercises/e04-tokens-in-production",
   "content/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e01-flops-and-memory",
-  "content/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e03-clean-the-data"];
+  "content/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e03-clean-the-data",
+  "content/phase-3-transformers-llms/m3.5-post-training/exercises/e01-chat-data",
+  "content/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards"];
 let id = 1;
 for (const d of dirs) {
   const read = (f) => readFileSync(join(root, d, f), "utf8");

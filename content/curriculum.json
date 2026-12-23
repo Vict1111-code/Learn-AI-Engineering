@@ -236,7 +236,8 @@
           "title": "Post-training",
           "hours": 14,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m3.5-post-training"
         },
         {
           "id": "m3.6",
