@@ -146,7 +146,22 @@ github_examples:
     url: https://github.com/adamshostack/4QuestionFrame
     why: The four questions in their original words, and why each word was chosen.
     use_with: [c02]
-related_practice: []
+related_practice:
+  - title: "Active: a tiny scanner"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/12-Cybersecurity/active
+    type: "project, 4 h"
+    why: "Your scanner from Module 3 grows up: ranges of ports, and UDP, where silence means something else. Only 127.0.0.1, whatever the example shows."
+    use_with: [c05]
+  - title: "Image inspector, metadata part"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/12-Cybersecurity/image-inspector
+    type: "project, 4 h"
+    why: "A photo can tell where it was taken. Read this hidden data from the example pictures, and see that hidden is not the same as encrypted."
+    use_with: [c03]
+  - title: "Deep in system"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/deep-in-system
+    type: "project, 12 h or more, after the module, needs a virtual machine"
+    why: "Set up a small server and lock it: no root login, a firewall, separate users, backups. At the end, you must justify every open port, exactly as in your scan report. Use your own passwords and keys, not the ones in the text."
+    use_with: [c01, c05, c06]
 project:
   title: Is Ward Notes ready for the clinic?
   hours_budget: 12

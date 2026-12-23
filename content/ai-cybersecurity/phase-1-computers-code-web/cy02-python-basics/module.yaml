@@ -132,7 +132,47 @@ resources:
     why: GitHub itself says that the first step is to cancel the secret.
     use_with: [c06]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "Clean the list"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/clean-the-list
+    type: "exercise, 30 min"
+    why: "Remove spaces and repair capital letters in a list. Data from people always needs this."
+    use_with: [c03]
+  - title: "Custom calendar"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/custom-calendar
+    type: "exercise, 30 min"
+    why: "Two small functions, and None for everything that makes no sense."
+    use_with: [c01, c02]
+  - title: "Candidates checker"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/candidates-checker
+    type: "exercise, 45 min, in your real terminal"
+    why: "Reads words from the command line and asks questions. Test the edges: 17, 18, 60 and 61."
+    use_with: [c02, c04]
+  - title: "Count the words"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/string-tokenizer-count
+    type: "exercise, 45 min"
+    why: "Counts how often each word appears. The same idea finds the address that failed 40 times in a log."
+    use_with: [c03, c05]
+  - title: "Skip secrets"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/skip-secrets
+    type: "exercise, 45 min, in your real terminal"
+    why: "Copies a file and leaves out some lines. Attention: the example in the task is wrong. The line with pineapple must not be in out.txt, as the text says."
+    use_with: [c05]
+  - title: "Write a file"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/write-file
+    type: "exercise, 30 min"
+    why: "Dates and a to-do list, written in an exact form."
+    use_with: [c05]
+  - title: "Git ready"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/git
+    type: "practice, 3 h"
+    why: "From the first commit to branches and conflicts, step by step. Do the first half now, and the rest when you work with others."
+    use_with: [c06]
+  - title: "Backup manager"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/raids/backup_manager
+    type: "project, 6 to 8 h, after the module"
+    why: "Two programs that make backups at fixed times and write a log. It uses everything from this module, and backups will matter again in Module 4."
+    use_with: [c04, c05]
 project:
   title: A log reader that a clinic can use
   hours_budget: 11
