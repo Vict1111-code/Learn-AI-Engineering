@@ -1,0 +1,42 @@
+id: p2
+title: "Project 2: Character-level language model"
+hours: 16
+summary: >
+  Build a model that writes, letter by letter, three times: a table, a network and a small transformer. The plays of
+  Shakespeare are the teacher and a normal laptop is enough. Along the way you measure what every single piece of a
+  transformer is worth. This is the bridge from deep learning to large language models.
+objectives:
+  - Build three language models behind one interface and compare them fairly with simple baselines.
+  - Write causal self-attention and a transformer block yourself, and prove that the model cannot see the future.
+  - Train repeatably, sample with a temperature and a seed, and check samples for copying.
+  - Measure the price of each piece with ablations, and compare it with your own prediction.
+  - Report the result so that another engineer can trust and repeat it.
+prerequisites:
+  - All seven Phase 2 modules. Modules 2.3, 2.5 and 2.6 matter most.
+videos:
+  - title: "Building makemore Part 2: MLP"
+    channel: Andrej Karpathy
+    url: https://www.youtube.com/watch?v=TCH_1BHY58I
+    youtube_id: TCH_1BHY58I
+    duration: about 1 h 15 min
+    why: The second of your three models, on another dataset. Watch it before you write the MLP, then close it.
+    use_with: [c01]
+resources:
+  - title: Neural Networks, Zero to Hero (all lectures and links)
+    url: https://karpathy.ai/zero-to-hero.html
+    type: course
+    why: The lecture "Let's build GPT" builds the same transformer on the same text. Try guide 2 alone first, and use the lecture when you are stuck.
+  - title: A Recipe for Training Neural Networks
+    url: https://karpathy.github.io/2019/04/25/recipe/
+    type: article
+    why: Read it once more before you start the transformer.
+github_examples:
+  - title: karpathy/nn-zero-to-hero
+    url: https://github.com/karpathy/nn-zero-to-hero
+    type: course code
+    why: Notebooks for every step. Compare them with your code after the checker has passed.
+related_practice: []
+project:
+  title: Character-level Language Model
+  hours_budget: 16
+  pass_mark: 80

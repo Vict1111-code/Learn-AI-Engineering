@@ -334,3 +334,12 @@ def test_only_pytorch_exercises_run_on_the_learners_computer():
         for e in store.list_exercises(u["id"]):
             assert (e["runtime"] == "local") == ("import torch" in e["test_code"]), (u["id"], e["id"])
     assert any("import torch" in p.read_text() for p in store.root.rglob("exercises/*/test_solution.py"))
+
+
+def test_project_2_serves_its_files_but_not_the_reference():
+    from app.config import REPO_ROOT
+    from app.content import ContentStore
+
+    p2 = ContentStore(REPO_ROOT / "content").load_module("p2")
+    assert p2["kind"] == "project" and [f["name"] for f in p2["project"]["files"]] == ["check_submission.py", "data.py"]
+    assert "Reference solution for Project 2" not in str(p2)

@@ -1,0 +1,44 @@
+pass_mark: 80
+criteria:
+  - id: models
+    points: 25
+    description: >
+      Bigram, MLP and transformer behind one interface, with self-attention, mask, heads and block written by the learner, a
+      test that compares the attention with PyTorch's function, and all model checks in check_report.json passed.
+  - id: losses
+    points: 15
+    description: >
+      check_report.json shows test losses of at most 2.52, 1.90 and 1.72 in this order, with no sign of a leak. Give 0 if the
+      file is missing or contradicts the logs.
+  - id: baselines_and_fairness
+    points: 15
+    description: >
+      One table with the uniform guess, a counting model over several characters, and the three models on the same test text,
+      with mean and spread over at least 3 seeds for the MLP and the transformer, and no decision made on the test text.
+  - id: ablations
+    points: 15
+    description: >
+      At least four ablations of the transformer, one change at a time with the same steps and seed, predictions written before
+      the runs, and an explanation of at least one result that differed from the prediction.
+  - id: samples
+    points: 10
+    description: >
+      samples.md with prompts, temperatures and seeds chosen in advance, first outputs instead of the best, an honest
+      description, and a copy check with its number.
+  - id: report
+    points: 10
+    description: >
+      One to two pages with the answer first, learning curves, limits, what was not tested, and conclusions no larger than the
+      evidence.
+  - id: engineering
+    points: 10
+    description: >
+      At least 12 meaningful passing pytest tests including the test for looking ahead, repeatable training, a README with exact
+      run steps, readable typed code, and no secrets.
+red_flags:
+  - Attention code copied from a repository or a lecture without the learner's own version and explanation.
+  - Only F.scaled_dot_product_attention used, with no version written by hand.
+  - A loss far below 1.3 that is not questioned.
+  - check_submission.py or data.py edited.
+  - Samples chosen after looking, or presented as proof of quality.
+  - Ablations with different numbers of steps compared as if they were equal.
