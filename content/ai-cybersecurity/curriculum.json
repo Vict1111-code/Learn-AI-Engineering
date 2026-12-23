@@ -53,10 +53,11 @@
     },
     {
      "id": "cy05",
-     "title": "Attacking websites",
+     "title": "Finding and fixing website weaknesses",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy05-website-weaknesses"
     },
     {
      "id": "cy06",
