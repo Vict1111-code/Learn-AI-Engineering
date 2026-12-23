@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, readdirSync, existsSync, writeFileSync } fro
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkFile, checkFileName, readResult } from "../src/localCheck.ts";
+import { checkFile, checkFileName, pipInstall, readResult } from "../src/localCheck.ts";
 
 const content = join(dirname(fileURLToPath(import.meta.url)), "../../content");
 const exercises = readdirSync(content, { recursive: true }).filter((p) => p.endsWith("test_solution.py")).map((p) => join(content, dirname(p)))
@@ -33,4 +33,6 @@ check("Windows line endings and other alphabets", !(await readResult(winOut, win
 const broken = await readResult(run("e01-x", "def f(:\n", tests), "def f(:\n", tests);
 check("a syntax error counts as a failure", !broken.error && broken.passed === 0 && broken.total > 0, JSON.stringify(broken));
 check("text without a RESULT line is refused", "error" in await readResult("13 passed", good, tests));
+check("transformers is installed only when the tests import it", pipInstall("from transformers import AutoConfig\nimport torch") === "pip install torch transformers numpy pytest"
+  && pipInstall("import torch") === "pip install torch numpy pytest" && checkFile("e01-x", "from transformers import X").includes("pip install torch transformers numpy pytest"));
 process.exit(bad ? 1 : 0);

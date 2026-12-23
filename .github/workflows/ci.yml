@@ -18,6 +18,7 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
       - run: pip install -r backend/requirements.txt numpy pandas scikit-learn flask
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.1
       - name: Validate content structure
         run: python scripts/validate_content.py
       - name: Reference solutions pass, starters fail
@@ -37,6 +38,7 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
       - run: pip install -r backend/requirements.txt numpy pandas scikit-learn flask
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.1
       - name: Run lesson snippets
         run: python scripts/check_snippets.py
   local-exercises:
@@ -47,6 +49,7 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
       - run: pip install -r backend/requirements.txt numpy pandas scikit-learn flask
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.1
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Exercises for the learner's own computer (check file and result line)
@@ -80,6 +83,7 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
       - run: pip install -r backend/requirements.txt numpy pandas scikit-learn flask
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.57.1
       - name: Project 2 reference passes the checker, known mistakes fail it
         run: python scripts/verify_project2.py
   frontend:
