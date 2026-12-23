@@ -1,0 +1,35 @@
+pass_mark: 80
+criteria:
+  - id: cache
+    points: 30
+    description: >
+      Own KV cache in the learner's GPT with correct rotary positions and masks, logits equal to the uncached model at every
+      step for 100 prompts and for prompts fed in pieces, identical greedy and seeded outputs, and a tested decision at the
+      context limit.
+  - id: speed
+    points: 25
+    description: >
+      Cached and uncached generation for two model sizes and three lengths with at least five repetitions, median and spread,
+      prefill and decode measured separately, charts, and at least five times faster for the larger model with 448 new tokens.
+  - id: serving
+    points: 20
+    description: >
+      Batch sizes from 1 to 64 with throughput and per-user latency, the variation between runs reported, a chosen batch size,
+      a simulation of 200 requests with p50 and p95 of time to first token and time per output token, and a memory plan for
+      Llama 3 8B and for the learner's own model.
+  - id: sampling
+    points: 10
+    description: >
+      Three own samplers in the generation loop, at least six settings measured with a fixed seed, and justified settings for
+      two products.
+  - id: engineering
+    points: 15
+    description: >
+      A two-page report with a clear recommendation, at least 12 meaningful passing tests, a README with exact run steps,
+      readable typed code and pinned dependencies.
+red_flags:
+  - A cache whose outputs were never compared with the uncached model.
+  - Speed reported from a single run, or with the output changed.
+  - Means without percentiles for latency.
+  - Memory planned with the full context for every request without saying so.
+  - Several measurements run at the same time on the same machine.

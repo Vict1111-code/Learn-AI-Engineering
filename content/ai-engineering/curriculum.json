@@ -244,7 +244,8 @@
           "title": "Inference",
           "hours": 11,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m3.6-inference"
         },
         {
           "id": "m3.7",
