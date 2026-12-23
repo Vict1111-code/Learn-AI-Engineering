@@ -1,0 +1,29 @@
+pass_mark: 80
+criteria:
+  - id: scaling_study
+    points: 25
+    description: >
+      At least five sizes and four amounts of data, each run with its own schedule and logged, curves with an offset, a held-back
+      run predicted with the error reported, charts, and a justified statement about the bottleneck.
+  - id: plan
+    points: 35
+    description: >
+      Model shape with a checked parameter count, three choices of tokens with a reasoned decision, FLOPs including attention,
+      GPU-hours for two GPU types and three utilizations with dense values from data sheets, dated prices from two providers,
+      memory and number of GPUs with the calculation shown, and clear marking of measured, taken and guessed numbers.
+  - id: data
+    points: 20
+    description: >
+      Real public data sets with sizes and licences for each language, an honest statement where data is missing, and a
+      working filter pipeline on at least 2,000 real documents with counts per filter and a review of removed documents.
+  - id: engineering
+    points: 20
+    description: >
+      The MoE comparison with numbers, at least 12 meaningful passing tests, a README with exact run steps, readable code and
+      pinned dependencies.
+red_flags:
+  - Peak FLOPS with sparsity used for dense training without saying so.
+  - 100 percent utilization assumed.
+  - Prices or data set sizes without a source or a date.
+  - A straight line in log-log used for prediction without a held-back test.
+  - Memory planned with the active parameters of an MoE model.

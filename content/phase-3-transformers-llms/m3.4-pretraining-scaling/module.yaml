@@ -1,0 +1,58 @@
+id: m3.4
+title: Pretraining and scaling
+hours: 10
+summary: >
+  How large models are planned before anybody pays for them. You learn what pretraining data needs, fit scaling laws to your own
+  runs, calculate FLOPs, memory and GPU-hours, and see why a mixture of experts can know more for the same work. All four
+  exercises run in the browser. The project is a training plan for a model with a billion parameters.
+objectives:
+  - Explain what next-token prediction teaches, and clean text with rules, exact and near deduplication.
+  - Fit scaling laws with an offset to your own runs, and test them on a run that they have not seen.
+  - Calculate parameters, training FLOPs, memory and GPU-hours, and read data sheets correctly.
+  - Choose model size and tokens for a budget, and explain why the answer is uncertain.
+  - Explain routing, balance and capacity in a mixture of experts, and plan with total and active parameters.
+prerequisites:
+  - Module 3.3 (your GPT and its training run).
+videos:
+  - title: "Let's reproduce GPT-2 (124M)"
+    channel: Andrej Karpathy
+    url: https://www.youtube.com/watch?v=l8pRSuU81PU
+    youtube_id: l8pRSuU81PU
+    duration: about 4 h
+    why: A real pretraining run on real GPUs, with the questions of this module. Watch the parts on FLOPs, utilization and the data set.
+    use_with: [c01, c03]
+resources:
+  - title: Training Compute-Optimal Large Language Models
+    url: https://arxiv.org/abs/2203.15556
+    type: paper
+    why: The Chinchilla paper. Read the introduction and look at the three approaches in section 3.
+  - title: "Chinchilla Scaling: A replication attempt"
+    url: https://arxiv.org/abs/2404.10102
+    type: paper
+    why: Short, and a lesson in checking published numbers. Compare its table 1 with your E02.
+  - title: Scaling Laws for Neural Language Models
+    url: https://arxiv.org/abs/2001.08361
+    type: paper
+    why: The first large study of scaling laws, and the origin of the rule of 6 FLOPs per parameter and token.
+  - title: Deduplicating Training Data Makes Language Models Better
+    url: https://arxiv.org/abs/2107.06499
+    type: paper
+    why: Why copies hurt, with numbers. Read the abstract and section 6.
+  - title: "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale"
+    url: https://arxiv.org/abs/2406.17557
+    type: paper
+    why: An open recipe for web data, step by step, with an experiment for each decision.
+  - title: Mixtral of Experts
+    url: https://arxiv.org/abs/2401.04088
+    type: paper
+    why: An open MoE model. Section 2 explains its layer in one page.
+github_examples:
+  - title: huggingface/datatrove
+    url: https://github.com/huggingface/datatrove
+    type: library
+    why: The library behind FineWeb. Look at how its filters and its MinHash deduplication are built.
+related_practice: []
+project:
+  title: A Training Plan for a Billion Parameters
+  hours_budget: 4
+  pass_mark: 80
