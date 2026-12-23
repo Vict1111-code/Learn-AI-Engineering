@@ -1,0 +1,48 @@
+pass_mark: 80
+criteria:
+  - id: report
+    points: 25
+    description: >
+      logreader.py prints the whole report with correct values for every log (see self_check.txt), worked out from the file and never typed in.
+  - id: robust
+    points: 15
+    description: >
+      Missing, empty and wrong files, wrong use, half lines and damaged characters are all handled with clear messages and failure codes. Every except names the error it expects.
+  - id: design
+    points: 15
+    description: >
+      At least 5 small functions that each do one job and return their result, with good names and docstrings. Reading, working out and printing are separate. The file is read line by line.
+  - id: tests
+    points: 15
+    description: >
+      At least 6 meaningful tests written by the learner, including an edge value, a half line, the username trick and an empty input. They pass.
+  - id: findings
+    points: 15
+    description: >
+      findings.md answers Mrs. Bello in plain words for both branches, says what must happen today, and explains the three things that the program judges wrongly, with an idea for improving each.
+  - id: git
+    points: 10
+    description: >
+      The history in self_check.txt has at least 8 commits that follow the work step by step, with messages that say what changed.
+  - id: docs
+    points: 5
+    description: >
+      README lets someone who is not a programmer run the program and understand the verdicts. Logs, CSV files and .venv are not in the repository.
+red_flags:
+  - Results typed into the program by hand, or special treatment for the names of the given logs.
+  - self_check.txt does not match what the program in the repository could produce.
+  - A bare except, or an except that hides every error.
+  - The report blames Ngozi or another member of staff for an attack.
+  - A password, a key or a real person's data is in the repository.
+grader_notes: |
+  main.log: 135 lines read, 15 other lines, 107 failed logins, most tried account bello (27), busiest address active for 7 min 35 s. Table starts 203.0.113.61 63 yes ACT NOW; 198.51.100.14 9 no WATCH; 192.168.1.20 6 no WATCH; then 29 addresses with 1 failure each, all ok.
+  north.log: 40 lines, 1 other line, 36 failed, most tried root (14), active for 18 s. 198.51.100.9 10 no WATCH; 198.51.100.90 10 no WATCH; 192.168.5.11 7 no WATCH; 203.0.113.200 5 yes ACT NOW; 203.0.113.201 4 no ok.
+  What a strong findings.md says:
+  - No, changing the passwords was not enough. At main, 203.0.113.61 logged in as "backup" on 20 January at 02:27:16 after 61 failures. At north, 203.0.113.200 logged in as "printer" on 21 January after 5 failures.
+  - Today: take both computers off the network but leave them on, disable the accounts "backup" and "printer" (and root at north), keep the logs, get help to examine the computers.
+  The three wrong verdicts:
+  1. main.log: 26 different addresses (192.0.2.x) each tried the account "bello" once, about every 15 minutes. That is password spraying or a distributed guess. Counting by address misses it. Fix: also count by account. "Most tried account: bello" is the clue.
+  2. north.log: 203.0.113.201 failed 4 times as root and then got in as root. The limit of 5 misses it. Fix: a lower limit for root or for addresses outside the clinic, or always report any success from outside.
+  3. WATCH but harmless: 192.168.1.20 in main.log is Ngozi, from the clinic's own private address, who forgot her new password. The same is probably true for amaka, 192.168.5.11, at north, who had logged in normally before. Either one is accepted.
+  The username "x from 192.168.1.20" in main.log is a trick to make a report blame Ngozi's computer. If the learner's 192.168.1.20 has 16 failures, read_line takes the first "from".
+  "findings" must be at most 7 if fewer than two of the three wrong verdicts are found.

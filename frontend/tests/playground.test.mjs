@@ -36,6 +36,8 @@ const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
   "content/ai-engineering/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e03-clean-the-data",
   "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e01-chat-data",
   "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards"];
+const cy02 = "content/ai-cybersecurity/phase-1-computers-code-web/cy02-python-basics";
+dirs.push(...readdirSync(join(root, cy02, "exercises")).sort().map((e) => `${cy02}/exercises/${e}`));
 let id = 1;
 for (const d of dirs) {
   const read = (f) => readFileSync(join(root, d, f), "utf8");
@@ -44,5 +46,17 @@ for (const d of dirs) {
   check(`${ex} reference passes (${ref.passed}/${ref.total})`, ref.ok && ref.passed > 0, ref.output);
   check(`${ex} starter fails`, !start.ok, start.output);
 }
+
+// The scratchpad must show what the lesson says, in the learner's own browser.
+const practice = (code) => py.globals.get("run_practice")(code).toJs({ dict_converter: Object.fromEntries });
+const lines = (t) => t.trim().split("\n").map((l) => l.trimEnd()).filter((l) => !/^\s*[~^]+\s*$/.test(l)).join("\n");
+for (const f of readdirSync(join(root, cy02, "concepts")).sort()) {
+  const md = readFileSync(join(root, cy02, "concepts", f), "utf8");
+  const pairs = [...md.matchAll(/```python\n([\s\S]*?)```\n\nIt (prints|stops with):\n\n```text\n([\s\S]*?)```/g)];
+  const wrong = pairs.map(([, code, how, want]) => [practice(code), how, want]).filter(([r, how, want]) => r.ok !== (how === "prints") || lines(r.output) !== lines(want));
+  check(`${f}: ${pairs.length} examples in the scratchpad`, wrong.length === 0, wrong.map(([r, , want]) => `quoted: ${want}\nactual: ${r.output}`).join("\n"));
+}
+check("input() explains itself", practice("name = input('?')").output.includes("cannot ask questions"), "");
+check("sys.exit shows its message", practice("import sys\nsys.exit('no such file')").output.trim() === "no such file", "");
 console.log(`${n} checks, ${bad} failed`);
 process.exit(bad ? 1 : 0);

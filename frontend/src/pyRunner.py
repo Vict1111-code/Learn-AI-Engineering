@@ -79,3 +79,41 @@ def run_exercise(solution_src: str, test_src: str, run_id: int) -> dict:
     passed = sum(int(x) for x in re.findall(r"(\d+) passed", summary))
     failed = sum(int(x) for x in re.findall(r"(\d+) (?:failed|error)", summary))
     return {"ok": int(code) == 0, "passed": passed, "total": passed + failed, "output": out}
+
+
+def run_practice(src: str) -> dict:
+    """Runs a learner's own code and returns what it printed, or the traceback they would see in a terminal.
+    Files they write stay in one folder until the page is closed."""
+    import linecache, traceback
+    d = "/tmp/practice"
+    os.makedirs(d, exist_ok=True)
+    old = os.getcwd()
+    os.chdir(d)
+    with open("practice.py", "w") as f:
+        f.write(src)
+    linecache.clearcache()
+
+    def no_input(prompt=""):
+        raise RuntimeError("input() cannot ask questions on this page. Put the value in the code, for example name = 'ngozi'.")
+
+    buf, ok = io.StringIO(), True
+    try:
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            try:
+                exec(compile(src, "practice.py", "exec"), {"__name__": "__main__", "input": no_input})
+            except SystemExit as e:
+                ok = e.code in (None, 0)
+                if not ok:
+                    print(e.code if isinstance(e.code, str) else f"(the program stopped with exit code {e.code})")
+            except BaseException as e:
+                ok = False
+                tb = e.__traceback__
+                while tb and tb.tb_frame.f_code.co_filename != "practice.py":
+                    tb = tb.tb_next
+                print("".join(traceback.format_exception(type(e), e, tb)), end="")
+    finally:
+        os.chdir(old)
+    out = buf.getvalue()
+    if len(out) > 20000:
+        out = out[:20000] + "\n... (the rest is not shown)"
+    return {"ok": ok, "passed": 0, "total": 0, "output": out}

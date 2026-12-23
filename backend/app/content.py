@@ -103,6 +103,7 @@ class ContentStore:
             "prerequisites": meta.get("prerequisites", []),
             "course_id": self.course_of(module_id),
             "plan": meta.get("plan", []),
+            "scratchpad": meta.get("scratchpad"),            # "python": a place to run lesson examples, under each lesson
             "videos": meta.get("videos", []),
             "resources": meta.get("resources", []),
             "github_examples": meta.get("github_examples", []),

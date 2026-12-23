@@ -1,0 +1,139 @@
+id: cy02
+title: Python basics
+hours: 36
+scratchpad: python
+summary: >
+  Write your first programs. Store values, make decisions, repeat work, read files and survive bad input.
+  Learn to read an error message as a witness, and to keep every version of your work with Git. Then build
+  a tool that reads a login log and says who is trying to get in, and who already did.
+objectives:
+  - Write small functions that take values and return an answer.
+  - Make decisions with conditions, and test them exactly at the edge.
+  - Use lists, dictionaries and loops to count and rank anything.
+  - Read a traceback from the bottom up, and find a wrong answer that gives no message.
+  - Read and write files safely, and take lines apart without being fooled by an attacker.
+  - Keep your work in Git with small, clear commits, and keep secrets out of it.
+  - Build a program that someone else can use, and say honestly what it cannot see.
+prerequisites:
+  - "Module 1: the command line, pipes, and what a login log looks like."
+plan:
+  - day: 1
+    title: Your first functions
+    focus: Run every example on the page, then change it and predict the result before you press Run. Type the code yourself. Do not copy it.
+    concepts: [c01]
+    exercises: [e01-how-long-did-it-last]
+  - day: 2
+    title: Programs that choose
+    focus: The skill of today is testing at the edge. For every condition you write, try one below, the number itself, and one above.
+    concepts: [c02]
+    exercises: [e02-how-worried-should-we-be, e03-is-this-password-any-good]
+  - day: 3
+    title: Counting anything
+    focus: The most important day of the week. Go through the counting pattern on paper until it is boring.
+    concepts: [c03]
+    exercises: [e04-count-and-rank]
+  - day: 4
+    title: When it breaks, and when files are ugly
+    focus: Repair someone else's program in the morning. In the afternoon, read files and meet an attacker who writes his own log lines.
+    concepts: [c04, c05]
+    exercises: [e05-repair-the-broken-tool, e06-read-one-log-line, e07-copy-the-evidence]
+  - day: 5
+    title: Git, and the first half of the project
+    focus: Do the Git lesson in your real terminal. Finish the last exercise, then get an ugly version of the report working and commit it.
+    concepts: [c06]
+    exercises: [e08-who-got-in]
+  - day: 6
+    title: Finish, test and explain
+    focus: Make it survive everything, write your tests and findings, run the self-check, push and submit.
+    project: true
+videos:
+  - title: "CS50P Lecture 0: Functions, Variables"
+    channel: Harvard, CS50
+    url: https://cs50.harvard.edu/python/weeks/0/
+    duration: about 1 h 45 min
+    why: The clearest first lecture on Python there is. Press Video on Harvard's page. Watch in two halves and type along.
+    use_with: [c01]
+  - title: "CS50P Shorts: Conditionals"
+    channel: Harvard, CS50
+    youtube_id: vGr1tvjqWs0
+    duration: short
+    why: One idea at a time on if, elif and else, with small programs.
+    use_with: [c02]
+  - title: "CS50P Shorts: For Loops"
+    channel: Harvard, CS50
+    youtube_id: iTRBRXOMzeM
+    duration: short
+    why: See the loop variable change round by round.
+    use_with: [c03]
+  - title: "CS50P Shorts: Dictionaries"
+    channel: Harvard, CS50
+    youtube_id: yPyFlO8G6rw
+    duration: short
+    why: Keys and values, and why you would not use a list for this.
+    use_with: [c03]
+  - title: "CS50P Shorts: Debugging"
+    channel: Harvard, CS50
+    youtube_id: 2hsn7AxXKmg
+    duration: short
+    why: Watch somebody find a mistake calmly, step by step.
+    use_with: [c04]
+  - title: "CS50P Shorts: Handling Exceptions"
+    channel: Harvard, CS50
+    youtube_id: wjWMOYLNK_E
+    duration: short
+    why: try and except for errors that you expect.
+    use_with: [c04]
+  - title: "CS50P Lecture 6: File I/O"
+    channel: Harvard, CS50
+    youtube_id: KD-Yoel6EVQ
+    duration: about 1 h 30 min
+    why: Opening, reading and writing files, then CSV. The first 45 minutes are enough for this module.
+    use_with: [c05]
+  - title: Git and GitHub for Beginners, Crash Course
+    channel: freeCodeCamp.org (Gwen Faraday)
+    youtube_id: RGOj5yH7evk
+    duration: 1 h 9 min
+    why: From the first commit to GitHub, on screen. Stop when branches begin. You do not need them yet.
+    use_with: [c06]
+resources:
+  - title: Automate the Boring Stuff with Python, 3rd edition (Al Sweigart)
+    url: https://automatetheboringstuff.com/3e
+    type: free book
+    why: Written for people who have never programmed. Chapters 1 to 8 and 10 cover this whole module in another voice.
+    use_with: [c01, c02, c03, c04, c05]
+  - title: "Automate the Boring Stuff: the workbook"
+    url: https://inventwithpython.com/automate3workbook/
+    type: extra practice
+    why: Free questions and small projects for each chapter. Do ten when a topic feels weak.
+    use_with: [c01, c02, c03]
+  - title: "CS50P notes, week 0"
+    url: https://cs50.harvard.edu/python/notes/0
+    type: course notes
+    why: Written notes for the first lecture.
+    use_with: [c01]
+  - title: "CS50P notes, week 6 (files)"
+    url: https://cs50.harvard.edu/python/notes/6
+    type: course notes
+    why: Written notes for the lecture on files.
+    use_with: [c05]
+  - title: "NIST SP 800-63B-4: rules for passwords"
+    url: https://pages.nist.gov/800-63-4/sp800-63b/authenticators
+    type: official standard
+    why: Where the 15 characters come from, and why "one capital, one number, one symbol" is no longer the advice.
+    use_with: [c02]
+  - title: Pro Git (Chacon and Straub)
+    url: https://git-scm.com/book/en/v2
+    type: free book
+    why: Read chapter 2 slowly, at the terminal. The best explanation of Git there is.
+    use_with: [c06]
+  - title: "GitHub: removing sensitive data from a repository"
+    url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+    type: official docs
+    why: GitHub itself says that the first step is to cancel the secret.
+    use_with: [c06]
+github_examples: []
+related_practice: []
+project:
+  title: A log reader that a clinic can use
+  hours_budget: 11
+  pass_mark: 80

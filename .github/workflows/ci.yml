@@ -59,11 +59,13 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: pip install pyyaml
+      - run: pip install pyyaml pytest
       - name: The browser terminal behaves like bash, and lesson commands print what the lesson says
         run: python scripts/verify_shell.py
       - name: The clinic project's self-check accepts the reference and catches known mistakes
         run: python scripts/verify_clinic_project.py
+      - name: The log reader project's self-check accepts the reference and catches known mistakes
+        run: python scripts/verify_logreader_project.py
   project-2:
     runs-on: ubuntu-latest
     steps:

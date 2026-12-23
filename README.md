@@ -12,7 +12,7 @@ Each course has its own locks, XP and dashboard; study minutes and the streak ar
 | Course | State |
 |---|---|
 | AI Engineering | see `content/ai-engineering/curriculum.json` |
-| AI Cybersecurity (12 modules, from no coding at all) | module 1 written, 2 to 12 planned: `content/ai-cybersecurity/curriculum.json` |
+| AI Cybersecurity (12 modules, from no coding at all) | modules 1 and 2 written, 3 to 12 planned: `content/ai-cybersecurity/curriculum.json` |
 
 ## What is in the box
 
@@ -76,6 +76,7 @@ python scripts/validate_content.py     # content structure
 python scripts/verify_exercises.py     # every reference passes, every starter fails
 python scripts/verify_shell.py         # terminal exercises and lesson commands, in real bash and in the browser terminal (Node 22.18+)
 python scripts/verify_clinic_project.py  # the clinic project's self-check catches known mistakes
+python scripts/verify_logreader_project.py  # the same for the log reader project
 cd backend && python -m pytest -q      # API, gate, audit scoring
 cd frontend && npm run build           # type-check and bundle
 ```
