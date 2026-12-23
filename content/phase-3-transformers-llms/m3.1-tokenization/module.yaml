@@ -1,0 +1,47 @@
+id: m3.1
+title: Tokenization
+hours: 10
+summary: >
+  The first step of every language model, and the hidden cause of many of its odd behaviours. You build a tokenizer from
+  bytes, find out why models cannot spell and why some languages cost several times more than others, and repair a part of
+  that unfairness yourself. All exercises run in the browser.
+objectives:
+  - Explain characters, code points, bytes and normalization, and avoid broken and duplicate text.
+  - Train, encode and decode with byte pair encoding so that every text survives.
+  - Use chunks and special tokens correctly, and keep user text from imitating signals.
+  - Trace wrong spelling, weak arithmetic and other odd behaviour back to tokens.
+  - Measure and reduce the cost of tokens for different languages, and plan limits and budgets with it.
+prerequisites:
+  - Module 2.5 (vocabulary and embeddings).
+  - Project 2 (a language model with single characters as tokens).
+videos:
+  - title: "Let's build the GPT Tokenizer"
+    channel: Andrej Karpathy
+    url: https://www.youtube.com/watch?v=zduSFxRajkE
+    youtube_id: zduSFxRajkE
+    duration: about 2 h 13 min
+    why: The same tokenizer, built live, with a look at those of real models. Do E01 to E03 first, then compare.
+    use_with: [c02, c03]
+resources:
+  - title: Neural Machine Translation of Rare Words with Subword Units
+    url: https://arxiv.org/abs/1508.07909
+    type: paper
+    why: The paper that brought byte pair encoding to language models. Section 3 contains the algorithm in a few lines.
+  - title: Language Model Tokenizers Introduce Unfairness Between Languages
+    url: https://arxiv.org/pdf/2305.15425.pdf
+    type: paper
+    why: The measurement of lesson 4 for the tokenizers of many real models. Read the introduction and look at the figures before Part B.
+github_examples:
+  - title: karpathy/minbpe
+    url: https://github.com/karpathy/minbpe
+    type: library
+    why: A small and clean BPE in Python. Compare it with yours after your tests pass, above all how it handles special tokens.
+related_practice:
+  - title: natural-language-processing-with-spacy (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/natural-language-processing-with-spacy
+    type: extra practice
+    why: The other kind of tokenizer, made for linguists. See how its idea of a word differs from yours.
+project:
+  title: A Fairer Tokenizer
+  hours_budget: 4
+  pass_mark: 80

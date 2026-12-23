@@ -29,7 +29,9 @@ const m03 = "content/phase-0-foundations/m0.3-apis-and-async/exercises";
 const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
   "content/phase-1-classical-ml/m1.6-features-pipelines-tracking/exercises/e04-run-tracker",
   "content/phase-1-classical-ml/m1.7-data-labeling-quality/exercises/e01-annotator-agreement", "content/phase-1-classical-ml/m1.7-data-labeling-quality/exercises/e02-combine-votes", "content/phase-1-classical-ml/m1.7-data-labeling-quality/exercises/e04-data-checks",
-  "content/phase-2-deep-learning/m2.1-neural-networks-backprop/exercises/e04-autograd-engine"];
+  "content/phase-2-deep-learning/m2.1-neural-networks-backprop/exercises/e04-autograd-engine",
+  "content/phase-3-transformers-llms/m3.1-tokenization/exercises/e03-chunks-and-special-tokens",
+  "content/phase-3-transformers-llms/m3.1-tokenization/exercises/e04-tokens-in-production"];
 let id = 1;
 for (const d of dirs) {
   const read = (f) => readFileSync(join(root, d, f), "utf8");
