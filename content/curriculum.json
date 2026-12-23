@@ -162,7 +162,8 @@
           "title": "Sequences and embeddings",
           "hours": 10,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m2.5-sequences-embeddings"
         },
         {
           "id": "m2.6",

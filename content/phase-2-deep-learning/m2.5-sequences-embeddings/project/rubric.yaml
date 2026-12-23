@@ -1,0 +1,33 @@
+pass_mark: 80
+criteria:
+  - id: vectors
+    points: 25
+    description: >
+      Own PPMI plus truncated SVD and own skip-gram with negative sampling and subsampling, pair creation without slow loops,
+      saved with their vocabulary, and mean neighbour scores of at least 0.40 and 0.30 shown in a log.
+  - id: explorer
+    points: 15
+    description: >
+      Notebook that runs from top to bottom, with similar, analogy and odd_one_out for both kinds of vectors, a labelled PCA
+      picture with a stated limit, and scores per group.
+  - id: findings
+    points: 35
+    description: >
+      Five findings covering the required questions, each with claim, printed evidence, a test that could have failed and a
+      consequence for the search project; negative results reported openly.
+  - id: fair_tests
+    points: 10
+    description: >
+      Analogies written before testing with success shares with and without excluding the question words, and bias results
+      checked over two seeds and both methods, separating stable effects from noise.
+  - id: engineering
+    points: 15
+    description: >
+      At least 10 meaningful passing pytest tests, a README with exact run steps and timings, readable typed code, pinned
+      dependencies, and no corpus, large outputs or secrets committed.
+red_flags:
+  - Findings supported by a few hand-picked examples only.
+  - Pretrained vectors or a library's word2vec presented as the learner's own.
+  - data.py edited, or a neighbour score that does not match the logged vectors.
+  - Vectors from two separate runs compared directly.
+  - A claim that analogies work without mentioning that the question words were excluded.

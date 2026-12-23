@@ -1,0 +1,46 @@
+id: m2.5
+title: Sequences and embeddings
+hours: 10
+summary: >
+  How text becomes numbers, and how a network reads in order. You learn word vectors in two ways, find out what they know
+  and what they only seem to know, build a network that writes letter by letter, and run into the memory problem that made
+  attention necessary. Two exercises run in the browser and two on your own computer.
+objectives:
+  - Build a repeatable vocabulary and explain what an embedding table is and how it learns.
+  - Train word vectors by counting and by skip-gram, and compare them with a fixed test.
+  - Judge claims about analogies, similarity and bias with evidence.
+  - Train a character-level language model, compare it with a bigram baseline and sample with a temperature.
+  - Show why recurrent networks forget, what an LSTM improves and what attention changes.
+prerequisites:
+  - Module 2.3 (Dataset, training loop) and Module 2.4 (residual connections).
+videos:
+  - title: "Building makemore Part 2: MLP"
+    channel: Andrej Karpathy
+    url: https://www.youtube.com/watch?v=TCH_1BHY58I
+    youtube_id: TCH_1BHY58I
+    duration: about 1 h 15 min
+    why: A character-level language model with an embedding table, built live. Watch it after E04. It also prepares Project 2.
+    use_with: [c01, c03]
+resources:
+  - title: Understanding LSTM Networks
+    url: https://colah.github.io/posts/2015-08-Understanding-LSTMs/
+    type: article
+    why: The clearest drawings of an LSTM and its gates. Read it together with lesson 4.
+  - title: Efficient Estimation of Word Representations in Vector Space (word2vec)
+    url: https://arxiv.org/abs/1301.3781
+    type: paper
+    why: The original paper with skip-gram and the analogy test. Compare its amount of text with yours.
+github_examples:
+  - title: karpathy/nn-zero-to-hero
+    url: https://github.com/karpathy/nn-zero-to-hero
+    type: course code
+    why: The notebooks of the lectures. Lectures 2 and 3 belong to this module.
+related_practice:
+  - title: natural-language-processing (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/natural-language-processing
+    type: extra practice
+    why: Classic text preparation, such as tokens, stop words and bag of words. Good practice before E01.
+project:
+  title: The Embedding Explorer
+  hours_budget: 4
+  pass_mark: 80
