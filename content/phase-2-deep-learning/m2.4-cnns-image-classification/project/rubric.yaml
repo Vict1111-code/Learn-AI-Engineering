@@ -1,0 +1,37 @@
+pass_mark: 80
+criteria:
+  - id: classifier
+    points: 20
+    description: >
+      Linear and MLP baselines and a residual CNN built on the learner's own template, choices made on validation data, an
+      augmentation compared with and without, and a test accuracy of at least 0.90 shown in a log.
+  - id: confusion_and_gallery
+    points: 20
+    description: >
+      Correct confusion matrix with recall and precision per class, a gallery of the 40 most confident mistakes sorted into
+      at least four counted reasons, and an honest comparison with a person on the most confused pair.
+  - id: decision_threshold
+    points: 15
+    description: >
+      Curve of share decided against accuracy, a threshold chosen on validation data for at most 2% errors, checked on the
+      test data, and translated into work saved.
+  - id: robustness
+    points: 10
+    description: >
+      Scores after shifts, darkening and rotation, and one weakness repaired by augmentation with numbers before and after.
+  - id: small_data
+    points: 15
+    description: >
+      From zero, frozen and fine-tuned models over at least 5 seeds plus logistic regression on pixels, with correct handling
+      of batch norm and learning rates, and an explanation that fits the numbers even when transfer does not win.
+  - id: report_and_engineering
+    points: 20
+    description: >
+      One-page report for the manager with pictures, at least 10 meaningful passing pytest tests, a README with exact run
+      steps, pinned dependencies, readable typed code, and no data, checkpoints or secrets committed.
+red_flags:
+  - Test images used to choose the model, the augmentation or the threshold.
+  - Augmentation applied to validation or test images without saying so.
+  - A failure gallery of random or hand-picked mistakes instead of the most confident ones.
+  - Transfer learning reported without the from-zero and simple baselines.
+  - Results of the optional ResNet-18 part claimed without a log.
