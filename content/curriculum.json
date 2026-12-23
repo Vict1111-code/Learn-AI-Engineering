@@ -220,7 +220,8 @@
           "title": "Build GPT from scratch",
           "hours": 20,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m3.3-gpt-from-scratch"
         },
         {
           "id": "m3.4",
