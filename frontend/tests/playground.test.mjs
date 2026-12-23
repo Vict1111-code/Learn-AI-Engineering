@@ -1,4 +1,4 @@
-// Runs exercises that use asyncio through the real Pyodide runtime and the real pyRunner.py.
+// Runs exercises through the real Pyodide runtime and the real pyRunner.py.
 // Needs a Python with pytest on PATH: its pure-Python packages are copied into Pyodide, so no CDN is used.
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
@@ -24,12 +24,15 @@ const run = py.globals.get("run_exercise");
 
 let bad = 0, n = 0;
 const check = (name, ok, detail) => { n++; if (!ok) { bad++; console.log(`FAIL ${name}\n${detail}`); } else console.log(`ok   ${name}`); };
-const dir = join(root, "content/phase-0-foundations/m0.3-apis-and-async/exercises");
+// Exercises that need only the standard library (numpy is not bundled) and touch what browsers do differently: asyncio, files.
+const m03 = "content/phase-0-foundations/m0.3-apis-and-async/exercises";
+const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
+  "content/phase-1-classical-ml/m1.6-features-pipelines-tracking/exercises/e04-run-tracker"];
 let id = 1;
-for (const ex of readdirSync(dir).sort()) {
-  const read = (f) => readFileSync(join(dir, ex, f), "utf8");
+for (const d of dirs) {
+  const read = (f) => readFileSync(join(root, d, f), "utf8");
   const go = (f) => run(read(f), read("test_solution.py"), id++).toJs({ dict_converter: Object.fromEntries });
-  const ref = go("reference.py"), start = go("starter.py");
+  const ex = d.split("/").pop(), ref = go("reference.py"), start = go("starter.py");
   check(`${ex} reference passes (${ref.passed}/${ref.total})`, ref.ok && ref.passed > 0, ref.output);
   check(`${ex} starter fails`, !start.ok, start.output);
 }
