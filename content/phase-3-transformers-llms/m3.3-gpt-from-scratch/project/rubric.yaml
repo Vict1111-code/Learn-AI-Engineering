@@ -1,0 +1,37 @@
+pass_mark: 80
+criteria:
+  - id: model
+    points: 25
+    description: >
+      Own GPT with the learner's own block and tokenizer, tied weights, suitable starting values, a parameter count that
+      matches the calculation, and a proof that no token sees the future.
+  - id: checks
+    points: 15
+    description: >
+      The five checks run in one command with clear output, including the floor of the invented language and exact continuation
+      from a checkpoint.
+  - id: result
+    points: 25
+    description: >
+      At most 1.52 bits per character on the complete test part, a working counting baseline in the same unit, learning curves,
+      a comparison of learning rates, and the test part used only once.
+  - id: experiments
+    points: 10
+    description: >
+      Two changes with predictions written before the runs, compared in the right unit and with careful conclusions.
+  - id: honesty
+    points: 10
+    description: >
+      Samples with prompts and seeds fixed in advance, a test for copying, and a one-page model card with real limits and the
+      licence of the data.
+  - id: engineering
+    points: 15
+    description: >
+      At least 15 meaningful passing tests, a README with exact run steps and times, logs of all runs, readable typed code,
+      pinned dependencies, and no downloaded texts committed.
+red_flags:
+  - Pretrained weights or finished transformer layers presented as own work.
+  - A loss that is too good to be true and is not questioned.
+  - Decisions made with the test part.
+  - Losses per token compared between different tokenizers.
+  - Selected samples presented as typical ones.

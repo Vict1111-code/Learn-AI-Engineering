@@ -1,0 +1,43 @@
+id: m3.3
+title: Build GPT from scratch
+hours: 20
+summary: >
+  Now everything comes together. With your tokenizer and your block you build a complete GPT, check it in a fixed order, train
+  it on Wikipedia articles on your own computer, and compare it with a simple counting model. At the end it writes, and you say
+  honestly how well. One exercise runs in the browser and three on your own computer.
+objectives:
+  - Build a decoder-only model with tied weights and suitable starting values, and count its parameters.
+  - Prepare windows for training and measuring, and compare models in bits per character.
+  - Run the checks in the right order before a long training, including a language with a known best loss.
+  - Train with warm-up, falling learning rate, weight decay, clipping and accumulated gradients.
+  - Generate text with temperature, test it for copying, and describe the limits of a model in a model card.
+prerequisites:
+  - Module 3.1 (your tokenizer) and Module 3.2 (your block).
+  - Module 2.6 (debugging step by step).
+videos:
+  - title: "Let's build GPT: from scratch, in code, spelled out."
+    channel: Andrej Karpathy
+    url: https://www.youtube.com/watch?v=kCc8FmEb1nY
+    youtube_id: kCc8FmEb1nY
+    duration: about 2 h
+    why: Watch it completely now. Write your own version first, and then compare decision by decision.
+    use_with: [c01, c03]
+resources:
+  - title: Language Models are Unsupervised Multitask Learners
+    url: https://www.gwern.net/docs/ai/gpt/2019-radford.pdf
+    type: paper
+    why: The GPT-2 paper. Read section 2 on the data, the tokens and the small changes to the model.
+  - title: "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?"
+    url: https://arxiv.org/abs/2305.07759
+    type: paper
+    why: Small models can write sensible texts if the training text is simple enough. A good idea for your own next experiment.
+github_examples:
+  - title: karpathy/nanoGPT
+    url: https://github.com/karpathy/nanoGPT
+    type: project
+    why: A complete training in two short files. The author now recommends its successor nanochat, but this one is easier to read.
+related_practice: []
+project:
+  title: Your Own GPT
+  hours_budget: 9
+  pass_mark: 80
