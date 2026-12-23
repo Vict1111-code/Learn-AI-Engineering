@@ -152,7 +152,42 @@ github_examples:
     url: https://github.com/CISOfy/lynis
     why: A real security check for Linux, written almost completely as shell scripts. It is the grown-up version of the check.sh you will build.
     use_with: [c04, c05]
-related_practice: []
+related_practice:
+  - title: "File structure"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/file-struct
+    type: "exercise, 20 min"
+    why: "Build a small tree of folders and files from a picture. Good before you start the project folder."
+    use_with: [c02]
+  - title: "The seven largest files"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-01-shell-files-and-navigation/largest
+    type: "exercise, 45 min"
+    why: "Find the biggest files, hidden ones included. On a real case, this is how you notice a strange archive."
+    use_with: [c03]
+  - title: "Now get to work"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-go/quest-01-tooling-and-first-programs/now-get-to-work
+    type: "detective game, 1 to 2 h"
+    why: "Something terrible has happened, and you find the answer with grep, head and tail. The best game for this lesson."
+    use_with: [c03]
+  - title: "Easy permissions"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/easy-perm
+    type: "exercise, 20 min"
+    why: "Read the permissions in the picture, then set them with chmod."
+    use_with: [c04]
+  - title: "Hard permissions"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-02-permissions-and-environment/hard-perm
+    type: "exercise, 45 min"
+    why: "Eleven files, with strange combinations. For each one, also ask: who should never have this?"
+    use_with: [c04]
+  - title: "Login: just numbers"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/05-AdminSys/login
+    type: "practice, 1 h, needs a virtual machine"
+    why: "Behind every name is a number: users, files, programs. The virtual machine is made in the project \"linux\", next to this one. The passwords there are only for practice."
+    use_with: [c01]
+  - title: "Deep in net, exercises 1 to 3"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/deep-in-net
+    type: "practice, 3 h, needs Cisco Packet Tracer"
+    why: "Connect computers with cables and switches in a simulator, and see why some can talk and others cannot. Stop after exercise 3."
+    use_with: [c05]
 project:
   title: A first security check for Hope Clinic
   hours_budget: 11

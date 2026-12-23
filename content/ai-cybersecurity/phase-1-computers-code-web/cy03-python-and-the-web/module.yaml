@@ -128,7 +128,32 @@ resources:
     why: The rules that professionals check against. After this module, you will understand most of it.
     use_with: [c06]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "Find the credentials"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/credentials-searches
+    type: "exercise, 1 h"
+    why: "Searches a JSON file for forgotten passwords, also deep inside. Write the tests first: empty file, no file, not JSON, nested. Use only made-up secrets."
+    use_with: [c01, c02]
+  - title: "Object to JSON"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/object-to-json
+    type: "exercise, 45 min"
+    why: "A new user arrives as JSON. Two fields are needed, and everything else is refused or gets a default."
+    use_with: [c02]
+  - title: "The skeleton"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai-go/quest-01-robot-shape-html-and-css/the-skeleton
+    type: "exercise, 45 min"
+    why: "For more practice with HTML itself. The other tasks in the same folder add colours and shapes."
+    use_with: [c04]
+  - title: "Forum"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/01-Imperative-Go/forum
+    type: "project, 15 h or more, after the module"
+    why: "Everybody can read, and only members can write. The original asks for Go and Docker: build it with Flask instead. It calls protected passwords a bonus. For you, they are never a bonus."
+    use_with: [c05, c06]
+  - title: "CRUD Master, only the Inventory API"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/crud-master-py
+    type: "project, 6 h, after the module"
+    why: "A web API for films, in Python with Flask. Build only the first API, and use SQLite. Leave out the virtual machines and the message queue."
+    use_with: [c02, c05]
 project:
   title: Ward Notes, a private place for reminders
   hours_budget: 12

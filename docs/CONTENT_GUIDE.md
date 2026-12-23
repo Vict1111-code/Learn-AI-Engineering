@@ -41,7 +41,13 @@ plan:
 ```
 
 ## Videos and links inside a lesson
-`use_with: [c01]` on a video, resource or GitHub example shows it inside that lesson as well as under Resources.
+`use_with: [c01]` on a video, resource, GitHub example or `related_practice` shows it inside that lesson as well as under Resources.
+
+## Practice from the learning-platform repo
+Before writing a module, look in [learning-platform](https://github.com/Vict1111-code/learning-platform/tree/master/curriculum) for tasks that fit, and add them under `related_practice`.
+- Read the task first. In `why`, say what it trains, and what to leave out or do differently (another language, a mistake in the text). In `type`, say how long it takes and what it needs.
+- Link to a fixed commit, as the existing links do. Do not copy the text: the licence of the original subjects has not been settled yet.
+- Leave out tasks that build malware or avoid detection, and those that collect data about private people.
 
 ## A Python scratchpad under each lesson
 `scratchpad: python` in `module.yaml` puts an editor under every lesson. It offers the lesson's own ```python blocks and runs them in the page.

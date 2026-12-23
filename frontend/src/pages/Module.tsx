@@ -73,11 +73,23 @@ function Plan({ m }: { m: ModuleDetail }) {
 
 const EMPTY = { cases: [{ name: "lesson", checks: [] }] };
 
+function LessonLinks({ title, note, items }: { title: string; note?: string; items: Resource[] }) {
+  if (!items.length) return null;
+  return (
+    <div className="mt-6 rounded-lg bg-slate-50 p-4">
+      <h3 className="mb-2 font-semibold">{title}</h3>
+      {note && <p className="mb-3 text-sm text-slate-600">{note}</p>}
+      <ul className="space-y-2 text-sm">{items.map((x) => <li key={x.url}><a className="font-medium text-sky-700 underline" href={x.url} target="_blank" rel="noopener noreferrer">{x.title} ↗</a>{x.type && <span className="text-slate-500"> ({x.type})</span>}{x.why && <span className="text-slate-600"> {x.why}</span>}</li>)}</ul>
+    </div>
+  );
+}
+
 function Learn({ m, first, reload }: { m: ModuleDetail; first?: string; reload: () => void }) {
   const [open, setOpen] = useState((m.concepts.find((c) => c.id === first) ?? m.concepts[0])?.id ?? "");
   const c = m.concepts.find((x) => x.id === open);
   const videos = m.videos.filter((v) => v.use_with?.includes(open));
   const further = [...m.resources, ...m.github_examples].filter((x) => x.use_with?.includes(open));
+  const practice = m.related_practice.filter((x) => x.use_with?.includes(open));
   const read = (cid: string) => post(`/modules/${m.id}/concepts/${cid}/read`).then(reload);
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[240px_minmax(0,1fr)]">
@@ -98,14 +110,10 @@ function Learn({ m, first, reload }: { m: ModuleDetail; first?: string; reload: 
           <h2 className="mb-2 text-xl font-semibold">{c.title}</h2>
           {videos.length > 0 && <div className="mb-5 space-y-3">{videos.map((v) => <VideoCard key={v.title} v={v} />)}</div>}
           <Markdown>{c.markdown}</Markdown>
-          {further.length > 0 && (
-            <div className="mt-6 rounded-lg bg-slate-50 p-4">
-              <h3 className="mb-2 font-semibold">Go further</h3>
-              <ul className="space-y-2 text-sm">{further.map((x) => <li key={x.url}><a className="font-medium text-sky-700 underline" href={x.url} target="_blank" rel="noopener noreferrer">{x.title} ↗</a>{x.why && <span className="text-slate-600"> {x.why}</span>}</li>)}</ul>
-            </div>
-          )}
+          <LessonLinks title="Go further" items={further} />
           {m.exercises.some((e) => e.kind === "shell") && <div className="mt-6"><Terminal key={c.id} spec={EMPTY} title="Try the commands from this lesson" /></div>}
           {m.scratchpad === "python" && runnable(c.markdown).length > 0 && <div className="mt-6"><Scratchpad key={c.id} markdown={c.markdown} /></div>}
+          <LessonLinks title="More practice" note="Optional. These tasks are on GitHub, and the platform does not score them." items={practice} />
           <div className="mt-5"><Button disabled={m.concepts_read.includes(c.id)} onClick={() => read(c.id)}>{m.concepts_read.includes(c.id) ? "Marked as read" : "Mark as read"}</Button></div>
         </Card>
       )}
