@@ -1,0 +1,37 @@
+pass_mark: 80
+criteria:
+  - id: engine
+    points: 25
+    description: >
+      Own Value class with correct gradients for all required operations, accumulation with +=, a topological order without
+      recursion, and a docstring in the learner's own words; no numerical library in engine.py or nn.py.
+  - id: network_and_loss
+    points: 15
+    description: >
+      Neuron, Layer and MLP with parameters and zero_grad, seeded random weights at a justified scale, a choosable activation,
+      and a cross-entropy on logits that survives extreme values.
+  - id: training_result
+    points: 15
+    description: >
+      Linear baseline reported, then at least 0.95 test accuracy shown for three seeds, with choices made on training data
+      only, logged runs and a decision boundary plot.
+  - id: proof
+    points: 20
+    description: >
+      Gradient check against central differences and against PyTorch with the largest relative errors printed, the memorize
+      test, and the first loss compared with log(2).
+  - id: experiments
+    points: 15
+    description: >
+      All five deliberate failures run separately, with a curve or numbers for each and a correct explanation of the cause.
+  - id: engineering
+    points: 10
+    description: >
+      At least 10 meaningful passing pytest tests, README with exact run steps and a speed comparison, readable typed code,
+      and no secrets.
+red_flags:
+  - An engine copied from micrograd or another project instead of the learner's own.
+  - NumPy, PyTorch or JAX imported in the engine or network files.
+  - Test points used to choose layers or the learning rate.
+  - A gradient check that is described but has no code or no output.
+  - Experiment explanations that contradict the shown numbers.
