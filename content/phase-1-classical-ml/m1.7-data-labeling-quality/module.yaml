@@ -1,0 +1,45 @@
+id: m1.7
+title: Data labeling and quality
+hours: 7
+summary: >
+  The part of machine learning that usually decides the result: whether the labels are right and the data is what you
+  think it is. You measure agreement between people, combine their votes, find wrong labels with a model, and build the
+  gate that stops bad data.
+objectives:
+  - Write a labeling guideline and test it with a pilot, using Cohen's kappa rather than percent agreement.
+  - Combine several opinions using gold questions and weights, and send close calls to an expert.
+  - Find likely label errors with out-of-fold probabilities, and review them without discarding hard examples.
+  - Write data checks for cells, files and shifts, and decide for each whether to stop, warn or repair.
+  - Prevent duplicates and near-duplicates from crossing the split, and document a dataset on one page.
+prerequisites:
+  - Modules 1.1 to 1.6 (splits, evaluation and fair comparison, out-of-fold predictions, data versions).
+videos:
+  - title: "Introduction to Data-Centric AI: Label Errors, and Dataset Creation and Curation"
+    channel: MIT (course site with lecture videos and notes)
+    url: https://dcai.csail.mit.edu/
+    duration: about an hour per lecture
+    why: Two lectures from the people behind confident learning. Watch "Label Errors" before concept 2 and "Dataset Creation and Curation" with concept 1.
+    use_with: [c01, c02]
+resources:
+  - title: Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks
+    url: https://arxiv.org/abs/2103.14749
+    type: paper
+    why: How often famous test sets are wrong, and how that can change which model looks best. The abstract and section 1 are enough.
+  - title: scikit-learn, cohen_kappa_score
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html
+    type: official docs
+    why: Reference for the measure you write in Exercise E01, including a weighted version for ordered labels.
+  - title: Detecting Issues in a Text Dataset with Cleanlab (Hugging Face cookbook)
+    url: https://huggingface.co/learn/cookbook/issues_in_text_dataset
+    type: tutorial
+    why: The method of concept 2 applied to real text with a ready-made library.
+github_examples:
+  - title: cleanlab/cleanlab
+    url: https://github.com/cleanlab/cleanlab
+    type: library
+    why: Mature, tested version of Exercise E03. Compare its results with yours in the project.
+related_practice: []
+project:
+  title: Support Ticket Label Audit
+  hours_budget: 3
+  pass_mark: 80

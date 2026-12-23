@@ -1,0 +1,38 @@
+pass_mark: 80
+criteria:
+  - id: agreement_and_guideline
+    points: 15
+    description: >
+      Usable two-page guideline with borderline examples; percent agreement and kappa per pair computed and interpreted
+      correctly; weighted votes from gold questions compared with majority; close calls sent to an expert.
+  - id: finding_errors
+    points: 20
+    description: >
+      Own label-error finder using out-of-fold probabilities with customer-grouped folds and per-class thresholds, with
+      precision reported at 50, 100 and 300, and no use of the truth file outside the expert module.
+  - id: budget_experiment
+    points: 20
+    description: >
+      Fair comparison of 300 random and 300 flagged reviews on a clean grouped test set over at least 5 seeds, with the
+      spread reported and a conclusion the numbers support.
+  - id: systematic_error
+    points: 15
+    description: >
+      The systematic error is found with shown evidence, fixed by one written rule, and explained, including why the
+      row-by-row finder is weak against this kind of error.
+  - id: data_gate
+    points: 15
+    description: >
+      Cell, file and shift checks with stop, warn or repair decisions; at least three broken batches caught; clean data
+      passes; near-duplicates handled by grouping, with the effect on the score measured.
+  - id: documents_and_tests
+    points: 15
+    description: >
+      Data sheet, corrections log and a clear half-page decision for the manager; at least 10 meaningful passing pytest
+      tests; seeded data; a README with exact run steps; readable code and no secrets.
+red_flags:
+  - Reading truth.csv in training, tuning or error finding.
+  - Deleting flagged rows instead of reviewing them.
+  - The same customer in both training and test.
+  - Reporting percent agreement alone for the rare category.
+  - Claiming an improvement from a single seed.
