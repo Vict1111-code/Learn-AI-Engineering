@@ -1,2 +1,13 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/* Code colours, chosen for the dark slate-900 code box. Every one keeps at least 4.5:1 contrast on it. */
+.hljs-comment, .hljs-quote { color: #94a3b8; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag { color: #c4b5fd; }
+.hljs-string, .hljs-regexp { color: #86efac; }
+.hljs-number, .hljs-literal { color: #fdba74; }
+.hljs-title, .hljs-section { color: #7dd3fc; }
+.hljs-built_in, .hljs-type { color: #5eead4; }
+.hljs-meta, .hljs-symbol { color: #f9a8d4; }
+.hljs-attr, .hljs-attribute, .hljs-variable { color: #fde68a; }
+.hljs-subst, .hljs-params { color: inherit; }

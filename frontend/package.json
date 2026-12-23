@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",
+    "highlight.js": "11.11.2",
+    "lowlight": "3.3.0",
     "pyodide": "^314.0.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

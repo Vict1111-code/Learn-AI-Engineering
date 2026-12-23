@@ -137,7 +137,7 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
         )}
         {msg && <p className="mt-3 text-sm text-emerald-700">{msg}</p>}
         {err && <div className="mt-3"><ErrorBox message={err} /></div>}
-        {solution && <pre className="mt-3 overflow-auto rounded-lg bg-slate-900 p-3 text-xs text-slate-100">{solution}</pre>}
+        {solution && <div className="mt-3"><Markdown>{"```python\n" + solution + "\n```"}</Markdown></div>}
         <p className="mt-3 text-xs text-slate-500">Tests run in your browser. Results are self-reported to the platform, so the graded project audit is what unlocks the next module.</p>
       </Card>
     </div>
