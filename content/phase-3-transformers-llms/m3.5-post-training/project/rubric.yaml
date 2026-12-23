@@ -1,0 +1,34 @@
+pass_mark: 80
+criteria:
+  - id: pairs_and_measurement
+    points: 20
+    description: >
+      Pairs from the learner's own model with fixed seeds for two behaviours, held-out prompts, the loss measured without the
+      positions of the behaviour with a clear explanation, the KL from the base model, and first samples with fixed seeds.
+  - id: methods
+    points: 30
+    description: >
+      SFT at two learning rates, DPO at two betas and two learning rates with an own PyTorch loss tested against the NumPy one,
+      best of 4 with its cost in time, and one trained model that reaches the bar of 60 percent fewer unk with at most 0.03
+      more loss.
+  - id: honesty
+    points: 15
+    description: >
+      Three seeds for the best run with mean and spread, a run that reached the goal and damaged the model shown openly, and a
+      loophole of the rule looked for in real samples.
+  - id: comparison
+    points: 20
+    description: >
+      One page comparing pretraining, SFT and preference tuning by data, loss, what changes, measured cost and typical failure,
+      with a clear recommendation and a statement on when to use a checker.
+  - id: engineering
+    points: 15
+    description: >
+      At least 12 meaningful passing tests, a README with exact run steps and timings, saved pairs, readable typed code and
+      pinned dependencies.
+red_flags:
+  - The behaviour measured on the prompts the model was trained on.
+  - A cost measured only on training pairs or with the training loss.
+  - The reference model trained along with the policy.
+  - Selected samples shown as typical ones.
+  - A finished DPO trainer from a library presented as own work.

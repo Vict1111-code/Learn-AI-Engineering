@@ -1,0 +1,55 @@
+id: m3.5
+title: Post-training
+hours: 14
+summary: >
+  How a model that continues text becomes an assistant that answers. You turn chats into training data, build a reward model and
+  watch it being fooled, write the DPO loss, and write the checker that trains reasoning models. Then you change a behaviour of
+  your own GPT with three methods and measure what each one costs. All four exercises run in the browser.
+objectives:
+  - Turn chats into tokens with a template and a loss mask, and pack them into rows.
+  - Fit a Bradley-Terry reward model, measure its accuracy, and detect reward hacking with best-of-n.
+  - Implement and check the DPO loss and its gradient, and explain the role of beta and the reference model.
+  - Write strict verifiers, group advantages and pass@k for training on checkable rewards.
+  - Compare pretraining, supervised fine-tuning and preference tuning by what each one changes and what it costs.
+prerequisites:
+  - Module 3.3 (your GPT, and how to judge samples honestly).
+  - Module 3.4 (what pretraining data teaches).
+videos:
+  - title: Deep Dive into LLMs like ChatGPT
+    channel: Andrej Karpathy
+    url: https://www.youtube.com/watch?v=7xTGNNLPyMI
+    youtube_id: 7xTGNNLPyMI
+    duration: about 3 h 30 min
+    why: The whole path from a base model to an assistant and a reasoning model. Watch the parts on fine-tuning and reinforcement learning with this module.
+    use_with: [c01, c02, c04]
+resources:
+  - title: Training language models to follow instructions with human feedback
+    url: https://arxiv.org/abs/2203.02155
+    type: paper
+    why: InstructGPT, the recipe of SFT, reward model and RLHF. Read the introduction and look at figure 2.
+  - title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+    url: https://arxiv.org/abs/2305.18290
+    type: paper
+    why: The DPO paper. Section 4 derives the loss from the RLHF goal in one page.
+  - title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+    url: https://arxiv.org/abs/2402.03300
+    type: paper
+    why: Introduces GRPO, the group baseline that you build in E04. Read section 4.1.
+  - title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+    url: https://arxiv.org/abs/2501.12948
+    type: paper
+    why: Reasoning learned from rewards that a program checks. Read the part on R1-Zero and its rule-based rewards.
+  - title: Evaluating Large Language Models Trained on Code
+    url: https://arxiv.org/abs/2107.03374
+    type: paper
+    why: Where pass@k and its unbiased estimator come from.
+github_examples:
+  - title: huggingface/trl
+    url: https://github.com/huggingface/trl
+    type: library
+    why: The library most teams use for SFT, DPO and GRPO. Compare its DPO trainer with your E02 after the project.
+related_practice: []
+project:
+  title: Change One Behaviour, and Count the Cost
+  hours_budget: 5
+  pass_mark: 80
