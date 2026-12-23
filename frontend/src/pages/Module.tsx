@@ -43,7 +43,7 @@ function Learn({ m, reload }: { m: ModuleDetail; reload: () => void }) {
   const c = m.concepts.find((x) => x.id === open);
   const read = (cid: string) => post(`/modules/${m.id}/concepts/${cid}/read`).then(reload);
   return (
-    <div className="grid gap-5 md:grid-cols-[240px_1fr]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[240px_minmax(0,1fr)]">
       <aside className="space-y-4">
         <Card>
           <h3 className="mb-2 text-sm font-semibold">You will be able to</h3>
@@ -72,7 +72,7 @@ function Practice({ m, reload }: { m: ModuleDetail; reload: () => void }) {
   const ex = m.exercises.find((e) => e.id === sel);
   if (!ex) return <p>No exercises yet.</p>;
   return (
-    <div className="grid gap-5 md:grid-cols-[240px_1fr]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[240px_minmax(0,1fr)]">
       <ol className="space-y-1">
         {m.exercises.map((e, i) => <li key={e.id}><button onClick={() => setSel(e.id)} className={`w-full rounded-lg px-3 py-2 text-left text-sm ${sel === e.id ? "bg-slate-900 text-white" : "bg-white hover:bg-slate-100"}`}>{e.passed ? "✓ " : `${i + 1}. `}{e.title.replace(/^E\d+\.\s*/, "")}</button></li>)}
       </ol>
@@ -172,7 +172,7 @@ function Project({ m, reload }: { m: ModuleDetail; reload: () => void }) {
       </Card>
       <Card>
         <h3 className="mb-2 font-medium">Submit for audit</h3>
-        <p className="mb-3 text-sm text-slate-600">Push your project to GitHub, then paste the repo (or folder) URL, e.g. <code>https://github.com/you/solutions/tree/main/m0.1-market-sales-cleaner</code>.</p>
+        <p className="mb-3 text-sm text-slate-600">Push your project to GitHub, then paste the repo (or folder) URL, e.g. <code className="break-all">https://github.com/you/solutions/tree/main/m0.1-market-sales-cleaner</code>.</p>
         {left > 0 && <p className="mb-3 text-sm text-amber-700">Finish the {left} remaining exercise{left > 1 ? "s" : ""} first.</p>}
         {cfg && !cfg.audit_configured && <p className="mb-3 text-sm text-amber-700">The server has no OPENAI_API_KEY, so audits will be refused until it is set.</p>}
         <div className="flex gap-2">
