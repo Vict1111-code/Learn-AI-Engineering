@@ -1,0 +1,46 @@
+id: m2.6
+title: Regularization and debugging
+hours: 10
+summary: >
+  Networks fail without telling you. In this module you learn to notice it, to find the cause, and to prove it. You measure
+  what regularization really gives you, read loss curves like a doctor, repair six broken training runs, and write the
+  playbook that you will reach for in every later project. Two exercises run in the browser and two on your own computer.
+objectives:
+  - Implement dropout, weight-decay groups, label smoothing and early stopping, and measure when they help.
+  - Connect a symptom in the curves to its usual causes and to the cheapest test that separates them.
+  - Debug step by step with five standard checks instead of changing settings at random.
+  - Find where a nan is born, in the forward or in the backward pass, and repair the cause.
+  - Write debugging knowledge down so that others can use and verify it.
+prerequisites:
+  - Module 2.2 (gradient norm, clipping), Module 2.3 (your template) and Module 2.4 (augmentation).
+videos:
+  - title: "Building makemore Part 3: Activations & Gradients, BatchNorm"
+    channel: Andrej Karpathy
+    url: https://youtu.be/P6sfmUTpUmc
+    youtube_id: P6sfmUTpUmc
+    duration: about 2 h
+    why: Watch the last part, on diagnostic plots of activations, gradients and update sizes. They are the pulse and temperature of lesson 2.
+    use_with: [c02]
+resources:
+  - title: A Recipe for Training Neural Networks
+    url: https://karpathy.github.io/2019/04/25/recipe/
+    type: article
+    why: The classic text about silent failures and working step by step. Read it before lesson 3 and once more after the project.
+  - title: "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+    url: https://jmlr.org/papers/v15/srivastava14a.html
+    type: paper
+    why: The original paper. Compare the size of its gains with your own measurements.
+  - title: Deep Learning Tuning Playbook, questions about training
+    url: https://developers.google.com/machine-learning/guides/deep-learning-tuning-playbook/faq?hl=en
+    type: guide
+    why: How to recognize and treat unstable training. Useful for your entry on exploding runs.
+github_examples:
+  - title: google-research/tuning_playbook
+    url: https://github.com/google-research/tuning_playbook
+    type: guide
+    why: A playbook written by professionals. Look at how each section begins with a question.
+related_practice: []
+project:
+  title: The Debugging Playbook
+  hours_budget: 4
+  pass_mark: 80

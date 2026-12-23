@@ -170,7 +170,8 @@
           "title": "Regularization and debugging",
           "hours": 10,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m2.6-regularization-debugging"
         },
         {
           "id": "m2.7",
