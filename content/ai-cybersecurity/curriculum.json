@@ -61,10 +61,11 @@
     },
     {
      "id": "cy06",
-     "title": "Attacking computers",
+     "title": "How computers are broken into, and how to stop it",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy06-computer-weaknesses"
     },
     {
      "id": "cy07",

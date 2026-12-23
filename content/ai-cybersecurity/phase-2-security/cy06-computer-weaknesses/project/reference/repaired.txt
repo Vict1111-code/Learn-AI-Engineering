@@ -1,0 +1,112 @@
+=== info ===
+name hope-server
+system Ubuntu 24.04.5 LTS
+taken 2027-01-25T20:00
+=== packages ===
+apache2	2.4.58-1ubuntu8.12
+bash	5.2.21-2ubuntu4
+booking	1.4.0-1
+curl	8.5.0-2ubuntu10.6
+libc6	2.39-0ubuntu8.3
+openssh-server	1:9.6p1-3ubuntu13.13
+openssl	3.0.13-0ubuntu3.18
+postgresql-16	16.6-0ubuntu0.24.04.1
+rayview	3.9-2
+sudo	1.9.15p5-3ubuntu5.24.04.5
+=== listening ===
+udp UNCONN 0 0 127.0.0.53%lo:53 0.0.0.0:*
+tcp LISTEN 0 4096 0.0.0.0:22 0.0.0.0:*
+tcp LISTEN 0 4096 [::]:22 [::]:*
+tcp LISTEN 0 244 127.0.0.1:5432 0.0.0.0:*
+tcp LISTEN 0 511 *:443 *:*
+tcp LISTEN 0 50 0.0.0.0:104 0.0.0.0:*
+tcp LISTEN 0 4096 [::1]:631 [::]:*
+=== sshd ===
+# from /etc/ssh/sshd_config
+Port 22
+#PermitRootLogin prohibit-password
+PermitRootLogin no
+PasswordAuthentication no
+X11Forwarding no
+Subsystem sftp /usr/lib/openssh/sftp-server
+=== passwd ===
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+sshd:x:110:65534::/run/sshd:/usr/sbin/nologin
+postgres:x:114:120:PostgreSQL administrator,,,:/var/lib/postgresql:/usr/sbin/nologin
+booking:x:998:998::/var/lib/booking:/usr/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+sani:x:1000:1000:Sani,,,:/home/sani:/bin/bash
+ngozi:x:1002:1002:Ngozi Eze,,,:/home/ngozi:/bin/bash
+chuka:x:1003:1003:Chuka,,,:/home/chuka:/bin/bash
+amina:x:1004:1004:Amina,,,:/home/amina:/bin/bash
+=== group ===
+root:x:0:
+daemon:x:1:
+sudo:x:27:sani
+www-data:x:33:
+booking:x:998:www-data
+sani:x:1000:
+ngozi:x:1002:
+chuka:x:1003:
+amina:x:1004:
+=== password_status ===
+root L 2024-08-27 0 99999 7 -1
+daemon L 2024-08-27 0 99999 7 -1
+sync L 2024-08-27 0 99999 7 -1
+www-data L 2024-08-27 0 99999 7 -1
+sshd L 2024-08-27 0 99999 7 -1
+postgres L 2024-08-27 0 99999 7 -1
+booking L 2024-08-29 0 99999 7 -1
+nobody L 2024-08-27 0 99999 7 -1
+sani P 2024-08-27 0 99999 7 -1
+ngozi P 2024-09-02 0 99999 7 -1
+chuka P 2024-09-02 0 99999 7 -1
+amina P 2025-06-10 0 99999 7 -1
+=== root_runs ===
+/opt/backup/backup.sh
+/opt/rayview/bin/rayviewd
+/usr/sbin/logrotate
+=== files ===
+755 root root d /
+755 root root d /etc
+750 root booking d /etc/booking
+640 root booking f /etc/booking/secret.env
+640 root shadow f /etc/shadow
+600 root root f /etc/ssh/ssh_host_ed25519_key
+755 root root d /opt
+755 root root d /opt/backup
+755 root root f /opt/backup/backup.sh
+755 root root d /opt/rayview
+755 root root d /opt/rayview/bin
+755 root root f /opt/rayview/bin/rayviewd
+755 root root d /usr
+755 root root d /usr/bin
+4755 root root f /usr/bin/chfn
+4755 root root f /usr/bin/chsh
+4755 root root f /usr/bin/gpasswd
+4755 root root f /usr/bin/mount
+4755 root root f /usr/bin/newgrp
+4755 root root f /usr/bin/passwd
+4755 root root f /usr/bin/su
+4755 root root f /usr/bin/sudo
+4755 root root f /usr/bin/umount
+4755 root root f /usr/lib/openssh/ssh-keysign
+755 root root d /usr/sbin
+755 root root f /usr/sbin/logrotate
+=== sudoers ===
+Defaults	env_reset
+Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+root	ALL=(ALL:ALL) ALL
+%sudo	ALL=(ALL:ALL) ALL
+chuka	ALL=(root) NOPASSWD: /usr/bin/systemctl restart booking.service
+sani	ALL=(root) NOPASSWD: /opt/backup/backup.sh now
+=== backups ===
+[
+  {"of": "bookings", "place": "clinic", "medium": "disk", "connected": true, "made": "2027-01-25T02:00", "sha256": "5d20aa", "restored": null},
+  {"of": "bookings", "place": "Mrs. Bello's safe", "medium": "usb", "connected": false, "made": "2027-01-25T18:00", "sha256": "90ce11", "restored": {"on": "2027-01-25T19:00", "sha256": "90ce11"}},
+  {"of": "photos", "place": "clinic", "medium": "disk", "connected": true, "made": "2027-01-25T02:30", "sha256": "77ab90", "restored": null},
+  {"of": "photos", "place": "Mrs. Bello's safe", "medium": "usb", "connected": false, "made": "2027-01-23T18:00", "sha256": "77ab90", "restored": {"on": "2027-01-23T19:20", "sha256": "77ab90"}}
+]
