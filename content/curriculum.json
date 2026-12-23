@@ -112,7 +112,8 @@
           "title": "Project 1: Tabular predictor",
           "hours": 8,
           "kind": "project",
-          "status": "planned"
+          "status": "ready",
+          "dir": "p1-tabular-predictor"
         }
       ]
     },

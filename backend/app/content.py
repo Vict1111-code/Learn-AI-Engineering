@@ -71,9 +71,12 @@ class ContentStore:
         if (d / "project" / "brief.md").exists():
             rub = yaml.safe_load(_read(d / "project" / "rubric.yaml")) if (d / "project" / "rubric.yaml").exists() else {}
             project = {**{k: meta.get("project", {}).get(k) for k in ("title", "hours_budget")},
-                       "brief_markdown": _read(d / "project" / "brief.md"), "rubric": rub}
+                       "brief_markdown": _read(d / "project" / "brief.md"), "rubric": rub,
+                       "files": [{"name": p.name, "content": _read(p)} for p in sorted((d / "project" / "files").glob("*"))
+                                 if p.is_file()]}
         return {
             "id": module_id,
+            "kind": (self.unit(module_id) or {}).get("kind", "module"),
             "title": meta.get("title"),
             "hours": meta.get("hours"),
             "summary": (meta.get("summary") or "").strip(),

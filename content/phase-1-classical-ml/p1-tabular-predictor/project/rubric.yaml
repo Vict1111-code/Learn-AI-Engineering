@@ -1,0 +1,49 @@
+pass_mark: 80
+criteria:
+  - id: framing_and_value
+    points: 10
+    description: >
+      The decision, metric, capacity and costs are stated correctly; value in naira is compared with the company's rule and
+      the break-even risk; and the report says whether all 150 visits are worth making.
+  - id: data_quality
+    points: 15
+    description: >
+      DATA_NOTES.md identifies the duplicated rows hidden by region spelling, the unit change in last_payment_amount in one
+      region, and the pattern of missing incomes, with evidence; fixes are in tested functions; reminders_sent is excluded
+      with a correct explanation of when it is known.
+  - id: leak_proof_pipeline
+    points: 20
+    description: >
+      Time-based split as specified, every learned step inside one pipeline fitted on past months only, safe encoding of
+      agent_id, and check_report.json showing that the leakage, November and repeatability checks passed.
+  - id: models_and_choice
+    points: 15
+    description: >
+      Rule baseline and three models compared on the validation months, at least 8 logged runs, an interval for the difference
+      that resamples customers, and a justified choice that prefers the simpler model when results are close.
+  - id: score
+    points: 10
+    description: >
+      check_report.json shows average precision of at least 0.579 on the test months from train.py, with no sign of a leak.
+      Give 0 if the check failed or the file is missing.
+  - id: error_analysis
+    points: 10
+    description: >
+      Results by region, customer age and month with counts, the most confident mistakes read and grouped, and at least one
+      badly served group named with a suggestion.
+  - id: report_and_card
+    points: 12
+    description: >
+      One-page report with the recommendation first, usable numbers, limits and a next step that could show whether visits
+      work; and a complete one-page model card with out-of-scope uses and scores by group.
+  - id: engineering
+    points: 8
+    description: >
+      At least 12 meaningful tests, README with exact steps, pinned dependencies, readable typed code, no data file and no
+      secrets committed.
+red_flags:
+  - reminders_sent, or anything else known only later, used in the final model.
+  - A random split, or test months used to choose a model, a feature or a setting.
+  - check_submission.py or make_data.py edited, or check_report.json that contradicts the code.
+  - A test average precision above 0.70 that is not questioned.
+  - Report conclusions that the logged numbers do not support.

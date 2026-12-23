@@ -20,6 +20,8 @@ jobs:
         run: python scripts/validate_content.py
       - name: Reference solutions pass, starters fail
         run: python scripts/verify_exercises.py
+      - name: Supplied project files accept the reference and catch known mistakes
+        run: python scripts/verify_projects.py
       - name: Run lesson snippets
         run: python scripts/check_snippets.py
       - name: Backend tests

@@ -23,10 +23,10 @@ export interface Video { title: string; channel?: string; youtube_id?: string; u
 export interface Resource { title: string; url: string; type?: string; why?: string }
 export interface Criterion { id: string; points: number; description: string }
 export interface ModuleDetail {
-  id: string; title: string; hours: number; summary: string; objectives: string[]; prerequisites: string[];
+  id: string; kind: "module" | "project"; title: string; hours: number; summary: string; objectives: string[]; prerequisites: string[];
   videos: Video[]; resources: Resource[]; github_examples: Resource[]; related_practice: Resource[];
   concepts: Concept[]; concepts_read: string[]; examples_markdown: string; exercises: Exercise[];
-  project: { title?: string; hours_budget?: number; brief_markdown: string; rubric: { pass_mark: number; criteria: Criterion[]; red_flags?: string[] } } | null;
+  project: { title?: string; hours_budget?: number; brief_markdown: string; rubric: { pass_mark: number; criteria: Criterion[]; red_flags?: string[] }; files: { name: string; content: string }[] } | null;
   best_score: number | null; passed: boolean; pass_mark: number;
 }
 export interface AuditCriterion { id: string; points: number; max: number; evidence: string; feedback: string }

@@ -13,12 +13,15 @@ type Tab = "learn" | "examples" | "practice" | "project" | "resources";
 export default function ModulePage({ id }: { id: string }) {
   const [m, setM] = useState<ModuleDetail | null>(null);
   const [err, setErr] = useState("");
-  const [tab, setTab] = useState<Tab>("learn");
+  const [picked, setTab] = useState<Tab | null>(null);
   const load = useCallback(() => api<ModuleDetail>(`/modules/${id}`).then(setM).catch((e) => setErr(e.message)), [id]);
   useEffect(() => { load(); }, [load]);
   if (err) return <div className="space-y-3"><ErrorBox message={err} /><a className="text-sm text-sky-700 underline" href="#/curriculum">← Back to curriculum</a></div>;
   if (!m) return <p className="text-slate-500">Loading…</p>;
-  const tabs: [Tab, string][] = [["learn", "Concepts"], ["examples", "Examples"], ["practice", `Exercises ${m.exercises.filter((e) => e.passed).length}/${m.exercises.length}`], ["project", "Project"], ["resources", "Videos & links"]];
+  const tabs: [Tab, string][] = m.kind === "project"
+    ? [["project", "Project"], ["learn", "Guides"], ["examples", "Example report"], ["resources", "Links"]]
+    : [["learn", "Concepts"], ["examples", "Examples"], ["practice", `Exercises ${m.exercises.filter((e) => e.passed).length}/${m.exercises.length}`], ["project", "Project"], ["resources", "Videos & links"]];
+  const tab = picked ?? tabs[0][0];
   return (
     <div className="space-y-5">
       <div>
@@ -145,6 +148,13 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
   );
 }
 
+function download(name: string, content: string) {
+  const url = URL.createObjectURL(new Blob([content], { type: "text/plain" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function Project({ m, reload }: { m: ModuleDetail; reload: () => void }) {
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
@@ -165,6 +175,15 @@ function Project({ m, reload }: { m: ModuleDetail; reload: () => void }) {
   return (
     <div className="space-y-4">
       <Card><Markdown>{p.brief_markdown}</Markdown></Card>
+      {p.files.length > 0 && (
+        <Card>
+          <h3 className="mb-1 font-medium">Project files</h3>
+          <p className="mb-3 text-sm text-slate-600">Save these in your project folder. Do not edit them.</p>
+          <ul className="space-y-2">{p.files.map((f) => (
+            <li key={f.name} className="flex flex-wrap items-center justify-between gap-2"><code className="text-sm">{f.name}</code>
+              <Button variant="ghost" onClick={() => download(f.name, f.content)}>Download {f.name}</Button></li>))}</ul>
+        </Card>
+      )}
       <Card>
         <h3 className="mb-2 font-medium">How you are graded (pass mark {p.rubric.pass_mark}/100)</h3>
         <table className="w-full text-sm"><tbody>
