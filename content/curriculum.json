@@ -154,7 +154,8 @@
           "title": "CNNs and image classification",
           "hours": 14,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m2.4-cnns-image-classification"
         },
         {
           "id": "m2.5",

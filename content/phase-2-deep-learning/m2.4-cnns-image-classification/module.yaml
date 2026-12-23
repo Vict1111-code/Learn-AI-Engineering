@@ -1,0 +1,51 @@
+id: m2.4
+title: CNNs and image classification
+hours: 14
+summary: >
+  How computers see, and how to find out what they really look at. You write a convolution by hand, build a residual
+  network, reuse a trained network for a new task, and learn to report failures in a way that a manager can act on. Two
+  exercises run in the browser and two on your own computer.
+objectives:
+  - Compute convolutions, output sizes and receptive fields, and match PyTorch exactly.
+  - Build a residual network and explain why the shortcut makes depth possible.
+  - Use augmentation and transfer learning correctly, and measure whether they help.
+  - Read a confusion matrix, build a failure gallery and choose a decision threshold.
+  - Test an image model for shortcuts and for robustness against simple changes.
+prerequisites:
+  - Module 2.3 (your training template, Dataset and checkpoints).
+  - Module 1.4 (evaluation and calibration).
+videos:
+  - title: "Building makemore Part 3: Activations & Gradients, BatchNorm"
+    channel: Andrej Karpathy
+    url: https://youtu.be/P6sfmUTpUmc
+    youtube_id: P6sfmUTpUmc
+    duration: about 2 h
+    why: Watch the second half again if batch norm in lessons 2 and 3 is not clear yet.
+    use_with: [c02, c03]
+resources:
+  - title: CS231n notes, Convolutional Networks
+    url: https://cs231n.github.io/convolutional-networks/
+    type: course notes
+    why: The best written explanation of filters, stride, padding and layer patterns, with an animated example.
+  - title: PyTorch, Transfer Learning for Computer Vision
+    url: https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html
+    type: official tutorial
+    why: Both methods from lesson 3 with a network pretrained on ImageNet. Useful for the optional part of the project.
+  - title: Deep Residual Learning for Image Recognition
+    url: https://arxiv.org/abs/1512.03385
+    type: paper
+    why: The residual paper. Read sections 1 and 3 and look at Figure 1, where the deeper plain network has the higher training error.
+github_examples:
+  - title: zalandoresearch/fashion-mnist
+    url: https://github.com/zalandoresearch/fashion-mnist
+    type: dataset
+    why: The project data, with its history and a list of results by others.
+related_practice:
+  - title: emotions-detector (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/emotions-detector
+    type: extra practice
+    why: A CNN on faces from a camera. A good second image project. Think about fairness and consent before you use it on real people.
+project:
+  title: The Returns Desk
+  hours_budget: 5
+  pass_mark: 80
