@@ -1,0 +1,33 @@
+pass_mark: 80
+criteria:
+  - id: block
+    points: 30
+    description: >
+      Own block with RMSNorm, rotary causal multi-head attention and a gated feed-forward part, shape comments on every line
+      that changes a shape, and the four proofs as passing tests (same output as PyTorch, rotary, no future, parameter formula).
+  - id: explanation
+    points: 20
+    description: >
+      Drawing with the correct shape at every arrow, a clear and correct explanation of each part for a reader after Phase 2,
+      and the first question of a real reader.
+  - id: copying
+    points: 20
+    description: >
+      Two blocks reach at least 98 percent at length 20 for three seeds, one block is compared and explained, and the two kinds
+      of heads are shown in pictures and as averaged numbers.
+  - id: ablation
+    points: 15
+    description: >
+      All listed changes with at least three seeds at lengths 20 and 40, careful conclusions, and one own experiment with a
+      prediction written down before the run.
+  - id: engineering
+    points: 15
+    description: >
+      Time measurement over text length with a chart and a conclusion, at least 12 meaningful passing tests, a README with exact
+      run steps, readable typed code and pinned dependencies.
+red_flags:
+  - A finished attention or transformer layer from a library inside the block.
+  - Shapes in the drawing or the comments that do not match the code.
+  - A perfect result with one block that is not questioned.
+  - Conclusions about large models drawn from the copying task alone.
+  - Results from a single seed presented as certain.

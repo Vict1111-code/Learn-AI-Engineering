@@ -212,7 +212,8 @@
           "title": "Attention and the transformer block",
           "hours": 16,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m3.2-attention-transformer-block"
         },
         {
           "id": "m3.3",
