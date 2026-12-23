@@ -1,0 +1,53 @@
+id: m2.1
+title: Neural networks and backpropagation
+hours: 14
+summary: >
+  What a neural network really computes, and how it learns. You run one with plain matrix products, write its losses so
+  that they never break, derive its gradients by hand and check them, and then build a small autograd engine of your own.
+  After this module, loss.backward() is something you have written, not something you trust.
+objectives:
+  - Compute the forward pass of a network, name every shape, and explain why the activation is needed.
+  - Choose activations and stable losses, and predict the loss of an untrained classifier.
+  - Derive the gradients of a two-layer network and prove them right with a numeric check.
+  - Build a scalar autograd engine whose gradients match PyTorch on ten functions.
+  - "Recognize classic failures from their symptoms: missing activation, dead neurons, gradients that are not zeroed or not added."
+prerequisites:
+  - Module 0.4 (derivatives, chain rule, gradient descent).
+  - Module 1.2 (logistic regression from scratch).
+videos:
+  - title: "The spelled-out intro to neural networks and backpropagation: building micrograd"
+    channel: Andrej Karpathy
+    url: https://www.youtube.com/watch?v=VMj-3S1tku0
+    youtube_id: VMj-3S1tku0
+    duration: about 2 h 25 min
+    why: The best explanation of autograd there is. Try Exercise E04 first, even if you get stuck, and then watch it.
+    use_with: [c03, c04]
+  - title: "3Blue1Brown: What is backpropagation really doing?"
+    channel: 3Blue1Brown (lesson page with the video)
+    url: https://www.3blue1brown.com/lessons/backpropagation
+    duration: about 13 min
+    why: Pictures for the idea behind lesson 3. Watch it before you do the algebra.
+    use_with: [c03]
+resources:
+  - title: CS231n notes, Backpropagation and intuitions
+    url: https://cs231n.github.io/optimization-2/
+    type: course notes
+    why: The plus, times and max patterns with worked circuits. Read "Patterns in backward flow" and "Gradients for vectorized operations".
+  - title: Neural Networks, Zero to Hero (the whole course)
+    url: https://github.com/karpathy/nn-zero-to-hero
+    type: course
+    why: Lectures 2 to 7 match later modules of this phase and Phase 3. Bookmark it.
+github_examples:
+  - title: karpathy/micrograd
+    url: https://github.com/karpathy/micrograd
+    type: library
+    why: An engine of about 100 lines and a network library of about 50. Compare it with yours after your tests pass.
+related_practice:
+  - title: neural-networks (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/neural-networks
+    type: extra practice
+    why: Six short exercises on the neuron, the log loss and forward propagation. A gentle warm-up before E01.
+project:
+  title: Train a Network on Your Own Engine
+  hours_budget: 4
+  pass_mark: 80

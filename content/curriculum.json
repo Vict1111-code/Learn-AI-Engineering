@@ -130,7 +130,8 @@
           "title": "Neural networks and backpropagation",
           "hours": 14,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m2.1-neural-networks-backprop"
         },
         {
           "id": "m2.2",
