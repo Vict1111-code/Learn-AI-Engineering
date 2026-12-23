@@ -7,6 +7,8 @@ export const setTokenSource = (f: () => Promise<string>) => { tokenSource = f; }
 /** Keeps drafts in a shared browser separate per person. */
 let userKey = "";
 export const setUserKey = (k: string) => { userKey = k; };
+export const courseKey = () => `lae.course.${userKey}`;
+export const repoKey = () => `lae.repo.${userKey}`;
 export const draftKeyFor = (moduleId: string, exerciseId: string) => `lae.draft.${userKey}.${moduleId}.${exerciseId}`;
 
 export class ApiError extends Error {

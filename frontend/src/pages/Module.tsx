@@ -1,28 +1,38 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, draftKeyFor, post } from "../api";
+import { api, draftKeyFor, post, repoKey } from "../api";
 import { useAuth } from "../auth";
 import CodeInput from "../components/CodeInput";
+import DayItems from "../components/DayItems";
 import Markdown from "../components/Markdown";
+import Terminal from "../components/Terminal";
 import VideoCard from "../components/Video";
 import { Button, Card, ErrorBox, Progress } from "../components/ui";
+import { useCourse } from "../course";
 import { checkFile, checkFileName, readResult } from "../localCheck";
 import { onPyStatus, runExercise, type RunResult } from "../py";
+import { runChecks } from "../shell/checks.ts";
 import type { AppConfig, AuditReport, Exercise, ModuleDetail, Resource, Submission } from "../types";
 
-type Tab = "learn" | "examples" | "practice" | "project" | "resources";
+type Tab = "plan" | "learn" | "examples" | "practice" | "project" | "resources";
 
-export default function ModulePage({ id }: { id: string }) {
+/** `item` is a lesson id, an exercise id or "project", from an address such as #/module/cy01/c02. */
+export default function ModulePage({ id, item }: { id: string; item?: string }) {
   const [m, setM] = useState<ModuleDetail | null>(null);
   const [err, setErr] = useState("");
   const [picked, setTab] = useState<Tab | null>(null);
   const load = useCallback(() => api<ModuleDetail>(`/modules/${id}`).then(setM).catch((e) => setErr(e.message)), [id]);
   useEffect(() => { load(); }, [load]);
+  const { choose } = useCourse();
+  const courseId = m?.course_id;
+  useEffect(() => { if (courseId) choose(courseId); }, [courseId, choose]);
   if (err) return <div className="space-y-3"><ErrorBox message={err} /><a className="text-sm text-sky-700 underline" href="#/curriculum">← Back to curriculum</a></div>;
   if (!m) return <p className="text-slate-500">Loading…</p>;
   const tabs: [Tab, string][] = m.kind === "project"
     ? [["project", "Project"], ["learn", "Guides"], ["examples", "Example report"], ["resources", "Links"]]
     : [["learn", "Concepts"], ["examples", "Examples"], ["practice", `Exercises ${m.exercises.filter((e) => e.passed).length}/${m.exercises.length}`], ["project", "Project"], ["resources", "Videos & links"]];
-  const tab = picked ?? tabs[0][0];
+  if (m.plan.length) tabs.unshift(["plan", `Daily plan ${m.plan.filter((d) => d.done).length}/${m.plan.length}`]);
+  const linked: Tab | null = item === "project" ? "project" : m.concepts.some((c) => c.id === item) ? "learn" : m.exercises.some((e) => e.id === item) ? "practice" : null;
+  const tab = picked ?? linked ?? tabs[0][0];
   return (
     <div className="space-y-5">
       <div>
@@ -34,18 +44,39 @@ export default function ModulePage({ id }: { id: string }) {
       <nav className="flex flex-wrap gap-1 border-b border-slate-200" aria-label="Module sections">
         {tabs.map(([k, t]) => <button key={k} onClick={() => setTab(k)} className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium ${tab === k ? "border-slate-900 text-slate-900" : "border-transparent text-slate-500 hover:text-slate-800"}`}>{t}</button>)}
       </nav>
-      {tab === "learn" && <Learn m={m} reload={load} />}
+      {tab === "plan" && <Plan m={m} />}
+      {tab === "learn" && <Learn m={m} first={item} reload={load} />}
       {tab === "examples" && <Card><Markdown>{m.examples_markdown || "No examples yet."}</Markdown></Card>}
-      {tab === "practice" && <Practice m={m} reload={load} />}
+      {tab === "practice" && <Practice m={m} first={item} reload={load} />}
       {tab === "project" && <Project m={m} reload={load} />}
       {tab === "resources" && <Resources m={m} />}
     </div>
   );
 }
 
-function Learn({ m, reload }: { m: ModuleDetail; reload: () => void }) {
-  const [open, setOpen] = useState(m.concepts[0]?.id ?? "");
+function Plan({ m }: { m: ModuleDetail }) {
+  const titles: Record<string, string> = Object.fromEntries([...m.concepts, ...m.exercises].map((x) => [x.id, x.title]));
+  const now = m.plan.find((d) => !d.done)?.day;
+  return (
+    <ol className="space-y-3">
+      {m.plan.map((d) => (
+        <li key={d.day}><Card className={d.day === now ? "border-sky-300" : ""}>
+          <h2 className="font-semibold">{d.done ? "✓ " : ""}Day {d.day}: {d.title}</h2>
+          {d.focus && <p className="mt-1 text-sm text-slate-600">{d.focus}</p>}
+          <DayItems moduleId={m.id} items={d.items.map((i) => ({ ...i, title: titles[i.id] ?? m.project?.title ?? "Module project" }))} />
+        </Card></li>
+      ))}
+    </ol>
+  );
+}
+
+const EMPTY = { cases: [{ name: "lesson", checks: [] }] };
+
+function Learn({ m, first, reload }: { m: ModuleDetail; first?: string; reload: () => void }) {
+  const [open, setOpen] = useState((m.concepts.find((c) => c.id === first) ?? m.concepts[0])?.id ?? "");
   const c = m.concepts.find((x) => x.id === open);
+  const videos = m.videos.filter((v) => v.use_with?.includes(open));
+  const further = [...m.resources, ...m.github_examples].filter((x) => x.use_with?.includes(open));
   const read = (cid: string) => post(`/modules/${m.id}/concepts/${cid}/read`).then(reload);
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[240px_minmax(0,1fr)]">
@@ -64,7 +95,15 @@ function Learn({ m, reload }: { m: ModuleDetail; reload: () => void }) {
       {c && (
         <Card>
           <h2 className="mb-2 text-xl font-semibold">{c.title}</h2>
+          {videos.length > 0 && <div className="mb-5 space-y-3">{videos.map((v) => <VideoCard key={v.title} v={v} />)}</div>}
           <Markdown>{c.markdown}</Markdown>
+          {further.length > 0 && (
+            <div className="mt-6 rounded-lg bg-slate-50 p-4">
+              <h3 className="mb-2 font-semibold">Go further</h3>
+              <ul className="space-y-2 text-sm">{further.map((x) => <li key={x.url}><a className="font-medium text-sky-700 underline" href={x.url} target="_blank" rel="noopener noreferrer">{x.title} ↗</a>{x.why && <span className="text-slate-600"> {x.why}</span>}</li>)}</ul>
+            </div>
+          )}
+          {m.exercises.some((e) => e.kind === "shell") && <div className="mt-6"><Terminal key={c.id} spec={EMPTY} title="Try the commands from this lesson" /></div>}
           <div className="mt-5"><Button disabled={m.concepts_read.includes(c.id)} onClick={() => read(c.id)}>{m.concepts_read.includes(c.id) ? "Marked as read" : "Mark as read"}</Button></div>
         </Card>
       )}
@@ -72,8 +111,8 @@ function Learn({ m, reload }: { m: ModuleDetail; reload: () => void }) {
   );
 }
 
-function Practice({ m, reload }: { m: ModuleDetail; reload: () => void }) {
-  const [sel, setSel] = useState(m.exercises[0]?.id ?? "");
+function Practice({ m, first, reload }: { m: ModuleDetail; first?: string; reload: () => void }) {
+  const [sel, setSel] = useState((m.exercises.find((e) => e.id === first) ?? m.exercises[0])?.id ?? "");
   const ex = m.exercises.find((e) => e.id === sel);
   if (!ex) return <p>No exercises yet.</p>;
   return (
@@ -98,17 +137,20 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
   const [err, setErr] = useState("");
   const [solution, setSolution] = useState("");
   const [resultLine, setResultLine] = useState("");
+  const [saving, setSaving] = useState(false);
   const local = ex.runtime === "local";
   useEffect(() => { onPyStatus(setStatus); }, []);
   useEffect(() => { try { localStorage.setItem(draftKey, code); } catch { /* ignore */ } }, [code, draftKey]);
   const base = `/modules/${moduleId}/exercises/${ex.id}`;
+  const fileName = ex.kind === "shell" ? "solution.sh" : "solution.py";
 
   const run = async () => {
     if (busy) return;
     setBusy(true); setErr(""); setMsg(""); setRes(null);
     try {
       let r: RunResult;
-      if (local) {
+      if (ex.shell) r = runChecks(ex.shell, code);
+      else if (local) {
         const got = await readResult(resultLine, code, ex.test_code);
         if ("error" in got) { setErr(got.error); return; }
         r = { ok: got.passed === got.total, ...got, output: "Reported from your computer." };
@@ -146,9 +188,10 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
           </ol>
         </Card>
       )}
+      {ex.shell && <Card><Terminal spec={ex.shell} /></Card>}
       <Card>
-        <p className="mb-1 text-sm font-medium">solution.py</p>
-        <CodeInput label="solution.py code editor" value={code} onChange={setCode} onRun={run} />
+        <p className="mb-1 text-sm font-medium">{fileName}{ex.shell && <span className="font-normal text-slate-500">: put your final commands here, one per line</span>}</p>
+        <CodeInput language={ex.kind} label={`${fileName} code editor`} value={code} onChange={setCode} onRun={run} />
         <p className="mt-1 hidden text-xs text-slate-500 sm:block">{local ? "" : "Ctrl+Enter (⌘+Enter on Mac) runs the tests. "}Tab indents; press Esc then Tab to leave the editor.</p>
         {local && (
           <label className="mt-3 block text-sm font-medium">Result line
@@ -159,7 +202,7 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Button onClick={run} disabled={busy || (local && !resultLine.trim())}>{local ? "Record result" : busy ? "Running…" : "Run tests"}</Button>
           <Button variant="ghost" onClick={() => setCode(ex.starter_code)}>Reset to starter</Button>
-          {isOwner && <Button variant="ghost" onClick={sync} disabled={!ex.passed}>Push to GitHub</Button>}
+          {isOwner ? <Button variant="ghost" onClick={sync} disabled={!ex.passed}>Push to GitHub</Button> : <Button variant="ghost" onClick={() => setSaving(true)} disabled={!ex.passed}>Save to my GitHub</Button>}
           <Button variant="ghost" onClick={reveal} disabled={!ex.solution_unlocked}>{ex.solution_unlocked ? "Show reference solution" : `Solution unlocks after 2 failed tries (${ex.failed_attempts}/2)`}</Button>
           {status && !local && <span className="text-xs text-slate-500">{status}</span>}
         </div>
@@ -169,11 +212,30 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
             <pre className="max-h-64 overflow-auto whitespace-pre-wrap text-xs">{res.output}</pre>
           </div>
         )}
+        {saving && <SaveToGitHub path={`${moduleId}/${ex.id}/${fileName}`} code={code} />}
         {msg && <p className="mt-3 text-sm text-emerald-700">{msg}</p>}
         {err && <div className="mt-3"><ErrorBox message={err} /></div>}
-        {solution && <div className="mt-3"><Markdown>{"```python\n" + solution + "\n```"}</Markdown></div>}
+        {solution && <div className="mt-3"><Markdown>{"```" + (ex.shell ? "bash" : "python") + "\n" + solution + "\n```"}</Markdown></div>}
         <p className="mt-3 text-xs text-slate-500">{local ? "The code in the result line ties it to this exact solution." : "Tests run in your browser."} Results are self-reported to the platform, so the graded project audit is what unlocks the next module.</p>
       </Card>
+    </div>
+  );
+}
+
+/** Members save to their own repo through GitHub's website, so this server never holds their GitHub password or token. */
+function SaveToGitHub({ path, code }: { path: string; code: string }) {
+  const [repo, setRepo] = useState(() => { try { return localStorage.getItem(repoKey()) ?? ""; } catch { return ""; } });
+  const clean = repo.trim().replace(/^https:\/\/github\.com\//, "").replace(/(\.git)?\/*$/, "");
+  const ok = /^[\w.-]+\/[\w.-]+$/.test(clean);
+  const open = () => { try { localStorage.setItem(repoKey(), clean); } catch { /* ignore */ } window.open(`https://github.com/${clean}/new/main?filename=${encodeURIComponent(path)}&value=${encodeURIComponent(code)}`, "_blank", "noopener"); };
+  return (
+    <div className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
+      <p className="mb-2">GitHub opens with this file filled in. Press <b>Commit changes</b> there to save it. If the file already exists, open it in your repo and edit it instead.</p>
+      <div className="flex flex-wrap gap-2">
+        <input aria-label="your GitHub repo" value={repo} onChange={(e) => setRepo(e.target.value)} placeholder="your-name/my-solutions" className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2" />
+        <Button onClick={open} disabled={!ok}>Open GitHub</Button>
+      </div>
+      <p className="mt-2 text-xs text-slate-500">The repo must already exist, with a README and a main branch. Create one at <a className="underline" href="https://github.com/new" target="_blank" rel="noopener noreferrer">github.com/new</a>.</p>
     </div>
   );
 }
@@ -222,7 +284,7 @@ function Project({ m, reload }: { m: ModuleDetail; reload: () => void }) {
       </Card>
       <Card>
         <h3 className="mb-2 font-medium">Submit for audit</h3>
-        <p className="mb-3 text-sm text-slate-600">Push your project to GitHub, then paste the repo (or folder) URL, e.g. <code className="break-all">https://github.com/you/solutions/tree/main/m0.1-market-sales-cleaner</code>.</p>
+        <p className="mb-3 text-sm text-slate-600">Push your project to GitHub, then paste the repo (or folder) URL, e.g. <code className="break-all">https://github.com/you/solutions/tree/main/{m.id}-project</code>.</p>
         {left > 0 && <p className="mb-3 text-sm text-amber-700">Finish the {left} remaining exercise{left > 1 ? "s" : ""} first.</p>}
         {cfg && !cfg.audit_configured && <p className="mb-3 text-sm text-amber-700">The server has no OPENAI_API_KEY, so audits will be refused until it is set.</p>}
         <div className="flex gap-2">

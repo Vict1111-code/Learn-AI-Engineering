@@ -33,7 +33,7 @@ const theme = EditorView.theme({
   "&.cm-focused .cm-matchingBracket": { backgroundColor: "#475569", outline: "1px solid #94a3b8" },
 }, { dark: true });
 
-export default function CodeEditor({ value, onChange, onRun, label }: CodeInputProps) {
+export default function CodeEditor({ value, onChange, onRun, label, language = "python" }: CodeInputProps) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const latest = useRef({ onChange, onRun });
@@ -50,7 +50,7 @@ export default function CodeEditor({ value, onChange, onRun, label }: CodeInputP
           indentUnit.of("    "), EditorState.tabSize.of(4), indentOnInput(), bracketMatching(), closeBrackets(),
           // Brackets only: auto-closed quotes leave extras behind when someone types a closing """.
           Prec.highest(EditorState.languageData.of(() => [{ closeBrackets: { brackets: ["(", "[", "{"] } }])),
-          python(), colours, theme,
+          language === "python" ? python() : [], colours, theme,
           // Tab indents. Escape then Tab moves on, so keyboard users are never trapped.
           keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, indentWithTab]),
           EditorView.contentAttributes.of({ "aria-label": label, autocapitalize: "off", autocorrect: "off", spellcheck: "false" }),

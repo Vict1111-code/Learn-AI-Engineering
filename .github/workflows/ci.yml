@@ -51,6 +51,19 @@ jobs:
         with: { node-version: 22 }
       - name: Exercises for the learner's own computer (check file and result line)
         run: node frontend/tests/local_check.test.mjs
+  terminal-exercises:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install pyyaml
+      - name: The browser terminal behaves like bash, and lesson commands print what the lesson says
+        run: python scripts/verify_shell.py
+      - name: The clinic project's self-check accepts the reference and catches known mistakes
+        run: python scripts/verify_clinic_project.py
   project-2:
     runs-on: ubuntu-latest
     steps:

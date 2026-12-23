@@ -3,10 +3,10 @@ import { api } from "../api";
 import { Card, ErrorBox, Progress, StatusBadge } from "../components/ui";
 import type { Curriculum } from "../types";
 
-export default function CurriculumPage() {
+export default function CurriculumPage({ course }: { course: string }) {
   const [c, setC] = useState<Curriculum | null>(null);
   const [err, setErr] = useState("");
-  useEffect(() => { api<Curriculum>("/curriculum").then(setC).catch((e) => setErr(e.message)); }, []);
+  useEffect(() => { api<Curriculum>(`/curriculum?course=${encodeURIComponent(course)}`).then(setC).catch((e) => setErr(e.message)); }, [course]);
   if (err) return <ErrorBox message={err} />;
   if (!c) return <p className="text-slate-500">Loading…</p>;
   return (

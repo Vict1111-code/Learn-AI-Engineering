@@ -1,0 +1,34 @@
+cases:
+  - name: Main branch
+    files:
+      - path: auth.log
+        content: |
+          Jan 12 07:58:40 clinic sshd[533]: Failed password for ngozi from 192.168.1.20 port 40110 ssh2
+          Jan 12 02:10:11 clinic sshd[501]: Failed password for root from 203.0.113.9 port 50112 ssh2
+          Jan 12 02:10:13 clinic sshd[501]: Failed password for admin from 203.0.113.9 port 50114 ssh2
+          Jan 12 07:58:51 clinic sshd[533]: Accepted password for ngozi from 192.168.1.20 port 40110 ssh2
+      - {path: clinic/patients/ada.txt, content: "Ada\n", mode: "646"}
+      - {path: clinic/patients/musa.txt, content: "Musa\n", mode: "600"}
+      - {path: clinic/public/hours.txt, content: "8 to 5\n", mode: "644"}
+    checks:
+      - name: The page is right
+        stdout: |
+          SECURITY CHECK
+          Failed logins: 3
+          Busiest address: 203.0.113.9
+          Files others can read: 2
+          Files others can change: 1
+  - name: A quiet branch
+    files:
+      - path: auth.log
+        content: |
+          Jan 12 08:00:00 clinic sshd[1]: Accepted password for bello from 192.168.1.31 port 40000 ssh2
+      - {path: clinic/patients/x.txt, content: "x\n", mode: "600"}
+    checks:
+      - name: No attacks and no open files
+        stdout: |
+          SECURITY CHECK
+          Failed logins: 0
+          Busiest address:
+          Files others can read: 0
+          Files others can change: 0

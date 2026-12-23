@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType } from "react";
 
-export interface CodeInputProps { value: string; onChange: (code: string) => void; onRun: () => void; label: string }
+export interface CodeInputProps { value: string; onChange: (code: string) => void; onRun: () => void; label: string; language?: "python" | "shell" }
 
 /** Loads the code editor only when an exercise is opened. If it cannot load, a plain text box keeps the exercise usable. */
 export default function CodeInput(props: CodeInputProps) {

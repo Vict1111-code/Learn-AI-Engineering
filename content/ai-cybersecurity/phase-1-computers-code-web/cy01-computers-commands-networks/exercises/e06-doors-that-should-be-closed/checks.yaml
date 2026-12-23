@@ -1,0 +1,32 @@
+cases:
+  - name: The clinic computer
+    files:
+      - path: ports.txt
+        content: |
+          State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+          LISTEN 0      128    0.0.0.0:22         0.0.0.0:*
+          LISTEN 0      511    0.0.0.0:443        0.0.0.0:*
+          LISTEN 0      70     127.0.0.1:5432     0.0.0.0:*
+          LISTEN 0      151    0.0.0.0:3306       0.0.0.0:*
+          LISTEN 0      5      0.0.0.0:2222       0.0.0.0:*
+      - {path: expected.txt, content: "22\n443\n"}
+    checks:
+      - name: Only the unexpected open ports, smallest first
+        stdout: |
+          2222
+          3306
+  - name: A second computer
+    files:
+      - path: ports.txt
+        content: |
+          State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+          LISTEN 0      128    0.0.0.0:8080       0.0.0.0:*
+          LISTEN 0      128    0.0.0.0:445        0.0.0.0:*
+          LISTEN 0      128    127.0.0.1:631      0.0.0.0:*
+          LISTEN 0      128    0.0.0.0:22         0.0.0.0:*
+      - {path: expected.txt, content: "22\n"}
+    checks:
+      - name: The same script works on another computer
+        stdout: |
+          445
+          8080

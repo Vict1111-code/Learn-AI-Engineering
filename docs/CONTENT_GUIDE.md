@@ -23,6 +23,46 @@ Every concept needs: `## Concept`, `## Deep dive`, a technical example, `## Real
 - Run `python scripts/validate_content.py` before committing.
 - Every ```python block in a lesson must run on its own (`python scripts/check_snippets.py`) and the numbers quoted next to it must be what it prints. A deliberate fragment starts with the line `# not runnable: fragment`.
 
+## Courses
+`content/courses.json` lists the courses; each entry points to its own curriculum file, and phase folders are looked up next to that file.
+Module ids must be unique across all courses (the cybersecurity course uses `cy01` to `cy12`), because progress is stored by module id alone.
+
+## A daily plan (optional)
+Add `plan:` to `module.yaml` to give the module a **Daily plan** tab and a "Day N" card on the dashboard. Every lesson and exercise must
+appear exactly once, and one day needs `project: true`. A day is done when everything in it is done, so nothing extra is stored.
+
+```yaml
+plan:
+  - day: 1
+    title: Meet the machine
+    focus: One or two sentences on how to spend the day.
+    concepts: [c01, c02]
+    exercises: [e01-open-a-case-folder]
+```
+
+## Videos and links inside a lesson
+`use_with: [c01]` on a video, resource or GitHub example shows it inside that lesson as well as under Resources.
+
+## Terminal exercises
+A folder with `README.md`, `starter.sh`, `reference.sh` and `checks.yaml` runs in the browser's practice terminal instead of Pyodide.
+
+```yaml
+files:                      # present in every case; mode is optional
+  - {path: clinic/a.txt, content: "text\n", mode: "644"}
+cases:                      # each case starts from fresh files; use at least two so that typed-in answers fail
+  - name: Monday
+    files: [{path: auth.log, content: "..."}]
+    checks:
+      - {name: What the learner sees, stdout: "4"}
+```
+
+Checks: `stdout`, `stdout_has`, `stdout_lacks`, `exists`, `missing`, `mode` + `path`, `file` + `equals` / `has` / `lacks`, `status`.
+In a lesson, a ```bash block followed by the line `It prints:` and a ```text block is run in both shells and compared.
+`python scripts/verify_shell.py` checks all of this. When you need a new command, add it to `frontend/src/shell/commands.ts` and add cases to `scripts/shell_cases.txt`.
+
+## An answer key for the auditor
+`grader_notes:` in `rubric.yaml` is sent to the AI auditor and never to the learner. Use it for the correct values and for what a strong answer contains.
+
 ## Exercises that need PyTorch
 The browser playground has no PyTorch. If `test_solution.py` imports `torch` at the top level, the platform marks the
 exercise as `local`: the learner downloads `solution.py` and one check file, runs it, and pastes the `RESULT` line back.

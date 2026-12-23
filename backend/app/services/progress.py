@@ -34,8 +34,11 @@ def failed_attempts(db: Session, user_id: str, module_id: str, exercise_id: str)
 
 
 def is_unlocked(db: Session, user_id: str, content: ContentStore, module_id: str) -> bool:
-    """A unit unlocks only when the previous unit's project has passed (score >= pass mark)."""
-    units = content.units()
+    """A unit unlocks only when the previous unit in the same course has a passed project (score >= pass mark)."""
+    course = content.course_of(module_id)
+    if course is None:
+        return False
+    units = content.units(course)
     for i, u in enumerate(units):
         if u["id"] == module_id:
             return i == 0 or module_passed(db, user_id, units[i - 1]["id"])
@@ -46,9 +49,9 @@ class Snapshot:
     """All progress needed for whole-course views, read in a fixed number of queries.
     Asking per module costs hundreds of round trips, which is seconds when the database is remote."""
 
-    def __init__(self, db: Session, user_id: str, content: ContentStore):
+    def __init__(self, db: Session, user_id: str, content: ContentStore, course_id: str | None = None):
         self.content = content
-        self.units = content.units()
+        self.units = content.units(course_id)
         self.best: dict[str, float] = {}
         self.submissions: dict[str, int] = {}
         self.passed: set[str] = set()
@@ -63,7 +66,9 @@ class Snapshot:
         for mid, ex in db.execute(select(ExerciseAttempt.module_id, ExerciseAttempt.exercise_id)
                                   .where(ExerciseAttempt.user_id == user_id, ExerciseAttempt.passed.is_(True)).distinct()):
             self.exercises.setdefault(mid, set()).add(ex)
-        self.read = set(db.scalars(select(ConceptRead.module_id).where(ConceptRead.user_id == user_id).distinct()))
+        self.concepts: dict[str, set[str]] = {}
+        for mid, cid in db.execute(select(ConceptRead.module_id, ConceptRead.concept_id).where(ConceptRead.user_id == user_id)):
+            self.concepts.setdefault(mid, set()).add(cid)
         ids = [u["id"] for u in self.units]
         self.unlocked = {m for i, m in enumerate(ids) if i == 0 or ids[i - 1] in self.passed}
 
@@ -74,7 +79,7 @@ class Snapshot:
             return "locked"
         if not self.content.has_content(module_id):
             return "coming_soon"
-        touched = module_id in self.exercises or module_id in self.read or module_id in self.submissions
+        touched = module_id in self.exercises or module_id in self.concepts or module_id in self.submissions
         return "in_progress" if touched else "available"
 
     def xp(self) -> int:
@@ -82,10 +87,22 @@ class Snapshot:
                              for u in self.units if u["id"] in self.passed)))
 
 
-def curriculum_view(db: Session, user_id: str, content: ContentStore) -> dict:
-    snap = Snapshot(db, user_id, content)
+def plan_view(plan: list[dict], concepts: set[str], exercises: set[str], passed: bool) -> list[dict]:
+    """The module's day-by-day plan with each item marked done or not, from progress that is already recorded."""
+    out = []
+    for d in plan or []:
+        items = ([{"kind": "concept", "id": c, "done": c in concepts} for c in d.get("concepts") or []]
+                 + [{"kind": "exercise", "id": e, "done": e in exercises} for e in d.get("exercises") or []]
+                 + ([{"kind": "project", "id": "project", "done": passed}] if d.get("project") else []))
+        out.append({"day": d["day"], "title": d["title"], "focus": d.get("focus", ""), "items": items,
+                    "done": bool(items) and all(i["done"] for i in items)})
+    return out
+
+
+def curriculum_view(db: Session, user_id: str, content: ContentStore, course_id: str | None = None) -> dict:
+    snap = Snapshot(db, user_id, content, course_id)
     phases = []
-    for ph in content.phases():
+    for ph in content.phases(course_id):
         mods = []
         for u in ph["modules"]:
             ex_ids = content.exercise_ids(u["id"])
@@ -99,7 +116,7 @@ def curriculum_view(db: Session, user_id: str, content: ContentStore) -> dict:
             })
         phases.append({"id": ph["id"], "number": ph["number"], "title": ph["title"], "goal": ph["goal"],
                        "hours": ph["hours"], "modules": mods})
-    return {"pass_mark": content.pass_mark, "phases": phases}
+    return {"course_id": course_id or content.default_course, "pass_mark": content.pass_mark(course_id), "phases": phases}
 
 
 def streak_days(db: Session, user_id: str, today: date) -> int:
@@ -112,8 +129,26 @@ def streak_days(db: Session, user_id: str, today: date) -> int:
     return n
 
 
-def dashboard(db: Session, user_id: str, content: ContentStore, today: date) -> dict:
-    snap = Snapshot(db, user_id, content)
+def next_day(snap: Snapshot, content: ContentStore, unit: dict | None) -> dict | None:
+    """What to do next: the first unfinished day in the current module's plan, with readable titles."""
+    if unit is None or snap.status(unit["id"]) not in ("available", "in_progress"):
+        return None
+    mod = content.load_module(unit["id"])
+    if not mod or not mod["plan"]:
+        return None
+    mid = unit["id"]
+    days = plan_view(mod["plan"], snap.concepts.get(mid, set()), snap.exercises.get(mid, set()), mid in snap.passed)
+    day = next((d for d in days if not d["done"]), None)
+    if day is None:
+        return None
+    titles = {("concept", c["id"]): c["title"] for c in mod["concepts"]} | {("exercise", e["id"]): e["title"] for e in mod["exercises"]}
+    for i in day["items"]:
+        i["title"] = titles.get((i["kind"], i["id"])) or (mod["project"] or {}).get("title") or "Module project"
+    return {**day, "module_id": mid, "days_total": len(days), "days_done": sum(d["done"] for d in days)}
+
+
+def dashboard(db: Session, user_id: str, content: ContentStore, today: date, course_id: str | None = None) -> dict:
+    snap = Snapshot(db, user_id, content, course_id)
     units = snap.units
     passed = [u for u in units if u["id"] in snap.passed]
     next_unit = next((u for u in units if u["id"] not in snap.passed), None)
@@ -133,4 +168,6 @@ def dashboard(db: Session, user_id: str, content: ContentStore, today: date) -> 
                          "minutes": int(week.get(week_start + timedelta(days=i), 0))} for i in range(7)],
         "next_unit": ({"id": next_unit["id"], "title": next_unit["title"],
                        "status": snap.status(next_unit["id"])} if next_unit else None),
+        "course_id": course_id or content.default_course,
+        "next_day": next_day(snap, content, next_unit),
     }

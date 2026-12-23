@@ -21,20 +21,20 @@ def _headers(token: str) -> dict:
             "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "learn-ai-engineering"}
 
 
-def solution_path(module_id: str, exercise_id: str) -> str:
-    for part in (module_id, exercise_id):
+def solution_path(module_id: str, exercise_id: str, filename: str = "solution.py") -> str:
+    for part in (module_id, exercise_id, filename):
         if not _SAFE.match(part) or part in {".", ".."}:
             raise SyncError("invalid path component", 400)
-    return f"{module_id}/{exercise_id}/solution.py"
+    return f"{module_id}/{exercise_id}/{filename}"
 
 
 async def push_solution(*, token: str | None, repo: str | None, module_id: str, exercise_id: str,
-                        code: str, client: httpx.AsyncClient | None = None) -> dict:
+                        code: str, client: httpx.AsyncClient | None = None, filename: str = "solution.py") -> dict:
     if not token or not repo:
         raise SyncError("GitHub sync is not configured. Set GITHUB_TOKEN and SOLUTIONS_REPO (owner/repo).", 503)
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
         raise SyncError("SOLUTIONS_REPO must look like owner/repo", 500)
-    path = solution_path(module_id, exercise_id)
+    path = solution_path(module_id, exercise_id, filename)
     url = f"{API}/repos/{repo}/contents/{path}"
     own = client is None
     client = client or httpx.AsyncClient(timeout=20)
