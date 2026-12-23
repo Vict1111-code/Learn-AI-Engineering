@@ -204,7 +204,8 @@
           "title": "Tokenization",
           "hours": 10,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m3.1-tokenization"
         },
         {
           "id": "m3.2",
