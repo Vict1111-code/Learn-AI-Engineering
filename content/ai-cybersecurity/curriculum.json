@@ -1,0 +1,130 @@
+{
+ "pass_mark": 80,
+ "phases": [
+  {
+   "id": "phase-1",
+   "number": 1,
+   "title": "Computers, code and the web",
+   "hours": 108,
+   "goal": "Understand how a computer, a program and a website work, because you cannot attack or protect something you do not understand.",
+   "dir": "phase-1-computers-code-web",
+   "modules": [
+    {
+     "id": "cy01",
+     "title": "Computers, commands and networks",
+     "hours": 36,
+     "kind": "module",
+     "status": "ready",
+     "dir": "cy01-computers-commands-networks"
+    },
+    {
+     "id": "cy02",
+     "title": "Python basics",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "cy03",
+     "title": "Python and the web",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "phase-2",
+   "number": 2,
+   "title": "Security, attack and defense",
+   "hours": 144,
+   "goal": "Find, explain and fix weaknesses in websites and computers, then notice attacks in logs. Only ever in labs or on systems you own.",
+   "dir": "phase-2-security",
+   "modules": [
+    {
+     "id": "cy04",
+     "title": "Security basics",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "cy05",
+     "title": "Attacking websites",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "cy06",
+     "title": "Attacking computers",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "cy07",
+     "title": "Defending",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "phase-3",
+   "number": 3,
+   "title": "AI from zero",
+   "hours": 72,
+   "goal": "Train a small model, fool it, and build a chatbot that uses documents and tools.",
+   "dir": "phase-3-ai-from-zero",
+   "modules": [
+    {
+     "id": "cy08",
+     "title": "Machine learning",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "cy09",
+     "title": "Building an AI app",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "phase-4",
+   "number": 4,
+   "title": "Attack and defend AI",
+   "hours": 108,
+   "goal": "Attack your own AI app, protect it, measure the difference, then assess an app you did not build.",
+   "dir": "phase-4-attack-defend-ai",
+   "modules": [
+    {
+     "id": "cy10",
+     "title": "Attacking AI",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "cy11",
+     "title": "Defending AI",
+     "hours": 36,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "cy12",
+     "title": "Capstone security assessment",
+     "hours": 36,
+     "kind": "project",
+     "status": "planned"
+    }
+   ]
+  }
+ ]
+}

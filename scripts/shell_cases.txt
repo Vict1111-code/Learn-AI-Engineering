@@ -1,0 +1,191 @@
+ls
+ls -a
+ls -1 logs
+ls -r
+ls logs docs
+ls missing || echo no
+ls -d logs/*
+cat logs/auth.log | head -n 2
+cat -n docs/a.txt
+cat docs/a.txt docs/b.txt
+head -n 3 logs/auth.log
+head -2 logs/auth.log
+head -n -2 logs/auth.log
+tail -n 2 logs/auth.log
+tail -n +3 logs/auth.log
+head -n 1 docs/a.txt docs/b.txt
+grep Failed logs/auth.log
+grep -c Failed logs/auth.log
+grep -v Failed logs/auth.log
+grep -i FAILED logs/auth.log
+grep -n root logs/auth.log
+grep -E 'root|ada' logs/auth.log
+grep 'root\|ada' logs/auth.log
+grep -oE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' logs/auth.log
+grep -oE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' logs/auth.log | sort | uniq -c | sort -rn
+grep -r password . | sort
+grep -rl password . | sort
+grep -rn password docs | sort
+grep -h apple docs/a.txt docs/b.txt
+grep apple docs/a.txt docs/b.txt
+grep -w pass docs/c.csv
+grep -x apple docs/a.txt
+grep '^b' docs/a.txt
+grep 'e$' docs/a.txt
+grep -q apple docs/a.txt && echo yes
+grep -q zebra docs/a.txt; echo $?
+grep -m 1 Failed logs/auth.log
+grep -F '1.2.3' docs/b.txt
+grep '[[:digit:]]' docs/b.txt
+grep -E '^[^,]+,[0-9]{2},' docs/c.csv
+grep -Ev '^(#|$)' docs/conf.ini
+grep nothing docs/a.txt | wc -l
+find . -type f | sort
+find . -type d | sort
+find . -name '*.txt' | sort
+find . -type f -name '*.log' | sort
+find . -not -name '*.txt' -type f | sort
+find . -type f ! -perm 644 | sort
+find . -type f -perm /004 | sort
+find . -type f -perm -o=r | sort
+find . -perm -4000
+find . -type f -size +1k | sort
+find . -type f -size -2 | sort
+find . -maxdepth 1 | sort
+find docs logs -type f | sort
+find . -empty | sort
+find . -name '*.txt' -o -name '*.csv' | sort
+find . -name '*.txt' -exec basename {} \; | sort
+find . -name 'secret*' -exec chmod 600 {} \; && stat -c '%a %n' docs/secret.txt
+wc -l logs/auth.log
+wc -w docs/a.txt
+wc -c docs/a.txt
+wc docs/a.txt
+wc docs/a.txt docs/b.txt
+cat docs/a.txt | wc
+wc -l < docs/a.txt
+wc -l docs/*.txt
+sort docs/a.txt
+sort -r docs/a.txt
+sort -u docs/a.txt
+sort -n docs/n.txt
+sort -rn docs/n.txt
+sort docs/n.txt
+sort -t, -k2 -n docs/c.csv
+sort -t, -k2,2nr docs/c.csv
+sort -t, -k1,1 docs/c.csv
+sort docs/a.txt | uniq
+sort docs/a.txt | uniq -c
+sort docs/a.txt | uniq -d
+sort docs/a.txt | uniq -u
+cut -d, -f1 docs/c.csv
+cut -d, -f1,3 docs/c.csv
+cut -d, -f2- docs/c.csv
+cut -c1-3 docs/a.txt
+cut -d' ' -f1 logs/auth.log
+cat docs/a.txt | tr a-z A-Z
+cat docs/a.txt | tr -d e
+echo 'a   b    c' | tr -s ' '
+echo 'a b c' | tr ' ' '\n'
+echo 'Hello' | tr '[:upper:]' '[:lower:]'
+sed 's/a/X/' docs/a.txt
+sed 's/a/X/g' docs/a.txt
+sed -n '2p' docs/a.txt
+sed -n '2,3p' docs/a.txt
+sed '1d' docs/a.txt
+sed '/an/d' docs/a.txt
+sed -n '/an/p' docs/a.txt
+sed -E 's/([a-z]+)/<\1>/' docs/a.txt
+sed 's|/|-|g' docs/b.txt
+sed 's/^/> /' docs/a.txt
+echo hello world
+echo "hello   world"
+echo hello   world
+echo 'single $HOME'
+echo -n no newline
+echo -e 'a\tb'
+echo $NOPE end
+name=Ada; echo "Hi $name" 'Hi $name' ${name}m
+count=$(grep -c Failed logs/auth.log); echo "Failed: $count"
+echo "$(ls docs | wc -l) files"
+x="a b"; for_=1; echo $x "$x"
+echo *.none
+echo docs/*.txt
+echo docs/?.txt
+echo docs/[ab].txt
+echo "docs/*.txt"
+echo a; echo b
+true && echo yes || echo no
+false && echo yes || echo no
+false; echo $?
+! grep -q zebra docs/a.txt && echo clean
+echo one > new.txt; echo two >> new.txt; cat new.txt
+echo one > new.txt; echo two > new.txt; cat new.txt
+cat missing 2> err.txt; wc -l < err.txt
+cat missing 2>/dev/null; echo done
+cat missing > all.txt 2>&1; grep -c missing all.txt
+mkdir a b; ls -d a b
+mkdir -p x/y/z && find x | sort
+mkdir docs 2>/dev/null || echo exists
+mkdir q/w 2>/dev/null || echo cannot
+touch t.txt; ls t.txt; wc -c t.txt
+cp docs/a.txt copy.txt; cat copy.txt
+cp docs/a.txt logs; ls logs
+cp docs newdocs 2>/dev/null; echo $?
+cp -r docs newdocs; ls newdocs
+mv docs/a.txt docs/z.txt; ls docs
+mv docs/a.txt docs/b.txt logs/; ls logs
+mv docs papers; ls
+rm docs/a.txt; ls docs
+rm docs 2>/dev/null; echo $?
+rm -r docs; ls
+rm -f nothere; echo $?
+rmdir docs 2>/dev/null; echo $?
+rmdir empty; ls
+chmod 600 docs/a.txt; stat -c '%a %A' docs/a.txt
+chmod u+x docs/a.txt; stat -c '%a' docs/a.txt
+chmod go-r docs/a.txt; stat -c '%a' docs/a.txt
+chmod a=r docs/a.txt; stat -c '%a' docs/a.txt
+chmod u=rw,go= docs/a.txt; stat -c '%a' docs/a.txt
+chmod -R o-rwx docs; stat -c '%a %n' docs docs/a.txt
+chmod -R u=rwX,go= docs; stat -c '%a %n' docs docs/a.txt
+chmod 4755 docs/a.txt; stat -c '%a %A' docs/a.txt
+chmod +x docs/a.txt; stat -c '%a' docs/a.txt
+chmod 1777 empty; stat -c '%a %A' empty
+stat -c '%s %n' docs/a.txt
+stat -c '%F' docs docs/a.txt
+cd docs && ls *.txt
+cd docs; cd ..; ls
+cd nothere 2>/dev/null; echo $?
+cd docs/../logs && ls
+cd docs | ls
+echo 'echo inner $1' > s.sh; bash s.sh arg
+echo 'echo ran' > s.sh; ./s.sh 2>/dev/null; echo $?
+echo 'echo ran' > s.sh; chmod +x s.sh; ./s.sh
+find . -name '*.txt' | sort | xargs wc -l
+ls docs | xargs -n 1 echo item
+ls docs | xargs -I {} echo "[{}]"
+echo a b c | xargs echo x
+basename docs/a.txt .txt; dirname docs/a.txt
+printf '%s: %d\n' ada 3
+printf '%-6s|%3d\n' ab 7
+echo hi | tee out.txt; cat out.txt
+sort docs/a.txt > sorted.txt && cat sorted.txt
+cut -d: -f2 docs/colon.txt | sort | uniq -c | sort -rn | head -n 1
+cut -d' ' -f3 docs/colon.txt
+grep -c '' docs/a.txt
+cat docs/a.txt | grep a | grep -v an | sort -r | head -n 1
+# a comment only
+echo a # trailing comment
+echo "a # not comment"
+echo a\ b
+echo one \
+  two
+set -e; false; echo never
+set -e; false || true; echo ok
+exit 3
+nosuchcommand 2>/dev/null; echo $?
+ls -l docs/a.txt | cut -c1-10
+echo apple > known; grep -vxFf known docs/a.txt
+printf 'ada\nbob\n' > w; grep -f w docs/c.csv
+echo apple > known; grep -cFf known docs/a.txt docs/b.txt

@@ -1,0 +1,36 @@
+files:
+  - {path: report, dir: true}
+cases:
+  - name: Hope Clinic
+    files:
+      - {path: clinic/patients/ada-okon.txt, content: "Ada Okon, malaria test\n", mode: "644"}
+      - {path: clinic/patients/musa-ibrahim.txt, content: "Musa Ibrahim, blood pressure\n", mode: "600"}
+      - {path: clinic/public/opening-hours.txt, content: "Mon to Sat, 8 to 5\n", mode: "644"}
+      - {path: clinic/scripts/nightly-backup.sh, content: "cp -r clinic /backup\n", mode: "757"}
+      - {path: clinic/staff/salaries.csv, content: "ngozi,120000\n", mode: "646"}
+      - {path: clinic/staff/rota.txt, content: "Mon: Ngozi\n", mode: "640"}
+    checks:
+      - name: readable.txt lists the files others can read
+        file: report/readable.txt
+        equals: |
+          clinic/patients/ada-okon.txt
+          clinic/public/opening-hours.txt
+          clinic/scripts/nightly-backup.sh
+          clinic/staff/salaries.csv
+      - name: writable.txt lists the files others can change
+        file: report/writable.txt
+        equals: |
+          clinic/scripts/nightly-backup.sh
+          clinic/staff/salaries.csv
+  - name: Another branch
+    files:
+      - {path: clinic/b/x.txt, content: "x\n", mode: "602"}
+      - {path: clinic/a/y.txt, content: "y\n", mode: "604"}
+      - {path: clinic/a/z.txt, content: "z\n", mode: "600"}
+    checks:
+      - name: Read and change are told apart
+        file: report/readable.txt
+        equals: clinic/a/y.txt
+      - name: Files that can be changed but not read are found
+        file: report/writable.txt
+        equals: clinic/b/x.txt

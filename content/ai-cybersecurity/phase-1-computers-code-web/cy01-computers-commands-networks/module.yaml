@@ -1,0 +1,159 @@
+id: cy01
+title: Computers, commands and networks
+hours: 36
+summary: >
+  Start from zero. Learn what happens inside a computer, control one by typing, find the few lines that
+  matter in a long file, decide who may open what, and follow one website visit from start to finish.
+  Then use all of it to give a small clinic its first security check.
+objectives:
+  - Explain processor, memory, storage and process, and work out why a computer is slow.
+  - Move around, organise files and save results on the Linux command line.
+  - Join small commands with pipes to answer a question about thousands of lines.
+  - Read, set and check file permissions, and find files that are open to the wrong people.
+  - Explain IP addresses, ports, TCP and UDP, and spot a port that should not be open.
+  - "Follow one page load through its four steps: DNS, TCP, TLS and HTTP."
+  - Report a security problem to someone who is not technical.
+prerequisites:
+  - None. You need a computer, a browser and an internet connection.
+plan:
+  - day: 1
+    title: Meet the machine
+    focus: Learn the parts of a computer, then type your first commands. Open Task Manager on your own computer and find the three biggest programs.
+    concepts: [c01, c02]
+    exercises: [e01-open-a-case-folder]
+  - day: 2
+    title: Find the lines that matter
+    focus: Pipes are the hardest idea this week, so take the whole day. Build every pipe one step at a time.
+    concepts: [c03]
+    exercises: [e02-read-the-login-log, e03-what-is-eating-the-memory]
+  - day: 3
+    title: Who may open what
+    focus: Learn permissions, find what is exposed at the clinic, and lock it without breaking anything. Set up your real Linux for the project this evening.
+    concepts: [c04]
+    exercises: [e04-find-exposed-files, e05-lock-the-patient-files]
+  - day: 4
+    title: Doors, addresses and websites
+    focus: Learn ports first, then the four steps of a page load. Tonight, explain a page load aloud to someone at home.
+    concepts: [c05, c06]
+    exercises: [e06-doors-that-should-be-closed, e07-follow-one-page-load]
+  - day: 5
+    title: Join it together and start the project
+    focus: Finish the last exercise, make the evidence, and write check.sh and fix.sh.
+    exercises: [e08-one-page-summary]
+  - day: 6
+    title: Write it for a human and submit
+    focus: Write the report, the page-load explanation and the network map. Run the self-check, push and submit.
+    project: true
+videos:
+  - title: "Memory & Storage: Crash Course Computer Science #19"
+    channel: CrashCourse
+    youtube_id: TQCr9RV7twk
+    duration: 12 min
+    why: How storage grew from paper cards to SSDs, and why fast memory is small and big storage is slow.
+    use_with: [c01]
+  - title: "Operating Systems: Crash Course Computer Science #18"
+    channel: CrashCourse, on PBS
+    url: https://www.pbs.org/video/operating-systems-crash-course-computer-science-18-wwc9c2
+    duration: 13 min
+    why: How one computer runs many programs at once and keeps them out of each other's memory.
+    use_with: [c01]
+  - title: "The Missing Semester 2026: Course Overview and Introduction to the Shell"
+    channel: MIT
+    youtube_id: MSgoeuMqUmU
+    duration: about 1 hour
+    why: The first lecture of MIT's course on working in a terminal. Pause it and type along in the terminal on this page.
+    use_with: [c02]
+  - title: The most powerful Linux Command (grep)
+    channel: Akamai Developer, with Tech With Tim
+    youtube_id: 2Hw5-xA9XrY
+    duration: 13 min
+    why: Searching inside files with grep, from the first word to patterns.
+    use_with: [c03]
+  - title: How to use chmod to manage file permissions in Linux
+    channel: Akamai Developer
+    youtube_id: ngJG6Ix5FR4
+    duration: 16 min
+    why: Watch permissions being read and changed with both letters and numbers.
+    use_with: [c04]
+  - title: Network Ports Explained
+    channel: PowerCert Animated Videos
+    youtube_id: g2fT-g9PX9o
+    duration: 11 min
+    why: Animated explanation of what a port is and how it differs from an IP address.
+    use_with: [c05]
+  - title: "The Internet: Crash Course Computer Science #29"
+    channel: CrashCourse, on PBS
+    url: https://www.pbs.org/video/the-internet-crash-course-computer-science-29-oj4vv6
+    duration: 12 min
+    why: How packets find their way, and how TCP and UDP differ.
+    use_with: [c05, c06]
+  - title: How a DNS Server (Domain Name System) works
+    channel: PowerCert Animated Videos
+    youtube_id: mpQZVYPuDGU
+    duration: 6 min
+    why: Follow one name through the resolver, root, TLD and authoritative servers.
+    use_with: [c06]
+resources:
+  - title: "Operating Systems: Three Easy Pieces"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+    type: free book
+    why: A university textbook that is free to read. The introduction and the chapter on processes go deeper into this lesson.
+    use_with: [c01]
+  - title: The Linux Command Line (William Shotts)
+    url: https://www.linuxcommand.org/tlcl.php
+    type: free book
+    why: The best free book on the command line. Read part 1 now and keep the rest for reference.
+    use_with: [c02, c03, c04]
+  - title: MIT Missing Semester, lecture notes on the shell
+    url: https://missing.csail.mit.edu/2026/course-shell
+    type: course notes
+    why: Written notes and exercises for the MIT video.
+    use_with: [c02, c03]
+  - title: "GNU coreutils manual: file permissions"
+    url: https://www.gnu.org/s/coreutils/manual/html_node/Mode-Structure.html
+    type: official docs
+    why: The exact rules for permissions, including the special bits.
+    use_with: [c04]
+  - title: IANA service name and port number registry
+    url: https://www.iana.org/assignments/service-names-port-numbers
+    type: official registry
+    why: Look up what any port number is registered for. Remember that it is a clue and not proof.
+    use_with: [c05]
+  - title: "MDN: Overview of HTTP"
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+    type: documentation
+    why: How requests, responses, headers and cookies fit together, from the reference that web developers use.
+    use_with: [c06]
+  - title: "Cloudflare: DNS server types"
+    url: https://www.cloudflare.com/learning/dns/dns-server-types
+    type: article
+    why: The four kinds of DNS server and the order in which they are asked.
+    use_with: [c06]
+  - title: "Cloudflare: a detailed look at TLS 1.3"
+    url: https://blog.cloudflare.com/tls-1-3-overview-and-q-and-a
+    type: engineering article
+    why: Why the newest version of TLS is faster and safer. Harder reading, for when you want more.
+    use_with: [c06]
+  - title: TryHackMe free rooms
+    url: https://tryhackme.com/free-rooms
+    type: extra practice
+    why: Practice machines you are allowed to work on. Look for the Linux and networking rooms for beginners.
+    use_with: [c02, c04, c05]
+github_examples:
+  - title: jlevy/the-art-of-command-line
+    url: https://github.com/jlevy/the-art-of-command-line
+    why: One famous page of command-line advice. Read "Basics" now. The rest will make sense month by month.
+    use_with: [c02, c03]
+  - title: TrainingByPackt/Command-Line-Fundamentals
+    url: https://github.com/TrainingByPackt/Command-Line-Fundamentals
+    why: Exercises on pipes, redirection and shell scripts, if you want more practice before the project.
+    use_with: [c03]
+  - title: CISOfy/lynis
+    url: https://github.com/CISOfy/lynis
+    why: A real security check for Linux, written almost completely as shell scripts. It is the grown-up version of the check.sh you will build.
+    use_with: [c04, c05]
+related_practice: []
+project:
+  title: A first security check for Hope Clinic
+  hours_budget: 11
+  pass_mark: 80

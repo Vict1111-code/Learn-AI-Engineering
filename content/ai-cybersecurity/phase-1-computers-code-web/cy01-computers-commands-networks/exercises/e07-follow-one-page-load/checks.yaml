@@ -1,0 +1,42 @@
+cases:
+  - name: The appointment site
+    files:
+      - path: pageload.txt
+        content: |
+          * Host clinic.example:443 was resolved.
+          * IPv4: 203.0.113.80
+          * Connected to clinic.example (203.0.113.80) port 443
+          * SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384
+          > GET /appointments HTTP/1.1
+          > Host: clinic.example
+          < HTTP/1.1 200 OK
+          < Content-Type: text/html
+          < Set-Cookie: session=8f3b91; Secure; HttpOnly
+    checks:
+      - name: The four facts are right
+        file: summary.txt
+        equals: |
+          address: 203.0.113.80
+          tls: TLSv1.3
+          status: 200
+          cookies: 1
+  - name: A page with no encryption
+    files:
+      - path: pageload.txt
+        content: |
+          * Host old.example:80 was resolved.
+          * IPv4: 198.51.100.7
+          * Connected to old.example (198.51.100.7) port 80
+          > GET / HTTP/1.1
+          > Host: old.example
+          < HTTP/1.1 404 Not Found
+          < Set-Cookie: id=1
+          < Set-Cookie: lang=en
+    checks:
+      - name: Missing encryption shows as an empty value
+        file: summary.txt
+        equals: |
+          address: 198.51.100.7
+          tls:
+          status: 404
+          cookies: 2

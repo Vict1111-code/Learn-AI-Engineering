@@ -1,0 +1,18 @@
+files:
+  - {path: clinic/patients/ada-okon.txt, content: "Ada Okon\n", mode: "644"}
+  - {path: clinic/patients/musa-ibrahim.txt, content: "Musa Ibrahim\n", mode: "664"}
+  - {path: clinic/public/opening-hours.txt, content: "Mon to Sat, 8 to 5\n", mode: "644"}
+  - {path: clinic/scripts/nightly-backup.sh, content: "cp -r clinic /backup\n", mode: "757"}
+cases:
+  - name: Today
+    checks:
+      - {name: Patient files are private, mode: "600", path: "clinic/patients/ada-okon.txt\nclinic/patients/musa-ibrahim.txt"}
+      - {name: The folder is private and can still be entered, mode: "700", path: clinic/patients}
+      - {name: The backup script still runs for its owner only, mode: "700", path: clinic/scripts/nightly-backup.sh}
+      - {name: The opening hours are still public, mode: "644", path: clinic/public/opening-hours.txt}
+      - {name: The proof lists only the opening hours, stdout: clinic/public/opening-hours.txt}
+  - name: A new patient is added
+    files:
+      - {path: clinic/patients/chidi-eze.txt, content: "Chidi Eze\n", mode: "644"}
+    checks:
+      - {name: The new file is locked too, mode: "600", path: clinic/patients/chidi-eze.txt}

@@ -1,0 +1,36 @@
+cases:
+  - name: The clinic computer
+    files:
+      - path: processes.txt
+        content: |
+          USER PID CPU MEM COMMAND
+          root 1 0.0 0.3 /sbin/init
+          ngozi 2210 3.1 41.5 /usr/lib/firefox/firefox
+          ngozi 2333 0.2 6.0 /usr/bin/libreoffice
+          root 801 0.0 0.4 /usr/sbin/sshd
+          ngozi 2901 96.0 2.1 /tmp/.cache/kworkerd
+          bello 2950 1.0 12.8 /usr/bin/thunderbird
+    checks:
+      - name: Top three by memory, then the programs in /tmp
+        stdout: |
+          41.5 /usr/lib/firefox/firefox
+          12.8 /usr/bin/thunderbird
+          6.0 /usr/bin/libreoffice
+          ngozi 2901 96.0 2.1 /tmp/.cache/kworkerd
+  - name: A different computer
+    files:
+      - path: processes.txt
+        content: |
+          USER PID CPU MEM COMMAND
+          ada 10 1.0 9.5 /usr/bin/chrome
+          ada 11 1.0 22.0 /usr/bin/java
+          ada 12 88.0 3.0 /tmp/update
+          ada 13 1.0 10.1 /usr/bin/zoom
+          root 14 1.0 0.1 /usr/bin/tmpwatch
+    checks:
+      - name: Numbers are compared as numbers (10.1 is bigger than 9.5)
+        stdout: |
+          22.0 /usr/bin/java
+          10.1 /usr/bin/zoom
+          9.5 /usr/bin/chrome
+          ada 12 88.0 3.0 /tmp/update

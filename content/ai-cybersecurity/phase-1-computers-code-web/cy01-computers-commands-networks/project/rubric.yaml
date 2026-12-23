@@ -1,0 +1,56 @@
+pass_mark: 80
+criteria:
+  - id: check
+    points: 25
+    description: >
+      check.sh takes the evidence folder as its argument, works the values out from the files with no number typed in by hand, prints every required line, and gives correct results for both branches (see self_check.txt).
+  - id: fix
+    points: 15
+    description: >
+      fix.sh locks the patient files, the patients folder, the salary file and the backup script, keeps the public files readable, changes permissions only, and prints proof at the end.
+  - id: findings
+    points: 20
+    description: >
+      report.md covers the important findings, each with exact evidence, a realistic consequence and a sensible urgency. The most urgent one comes first.
+  - id: story
+    points: 10
+    description: >
+      The events of the night are connected in order of time. What the evidence proves is kept apart from what is only suspected.
+  - id: plain-words
+    points: 10
+    description: >
+      The report can be understood and acted on by a manager with no technical background. It is short, says who must do what and when, says what could not be checked, and blames nobody without evidence.
+  - id: page-load
+    points: 10
+    description: >
+      page-load.md explains DNS, TCP, TLS and HTTP in the right order with values from this recording, says what each failure would look like, and answers whether the website is safe.
+  - id: network-map
+    points: 5
+    description: >
+      network-map.md shows internet, router and devices of a network the learner may look at, names one weak point and a change, and reveals no private details.
+  - id: repo
+    points: 5
+    description: >
+      README says how to run everything on a fresh computer. self_check.txt is included and evidence folders are not committed.
+red_flags:
+  - Results typed into check.sh by hand instead of worked out from the evidence.
+  - self_check.txt does not match what the scripts in the repo could produce.
+  - chmod 777 is used, or the whole clinic folder is locked so that public files cannot be read.
+  - A real person's private details, a public IP address or a Wi-Fi name is published.
+  - Someone else's network was scanned or mapped without permission.
+grader_notes: |
+  Correct values, evidence-main: failed logins 58; busiest address 203.0.113.9; logins by the busiest address 1; files others can read 8; files others can change 2; unexpected open ports 445 2222 3306; programs started from /tmp 1; page address 203.0.113.80; encryption TLSv1.3; status 200; cookies 2.
+  Correct values, evidence-north: failed 18; busiest 198.51.100.50; logins by it 0; readable 3; writable 1; ports 8080; from /tmp 0; page address 198.51.100.7; encryption empty; status 404; cookies 0.
+  What a strong report finds in evidence-main:
+  1. MOST URGENT. 203.0.113.9 guessed passwords from 02:10 on 13 January (47 failures on several account names) and then logged in as "printer" at 02:12:31. The attacker got in.
+  2. A program /tmp/.cache/kworkerd runs as the same user "printer" and uses 96% of the processor. This explains the slow computer. That the attacker started it is likely, not proved: processes.txt has no start time.
+  3. Port 2222 is open and nobody expected it. A second way in is a fair suspicion, not a proof.
+  4. Port 3306 (database) and 445 (file sharing) are open to every network.
+  5. Three of the four patient files, and the salary file, could be read by any account. This is enough to explain the leak without any attacker. It does not prove who leaked.
+  6. nightly-backup.sh can be changed by anyone and root runs it, so any account could become root. The price list can also be changed by anyone.
+  7. The certificate is valid but expires on 20 January 2027, one week after the evidence was collected.
+  8. The session cookie has neither Secure nor HttpOnly.
+  9. A second address, 198.51.100.77, tried root 8 times and never got in.
+  Not findings: ngozi and chuka mistyped passwords and then logged in from the clinic's own private addresses. A report that accuses them loses points in plain-words. Port 5432 listens only on 127.0.0.1 and is fine. Ports 22 and 443 are expected.
+  Good advice for today: disconnect the computer from the network but leave it switched on, disable or change the password of "printer", change the other passwords from a clean computer, keep the logs, ask a professional to examine the computer or rebuild it. Changing permissions alone does not remove the attacker.
+  "findings" must be at most 10 if the successful attacker login is missing.

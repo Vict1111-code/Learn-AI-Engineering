@@ -1,0 +1,28 @@
+files:
+  - path: from-clinic/auth.log
+    content: |
+      Jan 12 02:10:11 clinic sshd[501]: Failed password for root from 203.0.113.9 port 50112 ssh2
+  - path: from-clinic/ports.txt
+    content: |
+      LISTEN 0 128 0.0.0.0:22 0.0.0.0:*
+cases:
+  - name: Case folder
+    checks:
+      - name: The three folders exist
+        exists: |
+          case/evidence
+          case/notes
+          case/report
+      - name: Both files are in case/evidence
+        exists: |
+          case/evidence/auth.log
+          case/evidence/ports.txt
+      - name: The originals are still there
+        exists: |
+          from-clinic/auth.log
+          from-clinic/ports.txt
+      - name: The timeline has the two lines in order
+        file: case/notes/timeline.txt
+        equals: |
+          Case opened: Hope Clinic
+          Evidence copied, originals untouched

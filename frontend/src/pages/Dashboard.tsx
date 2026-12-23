@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, localToday, post } from "../api";
+import DayItems from "../components/DayItems";
 import { Button, Card, ErrorBox, Progress, StatusBadge } from "../components/ui";
 import type { Dashboard as D } from "../types";
 
 const dayLabel = (iso: string) => ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"][new Date(iso + "T12:00:00").getDay()];
 
-export default function Dashboard() {
+export default function Dashboard({ course }: { course: string }) {
   const [d, setD] = useState<D | null>(null);
   const [err, setErr] = useState("");
   const [minutes, setMinutes] = useState(60);
   const [note, setNote] = useState("");
-  const load = useCallback(() => api<D>(`/dashboard?today=${localToday()}`).then(setD).catch((e) => setErr(e.message)), []);
+  const load = useCallback(() => api<D>(`/dashboard?today=${localToday()}&course=${encodeURIComponent(course)}`).then(setD).catch((e) => setErr(e.message)), [course]);
   useEffect(() => { load(); }, [load]);
 
   const log = async () => {
@@ -35,6 +36,17 @@ export default function Dashboard() {
           <p className="mt-3 flex items-center gap-2 text-sm">Next: <a className="font-medium text-sky-700 underline" href={`#/module/${d.next_unit.id}`}>{d.next_unit.id} · {d.next_unit.title}</a> <StatusBadge s={d.next_unit.status} /></p>
         )}
       </Card>
+      {d.next_day && (
+        <Card className="border-sky-300">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-lg font-semibold">Day {d.next_day.day}: {d.next_day.title}</h2>
+            <span className="text-sm text-slate-500">{d.next_day.days_done} of {d.next_day.days_total} days done in {d.next_day.module_id}</span>
+          </div>
+          {d.next_day.focus && <p className="mt-1 text-sm text-slate-600">{d.next_day.focus}</p>}
+          <DayItems items={d.next_day.items} moduleId={d.next_day.module_id} />
+          <a className="mt-4 inline-block rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700" href={`#/module/${d.next_day.module_id}/${d.next_day.items.find((i) => !i.done)?.id ?? ""}`}>Continue</a>
+        </Card>
+      )}
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <h3 className="mb-3 font-medium">Last 7 days</h3>

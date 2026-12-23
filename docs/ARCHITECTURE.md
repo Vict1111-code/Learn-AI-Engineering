@@ -12,6 +12,8 @@ React app (Vite)  --/api-->  FastAPI  --SQLAlchemy-->  SQLite (local) / Postgres
 ## Decisions
 
 - **Content as files.** Lessons and exercises are plain files in Git so they can be reviewed, diffed and validated in CI. The database stores only the learner's progress.
+- **Several courses, one store of progress.** Module ids are unique across courses, so rows need no course column and adding a course needs no migration. The gate, XP and dashboard are computed per course.
+- **Practice terminal in the page.** Terminal exercises run in a small shell written in TypeScript (`frontend/src/shell`), so no server runs learner commands. CI compares it with real bash.
 - **Gate in the server.** Module N+1 is unlocked only if a passing submission exists for module N. Every module endpoint checks this (HTTP 423), so the UI cannot bypass it.
 - **Exercises are practice; projects are the gate.** Exercise results come from the browser and could be faked by the user. Because this is a personal tool that is acceptable. Projects are audited from GitHub content the server reads itself.
 - **Audit safety.** Repository files are untrusted input: they are sent inside delimiters with an instruction to ignore embedded instructions; secrets files (`.env`) and binaries are never read; only `github.com` URLs are accepted (no SSRF); the final score is recomputed server-side from per-criterion points clamped to each criterion's maximum; malformed model output returns 502 and is not stored as a score.

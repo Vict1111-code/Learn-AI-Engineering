@@ -133,18 +133,30 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
         db.commit()
         return {"ok": True}
 
+    def known_course(course: str | None = None) -> str:
+        if course is None:
+            return content.default_course
+        if not content.has_course(course):
+            raise HTTPException(404, "Unknown course.")
+        return course
+
+    @app.get("/api/courses")
+    def courses(user: User = Depends(current_user)):
+        return content.courses()
+
     @app.get("/api/curriculum")
-    def curriculum(user: User = Depends(current_user), db: Session = Depends(get_db)):
-        return progress.curriculum_view(db, user.id, content)
+    def curriculum(course: str = Depends(known_course), user: User = Depends(current_user), db: Session = Depends(get_db)):
+        return progress.curriculum_view(db, user.id, content, course)
 
     @app.get("/api/dashboard")
-    def dashboard(today: date | None = None, user: User = Depends(current_user), db: Session = Depends(get_db)):
-        return progress.dashboard(db, user.id, content, today or date.today())
+    def dashboard(today: date | None = None, course: str = Depends(known_course), user: User = Depends(current_user), db: Session = Depends(get_db)):
+        return progress.dashboard(db, user.id, content, today or date.today(), course)
 
     @app.get("/api/modules/{module_id}")
     def get_module(module_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
         require_module(module_id, user, db)
         mod = content.load_module(module_id)
+        mod.pop("grader_notes")                          # the auditor's answer key stays on the server
         done = progress.passed_exercises(db, user.id, module_id)
         for ex in mod["exercises"]:
             ex["passed"] = ex["id"] in done
@@ -156,6 +168,7 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
         mod["best_score"] = best.score if best else None
         mod["passed"] = progress.module_passed(db, user.id, module_id)
         mod["pass_mark"] = s.pass_mark
+        mod["plan"] = progress.plan_view(mod["plan"], set(mod["concepts_read"]), done, mod["passed"])
         return mod
 
     @app.post("/api/modules/{module_id}/concepts/{concept_id}/read")
@@ -210,7 +223,8 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
         client = new_http()
         try:
             res = await github_sync.push_solution(token=s.github_token, repo=s.solutions_repo, module_id=module_id,
-                                                  exercise_id=ex_id, code=last.code, client=client)
+                                                  exercise_id=ex_id, code=last.code, client=client,
+                                                  filename=content.solution_filename(module_id, ex_id))
         except github_sync.SyncError as e:
             raise HTTPException(e.status, str(e))
         finally:
@@ -240,7 +254,8 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
             report = await audit_svc.audit_project(repo_url=body.repo_url, brief=mod["project"]["brief_markdown"],
                                                    rubric=mod["project"]["rubric"], pass_mark=s.pass_mark, llm=llm,
                                                    # The server's token can read the owner's private repos, so members only get public ones.
-                                                   github_token=s.github_token if user.is_owner else None, client=client)
+                                                   github_token=s.github_token if user.is_owner else None, client=client,
+                                                   grader_notes=mod["grader_notes"])
         except audit_svc.AuditError as e:
             raise HTTPException(e.status, str(e))
         finally:

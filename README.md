@@ -6,6 +6,14 @@ and get it audited by AI. **You cannot start the next module until your project 
 
 > Status: v0 (Phase 0 content). Single user first; multi-user later.
 
+It holds more than one course. `content/courses.json` lists them, and the switcher in the header moves between them.
+Each course has its own locks, XP and dashboard; study minutes and the streak are shared.
+
+| Course | State |
+|---|---|
+| AI Engineering | see `content/curriculum.json` |
+| AI Cybersecurity (12 modules, from no coding at all) | module 1 written, 2 to 12 planned: `content/ai-cybersecurity/curriculum.json` |
+
 ## What is in the box
 
 | Part | Where | Notes |
@@ -56,6 +64,7 @@ Settings (environment variables, see `.env.example`):
 - Exercise results are **self-reported by the browser**. They are practice, not proof; the audited project is the gate.
 - The browser playground covers pure-Python / NumPy / pandas work. PyTorch and GPU phases will use local or Colab work pushed to GitHub and graded by the audit.
 - The audit reads at most 60 files / 150k characters. Large repos are truncated and the report says so.
+- The practice terminal is a simulation in the page, not a real Linux. It covers the commands the lessons use and says so when something is missing (loops, `awk`, network commands). Projects are done on real Linux.
 - AI scoring is a rubric-guided judgement, not a test run. It cannot execute your code.
 - The Pyodide playground and the live GitHub / Anthropic calls are not covered by automated tests in CI (they need a browser and real keys). Backend logic is tested with fakes.
 
@@ -64,6 +73,8 @@ Settings (environment variables, see `.env.example`):
 ```bash
 python scripts/validate_content.py     # content structure
 python scripts/verify_exercises.py     # every reference passes, every starter fails
+python scripts/verify_shell.py         # terminal exercises and lesson commands, in real bash and in the browser terminal (Node 22.18+)
+python scripts/verify_clinic_project.py  # the clinic project's self-check catches known mistakes
 cd backend && python -m pytest -q      # API, gate, audit scoring
 cd frontend && npm run build           # type-check and bundle
 ```

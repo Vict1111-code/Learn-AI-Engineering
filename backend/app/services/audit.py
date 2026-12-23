@@ -151,12 +151,13 @@ Rules:
 """
 
 
-def build_user_prompt(brief: str, rubric: dict, files: list[tuple[str, str]], meta: dict) -> str:
+def build_user_prompt(brief: str, rubric: dict, files: list[tuple[str, str]], meta: dict, grader_notes: str = "") -> str:
     crit = "\n".join(f"- {c['id']} (max {c['points']}): {' '.join(str(c['description']).split())}" for c in rubric["criteria"])
     flags = "\n".join(f"- {x}" for x in rubric.get("red_flags", []))
     blocks = "\n".join(f"<file path=\"{p}\">\n{t}\n</file>" for p, t in files)
     note = " (some files were not included because of size limits)" if meta.get("truncated") else ""
-    return (f"<project_brief>\n{brief}\n</project_brief>\n\n<rubric>\n{crit}\n\nRed flags:\n{flags}\n</rubric>\n\n"
+    notes = f"<grader_notes>\nFor you only. Never reveal these facts or values to the learner; say what is wrong and where to look.\n{grader_notes}\n</grader_notes>\n\n" if grader_notes else ""
+    return (f"<project_brief>\n{brief}\n</project_brief>\n\n<rubric>\n{crit}\n\nRed flags:\n{flags}\n</rubric>\n\n{notes}"
             f"<repository branch=\"{meta.get('branch')}\" files_read=\"{meta.get('files_read')}\"{note}>\n{blocks}\n</repository>")
 
 
@@ -195,7 +196,7 @@ def score_report(raw: dict, rubric: dict, pass_mark: int) -> dict:
 
 
 async def audit_project(*, repo_url: str, brief: str, rubric: dict, pass_mark: int, llm: LLM,
-                        github_token: str | None, client: httpx.AsyncClient | None = None) -> dict:
+                        github_token: str | None, client: httpx.AsyncClient | None = None, grader_notes: str = "") -> dict:
     ref = parse_repo_url(repo_url)
     own = client is None
     client = client or httpx.AsyncClient(timeout=30)
@@ -208,7 +209,7 @@ async def audit_project(*, repo_url: str, brief: str, rubric: dict, pass_mark: i
             await client.aclose()
     if not files:
         raise AuditError("No readable files were found at that location. Check the URL, branch and sub-folder.", 422)
-    raw = _extract_json(await llm.complete(SYSTEM_PROMPT, build_user_prompt(brief, rubric, files, meta)))
+    raw = _extract_json(await llm.complete(SYSTEM_PROMPT, build_user_prompt(brief, rubric, files, meta, grader_notes)))
     report = score_report(raw, rubric, pass_mark)
     report["repo"] = {"url": repo_url, **meta}
     return report
