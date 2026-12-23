@@ -37,7 +37,8 @@ const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
   "content/ai-engineering/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e03-clean-the-data",
   "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e01-chat-data",
   "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards",
-  "content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e04-latency-and-throughput"];
+  "content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e04-latency-and-throughput",
+  "content/ai-engineering/phase-3-transformers-llms/m3.7-hugging-face-open-models/exercises/e03-model-cards-and-configs"];
 const cyber = ["phase-1-computers-code-web/cy02-python-basics", "phase-1-computers-code-web/cy03-python-and-the-web", "phase-2-security/cy04-security-basics", "phase-2-security/cy05-website-weaknesses", "phase-2-security/cy06-computer-weaknesses"].map((m) => `content/ai-cybersecurity/${m}`);
 for (const m of cyber) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
 const wheel = async (name) => new Uint8Array(readFileSync(join(root, "frontend/public/wheels", name)));

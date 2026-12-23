@@ -9,7 +9,7 @@ import Terminal from "../components/Terminal";
 import VideoCard from "../components/Video";
 import { Button, Card, ErrorBox, Progress } from "../components/ui";
 import { useCourse } from "../course";
-import { checkFile, checkFileName, readResult } from "../localCheck";
+import { checkFile, checkFileName, pipInstall, readResult } from "../localCheck";
 import { onPyStatus, runExercise, type RunResult } from "../py";
 import { runChecks } from "../shell/checks.ts";
 import type { AppConfig, AuditReport, Exercise, GitHubConfig, ModuleDetail, Resource, Submission } from "../types";
@@ -201,7 +201,7 @@ function ExercisePanel({ moduleId, ex, gh, reload }: { moduleId: string; ex: Exe
                 <Button variant="ghost" onClick={() => download("solution.py", code)}>Download solution.py</Button>
                 <Button variant="ghost" onClick={() => download(checkFileName(ex.id), checkFile(ex.id, ex.test_code))}>Download {checkFileName(ex.id)}</Button>
               </span></li>
-            <li>Install once: <code className="rounded bg-slate-100 px-1">pip install torch numpy pytest</code></li>
+            <li>Install once: <code className="rounded bg-slate-100 px-1">{pipInstall(ex.test_code)}</code></li>
             <li>Edit solution.py, then run <code className="rounded bg-slate-100 px-1">python {checkFileName(ex.id)}</code> until all tests pass.</li>
             <li>Paste your finished code into the editor below, and the last line of the output into the result box.</li>
           </ol>
