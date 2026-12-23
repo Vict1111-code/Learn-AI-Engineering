@@ -43,6 +43,10 @@ plan:
 ## Videos and links inside a lesson
 `use_with: [c01]` on a video, resource or GitHub example shows it inside that lesson as well as under Resources.
 
+## A Python scratchpad under each lesson
+`scratchpad: python` in `module.yaml` puts an editor under every lesson. It offers the lesson's own ```python blocks and runs them in the page.
+For a block that is meant to fail, write `It stops with:` and then the traceback as a ```text block. `scripts/check_snippets.py` checks both kinds.
+
 ## Terminal exercises
 A folder with `README.md`, `starter.sh`, `reference.sh` and `checks.yaml` runs in the browser's practice terminal instead of Pyodide.
 

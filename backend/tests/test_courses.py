@@ -26,7 +26,7 @@ def test_each_course_starts_open_and_has_its_own_lock(make_client):
     assert c.post("/api/modules/cy01/submit", json={"repo_url": REPO}).json()["passed"] is True
     assert states(c, CY)["cy01"] == "passed"
     assert states(c) == before                          # nothing opens in the other course
-    assert c.get("/api/modules/cy02").status_code in (404, 409)      # next, but not written yet: not "locked" any more
+    assert c.get("/api/modules/cy02").json()["scratchpad"] == "python"
     assert c.get("/api/modules/cy03").status_code == 423
 
 

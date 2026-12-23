@@ -4,6 +4,7 @@ import { useAuth } from "../auth";
 import CodeInput from "../components/CodeInput";
 import DayItems from "../components/DayItems";
 import Markdown from "../components/Markdown";
+import Scratchpad from "../components/Scratchpad";
 import Terminal from "../components/Terminal";
 import VideoCard from "../components/Video";
 import { Button, Card, ErrorBox, Progress } from "../components/ui";
@@ -104,6 +105,7 @@ function Learn({ m, first, reload }: { m: ModuleDetail; first?: string; reload: 
             </div>
           )}
           {m.exercises.some((e) => e.kind === "shell") && <div className="mt-6"><Terminal key={c.id} spec={EMPTY} title="Try the commands from this lesson" /></div>}
+          {m.scratchpad === "python" && c.markdown.includes("```python") && <div className="mt-6"><Scratchpad key={c.id} markdown={c.markdown} /></div>}
           <div className="mt-5"><Button disabled={m.concepts_read.includes(c.id)} onClick={() => read(c.id)}>{m.concepts_read.includes(c.id) ? "Marked as read" : "Mark as read"}</Button></div>
         </Card>
       )}

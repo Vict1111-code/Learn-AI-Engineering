@@ -22,7 +22,8 @@
      "title": "Python basics",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy02-python-basics"
     },
     {
      "id": "cy03",
