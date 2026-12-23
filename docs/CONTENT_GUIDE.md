@@ -47,6 +47,9 @@ plan:
 `scratchpad: python` in `module.yaml` puts an editor under every lesson. It offers the lesson's own ```python blocks and runs them in the page.
 For a block that is meant to fail, write `It stops with:` and then the traceback as a ```text block. `scripts/check_snippets.py` checks both kinds.
 
+Flask, Werkzeug and SQLite work in the page, in the scratchpad and in exercises: `frontend/src/pyPackages.ts` loads them only when the code mentions them. Talk to the site with `app.test_client()`, because a page cannot open ports.
+Two first lines mark a block that the page cannot run, so it is not offered there: `# ... real terminal ...` (still run by the checker) and `# Needs the internet ...` (not run at all).
+
 ## Terminal exercises
 A folder with `README.md`, `starter.sh`, `reference.sh` and `checks.yaml` runs in the browser's practice terminal instead of Pyodide.
 

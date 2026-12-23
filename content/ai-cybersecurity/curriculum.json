@@ -30,7 +30,8 @@
      "title": "Python and the web",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy03-python-and-the-web"
     }
    ]
   },

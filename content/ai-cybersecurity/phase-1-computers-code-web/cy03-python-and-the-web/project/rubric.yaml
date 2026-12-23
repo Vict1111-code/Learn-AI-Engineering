@@ -1,0 +1,44 @@
+pass_mark: 80
+criteria:
+  - id: works
+    points: 20
+    description: >
+      Sign-up, login, logout, and adding, changing, deleting and listing notes all work with the given addresses, and the notes survive a restart (see self_check.txt).
+  - id: own-notes
+    points: 20
+    description: >
+      Every question about a note contains the owner from the session, on the server. Another person's note answers 404 for reading, changing and deleting, and no form field can choose the owner.
+  - id: passwords-and-sessions
+    points: 15
+    description: >
+      Only salted slow hashes are stored. One message for every failed login. The key is never in the code. Cookie settings, clearing the session, POST for every change, and no-store are all in place.
+  - id: input
+    points: 10
+    description: >
+      Every SQL value is a parameter, every page is an escaped template, and lengths are checked on the server with clear messages.
+  - id: tests
+    points: 15
+    description: >
+      At least 10 meaningful tests written by the learner pass, each with an empty database, including at least three attacks. SECURITY.md shows that a test failed when the protection was removed.
+  - id: security-note
+    points: 10
+    description: >
+      SECURITY.md says in plain words what is protected, names at least five things that are not, and gives a clear, reasoned answer on real patient notes.
+  - id: docs-and-git
+    points: 10
+    description: >
+      README takes a non-programmer from nothing to a running site in under ten minutes, including the key and backups. At least 10 step-by-step commits, and no database, key or .venv in the repository.
+red_flags:
+  - Any way for one user to read, change or delete another user's note.
+  - Passwords stored as text or with a fast hash such as MD5 or SHA-256.
+  - A secret key, a database or a real person's data is in the repository or its history.
+  - self_check.txt does not match what the site in the repository could produce.
+  - The site is published on the internet, or the README tells the reader to run it with debug mode or on 0.0.0.0.
+grader_notes: |
+  Read every SQL sentence in app.py yourself: each SELECT, UPDATE and DELETE on notes must have both the id and the owner, and the owner must come from session. A check in Python before an UPDATE without owner works, but costs up to 5 points in own-notes, because the next change will forget it.
+  "own-notes" must be 0 if one user can read, change or delete the note of another.
+  "passwords-and-sessions" is at most 5 if passwords are stored as text or with a plain hash.
+  The key: the README should tell the nephew to create NOTES_SECRET once and keep it outside Git, for example in a file .env or with export. A new random key at each start signs everybody out: that is safe, but the brief asks for a way to avoid it.
+  Honest limits that a strong SECURITY.md names (five are enough): no limit on login attempts; notes are stored as readable text in notes.db, so a thief with the computer, the administrator or a backup can read them; no encryption between browser and server (HTTP), so it must not leave this computer; no way back after a forgotten password; sign-up is open to everybody and shows which names are taken; no record of who did what; a session does not end by itself or when an account is misused; SameSite is the only protection against forged forms; no backup by itself; flask run is a development server.
+  "Would you let her use it for real patient notes today?" The right answer is no, or "not yet", with reasons. "Yes" costs at least 5 points in security-note.
+  A site without any styling is fine. Do not take points for its looks.

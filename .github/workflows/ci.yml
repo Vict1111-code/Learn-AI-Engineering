@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
-      - run: pip install -r backend/requirements.txt numpy pandas scikit-learn
+      - run: pip install -r backend/requirements.txt numpy pandas scikit-learn flask
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Validate content structure
         run: python scripts/validate_content.py
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
-      - run: pip install -r backend/requirements.txt numpy pandas scikit-learn
+      - run: pip install -r backend/requirements.txt numpy pandas scikit-learn flask
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Run lesson snippets
         run: python scripts/check_snippets.py
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
-      - run: pip install -r backend/requirements.txt numpy pandas scikit-learn
+      - run: pip install -r backend/requirements.txt numpy pandas scikit-learn flask
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
@@ -59,20 +59,22 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: pip install pyyaml pytest
+      - run: pip install pyyaml pytest flask
       - name: The browser terminal behaves like bash, and lesson commands print what the lesson says
         run: python scripts/verify_shell.py
       - name: The clinic project's self-check accepts the reference and catches known mistakes
         run: python scripts/verify_clinic_project.py
       - name: The log reader project's self-check accepts the reference and catches known mistakes
         run: python scripts/verify_logreader_project.py
+      - name: The notes site project's self-check accepts the reference and catches known weaknesses
+        run: python scripts/verify_notes_project.py
   project-2:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
-      - run: pip install -r backend/requirements.txt numpy pandas scikit-learn
+      - run: pip install -r backend/requirements.txt numpy pandas scikit-learn flask
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Project 2 reference passes the checker, known mistakes fail it
         run: python scripts/verify_project2.py

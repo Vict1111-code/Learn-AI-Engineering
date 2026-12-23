@@ -49,9 +49,9 @@ plan:
 videos:
   - title: "CS50P Lecture 0: Functions, Variables"
     channel: Harvard, CS50
-    url: https://cs50.harvard.edu/python/weeks/0/
+    youtube_id: JP7ITIXGpHk
     duration: about 1 h 45 min
-    why: The clearest first lecture on Python there is. Press Video on Harvard's page. Watch in two halves and type along.
+    why: The clearest first lecture on Python there is. Watch it in two halves and type along.
     use_with: [c01]
   - title: "CS50P Shorts: Conditionals"
     channel: Harvard, CS50

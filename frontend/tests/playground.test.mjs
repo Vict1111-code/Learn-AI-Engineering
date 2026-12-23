@@ -1,10 +1,11 @@
 // Runs exercises through the real Pyodide runtime and the real pyRunner.py.
-// Needs a Python with pytest on PATH: its pure-Python packages are copied into Pyodide, so no CDN is used.
+// Needs a Python with pytest on PATH: its pure-Python packages are copied into Pyodide. Only the website lessons use the CDN.
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadPyodide } from "pyodide";
+import { prepare } from "../src/pyPackages.ts";      // the same code the page uses. Node 22.18+ reads TypeScript
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const site = execFileSync("python", ["-c", "import pytest,os;print(os.path.dirname(os.path.dirname(pytest.__file__)))"]).toString().trim();
@@ -37,13 +38,17 @@ const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
   "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e01-chat-data",
   "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards",
   "content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e04-latency-and-throughput"];
-const cy02 = "content/ai-cybersecurity/phase-1-computers-code-web/cy02-python-basics";
-dirs.push(...readdirSync(join(root, cy02, "exercises")).sort().map((e) => `${cy02}/exercises/${e}`));
+const cyber = ["cy02-python-basics", "cy03-python-and-the-web"].map((m) => `content/ai-cybersecurity/phase-1-computers-code-web/${m}`);
+for (const m of cyber) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
+const wheel = async (name) => new Uint8Array(readFileSync(join(root, "frontend/public/wheels", name)));
 let id = 1;
 for (const d of dirs) {
   const read = (f) => readFileSync(join(root, d, f), "utf8");
-  const go = (f) => run(read(f), read("test_solution.py"), id++).toJs({ dict_converter: Object.fromEntries });
-  const ex = d.split("/").pop(), ref = go("reference.py"), start = go("starter.py");
+  const go = async (f) => {
+    await prepare(py, read(f) + read("test_solution.py"), wheel);
+    return run(read(f), read("test_solution.py"), id++).toJs({ dict_converter: Object.fromEntries });
+  };
+  const ex = d.split("/").pop(), ref = await go("reference.py"), start = await go("starter.py");
   check(`${ex} reference passes (${ref.passed}/${ref.total})`, ref.ok && ref.passed > 0, ref.output);
   check(`${ex} starter fails`, !start.ok, start.output);
 }
@@ -51,13 +56,26 @@ for (const d of dirs) {
 // The scratchpad must show what the lesson says, in the learner's own browser.
 const practice = (code) => py.globals.get("run_practice")(code).toJs({ dict_converter: Object.fromEntries });
 const lines = (t) => t.trim().split("\n").map((l) => l.trimEnd()).filter((l) => !/^\s*[~^]+\s*$/.test(l)).join("\n");
-for (const f of readdirSync(join(root, cy02, "concepts")).sort()) {
-  const md = readFileSync(join(root, cy02, "concepts", f), "utf8");
-  const pairs = [...md.matchAll(/```python\n([\s\S]*?)```\n\nIt (prints|stops with):\n\n```text\n([\s\S]*?)```/g)];
-  const wrong = pairs.map(([, code, how, want]) => [practice(code), how, want]).filter(([r, how, want]) => r.ok !== (how === "prints") || lines(r.output) !== lines(want));
-  check(`${f}: ${pairs.length} examples in the scratchpad`, wrong.length === 0, wrong.map(([r, , want]) => `quoted: ${want}\nactual: ${r.output}`).join("\n"));
+const notHere = /^#.*(real terminal|needs the internet)/i;         // the first line of a block that the page does not offer
+for (const m of cyber) for (const f of [...readdirSync(join(root, m, "concepts")).sort().map((c) => `concepts/${c}`), "examples.md"]) {
+  const pairs = [...readFileSync(join(root, m, f), "utf8").matchAll(/```python\n((?:(?!```)[\s\S])*)```\n\nIt (prints|stops with):\n\n```text\n([\s\S]*?)```/g)].filter(([, code]) => !notHere.test(code));
+  const wrong = [];
+  for (const [, code, how, want] of pairs) {
+    await prepare(py, code, wheel);
+    const r = practice(code);
+    if (r.ok !== (how === "prints") || lines(r.output) !== lines(want)) wrong.push(`quoted: ${want}\nactual: ${r.output}`);
+  }
+  check(`${m.split("/").pop()} ${f}: ${pairs.length} examples in the scratchpad`, wrong.length === 0, wrong.join("\n"));
 }
 check("input() explains itself", practice("name = input('?')").output.includes("cannot ask questions"), "");
 check("sys.exit shows its message", practice("import sys\nsys.exit('no such file')").output.trim() === "no such file", "");
+// A learner may open a website lesson first. Nothing else has then refreshed Python's memory of which packages exist.
+for (const code of ["from flask import Flask\nprint(Flask('x').name)", "from werkzeug.security import generate_password_hash as g\nprint(g('a')[:6])"]) {
+  const fresh = await loadPyodide();
+  fresh.runPython(readFileSync(join(root, "frontend/src/pyRunner.py"), "utf8"));
+  await prepare(fresh, code, wheel);
+  const r = fresh.globals.get("run_practice")(code).toJs({ dict_converter: Object.fromEntries });
+  check(`first thing in a new page: ${code.split("\n")[0]}`, r.ok, r.output);
+}
 console.log(`${n} checks, ${bad} failed`);
 process.exit(bad ? 1 : 0);
