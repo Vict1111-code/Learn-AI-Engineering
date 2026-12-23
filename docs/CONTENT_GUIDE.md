@@ -24,8 +24,8 @@ Every concept needs: `## Concept`, `## Deep dive`, a technical example, `## Real
 - Every ```python block in a lesson must run on its own (`python scripts/check_snippets.py`) and the numbers quoted next to it must be what it prints. A deliberate fragment starts with the line `# not runnable: fragment`.
 
 ## Courses
-Every course has its own folder: `content/ai-engineering/`, `content/ai-cybersecurity/`. It holds the course's `curriculum.json` and its phase folders. `content/courses.json` lists the courses and points to each curriculum file. Nothing else belongs directly in `content/`.
-Module ids must be unique across all courses (the cybersecurity course uses `cy01` to `cy12`), because progress is stored by module id alone.
+Every course has its own folder: `content/ai-engineering/`, `content/ai-cybersecurity/`, `content/blockchain/`. It holds the course's `curriculum.json` and its phase folders. `content/courses.json` lists the courses and points to each curriculum file. Nothing else belongs directly in `content/`.
+Module ids must be unique across all courses (the cybersecurity course uses `cy01` to `cy12`, the blockchain course `bc01` to `bc18`), because progress is stored by module id alone.
 
 ## A daily plan (optional)
 Add `plan:` to `module.yaml` to give the module a **Daily plan** tab and a "Day N" card on the dashboard. Every lesson and exercise must

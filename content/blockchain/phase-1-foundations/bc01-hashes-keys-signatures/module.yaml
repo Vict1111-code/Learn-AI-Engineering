@@ -1,0 +1,209 @@
+id: bc01
+title: Hashes, keys and signatures
+hours: 30
+scratchpad: python
+summary: >
+  Everything on a blockchain rests on three tools: a fingerprint for data, a pair of keys, and a signature. Learn them
+  with your own hands, before any coin and any network. Then build something that people need today: certificates that
+  an employer can check in one second, without the internet and without calling anybody.
+objectives:
+  - Read and write bytes and hexadecimal, and compare two long numbers without being deceived.
+  - Explain what a hash proves and what it does not, and find one changed file among many.
+  - Explain on a small curve why a public key does not give away the private key.
+  - Sign and check a record, and say in which order a checker must ask its questions.
+  - Follow the way from random bits to seed words, keys and an Ethereum address.
+  - Keep a key, end it, and replace a stolen one without hurting honest people.
+prerequisites:
+  - "You can write small programs with functions, dictionaries and files. If not, do module 2 of the AI Cybersecurity course first (Python basics)."
+  - "Git: commit and push. For the project, Go (or Python) on your own computer."
+plan:
+  - day: 1
+    title: Bytes and fingerprints
+    focus: Do the first hex numbers on paper. Then change one letter of a sentence twenty times, and try to guess the next hash. You will lose, and that is the lesson.
+    concepts: [c01, c02]
+    exercises: [e01-is-it-the-same-address, e02-which-file-was-changed]
+  - day: 2
+    title: Two keys and a signature
+    focus: Draw the small curve on paper with squares. In the afternoon, sign something and try to deceive your own checker.
+    concepts: [c03, c04]
+    exercises: [e03-one-key-for-one-owner, e04-one-record-one-meaning, e05-sign-and-check]
+  - day: 3
+    title: Addresses, words, and the day the key is stolen
+    focus: The morning is about wallets. The afternoon is about people, because this is where the money is really lost.
+    concepts: [c05, c06]
+    exercises: [e06-twenty-certificates, e07-the-poisoned-address, e08-the-laptop-is-gone]
+  - day: 4
+    title: The project, bytes and keys
+    focus: The six lines, keygen and sign. Stop when section 2 and section 3 of the self-check pass.
+    concepts: []
+    exercises: []
+  - day: 5
+    title: The project, the answer
+    focus: verify, one question at a time, and your own tests after every question.
+    concepts: []
+    exercises: []
+  - day: 6
+    title: The project, for people
+    focus: Good sentences for wrong input, the README, the key plan. Then hand it to somebody who does not write code, and be silent.
+    project: true
+videos:
+  - title: Hashing Algorithms and Security
+    channel: Computerphile (Tom Scott)
+    youtube_id: b4b8ktEV4Bg
+    duration: 8 min
+    why: What a fingerprint must be able to do, and why old ones die.
+    use_with: [c02]
+  - title: "Blockchain 101: A Visual Demo"
+    channel: Anders Brownworth
+    youtube_id: _160oMzblY8
+    duration: 18 min
+    why: The first four minutes show a hash changing while he types. The rest is a good look at module 2.
+    use_with: [c02]
+  - title: Elliptic Curves
+    channel: Computerphile
+    youtube_id: NF1pwjL9-DE
+    duration: 9 min
+    why: The same idea as in lesson 3, drawn by hand on paper.
+    use_with: [c03]
+  - title: What are Digital Signatures?
+    channel: Computerphile
+    youtube_id: s22eJ1eVLTU
+    duration: 10 min
+    why: Watch it after lesson 4, and pause before every answer.
+    use_with: [c04]
+  - title: But how does bitcoin actually work?
+    channel: 3Blue1Brown
+    youtube_id: bBC-nXj3Ng4
+    duration: 26 min
+    why: The best pictures for signatures and hashes working together. The second half belongs to module 2.
+    use_with: [c04]
+  - title: "BIP39 Explained: How do Seed Phrases, Private Keys, and Addresses work?"
+    channel: Whiteboard Crypto
+    youtube_id: vi4cPN_4VPc
+    duration: 10 min
+    why: The way from random bits to words, with a whiteboard.
+    use_with: [c05]
+resources:
+  - title: Practical Cryptography for Developers
+    url: https://cryptobook.nakov.com/
+    type: free book
+    why: Short chapters with code. Read the ones on hashes, on elliptic curves and on signatures.
+    use_with: [c01, c02, c03, c04]
+  - title: Tour of Go
+    url: https://go.dev/tour/
+    type: official course
+    why: Go is the language of the project. Two evenings are enough for this module.
+    use_with: [c01]
+  - title: "FIPS 180-4: Secure Hash Standard"
+    url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+    type: standard
+    why: The document that defines SHA-256. Look at it once, to see that there is no magic in it.
+    use_with: [c02]
+  - title: SHAttered
+    url: https://shattered.io/
+    type: research
+    why: Two different PDF files with the same SHA-1. Download both and see it yourself.
+    use_with: [c02]
+  - title: Learn Me a Bitcoin
+    url: https://learnmeabitcoin.com/
+    type: website with tools
+    why: Clear drawings for keys and signatures, with calculators in the page. Never type a real key into any website.
+    use_with: [c03]
+  - title: Cryptography I (Dan Boneh, Stanford)
+    url: https://crypto.stanford.edu/~dabo/courses/OnlineCrypto/
+    type: free course
+    why: The real thing, for people who enjoyed lesson 3 and want the proofs.
+    use_with: [c03]
+  - title: A Graduate Course in Applied Cryptography (Boneh and Shoup)
+    url: https://toc.cryptobook.us/
+    type: free book
+    why: For later. Keep the link. Nobody reads it in one go.
+    use_with: [c03, c04]
+  - title: "RFC 8032: Edwards-Curve Digital Signature Algorithm"
+    url: https://www.rfc-editor.org/rfc/rfc8032
+    type: standard
+    why: Section 7 contains test values. Every good library is tested with them, and yours could be too.
+    use_with: [c04]
+  - title: "RFC 6979: Deterministic ECDSA"
+    url: https://www.rfc-editor.org/rfc/rfc6979
+    type: standard
+    why: Read only the introduction. It explains in plain words how one repeated number gives a key away.
+    use_with: [c04]
+  - title: "Go documentation: crypto/ed25519"
+    url: https://pkg.go.dev/crypto/ed25519
+    type: official docs
+    why: One page, and everything that the project needs for signing.
+    use_with: [c04]
+  - title: "BIP-39: Mnemonic code for generating deterministic keys"
+    url: https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
+    type: standard
+    why: One page. Compare its table with the calculation in lesson 5.
+    use_with: [c05]
+  - title: "EIP-55: Mixed-case checksum address encoding"
+    url: https://eips.ethereum.org/EIPS/eip-55
+    type: standard
+    why: The capital letters, with test addresses that you use in exercise 7.
+    use_with: [c05]
+  - title: Ethereum accounts
+    url: https://ethereum.org/developers/docs/accounts/
+    type: official docs
+    why: What an account is, and what an address can and cannot do.
+    use_with: [c05]
+  - title: "OWASP Key Management Cheat Sheet"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html
+    type: official guide
+    why: The long list behind lesson 6. Use it for your key plan.
+    use_with: [c06]
+  - title: "Hacken: security report for the second quarter of 2026"
+    url: https://hacken.io/insights/q2-2026-security-report/
+    type: report
+    why: Where the money was really lost. Count how often the word "key" appears.
+    use_with: [c06]
+  - title: "W3C Verifiable Credentials Data Model 2.0"
+    url: https://www.w3.org/TR/vc-data-model-2.0/
+    type: standard
+    why: The world's agreement on digital certificates. Read the introduction, and find the parts that you are building.
+    use_with: [c04, c06]
+github_examples:
+  - title: Mastering Bitcoin
+    url: https://github.com/bitcoinbook/bitcoinbook
+    why: A complete, respected book, free to read. Chapter 4 is about keys and addresses.
+    use_with: [c03, c05]
+  - title: Mastering Ethereum
+    url: https://github.com/ethereumbook/ethereumbook
+    why: The same for Ethereum. Read the chapter on cryptography.
+    use_with: [c03, c05]
+  - title: minisign
+    url: https://github.com/jedisct1/minisign
+    why: A small, real tool that signs files with Ed25519. After the project, read how its author solved the same problems.
+    use_with: [c04, c06]
+related_practice:
+  - title: "Increment"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-03-contracts-tokens-and-events/increment
+    type: exercise
+    why: "Add one to a number that is written in hex. Small, and good for the fingers after lesson 1."
+    use_with: [c01]
+  - title: "Hash file"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/hash-file
+    type: exercise
+    why: "The same work as exercise 2, in another language. Compare the two results: they must be equal."
+    use_with: [c02]
+  - title: "Hash 160"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/hash-160
+    type: exercise
+    why: "Two hashes, one after another. This is how Bitcoin makes a short name from a public key."
+    use_with: [c05]
+  - title: "Generate address"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/generate-address
+    type: exercise
+    why: "The whole way from a private key to an address. Do it after lesson 5."
+    use_with: [c05]
+  - title: "Signer"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/signer
+    type: exercise
+    why: "Sign and check with the curve of Bitcoin and Ethereum, instead of Ed25519."
+    use_with: [c04]
+project:
+  title: The certificate checker
+  hours_budget: 18
+  pass_mark: 80

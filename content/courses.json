@@ -1,6 +1,7 @@
 {
   "courses": [
     {"id": "ai-engineering", "title": "AI Engineering", "file": "ai-engineering/curriculum.json", "summary": "From Python data work to building and running AI products."},
-    {"id": "ai-cybersecurity", "title": "AI Cybersecurity", "file": "ai-cybersecurity/curriculum.json", "summary": "From no coding at all to attacking and defending an AI app."}
+    {"id": "ai-cybersecurity", "title": "AI Cybersecurity", "file": "ai-cybersecurity/curriculum.json", "summary": "From no coding at all to attacking and defending an AI app."},
+    {"id": "blockchain", "title": "Blockchain Engineering", "file": "blockchain/curriculum.json", "summary": "From one hash to smart contracts, DeFi and security audits."}
   ]
 }

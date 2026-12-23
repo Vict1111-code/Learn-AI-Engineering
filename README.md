@@ -13,6 +13,7 @@ Each course has its own locks, XP and dashboard; study minutes and the streak ar
 |---|---|
 | AI Engineering | see `content/ai-engineering/curriculum.json` |
 | AI Cybersecurity (12 modules, from no coding at all) | modules 1 to 4 written, 5 to 12 planned: `content/ai-cybersecurity/curriculum.json` |
+| Blockchain Engineering (18 modules, for people who can write small programs) | module 1 written, 2 to 18 planned: `content/blockchain/curriculum.json` |
 
 ## What is in the box
 

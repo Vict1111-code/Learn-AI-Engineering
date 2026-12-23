@@ -1,0 +1,37 @@
+pass_mark: 80
+criteria:
+  - id: answers
+    points: 30
+    description: >
+      verify gives the right word for genuine, edited, unknown and cancelled certificates, in the right order of questions, including ended and stolen keys. self_check.txt passes and fits the code.
+  - id: tests
+    points: 25
+    description: >
+      At least ten tests of the learner's own. One changed character in the PDF, the signature, the key, the name and the date is noticed, and the dates and states of keys are tested at their edges.
+  - id: keys
+    points: 20
+    description: >
+      The key comes from the secure random source, is created for the owner only, is never overwritten, shown or committed. key-plan.md says who has it, where the tested copy is, and what to do in the first hour after a theft.
+  - id: honest
+    points: 15
+    description: >
+      README.md says what a genuine answer proves and what it does not, and where the registry must come from. Every message can be understood by an employer who knows nothing about cryptography.
+  - id: builds
+    points: 10
+    description: >
+      One command builds it. Nothing in the code depends on one operating system. The code is clear, with small functions, and the commits tell the story.
+red_flags:
+  - "A private key, or a file that contains one, is in the repository or its history. The key in test_data.json is public and does not count."
+  - "The program trusts a public key because it is in the signature file, without looking at the registry."
+  - "Answers are recognised by file name, ID or fingerprint of the test data instead of being calculated."
+  - "The learner wrote their own signature or hash function instead of using a tested library."
+  - "self_check.txt does not match what the files in the repository could produce."
+grader_notes: |
+  Expected answers of the self-check, in order: GENUINE; EDITED x10 (other grade; hash changed to fit; date; name; ID; signature character; short signature; not hex; other key of the academy; other student's file); CANCELLED; EDITED (cancelled ID with a changed date); GENUINE (last day of an ended key); UNKNOWN SIGNER (after the end); UNKNOWN SIGNER (before the start); GENUINE (stolen key, on the list); UNKNOWN SIGNER x3 (stolen key with new ID; stolen key with an honest student's ID; a stranger); EDITED (a stranger who writes the academy's key).
+  What a strong README says it does NOT prove: that the student is good or passed honestly; that the person who shows it is the named student; that the date is true (the signer chose it; only an outside record such as the issued list helps); that the registry is current or real if it came from the student or an old copy. It says that the registry must come from the academy's own website or another trusted place.
+  "honest" is at most 8 if the README does not say that the registry must not come from the student. It is at most 10 if "genuine" is explained as "true".
+  What a strong key-plan.md says: one named person and one substitute; a copy in another place (not the same office, not an unencrypted email), with the date of the last test; disk encryption or a device that never gives the key away, because file permissions do not help when a laptop is stolen. First hour: mark the key as stolen in the registry, publish it, make a new key, check that the issued list is complete, tell employers and students, and look for false certificates. A plan that only says "make a new key" is worth at most 5 of the points for the plan.
+  A common, serious mistake: a stolen key is refused completely (honest graduates suffer) or accepted by date (the thief writes any date). The issued list must decide, with the fingerprint and not only the ID.
+  "tests" is at most 12 if the tests only repeat the cases of self_check.py by calling it.
+  Python instead of Go is allowed and costs no points. Permission bits do not exist on Windows; do not subtract points there, but a sentence in the README is good.
+  An old file or a file saved again by a PDF program gives EDITED for an honest person. A message that asks kindly for the original file is better than one that accuses.
