@@ -186,7 +186,8 @@
           "title": "Project 2: Character-level language model",
           "hours": 16,
           "kind": "project",
-          "status": "planned"
+          "status": "ready",
+          "dir": "p2-character-language-model"
         }
       ]
     },
