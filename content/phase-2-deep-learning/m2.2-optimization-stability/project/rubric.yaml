@@ -1,0 +1,38 @@
+pass_mark: 80
+criteria:
+  - id: optimizers
+    points: 20
+    description: >
+      Own SGD, momentum, Adam and AdamW with bias correction and decoupled decay, a warmup and cosine schedule, and clipping
+      by the total norm, all correct and tested.
+  - id: network
+    points: 10
+    description: >
+      NumPy network with a stable loss, sensible starting weights and a passing gradient check, reaching at least 0.97 mean
+      test accuracy with the best entry.
+  - id: fair_comparison
+    points: 25
+    description: >
+      Eight entries with the same tuning budget, learning rates spaced by multiples, choices on validation loss only, ranges
+      extended when the best is at the edge, and five new seeds on the test set with mean and spread.
+  - id: sensitivity_and_stability
+    points: 15
+    description: >
+      Width of the usable learning-rate range per optimizer, the bad batch with and without clipping with a gradient-norm
+      plot, and the experiment with oversized starting weights.
+  - id: report
+    points: 20
+    description: >
+      One page with a clear recommended default, the eight-row table, a sweep chart, and a conclusion that compares differences
+      with the spread between seeds and with the logistic regression baseline.
+  - id: engineering
+    points: 10
+    description: >
+      At least 10 meaningful passing pytest tests, logged and repeatable runs, a README with exact run steps, readable typed
+      code, and no secrets.
+red_flags:
+  - A winner declared from one seed, or from differences smaller than the spread between seeds.
+  - Optimizers compared only at one shared learning rate.
+  - The test set used to choose a learning rate or a schedule.
+  - Diverged runs left out without saying so.
+  - An optimizer taken from a library and presented as the learner's own.

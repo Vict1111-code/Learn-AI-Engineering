@@ -1,0 +1,47 @@
+id: m2.2
+title: Optimization and training stability
+hours: 12
+summary: >
+  How to make a network actually train. You write the optimizers that everybody uses, find a good learning rate by looking
+  instead of guessing, protect a run against bad batches, and keep the numbers in every layer in a healthy range. At the
+  end you settle an argument that teams have every week, with a fair experiment.
+objectives:
+  - Implement SGD, momentum, Adam and AdamW, and explain when their settings are not comparable.
+  - Run a learning-rate sweep and tell too slow, good, unstable and diverged apart from the curve.
+  - Use warmup, cosine decay and gradient clipping, and read the gradient norm as an early warning.
+  - Choose starting weights and a normalization layer, and avoid the training and prediction mode bug.
+  - Compare training methods fairly, with equal tuning budgets, several seeds and an honest conclusion.
+prerequisites:
+  - Module 2.1 (backpropagation and stable losses).
+  - Module 1.4 (fair comparison and uncertainty).
+videos:
+  - title: "Building makemore Part 3: Activations & Gradients, BatchNorm"
+    channel: Andrej Karpathy
+    url: https://youtu.be/P6sfmUTpUmc
+    youtube_id: P6sfmUTpUmc
+    duration: about 2 h
+    why: Watch activations and gradients misbehave and get repaired, one at a time. Best after lesson 4.
+    use_with: [c04]
+resources:
+  - title: Why Momentum Really Works (Distill)
+    url: https://distill.pub/2017/momentum/
+    type: interactive article
+    why: Move the sliders for step size and momentum and watch the ravine from lesson 1.
+  - title: Deep Learning Tuning Playbook, questions about training
+    url: https://developers.google.com/machine-learning/guides/deep-learning-tuning-playbook/faq?hl=en
+    type: guide
+    why: How experienced people find and repair unstable training, with warmup and clipping. Read it before Part C of the project.
+  - title: Decoupled Weight Decay Regularization (the AdamW paper)
+    url: https://arxiv.org/abs/1711.05101
+    type: paper
+    why: Why L2 and weight decay differ in Adam. The abstract, section 2 and the algorithm box are enough.
+github_examples:
+  - title: google-research/tuning_playbook
+    url: https://github.com/google-research/tuning_playbook
+    type: guide
+    why: The whole playbook in one file. The part on fair comparisons matches your project.
+related_practice: []
+project:
+  title: Which Optimizer Wins?
+  hours_budget: 4
+  pass_mark: 80

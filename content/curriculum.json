@@ -138,7 +138,8 @@
           "title": "Optimization and training stability",
           "hours": 12,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m2.2-optimization-stability"
         },
         {
           "id": "m2.3",
