@@ -1,0 +1,211 @@
+{
+  "zones": {
+    "browser": "internet",
+    "app.py": "clinic",
+    "notes.db": "clinic",
+    "server log": "clinic",
+    "USB disk": "drawer"
+  },
+  "flows": [
+    {
+      "from": "browser",
+      "to": "app.py",
+      "data": "name, password, notes",
+      "protection": "checks on the server"
+    },
+    {
+      "from": "app.py",
+      "to": "browser",
+      "data": "pages with notes",
+      "protection": ""
+    },
+    {
+      "from": "app.py",
+      "to": "notes.db",
+      "data": "notes and password hashes",
+      "protection": "parameters"
+    },
+    {
+      "from": "app.py",
+      "to": "server log",
+      "data": "time and address",
+      "protection": ""
+    },
+    {
+      "from": "notes.db",
+      "to": "USB disk",
+      "data": "everything",
+      "protection": ""
+    }
+  ],
+  "threats": [
+    {
+      "name": "Guessed password",
+      "threat": "Somebody tries thousands of passwords at night for one name, and signs in as this nurse in the morning.",
+      "where": "browser -> app.py",
+      "stride": "S",
+      "source": "outsider",
+      "likelihood": 3,
+      "impact": 4,
+      "why": "no limit on attempts until now",
+      "answer": "reduce",
+      "protection": "five attempts, then five minutes",
+      "who": "Ada",
+      "status": "done"
+    },
+    {
+      "name": "Readable traffic",
+      "threat": "Somebody in the same Wi-Fi records the pages, because they are not encrypted, and reads notes and passwords.",
+      "where": "app.py -> browser",
+      "stride": "I",
+      "source": "outsider",
+      "likelihood": 3,
+      "impact": 4,
+      "why": "the guests use the same Wi-Fi",
+      "answer": "reduce",
+      "protection": "HTTPS before other computers use it",
+      "who": "Ada",
+      "status": "planned"
+    },
+    {
+      "name": "Stolen computer",
+      "threat": "A thief takes the computer from the desk and reads all notes, because the file is not encrypted.",
+      "where": "notes.db",
+      "stride": "I",
+      "source": "outsider",
+      "likelihood": 3,
+      "impact": 4,
+      "why": "two break-ins in this street",
+      "answer": "reduce",
+      "protection": "disk encryption",
+      "who": "the nephew",
+      "status": "planned"
+    },
+    {
+      "name": "Old accounts",
+      "threat": "A nurse who left the clinic signs in with her old account, because nobody removed it, and reads or changes notes.",
+      "where": "browser -> app.py",
+      "stride": "S",
+      "source": "insider",
+      "likelihood": 4,
+      "impact": 3,
+      "why": "it was like this at the last system",
+      "answer": "reduce",
+      "protection": "checklist for people who leave",
+      "who": "Mrs. Bello",
+      "status": "planned"
+    },
+    {
+      "name": "Power cut",
+      "threat": "The power fails while a note is saved, the file is damaged, and nobody can read any note in the morning.",
+      "where": "notes.db",
+      "stride": "D",
+      "source": "accident",
+      "likelihood": 4,
+      "impact": 3,
+      "why": "two power cuts last year",
+      "answer": "reduce",
+      "protection": "copy every evening, tested monthly",
+      "who": "the nephew",
+      "status": "planned"
+    },
+    {
+      "name": "Copy in the drawer",
+      "threat": "Somebody takes the USB disk from the drawer, and has a readable copy of every note of every nurse.",
+      "where": "notes.db -> USB disk",
+      "stride": "I",
+      "source": "insider",
+      "likelihood": 2,
+      "impact": 5,
+      "why": "the drawer has no lock",
+      "answer": "reduce",
+      "protection": "encrypted copy, key in the safe",
+      "who": "the nephew",
+      "status": "planned"
+    },
+    {
+      "name": "Somebody else's note",
+      "threat": "A nurse changes the number in the address, and reads or changes the private note of another nurse.",
+      "where": "app.py",
+      "stride": "E",
+      "source": "insider",
+      "likelihood": 3,
+      "impact": 3,
+      "why": "easy to try, but there are tests",
+      "answer": "reduce",
+      "protection": "owner in every question, 404",
+      "who": "Ada",
+      "status": "done"
+    },
+    {
+      "name": "SQL in a note",
+      "threat": "Somebody writes a piece of SQL into a form, in order to change or to delete the notes of everybody.",
+      "where": "browser -> app.py",
+      "stride": "T",
+      "source": "outsider",
+      "likelihood": 2,
+      "impact": 4,
+      "why": "common attack, but parameters everywhere",
+      "answer": "reduce",
+      "protection": "parameters, tests",
+      "who": "Ada",
+      "status": "done"
+    },
+    {
+      "name": "Deleted by mistake",
+      "threat": "A tired nurse presses Delete on the wrong note, and there is no way to get it back.",
+      "where": "notes.db",
+      "stride": "T",
+      "source": "accident",
+      "likelihood": 4,
+      "impact": 2,
+      "why": "small buttons on the phone",
+      "answer": "reduce",
+      "protection": "ask again before deleting",
+      "who": "Ada",
+      "status": "planned"
+    },
+    {
+      "name": "Screen",
+      "threat": "Somebody who stands behind a nurse at the desk reads a private note on her screen.",
+      "where": "browser",
+      "stride": "I",
+      "source": "insider",
+      "likelihood": 4,
+      "impact": 2,
+      "why": "the desk is in the waiting room",
+      "answer": "accept",
+      "protection": "decided with Mrs. Bello, again in July",
+      "who": "Mrs. Bello",
+      "status": "accepted"
+    },
+    {
+      "name": "Disk is full",
+      "threat": "A program or a joker saves so many long notes that the disk is full, and nobody can work.",
+      "where": "app.py",
+      "stride": "D",
+      "source": "outsider",
+      "likelihood": 1,
+      "impact": 3,
+      "why": "only people with an account",
+      "answer": "reduce",
+      "protection": "limit of 2000 characters",
+      "who": "Ada",
+      "status": "done"
+    },
+    {
+      "name": "Nobody did it",
+      "threat": "A note is gone, and nobody can find out who was signed in at this time, because the log is empty.",
+      "where": "server log",
+      "stride": "R",
+      "source": "insider",
+      "likelihood": 2,
+      "impact": 1,
+      "why": "only own notes are affected",
+      "answer": "reduce",
+      "protection": "log sign-ins with name and time",
+      "who": "Ada",
+      "status": "planned"
+    }
+  ]
+}
