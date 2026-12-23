@@ -1,0 +1,51 @@
+id: m3.6
+title: Inference
+hours: 11
+summary: >
+  How a trained model answers quickly and for many users at once. You add a KV cache to your own GPT and prove that nothing
+  changes except the speed, write the three samplers every API offers, and learn why reading the prompt and writing the answer
+  are very different jobs. Three exercises run in the browser and one on your own computer.
+objectives:
+  - Implement a KV cache with correct positions and masks, and prove that the outputs equal those without it.
+  - Implement temperature, top-k and top-p, and choose settings by measuring repetition and unlikely picks.
+  - Explain why prefill is limited by calculation and decode by memory, and measure both.
+  - Measure time to first token, time per output token, percentiles and throughput, and choose a batch size.
+  - Plan cache memory for a model, a context window and a number of users.
+prerequisites:
+  - Module 3.3 (your GPT).
+  - Module 3.4 (FLOPs, memory and data sheets).
+videos:
+  - title: "LLaMA explained: KV-Cache, Rotary Positional Embedding, RMS Norm, Grouped Query Attention, SwiGLU"
+    channel: Umar Jamil
+    url: https://www.youtube.com/watch?v=Mn_9W1nCFLo
+    youtube_id: Mn_9W1nCFLo
+    duration: about 1 h 10 min
+    why: Every part of your block in a real model. Watch the KV cache part from 40:22 and grouped-query attention from 54:00.
+    use_with: [c01]
+resources:
+  - title: The Curious Case of Neural Text Degeneration
+    url: https://arxiv.org/abs/1904.09751
+    type: paper
+    why: Why greedy text repeats and pure sampling rambles, and where top-p comes from. Look at figure 1 first.
+  - title: Efficient Memory Management for Large Language Model Serving with PagedAttention
+    url: https://arxiv.org/abs/2309.06180
+    type: paper
+    why: The paper behind vLLM. Read the introduction and figure 1 for lesson 4.
+  - title: Fast Inference from Transformers via Speculative Decoding
+    url: https://arxiv.org/abs/2211.17192
+    type: paper
+    why: How a small model can speed up a large one without changing its output. Section 2 is enough.
+  - title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
+    url: https://arxiv.org/abs/2305.13245
+    type: paper
+    why: Why many query heads can share a few key-value heads, and what it saves in the cache.
+github_examples:
+  - title: vllm-project/vllm
+    url: https://github.com/vllm-project/vllm
+    type: library
+    why: A widely used open serving engine. Read its documentation on sampling parameters and compare them with your E01.
+related_practice: []
+project:
+  title: Make Your GPT Fast, and Prove It Is Still Your GPT
+  hours_budget: 4
+  pass_mark: 80

@@ -35,7 +35,8 @@ const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
   "content/ai-engineering/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e01-flops-and-memory",
   "content/ai-engineering/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e03-clean-the-data",
   "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e01-chat-data",
-  "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards"];
+  "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards",
+  "content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e04-latency-and-throughput"];
 const cy02 = "content/ai-cybersecurity/phase-1-computers-code-web/cy02-python-basics";
 dirs.push(...readdirSync(join(root, cy02, "exercises")).sort().map((e) => `${cy02}/exercises/${e}`));
 let id = 1;
