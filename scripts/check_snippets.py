@@ -7,7 +7,8 @@
 3. If the prose says "It stops with", the block must fail and its traceback must equal the text. The ~~~^^^ marks are
    not compared, because they differ between Python versions.
 
-Each block runs in its own empty folder, so lessons may write files.
+Each block runs in its own empty folder, so lessons may write files. A block whose first line says "real terminal" is run here but
+is not offered in the page's scratchpad, and one that starts with "# Needs the internet" is not run at all.
 
 Usage: python scripts/check_snippets.py [content_dir]
 """
@@ -22,7 +23,7 @@ import traceback
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "content"
-PAIR = re.compile(r"```python\n(.*?)```(?P<gap>(?:(?!```).){0,600}?)```text\n(?P<out>.*?)```", re.S)
+PAIR = re.compile(r"```python\n((?:(?!```).)*)```(?P<gap>(?:(?!```).){0,600}?)```text\n(?P<out>.*?)```", re.S)
 bad = n = compared = 0
 
 
@@ -49,7 +50,7 @@ for md in sorted(ROOT.rglob("concepts/*.md")) + sorted(ROOT.rglob("examples.md")
     expected = {m.start(): (m.group("gap"), m.group("out")) for m in PAIR.finditer(text)}
     for i, m in enumerate(re.finditer(r"```python\n(.*?)```", text, re.S)):
         code = m.group(1)
-        if "# not runnable" in code:
+        if "# not runnable" in code or code.startswith("# Needs the internet"):
             continue
         n += 1
         os.chdir(tempfile.mkdtemp())

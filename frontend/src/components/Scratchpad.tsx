@@ -5,7 +5,7 @@ import { Button } from "./ui";
 
 /** Runs the lesson's own examples, and anything the learner tries, in the page. */
 export default function Scratchpad({ markdown }: { markdown: string }) {
-  const examples = [...markdown.matchAll(/```python\n([\s\S]*?)```/g)].map((m) => m[1]);
+  const examples = [...markdown.matchAll(/```python\n([\s\S]*?)```/g)].map((m) => m[1]).filter((c) => !/real terminal/.test(c.split("\n")[0]));
   const [code, setCode] = useState(examples[0] ?? 'print("hello")\n');
   const [out, setOut] = useState<RunResult | null>(null);
   const [busy, setBusy] = useState(false);

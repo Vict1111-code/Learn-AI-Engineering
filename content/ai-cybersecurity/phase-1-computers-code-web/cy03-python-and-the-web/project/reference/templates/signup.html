@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post">
+  <label>Name <input name="name" value="{{ name }}" autocomplete="username" required></label>
+  <label>Password, at least 15 characters <input name="password" type="password" autocomplete="new-password" required></label>
+  <button>Create account</button>
+</form>
+<p><a href="/login">Sign in</a></p>
+{% endblock %}

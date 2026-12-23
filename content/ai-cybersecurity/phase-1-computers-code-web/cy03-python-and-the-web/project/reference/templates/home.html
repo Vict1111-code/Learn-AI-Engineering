@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Signed in as {{ user }}</p>
+<form method="post" action="/logout"><button>Sign out</button></form>
+<form method="post" action="/notes"><label>New note <textarea name="text" maxlength="2000" required>{{ text }}</textarea></label><button>Save</button></form>
+{% for number, text in notes %}
+<article>
+  <p>{{ text }}</p>
+  <a href="/notes/{{ number }}/edit">Edit</a>
+  <form method="post" action="/notes/{{ number }}/delete"><button>Delete</button></form>
+</article>
+{% else %}<p>No notes yet.</p>
+{% endfor %}
+{% endblock %}

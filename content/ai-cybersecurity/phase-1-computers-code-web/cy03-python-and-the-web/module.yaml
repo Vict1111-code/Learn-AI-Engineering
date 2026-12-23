@@ -1,0 +1,135 @@
+id: cy03
+title: Python and the web
+hours: 36
+scratchpad: python
+summary: >
+  Build a real website with accounts and a database, and build it so that it can be attacked and stay standing.
+  Write tests that try to break your own work, talk to web APIs, scan your own computer, and learn the one
+  question that most stolen data comes down to: did anybody check whose it was? Then give a clinic's staff
+  a private place for their notes.
+objectives:
+  - Write tests for the normal case, the edges, nothing at all, and what must not work.
+  - Read and write JSON, call a web API, and handle an answer that is late, wrong or broken.
+  - Explain open, closed and filtered ports, and scan your own computer with your own program.
+  - Build pages and forms with Flask, where typed text can never become code.
+  - Store data in a database with parameters, and explain how SQL injection works.
+  - Store passwords so that a thief cannot use them, and keep people signed in safely.
+  - Check on the server, for every single request, who is asking and whether they may.
+prerequisites:
+  - "Module 1: how the web works, requests and status codes."
+  - "Module 2: functions, dictionaries, files, errors and Git."
+plan:
+  - day: 1
+    title: Tests, and data from other computers
+    focus: Learn to attack your own code before somebody else does. Then read what other programs send, and never believe it.
+    concepts: [c01, c02]
+    exercises: [e01-tests-that-catch-something, e02-what-must-we-order]
+  - day: 2
+    title: Doors, and your first page
+    focus: See from the inside what a port is. Only ever scan your own computer. In the afternoon, your first website answers.
+    concepts: [c03, c04]
+    exercises: [e03-which-doors-are-open, e04-a-form-that-cannot-bite]
+  - day: 3
+    title: A memory that lasts
+    focus: SQL is a new language, so type every example. Do the injection yourself, on your own table, and then make it impossible.
+    concepts: [c05]
+    exercises: [e05-notes-in-a-database]
+  - day: 4
+    title: Who are you, and may you do this?
+    focus: The most important day of the first three modules. Take E08 slowly. This mistake is the most common serious one on the web.
+    concepts: [c06]
+    exercises: [e06-accounts, e07-the-front-door, e08-somebody-elses-note]
+  - day: 5
+    title: Put it together
+    focus: Get the site running with accounts and notes. Commit after every step. Run the self-check for the first time before the evening.
+    concepts: []
+    exercises: []
+  - day: 6
+    title: Attack it, explain it, hand it over
+    focus: Write your tests, prove that they can fail, test your README in an empty folder, and be honest in SECURITY.md.
+    project: true
+videos:
+  - title: "CS50P Lecture 5: Unit Tests"
+    channel: Harvard, CS50
+    youtube_id: tIrcxwLqzjQ
+    duration: 51 min
+    why: Watch a professor break his own small program with pytest, one case at a time.
+    use_with: [c01]
+  - title: "CS50P Shorts: API Calls"
+    channel: Harvard, CS50
+    youtube_id: cyURNr9LZdM
+    duration: short
+    why: A real request to a real API, and how to find your way through the JSON that comes back.
+    use_with: [c02]
+  - title: Sockets with Python 3
+    channel: sentdex (listed on Class Central)
+    url: https://www.classcentral.com/course/youtube-sockets-with-python-3-45699
+    duration: a series, the first part is enough
+    why: Two small programs talk to each other through a port. After this, a port is no longer a mystery.
+    use_with: [c03]
+  - title: "CS50x Lecture 9: Flask"
+    channel: Harvard, CS50
+    youtube_id: oVA0fD13NGI
+    duration: about 2 h
+    why: From an empty file to forms, templates and sessions. Watch it in two halves, around lunch.
+    use_with: [c04, c06]
+  - title: "Python Flask Tutorial, Part 1: Getting Started"
+    channel: Corey Schafer
+    youtube_id: MwZwr5Tvyxo
+    duration: about 20 min
+    why: The same start in a calm, practical voice. Use it if the lecture was too fast.
+    use_with: [c04]
+  - title: "CS50x Lecture 7: SQL"
+    channel: Harvard, CS50
+    youtube_id: oqRU2So6Z2Y
+    duration: about 2 h
+    why: Tables and questions from the beginning. It ends with SQL injection, which is exactly what you need.
+    use_with: [c05]
+  - title: How NOT to Store Passwords!
+    channel: Computerphile (Tom Scott)
+    youtube_id: 8ZtInClXe1Q
+    duration: 9 min
+    why: Every wrong way, one after another, and why each one failed in the real world.
+    use_with: [c06]
+resources:
+  - title: "CS50P notes, week 5 (unit tests)"
+    url: https://cs50.harvard.edu/python/notes/5
+    type: course notes
+    why: Written notes for the lecture on tests.
+    use_with: [c01]
+  - title: "Socket Programming in Python (Real Python)"
+    url: https://realpython.com/python-sockets
+    type: tutorial
+    why: A long, careful guide. The first third is enough for this module.
+    use_with: [c03]
+  - title: "Python documentation: Socket Programming HOWTO"
+    url: https://docs.python.org/3.16/howto/sockets.html
+    type: official docs
+    why: Short and a little grumpy, from people who have seen every mistake.
+    use_with: [c03]
+  - title: "CS50x notes, week 9 (Flask)"
+    url: https://cs50.harvard.edu/x/2024/notes/9/
+    type: course notes
+    why: All the code from the lecture, to read at your own speed.
+    use_with: [c04, c06]
+  - title: "Flask: security considerations"
+    url: https://flask.palletsprojects.com/web-security/
+    type: official docs
+    why: What Flask does for you, and what it leaves to you. Read it before you start the project.
+    use_with: [c04, c06]
+  - title: "OWASP Top 10, 2025: Broken Access Control"
+    url: https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/
+    type: official standard
+    why: Number one on the most used list of web weaknesses, and the subject of E08.
+    use_with: [c06]
+  - title: "OWASP Authorization Cheat Sheet"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+    type: official guide
+    why: The rules that professionals check against. After this module, you will understand most of it.
+    use_with: [c06]
+github_examples: []
+related_practice: []
+project:
+  title: Ward Notes, a private place for reminders
+  hours_budget: 12
+  pass_mark: 80
