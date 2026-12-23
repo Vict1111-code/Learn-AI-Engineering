@@ -181,4 +181,4 @@ It checks the form, and it tests your program on networks that it invents. It ca
 
 ## Out of scope
 
-No attacks, no guessing of passwords on anything but your own test account, no scans of any other computer. Attacking begins in Module 5, and only in a laboratory.
+No attacks, no guessing of passwords on anything but your own test account, no scans of any other computer. This project is a review, not an attack.
