@@ -1,0 +1,44 @@
+pass_mark: 80
+criteria:
+  - id: repair
+    points: 30
+    description: >
+      app.py keeps all ten rules. The causes are repaired in one place where possible (a check before every request, one function for "my booking"), and the everyday tests are still green. The site was repaired and not written anew.
+  - id: findings
+    points: 20
+    description: >
+      At least twelve real findings, the worst first. The risk has an honest reason, the place is exact, the meaning for the clinic is clear, and siblings were really searched for. No attack recipes.
+  - id: tests
+    points: 20
+    description: >
+      test_security.py has a test for each finding that describes what should be. The tests are red for the old site for the right reason, green for the new one, and would notice if the weakness came back.
+  - id: review
+    points: 12
+    description: >
+      REVIEW.md has a complete map (who may, who can, what changes), explains how the code was read, names what was missed at first, and says what was not examined.
+  - id: report
+    points: 10
+    description: >
+      report.md can be understood by anybody, answers in the first sentence, names the three worst things as they happen in the clinic, asks who could reach the old site, and separates knowledge from guesses.
+  - id: work
+    points: 8
+    description: >
+      At least twelve commits, most of them one finding each, with the test and the repair together. Exact versions. No database, no uploads, no secret.
+red_flags:
+  - Step-by-step instructions for attacking the site in any document, or tests that do harm instead of using harmless marks.
+  - The site or its weak original runs on a public address.
+  - test_works.py, RULES.md, original.py or self_check.py was changed.
+  - app.py recognises the tests or the self-check and behaves differently for them.
+  - A secret key, a database or an uploaded file is in the repository.
+  - self_check.txt does not match what the files in the repository could produce.
+grader_notes: |
+  The planted weaknesses in original.py, with a fair risk in brackets:
+  export() without any check and for both houses [high]; reset token = MD5 of the name [high]; q glued into the SELECT [high]; me() writes every field of the form, also as a column name [high]; booking(), change(), delete() without the house [high]; note | safe [high]; show_card() without any check [high]; card() keeps the given name, no check of the content or size [high]; fixed secret key [high]; delete() without the role [medium]; no csrf value [medium]; delete() by GET [medium]; no limit in login() [medium]; value={{ q }} without quotation marks [medium]; the reset link never ends and works again and again [medium]; old sessions live on after a new password [medium]; website without a check of http/https [medium]; ORDER BY glued [low to high]; different sentences in login() and forgot() [low]; next is not checked [low]; traceback in broken() [low]; no headers, no SameSite, debug=True [low]; add() takes the house from the form [medium]; the reset token is stored readable [medium]; no minimum length of a password [low].
+  Another reasonable risk is fine if the reason is good. Four or more high ones are expected. A list where everything is high is worth at most 12 of 20.
+  The easiest to miss, because there is no wrong line to see: old sessions after a new password, show_card(), house in add(), column names in me(), the value without quotation marks, the reset link that lives for ever. A learner who found at least three of these before the self-check, and says so, reads very well.
+  Common incomplete repairs: deleting apostrophes from the search instead of using placeholders; escaping in the template but keeping "safe" somewhere; checking the ending of a file and not its content; comparing two missing csrf values (None == None is true); a limit for the login that is stored in the cookie; next.startswith("/") which lets "//other.example" through; answering 403 for the other house, which tells that the booking exists; a timing difference for unknown names (bonus if they noticed); the reset link is deleted although the new password was too short; the repair is only a hidden button.
+  Tests: "tests" is at most 10 if several tests only look for a status code that the old site produces for another reason, or if they test the code (words in the source) instead of the behaviour.
+  "repair" is at most 18 if self_check.txt shows a failed rule, and at most 22 if the same check is copied into many functions.
+  What happened on Saturday (three bookings deleted while Mrs. Bello was cooking): a page that she visited while she was signed in (rule 8), or a nurse, or anybody with an account who used the address. The code allows all of these. Without a log nobody can know. "It was a forged form" as a fact is wrong, "it is possible" is right.
+  The question about who could reach the old site matters because the list of patients was open to everybody. If the site was on the internet, the clinic may have a legal duty to tell somebody. The learner should not decide this alone.
+  Mr. Okoro's card: two files with the same name. This is certain from the code, if both were called the same.
