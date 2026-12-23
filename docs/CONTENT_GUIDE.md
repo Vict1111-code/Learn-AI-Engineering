@@ -1,6 +1,6 @@
 # Writing content
 
-Add a module by creating `content/<phase-dir>/<module-dir>/` and setting `"status": "ready"` in `curriculum.json`.
+Add a module by creating `content/<course>/<phase-dir>/<module-dir>/` and setting `"status": "ready"` in `content/<course>/curriculum.json`.
 
 ```
 module.yaml            id, title, hours (must match curriculum.json), summary, objectives, videos, resources, related_practice, project
@@ -24,7 +24,7 @@ Every concept needs: `## Concept`, `## Deep dive`, a technical example, `## Real
 - Every ```python block in a lesson must run on its own (`python scripts/check_snippets.py`) and the numbers quoted next to it must be what it prints. A deliberate fragment starts with the line `# not runnable: fragment`.
 
 ## Courses
-`content/courses.json` lists the courses; each entry points to its own curriculum file, and phase folders are looked up next to that file.
+Every course has its own folder: `content/ai-engineering/`, `content/ai-cybersecurity/`. It holds the course's `curriculum.json` and its phase folders. `content/courses.json` lists the courses and points to each curriculum file. Nothing else belongs directly in `content/`.
 Module ids must be unique across all courses (the cybersecurity course uses `cy01` to `cy12`), because progress is stored by module id alone.
 
 ## A daily plan (optional)

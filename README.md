@@ -11,15 +11,15 @@ Each course has its own locks, XP and dashboard; study minutes and the streak ar
 
 | Course | State |
 |---|---|
-| AI Engineering | see `content/curriculum.json` |
+| AI Engineering | see `content/ai-engineering/curriculum.json` |
 | AI Cybersecurity (12 modules, from no coding at all) | module 1 written, 2 to 12 planned: `content/ai-cybersecurity/curriculum.json` |
 
 ## What is in the box
 
 | Part | Where | Notes |
 |---|---|---|
-| Curriculum map (7 phases, 43 units) | `content/curriculum.json` | Phase 0 is written; later phases show as "content coming" |
-| Lessons, examples, exercises, project briefs | `content/phase-*/m*/` | Written in plain Markdown/YAML, see `docs/CONTENT_GUIDE.md` |
+| Curriculum maps | `content/<course>/curriculum.json` | Modules that are not written yet show as "content coming" |
+| Lessons, examples, exercises, project briefs | `content/<course>/phase-*/` | Written in plain Markdown/YAML, see `docs/CONTENT_GUIDE.md` |
 | API (FastAPI + SQLAlchemy) | `backend/` | Progress, gate, study log, GitHub sync, AI audit |
 | Web app (React + TypeScript + Tailwind) | `frontend/` | Dashboard, curriculum, lessons, playground, project submit |
 | Postgres schema | `supabase/migrations/` | Apply every file, in order |

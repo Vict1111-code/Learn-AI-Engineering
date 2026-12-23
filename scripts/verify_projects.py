@@ -10,7 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-P = Path(__file__).resolve().parent.parent / "content/phase-1-classical-ml/p1-tabular-predictor/project"
+P = Path(__file__).resolve().parent.parent / "content/ai-engineering/phase-1-classical-ml/p1-tabular-predictor/project"
 REF = (P / "reference/reference.py").read_text()
 LEAK = REF.replace("test, score = predict_test(df)", 'test, score = predict_test(df, extra=["reminders_sent"])')
 # ranks every row against the whole file, test months included

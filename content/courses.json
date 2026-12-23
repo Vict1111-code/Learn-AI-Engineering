@@ -1,6 +1,6 @@
 {
   "courses": [
-    {"id": "ai-engineering", "title": "AI Engineering", "file": "curriculum.json", "summary": "From Python data work to building and running AI products."},
+    {"id": "ai-engineering", "title": "AI Engineering", "file": "ai-engineering/curriculum.json", "summary": "From Python data work to building and running AI products."},
     {"id": "ai-cybersecurity", "title": "AI Cybersecurity", "file": "ai-cybersecurity/curriculum.json", "summary": "From no coding at all to attacking and defending an AI app."}
   ]
 }
