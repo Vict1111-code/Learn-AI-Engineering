@@ -228,7 +228,8 @@
           "title": "Pretraining and scaling",
           "hours": 10,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m3.4-pretraining-scaling"
         },
         {
           "id": "m3.5",
