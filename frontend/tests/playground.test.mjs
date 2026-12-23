@@ -25,17 +25,17 @@ const run = py.globals.get("run_exercise");
 let bad = 0, n = 0;
 const check = (name, ok, detail) => { n++; if (!ok) { bad++; console.log(`FAIL ${name}\n${detail}`); } else console.log(`ok   ${name}`); };
 // Exercises that need only the standard library (numpy is not bundled) and touch what browsers do differently: asyncio, files.
-const m03 = "content/phase-0-foundations/m0.3-apis-and-async/exercises";
+const m03 = "content/ai-engineering/phase-0-foundations/m0.3-apis-and-async/exercises";
 const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
-  "content/phase-1-classical-ml/m1.6-features-pipelines-tracking/exercises/e04-run-tracker",
-  "content/phase-1-classical-ml/m1.7-data-labeling-quality/exercises/e01-annotator-agreement", "content/phase-1-classical-ml/m1.7-data-labeling-quality/exercises/e02-combine-votes", "content/phase-1-classical-ml/m1.7-data-labeling-quality/exercises/e04-data-checks",
-  "content/phase-2-deep-learning/m2.1-neural-networks-backprop/exercises/e04-autograd-engine",
-  "content/phase-3-transformers-llms/m3.1-tokenization/exercises/e03-chunks-and-special-tokens",
-  "content/phase-3-transformers-llms/m3.1-tokenization/exercises/e04-tokens-in-production",
-  "content/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e01-flops-and-memory",
-  "content/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e03-clean-the-data",
-  "content/phase-3-transformers-llms/m3.5-post-training/exercises/e01-chat-data",
-  "content/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards"];
+  "content/ai-engineering/phase-1-classical-ml/m1.6-features-pipelines-tracking/exercises/e04-run-tracker",
+  "content/ai-engineering/phase-1-classical-ml/m1.7-data-labeling-quality/exercises/e01-annotator-agreement", "content/ai-engineering/phase-1-classical-ml/m1.7-data-labeling-quality/exercises/e02-combine-votes", "content/ai-engineering/phase-1-classical-ml/m1.7-data-labeling-quality/exercises/e04-data-checks",
+  "content/ai-engineering/phase-2-deep-learning/m2.1-neural-networks-backprop/exercises/e04-autograd-engine",
+  "content/ai-engineering/phase-3-transformers-llms/m3.1-tokenization/exercises/e03-chunks-and-special-tokens",
+  "content/ai-engineering/phase-3-transformers-llms/m3.1-tokenization/exercises/e04-tokens-in-production",
+  "content/ai-engineering/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e01-flops-and-memory",
+  "content/ai-engineering/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e03-clean-the-data",
+  "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e01-chat-data",
+  "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards"];
 let id = 1;
 for (const d of dirs) {
   const read = (f) => readFileSync(join(root, d, f), "utf8");

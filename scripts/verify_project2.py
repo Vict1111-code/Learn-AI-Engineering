@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-P = Path(__file__).resolve().parent.parent / "content/phase-2-deep-learning/p2-character-language-model/project"
+P = Path(__file__).resolve().parent.parent / "content/ai-engineering/phase-2-deep-learning/p2-character-language-model/project"
 SAMPLE = '''import argparse
 from lm import load_model, sample
 p = argparse.ArgumentParser()

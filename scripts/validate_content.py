@@ -10,6 +10,9 @@ def err(m): errors.append(m)
 
 index = ROOT / "courses.json"
 courses = json.loads(index.read_text())["courses"] if index.exists() else [{"id": "course", "file": "curriculum.json"}]
+if index.exists():                                   # e.g. work started before a course had its own folder
+    for p in [*ROOT.glob("phase-*"), *ROOT.glob("curriculum.json")]:
+        err(f"content/{p.name}: belongs in its course's folder, such as content/ai-engineering/")
 url_re = re.compile(r"^https://")
 ready = 0
 ids: list[str] = []
