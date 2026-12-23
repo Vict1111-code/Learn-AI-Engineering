@@ -178,7 +178,8 @@
           "title": "GPU and compute practice",
           "hours": 9,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m2.7-gpu-compute"
         },
         {
           "id": "p2",

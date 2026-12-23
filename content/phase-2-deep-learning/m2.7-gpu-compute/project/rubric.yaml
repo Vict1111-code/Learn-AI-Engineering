@@ -1,0 +1,38 @@
+pass_mark: 80
+criteria:
+  - id: calculator
+    points: 30
+    description: >
+      Command-line tool that reads a layer list, counts parameters and activations by stated rules, prints the four boxes,
+      the fit with a reserve and the largest batch, and handles optimizer, precision, accumulation and checkpointing.
+  - id: advice
+    points: 10
+    description: >
+      Suggestions that match the box that is too large, with recalculated totals, and never a smaller batch when the fixed
+      part alone does not fit.
+  - id: cpu_proof
+    points: 20
+    description: >
+      Estimates compared with stored tensors for three different models, all errors below 10 percent, logs shown, and the
+      largest error explained by naming the missing tensors.
+  - id: gpu_proof
+    points: 15
+    description: >
+      Peak memory and largest batch on a named GPU compared with the prediction, a correctly timed comparison of four ways to
+      train, and a profile; or an open statement that no GPU was available, with the CPU version and its limits, for at most
+      9 points.
+  - id: decision
+    points: 10
+    description: >
+      One-page recommendation based on the tool, with dated price sources, hours, cost, and what would change the decision.
+  - id: engineering
+    points: 15
+    description: >
+      At least 12 meaningful passing pytest tests, a README with exact run steps and a known weakness of the tool, readable
+      typed code, pinned dependencies, and no secrets.
+red_flags:
+  - GPU numbers without the name of the GPU, a log or the command that produced them.
+  - Times measured on a GPU without synchronization.
+  - Parameter counts or activation sizes typed in by hand instead of calculated.
+  - Prices without a source and a date.
+  - An estimate adjusted by an unexplained factor to match the measurement.
