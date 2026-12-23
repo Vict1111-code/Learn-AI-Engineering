@@ -104,7 +104,8 @@
           "title": "Data labeling and quality",
           "hours": 7,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m1.7-data-labeling-quality"
         },
         {
           "id": "p1",
