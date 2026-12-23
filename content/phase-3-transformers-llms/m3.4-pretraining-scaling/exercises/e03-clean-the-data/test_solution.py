@@ -44,7 +44,7 @@ def test_minhash_estimates_jaccard():
     rng = random.Random(0)
     words = [f"w{i}" for i in range(400)]
     a = {" ".join(rng.sample(words, 3)) for _ in range(300)}
-    b = set(list(a)[:200]) | {" ".join(rng.sample(words, 3)) for _ in range(100)}
+    b = set(sorted(a)[:200]) | {" ".join(rng.sample(words, 3)) for _ in range(100)}
     true = jaccard(a, b)
     assert abs(similarity(minhash(a, 256), minhash(b, 256)) - true) < 0.08
 
