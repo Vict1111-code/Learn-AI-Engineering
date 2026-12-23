@@ -25,4 +25,4 @@
 
 **What if** `change` answered `PermissionError` for a booking in the other house? Then a nurse can find out which numbers exist there. It sounds harmless. "Does the famous patient have an appointment in the south?" is not harmless.
 
-**This is a piece of the project.** The booking site gets exactly this function, and every page asks it.
+**This is a piece of the project.** The booking site needs the same idea with a smaller table: only nurses and managers, and no state. One place decides, and every page asks it.
