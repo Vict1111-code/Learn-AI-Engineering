@@ -9,7 +9,7 @@ objectives:
   - Explain bagging, out-of-bag error and why forests are steadier than single trees.
   - Explain gradient boosting, the learning rate and early stopping, and recognise boosting overfit.
   - Compare linear, tree, forest and boosted models fairly on the same folds.
-  - Detect the two big traps: extrapolation failure and biased impurity importance.
+  - "Detect the two big traps: extrapolation failure and biased impurity importance."
 prerequisites:
   - Modules 1.1 and 1.2 (splits, baselines, cross-validation, thresholds and costs).
 videos:

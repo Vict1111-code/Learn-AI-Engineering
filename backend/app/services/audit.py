@@ -20,6 +20,8 @@ API = "https://api.github.com"
 MAX_FILES = 60
 MAX_FILE_CHARS = 12_000
 MAX_TOTAL_CHARS = 150_000
+DATA_EXT = (".csv", ".tsv", ".jsonl")   # a few rows show the format; the rest would crowd out the code
+MAX_DATA_CHARS = 4_000
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", ".idea", ".mypy_cache", ".pytest_cache"}
 SKIP_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".zip", ".gz", ".whl", ".pyc", ".lock", ".parquet", ".bin", ".pkl", ".pt", ".onnx", ".mp4", ".woff", ".woff2"}
 SECRET_NAMES = {".env", ".env.local", ".env.production"}
@@ -130,7 +132,7 @@ async def fetch_repo_files(ref: RepoRef, token: str | None, client: httpx.AsyncC
             text = base64.b64decode(data.get("content", "")).decode("utf-8")
         except (UnicodeDecodeError, ValueError):
             continue
-        text = text[:MAX_FILE_CHARS]
+        text = text[:MAX_DATA_CHARS if e["path"].lower().endswith(DATA_EXT) else MAX_FILE_CHARS]
         files.append((e["path"], text))
         total += len(text)
     meta = {"branch": branch, "files_read": len(files), "files_in_tree": len(tree), "skipped_large": skipped_large,

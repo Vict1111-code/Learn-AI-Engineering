@@ -1,6 +1,6 @@
 ---
 id: c03
-title: Many categories: target encoding without cheating
+title: "Many categories: target encoding without cheating"
 minutes: 55
 ---
 

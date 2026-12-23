@@ -1,0 +1,35 @@
+id: p1
+title: "Project 1: Tabular predictor"
+hours: 8
+summary: >
+  One complete piece of machine learning work, from a business question to a decision a manager can act on. You get a
+  messy export from a solar company and must choose which customers its field agents should visit each month. Everything
+  in Phase 1 is needed, and nobody tells you which part comes next.
+objectives:
+  - Turn a business decision with costs and limited capacity into a metric, a baseline and a stopping rule.
+  - Find and fix problems in a realistic export, and prove with tests that they stay fixed.
+  - Build one leak-proof pipeline, compare three models fairly and choose the simplest that is good enough.
+  - Explain where the model fails, what it is worth and what it must not be used for.
+  - Deliver a repository that a stranger can run and an employer can read.
+prerequisites:
+  - All seven Phase 1 modules. Modules 1.4, 1.6 and 1.7 matter most.
+videos: []
+resources:
+  - title: Model Cards for Model Reporting (the original paper)
+    url: https://arxiv.org/abs/1810.03993
+    type: paper
+    why: Where the model card comes from. Read the example cards at the end before you write yours.
+  - title: scikit-learn, Common pitfalls and recommended practices
+    url: https://scikit-learn.org/stable/common_pitfalls.html
+    type: official docs
+    why: Re-read it just before you build the pipeline.
+github_examples: []
+related_practice:
+  - title: credit-scoring (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/credit-scoring
+    type: extra practice
+    why: A similar problem at a larger scale. A good second portfolio project once this one has passed.
+project:
+  title: Tabular Predictor
+  hours_budget: 8
+  pass_mark: 80

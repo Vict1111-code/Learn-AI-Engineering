@@ -1,6 +1,6 @@
 ---
 id: c02
-title: Pipelines: one object, no leaks
+title: "Pipelines: one object, no leaks"
 minutes: 60
 ---
 

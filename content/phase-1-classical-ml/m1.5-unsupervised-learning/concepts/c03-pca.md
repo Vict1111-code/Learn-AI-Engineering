@@ -1,6 +1,6 @@
 ---
 id: c03
-title: PCA: fewer columns, most of the information
+title: "PCA: fewer columns, most of the information"
 minutes: 55
 ---
 

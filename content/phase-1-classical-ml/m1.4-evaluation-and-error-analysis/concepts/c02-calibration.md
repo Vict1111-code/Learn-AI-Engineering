@@ -1,6 +1,6 @@
 ---
 id: c02
-title: Calibration: when a score is a probability
+title: "Calibration: when a score is a probability"
 minutes: 55
 ---
 

@@ -1,6 +1,6 @@
 ---
 id: c01
-title: Labels: deciding what the right answer is
+title: "Labels: deciding what the right answer is"
 minutes: 60
 ---
 

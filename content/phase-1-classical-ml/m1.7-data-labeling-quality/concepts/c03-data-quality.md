@@ -1,6 +1,6 @@
 ---
 id: c03
-title: Data quality: checks that run before the model does
+title: "Data quality: checks that run before the model does"
 minutes: 55
 ---
 

@@ -1,6 +1,6 @@
 ---
 id: c01
-title: Decision trees: asking the best question first
+title: "Decision trees: asking the best question first"
 minutes: 55
 ---
 
