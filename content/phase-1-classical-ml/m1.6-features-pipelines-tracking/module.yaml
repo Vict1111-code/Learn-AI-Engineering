@@ -1,0 +1,70 @@
+id: m1.6
+title: Features, pipelines and tracking
+hours: 10
+summary: >
+  How to turn raw columns into signals a model can use, without letting the answer leak in. You build a train-only
+  scaler, a safe target encoder, a small pipeline and an experiment tracker, then see how badly each one matters.
+objectives:
+  - Turn business knowledge into features (ratios, logs, time on a circle, missing flags) and check each is known at prediction time.
+  - Explain fit versus transform and keep every learned step inside a pipeline that cross-validation re-fits per fold.
+  - Encode categories with many values using out-of-fold averages and smoothing.
+  - Handle missing values and unseen categories in production without special code.
+  - Record parameters, metrics, seeds, and data and code versions for every run, and compare runs fairly.
+prerequisites:
+  - Modules 1.1 to 1.4 (splits, leakage, logistic regression, tree ensembles, intervals and fair comparison).
+videos:
+  - title: Use ColumnTransformer to apply different preprocessing to different columns
+    channel: Data School (Kevin Markham)
+    youtube_id: NGq8wnH5VSo
+    duration: a few minutes
+    why: Shows numeric and text columns taking different paths in one object. Watch before concept 2.
+    use_with: [c02]
+  - title: Use Pipeline to chain together multiple steps
+    channel: Data School (Kevin Markham)
+    youtube_id: 1Y6O9nCo0-I
+    duration: a few minutes
+    why: The shortest clear demonstration of a pipeline. Watch it, then build your own in Exercise E03.
+    use_with: [c02]
+  - title: Use fit_transform on training data, but transform (only) on testing/new data
+    channel: Data School (Kevin Markham)
+    youtube_id: 6as06vtXNL8
+    duration: a few minutes
+    why: The rule behind Exercise E01, in one example.
+    use_with: [c02]
+  - title: Handle unknown categories with OneHotEncoder by encoding them as zeros
+    channel: Data School (Kevin Markham)
+    youtube_id: bA6mYC1a_Eg
+    duration: a few minutes
+    why: What to do when production sends a value you never trained on.
+    use_with: [c02, c03]
+resources:
+  - title: scikit-learn, Common pitfalls and recommended practices
+    url: https://scikit-learn.org/stable/common_pitfalls.html
+    type: official docs
+    why: Inconsistent preprocessing, data leakage and controlling randomness, each with wrong and right code. The best single page for this module.
+  - title: scikit-learn, Pipelines and composite estimators
+    url: https://scikit-learn.org/stable/modules/compose.html
+    type: official docs
+    why: Reference for Pipeline and ColumnTransformer. Read with concept 2.
+  - title: MLflow Tracking
+    url: https://mlflow.org/docs/latest/ml/tracking.html
+    type: official docs
+    why: How a full tracker organises runs, parameters, metrics and artifacts. Compare it with the one you write in Exercise E04.
+github_examples:
+  - title: justmarkham/scikit-learn-tips
+    url: https://github.com/justmarkham/scikit-learn-tips
+    type: notebooks
+    why: Short notebooks, each with a video, for almost every pipeline question you will have.
+related_practice:
+  - title: machine-learning-pipeline (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/machine-learning-pipeline
+    type: extra practice
+    why: Imputing, encoding and scaling drills, ending with a scikit-learn Pipeline. Do it after concept 2.
+  - title: model-selection-methodology (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/model-selection-methodology
+    type: extra practice
+    why: Cross-validation and search over settings, which work best on a whole pipeline.
+project:
+  title: Leak-Proof Training Pipeline
+  hours_budget: 4
+  pass_mark: 80

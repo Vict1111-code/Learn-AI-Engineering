@@ -1,0 +1,39 @@
+pass_mark: 80
+criteria:
+  - id: leak_proof_pipeline
+    points: 25
+    description: >
+      One pipeline that takes raw columns and contains every learned step (imputation with flag, scaling, encoding, model),
+      fitted on training rows only, with a time-based split, a test month used once, and a test proving that changing the
+      test month does not change the fitted pipeline.
+  - id: target_encoder
+    points: 15
+    description: >
+      Own out-of-fold target encoder with smoothing and a global-mean fallback, following the scikit-learn interface, with
+      tests that a row's own fold never influences its value.
+  - id: features_and_availability
+    points: 15
+    description: >
+      At least four sensible features including a ratio and a circular time feature, written as pure typed functions, and a
+      table stating when every column is known, with the leaky column excluded and explained.
+  - id: leakage_evidence
+    points: 20
+    description: >
+      The naive version is reproduced, and leakage_report.md adds one leak at a time with measured scores and correct
+      one-sentence explanations, including honest reporting of leaks that changed little.
+  - id: tracking_and_repro
+    points: 15
+    description: >
+      runs.jsonl has at least 8 runs with parameters, metrics, data version, git commit and library versions; random models
+      are compared over several seeds; and train.py repeats a logged run to the same score.
+  - id: tests_and_quality
+    points: 10
+    description: >
+      At least 10 meaningful passing pytest tests, predict.py handles a missing value and an unknown city, pinned
+      dependencies, a README with exact run steps, readable code and no secrets.
+red_flags:
+  - Any fit or fit_transform on rows outside the training period.
+  - The leaky column used in the final model.
+  - Test-month scores used to choose a model or a setting.
+  - Preparation repeated by hand in predict.py instead of using the saved pipeline.
+  - A tracker file with only the best run in it.

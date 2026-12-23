@@ -36,7 +36,11 @@ resources:
     type: course page
     why: A short, careful second explanation of the ROC curve and AUC to read next to concept 1.
 github_examples: []
-related_practice: []
+related_practice:
+  - title: train-and-evalute-machine-learning-models (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models
+    type: extra practice
+    why: More drills on classification and regression metrics after you finish the exercises.
 project:
   title: Model Report Card
   hours_budget: 5

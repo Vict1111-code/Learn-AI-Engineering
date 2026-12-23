@@ -96,7 +96,8 @@
           "title": "Features, pipelines and tracking",
           "hours": 10,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m1.6-features-pipelines-tracking"
         },
         {
           "id": "m1.7",
