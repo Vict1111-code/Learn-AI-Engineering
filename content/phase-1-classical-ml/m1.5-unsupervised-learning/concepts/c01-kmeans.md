@@ -1,6 +1,6 @@
 ---
 id: c01
-title: k-means: grouping without labels
+title: "k-means: grouping without labels"
 minutes: 55
 ---
 

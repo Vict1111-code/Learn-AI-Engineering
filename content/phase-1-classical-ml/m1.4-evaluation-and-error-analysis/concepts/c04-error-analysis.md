@@ -1,6 +1,6 @@
 ---
 id: c04
-title: Error analysis: finding where the model fails
+title: "Error analysis: finding where the model fails"
 minutes: 60
 ---
 

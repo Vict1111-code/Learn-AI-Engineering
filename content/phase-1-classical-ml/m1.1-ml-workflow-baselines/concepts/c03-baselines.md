@@ -1,6 +1,6 @@
 ---
 id: c03
-title: Baselines: the model to beat
+title: "Baselines: the model to beat"
 minutes: 45
 ---
 

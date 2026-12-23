@@ -1,6 +1,6 @@
 ---
 id: c01
-title: Features: showing the model what you already know
+title: "Features: showing the model what you already know"
 minutes: 60
 ---
 

@@ -1,6 +1,6 @@
 ---
 id: c04
-title: From probability to decision: thresholds and costs
+title: "From probability to decision: thresholds and costs"
 minutes: 50
 ---
 

@@ -271,3 +271,54 @@ def test_course_views_use_a_fixed_number_of_queries(tmp_path):
             assert len(seen) <= 8, f"{path} ran {len(seen)} queries"
     finally:
         event.remove(Engine, "before_cursor_execute", listener)
+
+
+def test_project_units_serve_their_files_but_not_the_reference():
+    from app.config import REPO_ROOT
+    from app.content import ContentStore
+
+    p1 = ContentStore(REPO_ROOT / "content").load_module("p1")
+    assert p1["kind"] == "project" and p1["exercises"] == []
+    assert [f["name"] for f in p1["project"]["files"]] == ["check_submission.py", "make_data.py"]
+    assert "Reference solution for Project 1" not in str(p1)
+    m = ContentStore(REPO_ROOT / "content").load_module("m1.1")
+    assert m["kind"] == "module" and m["project"]["files"] == []
+
+
+def test_data_files_are_shortened_for_the_audit():
+    import asyncio
+    import base64
+
+    import httpx
+
+    from app.services import audit
+
+    big = base64.b64encode(b"x" * 11_000).decode()
+
+    def handler(req):
+        if "/git/trees/" in req.url.path:
+            return httpx.Response(200, json={"tree": [{"type": "blob", "path": p, "size": 11_000} for p in ("a.csv", "b.py")]})
+        if "/contents/" in req.url.path:
+            return httpx.Response(200, json={"content": big})
+        return httpx.Response(200, json={"default_branch": "main"})
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as c:
+            return await audit.fetch_repo_files(audit.parse_repo_url("https://github.com/o/r"), None, c)
+
+    files, _ = asyncio.run(go())
+    assert {p: len(t) for p, t in files} == {"a.csv": audit.MAX_DATA_CHARS, "b.py": 11_000}
+
+
+def test_every_ready_module_loads():
+    """The page of a module fails completely if any of its files cannot be parsed."""
+    from app.config import REPO_ROOT
+    from app.content import ContentStore
+
+    store = ContentStore(REPO_ROOT / "content")
+    ready = [u for u in store.units() if u["status"] == "ready"]
+    assert len(ready) >= 12
+    for u in ready:
+        m = store.load_module(u["id"])
+        assert m["title"] and m["project"]["rubric"]["criteria"], u["id"]
+        assert m["concepts"] and all(c["title"] and c["markdown"] for c in m["concepts"]), u["id"]

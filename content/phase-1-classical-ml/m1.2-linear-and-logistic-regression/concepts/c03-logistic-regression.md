@@ -1,6 +1,6 @@
 ---
 id: c03
-title: Logistic regression: probabilities for yes/no questions
+title: "Logistic regression: probabilities for yes/no questions"
 minutes: 60
 ---
 
