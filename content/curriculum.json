@@ -146,7 +146,8 @@
           "title": "PyTorch fundamentals",
           "hours": 14,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m2.3-pytorch-fundamentals"
         },
         {
           "id": "m2.4",

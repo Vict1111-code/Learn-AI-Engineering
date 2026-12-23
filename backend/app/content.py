@@ -108,13 +108,16 @@ class ContentStore:
         for p in sorted((d / "exercises").iterdir()):
             if not p.is_dir():
                 continue
+            tests = _read(p / "test_solution.py") if (p / "test_solution.py").exists() else ""
             out.append({
                 "id": p.name,
                 "title": _read(p / "README.md").splitlines()[0].lstrip("# ").strip() if (p / "README.md").exists() else p.name,
                 "readme_markdown": _read(p / "README.md") if (p / "README.md").exists() else "",
                 "starter_code": _read(p / "starter.py") if (p / "starter.py").exists() else "",
-                "test_code": _read(p / "test_solution.py") if (p / "test_solution.py").exists() else "",
+                "test_code": tests,
                 "kind": "python",
+                # PyTorch is not available in the browser playground, so these run on the learner's computer.
+                "runtime": "local" if re.search(r"^(?:import|from) torch\b", tests, re.M) else "browser",
             })
         return out
 

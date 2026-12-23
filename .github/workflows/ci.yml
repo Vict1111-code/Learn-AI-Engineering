@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
       - run: pip install -r backend/requirements.txt numpy pandas scikit-learn
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Validate content structure
         run: python scripts/validate_content.py
       - name: Reference solutions pass, starters fail
@@ -24,6 +25,10 @@ jobs:
         run: python scripts/verify_projects.py
       - name: Run lesson snippets
         run: python scripts/check_snippets.py
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Exercises for the learner's own computer (check file and result line)
+        run: node frontend/tests/local_check.test.mjs
       - name: Backend tests
         run: cd backend && python -m pytest -q
       - name: Migrations produce the schema the code expects
