@@ -94,7 +94,7 @@ not zeroed          1.39    1.12        0.15    0.21    0.39            6.4     
 learning rate       1.39    8.90 18713116.00    0.80    0.80        75821.8       enormous
 ```
 
-Compare the lines the way a doctor would. *Wrong weights*: the loss is not only flat, it is exactly the same number, and the weights moved by 0%. *Double softmax*: it learns, but creeps toward a floor of 0.74 that no training can break. *Not zeroed*: it learns fast and then gets worse again, and the weights have moved much too far. *Learning rate*: the loss jumps to 8.9 at step 2 and to 13,116 by step 10, and the network never recovers.
+Compare the lines the way a doctor would. *Wrong weights*: the loss is not only flat, it is exactly the same number, and the weights moved by 0%. *Double softmax*: it learns, but creeps toward a floor of 0.74 that no training can break. *Not zeroed*: it learns fast and then gets worse again, and the weights have moved much too far. *Learning rate*: the loss jumps to 8.9 at step 2 and to more than 18 million by step 10, and the network never recovers.
 
 Now look only at the last loss of the second and the fourth sick run: 0.78 and 0.80. Almost the same number, and completely different diseases. The gradient norm tells them apart at once: 0.4 against more than 75,000. This is why you log more than the loss.
 
