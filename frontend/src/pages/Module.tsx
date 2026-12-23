@@ -11,7 +11,7 @@ import { useCourse } from "../course";
 import { checkFile, checkFileName, readResult } from "../localCheck";
 import { onPyStatus, runExercise, type RunResult } from "../py";
 import { runChecks } from "../shell/checks.ts";
-import type { AppConfig, AuditReport, Exercise, ModuleDetail, Resource, Submission } from "../types";
+import type { AppConfig, AuditReport, Exercise, GitHubConfig, ModuleDetail, Resource, Submission } from "../types";
 
 type Tab = "plan" | "learn" | "examples" | "practice" | "project" | "resources";
 
@@ -113,6 +113,8 @@ function Learn({ m, first, reload }: { m: ModuleDetail; first?: string; reload: 
 
 function Practice({ m, first, reload }: { m: ModuleDetail; first?: string; reload: () => void }) {
   const [sel, setSel] = useState((m.exercises.find((e) => e.id === first) ?? m.exercises[0])?.id ?? "");
+  const [gh, setGh] = useState<GitHubConfig | null>(null);
+  useEffect(() => { api<AppConfig>("/config").then((c) => setGh(c.github)).catch(() => {}); }, []);
   const ex = m.exercises.find((e) => e.id === sel);
   if (!ex) return <p>No exercises yet.</p>;
   return (
@@ -120,12 +122,12 @@ function Practice({ m, first, reload }: { m: ModuleDetail; first?: string; reloa
       <ol className="space-y-1">
         {m.exercises.map((e, i) => <li key={e.id}><button onClick={() => setSel(e.id)} className={`w-full rounded-lg px-3 py-2 text-left text-sm ${sel === e.id ? "bg-slate-900 text-white" : "bg-white hover:bg-slate-100"}`}>{e.passed ? "✓ " : `${i + 1}. `}{e.title.replace(/^E\d+\.\s*/, "")}</button></li>)}
       </ol>
-      <ExercisePanel key={ex.id} moduleId={m.id} ex={ex} reload={reload} />
+      <ExercisePanel key={ex.id} moduleId={m.id} ex={ex} gh={gh} reload={reload} />
     </div>
   );
 }
 
-function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercise; reload: () => void }) {
+function ExercisePanel({ moduleId, ex, gh, reload }: { moduleId: string; ex: Exercise; gh: GitHubConfig | null; reload: () => void }) {
   const draftKey = draftKeyFor(moduleId, ex.id);
   const { state } = useAuth();
   const isOwner = state.kind === "ready" && state.me.role === "owner";
@@ -133,7 +135,8 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
   const [res, setRes] = useState<RunResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
-  const [msg, setMsg] = useState("");
+  const [msg, setMsg] = useState("");          // the repo it was saved to
+  const [savedUrl, setSavedUrl] = useState("");
   const [err, setErr] = useState("");
   const [solution, setSolution] = useState("");
   const [resultLine, setResultLine] = useState("");
@@ -157,14 +160,20 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
       } else r = await runExercise(code, ex.test_code);
       setRes(r);
       await post(base + "/attempts", { code, passed: r.ok, tests_passed: r.passed, tests_total: r.total });
+      if (r.ok && gh?.auto_save) await sync();
       reload();
     } catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   };
   const sync = async () => {
     setErr(""); setMsg("");
-    try { const r = await post<{ path: string; repo: string; url?: string }>(base + "/sync"); setMsg(`Pushed to ${r.repo}/${r.path}`); }
-    catch (e) { setErr((e as Error).message); }
+    try { const r = await post<{ path: string; repo: string; url?: string }>(base + "/sync"); setMsg(r.repo); setSavedUrl(r.url ?? `https://github.com/${r.repo}`); }
+    catch (e) { setErr(`Not saved to GitHub: ${(e as Error).message}`); }
   };
+  // Three ways to save: the learner's connected repo, the owner's repo set on the server, or GitHub's own website.
+  const toServer = !!gh?.repo || isOwner;
+  const save = toServer ? <Button variant="ghost" onClick={sync} disabled={!ex.passed || busy}>Save to GitHub</Button>
+    : gh?.available ? <a className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50" href="#/settings/github">Connect GitHub to save</a>
+    : <Button variant="ghost" onClick={() => setSaving(true)} disabled={!ex.passed}>Save to my GitHub</Button>;
   const reveal = async () => {
     setErr("");
     try { setSolution((await api<{ code: string }>(base + "/solution")).code); } catch (e) { setErr((e as Error).message); }
@@ -202,7 +211,7 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Button onClick={run} disabled={busy || (local && !resultLine.trim())}>{local ? "Record result" : busy ? "Running…" : "Run tests"}</Button>
           <Button variant="ghost" onClick={() => setCode(ex.starter_code)}>Reset to starter</Button>
-          {isOwner ? <Button variant="ghost" onClick={sync} disabled={!ex.passed}>Push to GitHub</Button> : <Button variant="ghost" onClick={() => setSaving(true)} disabled={!ex.passed}>Save to my GitHub</Button>}
+          {save}
           <Button variant="ghost" onClick={reveal} disabled={!ex.solution_unlocked}>{ex.solution_unlocked ? "Show reference solution" : `Solution unlocks after 2 failed tries (${ex.failed_attempts}/2)`}</Button>
           {status && !local && <span className="text-xs text-slate-500">{status}</span>}
         </div>
@@ -213,7 +222,7 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
           </div>
         )}
         {saving && <SaveToGitHub path={`${moduleId}/${ex.id}/${fileName}`} code={code} />}
-        {msg && <p className="mt-3 text-sm text-emerald-700">{msg}</p>}
+        {msg && <p role="status" className="mt-3 text-sm text-emerald-700">Saved to <a className="underline" href={savedUrl} target="_blank" rel="noopener noreferrer">{msg} ↗</a></p>}
         {err && <div className="mt-3"><ErrorBox message={err} /></div>}
         {solution && <div className="mt-3"><Markdown>{"```" + (ex.shell ? "bash" : "python") + "\n" + solution + "\n```"}</Markdown></div>}
         <p className="mt-3 text-xs text-slate-500">{local ? "The code in the result line ties it to this exact solution." : "Tests run in your browser."} Results are self-reported to the platform, so the graded project audit is what unlocks the next module.</p>
@@ -222,7 +231,7 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
   );
 }
 
-/** Members save to their own repo through GitHub's website, so this server never holds their GitHub password or token. */
+/** Used only while the platform has no GitHub App: members save through GitHub's own website. */
 function SaveToGitHub({ path, code }: { path: string; code: string }) {
   const [repo, setRepo] = useState(() => { try { return localStorage.getItem(repoKey()) ?? ""; } catch { return ""; } });
   const clean = repo.trim().replace(/^https:\/\/github\.com\//, "").replace(/(\.git)?\/*$/, "");

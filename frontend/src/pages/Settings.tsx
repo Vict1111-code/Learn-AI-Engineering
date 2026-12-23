@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api, post } from "../api";
 import { useAuth } from "../auth";
+import GitHubAccount, { GitHubAppSetup } from "../components/GitHubAccount";
 import { Button, Card, ErrorBox } from "../components/ui";
 import type { AppConfig } from "../types";
 
-export default function Settings() {
+/** `github` is what GitHub sent back after someone signed in there. */
+export default function Settings({ github }: { github?: { code: string; state: string } }) {
   const { state } = useAuth();
   const [cfg, setCfg] = useState<AppConfig | null>(null);
   const [err, setErr] = useState("");
@@ -15,6 +17,7 @@ export default function Settings() {
   return (
     <div className="max-w-2xl space-y-4">
       {me.email && <Card><h2 className="mb-1 text-lg font-semibold">Your account</h2><p className="text-sm text-slate-600">{me.email} · {me.role === "owner" ? "Owner" : "Member"}</p></Card>}
+      <GitHubAccount {...github} />
       {me.email && me.role === "owner" && <People />}
       {err && <ErrorBox message={err} />}
       {cfg && (
@@ -23,8 +26,10 @@ export default function Settings() {
           <ul className="space-y-1 text-sm">
             {row(true, `Pass mark: ${cfg.pass_mark}/100`)}
             {row(cfg.audit_configured, cfg.audit_configured ? "AI project audit is configured" : "AI audit not configured: the server needs OPENAI_API_KEY")}
-            {me.role === "owner" && row(cfg.github_sync_configured, cfg.github_sync_configured ? `Exercise sync to ${cfg.solutions_repo}` : "GitHub sync not configured: the server needs GITHUB_TOKEN and SOLUTIONS_REPO")}
+            {me.role === "owner" && (cfg.github_sync_configured || !cfg.github.available) && row(cfg.github_sync_configured, cfg.github_sync_configured ? `Your own exercises are pushed to ${cfg.solutions_repo} until you connect your GitHub` : "No shared owner repo is set (GITHUB_TOKEN and SOLUTIONS_REPO)")}
+            {row(cfg.github.available, cfg.github.available ? "Learners can connect their own GitHub" : "Learners cannot connect their own GitHub yet")}
           </ul>
+          {me.role === "owner" && !cfg.github.available && <GitHubAppSetup />}
         </Card>
       )}
     </div>

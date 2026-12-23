@@ -23,5 +23,15 @@ class SubmitIn(BaseModel):
     repo_url: str = Field(max_length=300)
 
 
+class GitHubConnectIn(BaseModel):
+    code: str = Field(min_length=1, max_length=200)
+    state: str = Field(min_length=1, max_length=1000)
+
+
+class GitHubSettingsIn(BaseModel):
+    repo: str | None = Field(default=None, max_length=200)
+    auto_save: bool | None = None
+
+
 class InviteIn(BaseModel):
     email: str = Field(min_length=3, max_length=320, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")

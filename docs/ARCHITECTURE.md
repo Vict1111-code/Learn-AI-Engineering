@@ -19,7 +19,8 @@ React app (Vite)  --/api-->  FastAPI  --SQLAlchemy-->  SQLite (local) / Postgres
 - **Audit safety.** Repository files are untrusted input: they are sent inside delimiters with an instruction to ignore embedded instructions; secrets files (`.env`) and binaries are never read; only `github.com` URLs are accepted (no SSRF); the final score is recomputed server-side from per-criterion points clamped to each criterion's maximum; malformed model output returns 502 and is not stored as a score.
 - **Solutions repo is separate** from the platform repo so reference material and learner work never mix.
 - **Accounts.** The browser signs in with Supabase Auth (email, Google or GitHub; each button appears only when enabled in Supabase) and sends the access token. The API verifies it locally against the project's public keys, then checks the email against `OWNER_EMAILS` and the `members` table on every request, so removing someone is immediate. Every progress row has a `user_id` and every query filters by it.
-- **What members cannot do.** Sync to GitHub (it writes to the owner's repo), have the server's GitHub token used on their repo URLs (it can read the owner's private repos), manage people, or run unlimited audits.
+- **Learners' own GitHub.** A GitHub App with access to the repositories each learner picks. Tokens are made per save, for one repository, and never stored (`docs/GITHUB_APP.md`).
+- **What members cannot do.** Write to the owner's repo, have the server's GitHub token used on their repo URLs (it can read the owner's private repos), manage people, or run unlimited audits.
 - **Row-level security is on with no policies.** The browser never queries the database; only the API's connection can.
 - **Postgres schema comes from `supabase/migrations`.** CI applies every migration to an empty Postgres and fails if the result differs from the SQLAlchemy models (`scripts/check_migrations.py`).
 

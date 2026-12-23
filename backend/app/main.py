@@ -3,21 +3,24 @@ from __future__ import annotations
 import secrets
 from datetime import date, timedelta
 from typing import Callable
+from urllib.parse import quote
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import func, select
+from fastapi.responses import RedirectResponse
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from . import models
 from .config import Settings
 from .content import ContentStore
 from .db import Base, make_engine, make_session_factory
-from .schemas import AttemptIn, InviteIn, StudyLogIn, SubmitIn
+from .schemas import AttemptIn, GitHubConnectIn, GitHubSettingsIn, InviteIn, StudyLogIn, SubmitIn
 from .services import audit as audit_svc
 from .services import auth as auth_svc
 from .services import github_sync, progress
+from .services.github_app import GitHubApp
 from .services.auth import User
 
 
@@ -34,6 +37,9 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
         verifier = auth_svc.SupabaseVerifier(s.supabase_url)
     SessionLocal = make_session_factory(engine)
     content = ContentStore(s.content_dir)
+
+    gh_app = (GitHubApp(s.github_app_client_id, s.github_app_client_secret, s.github_app_private_key, s.github_app_callback_url)
+              if s.github_app_client_id and s.github_app_client_secret and s.github_app_private_key else None)
 
     app.state.settings, app.state.content = s, content
     app.add_middleware(CORSMiddleware, allow_origins=s.cors_origins, allow_methods=["*"], allow_headers=["*"])
@@ -92,11 +98,17 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
     def health():
         return {"ok": True}
 
+    def link_of(user: User, db: Session) -> models.GitHubLink | None:
+        # The table is only read once the feature is switched on, so deploying the code before the migration is harmless.
+        return db.get(models.GitHubLink, user.id) if gh_app else None
+
     @app.get("/api/config")
-    def config(user: User = Depends(current_user)):
+    def config(user: User = Depends(current_user), db: Session = Depends(get_db)):
+        link = link_of(user, db)
         return {"pass_mark": s.pass_mark, "audit_configured": bool(s.openai_api_key or s.anthropic_api_key or llm_factory),
                 "github_sync_configured": bool(s.github_token and s.solutions_repo and user.is_owner),
-                "solutions_repo": s.solutions_repo if user.is_owner else None, "auth_required": bool(verifier or s.api_token)}
+                "solutions_repo": s.solutions_repo if user.is_owner else None, "auth_required": bool(verifier or s.api_token),
+                "github": {"available": gh_app is not None, "repo": link.repo if link else None, "auto_save": bool(link and link.repo and link.auto_save)}}
 
     @app.get("/api/auth/config")
     def auth_config():
@@ -208,27 +220,144 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
                                      f"(you have {fails}) or once you pass.")
         return {"code": content.reference_solution(module_id, ex_id)}
 
-    @app.post("/api/modules/{module_id}/exercises/{ex_id}/sync")
-    async def sync_exercise(module_id: str, ex_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
-        if not user.is_owner:
-            raise HTTPException(403, "Pushing to GitHub uses the owner's solutions repo, so it is only available to the owner.")
-        require_module(module_id, user, db)
-        if ex_id not in content.exercise_ids(module_id):
-            raise HTTPException(404, "Unknown exercise.")
-        last = db.scalars(select(models.ExerciseAttempt).where(
-            models.ExerciseAttempt.user_id == user.id, models.ExerciseAttempt.module_id == module_id, models.ExerciseAttempt.exercise_id == ex_id,
-            models.ExerciseAttempt.passed.is_(True)).order_by(models.ExerciseAttempt.id.desc())).first()
-        if last is None:
-            raise HTTPException(409, "Pass the exercise tests before syncing it to GitHub.")
+    # ---- the learner's own GitHub account ------------------------------
+    def app_or_503() -> GitHubApp:
+        if gh_app is None:
+            raise HTTPException(503, "Connecting GitHub accounts is not switched on for this platform yet.")
+        return gh_app
+
+    def link_or_409(user: User, db: Session) -> models.GitHubLink:
+        link = db.get(models.GitHubLink, user.id)
+        if link is None:
+            raise HTTPException(409, "Connect your GitHub account in Settings first.")
+        return link
+
+    def forget_saved(user: User, db: Session):
+        """Another repo starts empty, so everything passed so far counts as not saved there yet."""
+        db.execute(update(models.ExerciseAttempt).where(models.ExerciseAttempt.user_id == user.id).values(synced_path=None))
+
+    async def with_github(work):
         client = new_http()
         try:
-            res = await github_sync.push_solution(token=s.github_token, repo=s.solutions_repo, module_id=module_id,
-                                                  exercise_id=ex_id, code=last.code, client=client,
-                                                  filename=content.solution_filename(module_id, ex_id))
+            return await work(client)
         except github_sync.SyncError as e:
             raise HTTPException(e.status, str(e))
         finally:
             await client.aclose()
+
+    @app.get("/api/github/callback")
+    def github_callback(code: str = "", state: str = ""):
+        """GitHub sends people here. No sign-in is possible on this request, so the page finishes the job with POST /api/github/connect."""
+        tail = f"/{quote(code, safe='')}/{quote(state, safe='')}" if code and state else ""
+        return RedirectResponse(f"/#/settings/github{tail}", status_code=303)
+
+    @app.post("/api/github/start")
+    def github_start(user: User = Depends(current_user)):
+        return {"url": app_or_503().authorize_url(user.id)}
+
+    @app.post("/api/github/connect")
+    async def github_connect(body: GitHubConnectIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+        gh = app_or_503()
+
+        async def work(client):
+            gh.check_state(body.state, user.id)
+            return await gh.identify(client, body.code)
+        github_id, login = await with_github(work)
+        link = db.get(models.GitHubLink, user.id)
+        if link is None:
+            db.add(models.GitHubLink(user_id=user.id, github_id=github_id, login=login))
+        else:
+            if link.github_id != github_id:
+                link.repo = link.installation_id = None
+            link.github_id, link.login = github_id, login
+        db.commit()
+        return {"login": login}
+
+    @app.get("/api/github")
+    async def github_status(user: User = Depends(current_user), db: Session = Depends(get_db)):
+        link = link_of(user, db)
+        if link is None:
+            return {"available": gh_app is not None, "connected": False}
+
+        async def work(client):
+            found = await gh_app.find_installation(client, link.github_id, link.login)
+            return (await gh_app.install_url(client) if found is None else found.repo_choice_url,
+                    found and found.id, await gh_app.repos(client, found.id) if found else [])
+        repo_choice_url, link.installation_id, repos = await with_github(work)
+        if link.repo and link.repo not in {r["name"] for r in repos}:
+            link.repo = None                                         # access was withdrawn on GitHub, or the repo was renamed or deleted
+        if link.repo is None and len(repos) == 1:
+            link.repo = repos[0]["name"]
+            forget_saved(user, db)
+        db.commit()
+        return {"available": True, "connected": True, "login": link.login, "installed": link.installation_id is not None,
+                "repo_choice_url": repo_choice_url, "repos": repos, "repo": link.repo, "auto_save": link.auto_save}
+
+    @app.put("/api/github")
+    async def github_settings(body: GitHubSettingsIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+        gh, link = app_or_503(), link_or_409(user, db)
+        if body.repo is not None and body.repo != link.repo:
+            if link.installation_id is None or body.repo not in {r["name"] for r in await with_github(lambda c: gh.repos(c, link.installation_id))}:
+                raise HTTPException(409, "The platform may not use that repository yet. Allow it on GitHub first.")
+            link.repo = body.repo
+            forget_saved(user, db)
+        if body.auto_save is not None:
+            link.auto_save = body.auto_save
+        db.commit()
+        return {"repo": link.repo, "auto_save": link.auto_save}
+
+    @app.delete("/api/github")
+    async def github_disconnect(user: User = Depends(current_user), db: Session = Depends(get_db)):
+        gh, link = app_or_503(), link_or_409(user, db)
+        shared = db.scalar(select(func.count()).select_from(models.GitHubLink).where(
+            models.GitHubLink.github_id == link.github_id, models.GitHubLink.user_id != user.id))
+        if link.installation_id and not shared:
+            await with_github(lambda c: gh.uninstall(c, link.installation_id))
+        db.delete(link)
+        db.commit()
+        return {"ok": True}
+
+    def last_passed(user: User, db: Session, module_id: str, ex_id: str) -> models.ExerciseAttempt | None:
+        return db.scalars(select(models.ExerciseAttempt).where(
+            models.ExerciseAttempt.user_id == user.id, models.ExerciseAttempt.module_id == module_id, models.ExerciseAttempt.exercise_id == ex_id,
+            models.ExerciseAttempt.passed.is_(True)).order_by(models.ExerciseAttempt.id.desc())).first()
+
+    @app.get("/api/github/pending")
+    def github_pending(user: User = Depends(current_user), db: Session = Depends(get_db)):
+        """Passed exercises whose newest passing solution is not in the learner's repo yet."""
+        link = link_of(user, db)
+        if link is None or not link.repo:
+            return []
+        rows = db.execute(select(models.ExerciseAttempt.module_id, models.ExerciseAttempt.exercise_id, models.ExerciseAttempt.synced_path)
+                          .where(models.ExerciseAttempt.user_id == user.id, models.ExerciseAttempt.passed.is_(True)).order_by(models.ExerciseAttempt.id)).all()
+        newest = {(m, e): path for m, e, path in rows}
+        known = {m: set(content.exercise_ids(m)) for m in {m for m, _ in newest}}
+        return [{"module_id": m, "exercise_id": e} for (m, e), path in newest.items() if path is None and e in known[m]]
+
+    @app.post("/api/modules/{module_id}/exercises/{ex_id}/sync")
+    async def sync_exercise(module_id: str, ex_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+        link = link_of(user, db)
+        mine = link is not None and link.repo is not None and link.installation_id is not None
+        if not mine and not user.is_owner:
+            raise HTTPException(409, "Connect your GitHub account in Settings, then choose a repository." if gh_app else
+                                     "Connecting GitHub accounts is not switched on for this platform yet.")
+        require_module(module_id, user, db)
+        if ex_id not in content.exercise_ids(module_id):
+            raise HTTPException(404, "Unknown exercise.")
+        last = last_passed(user, db, module_id, ex_id)
+        if last is None:
+            raise HTTPException(409, "Pass the exercise tests before syncing it to GitHub.")
+
+        async def work(client):
+            what = dict(module_id=module_id, exercise_id=ex_id, code=last.code, client=client, filename=content.solution_filename(module_id, ex_id))
+            if not mine:                                             # the owner's own repo, set on the server
+                return await github_sync.push_solution(token=s.github_token, repo=s.solutions_repo, **what)
+            token = await gh_app.token(client, link.installation_id, repo=link.repo.split("/")[1], access="write")
+            if token is None:
+                raise github_sync.SyncError(f"The platform can no longer write to {link.repo}. Open Settings and choose a repository again.", 409)
+            return await github_sync.push_solution(token=token, repo=link.repo, folder=content.course_of(module_id), author={
+                "name": link.login, "email": f"{link.github_id}+{link.login}@users.noreply.github.com"}, **what)
+        res = await with_github(work)
         last.synced_path = res["path"]
         db.commit()
         return res
@@ -249,14 +378,20 @@ def create_app(settings: Settings | None = None, *, llm_factory: Callable | None
             if used >= s.member_audits_per_day:
                 raise HTTPException(429, f"You have used today's {s.member_audits_per_day} audits. Try again tomorrow.")
         llm = get_llm()
+        link = link_of(user, db)
         client = new_http()
         try:
+            # The server's token can read the owner's private repos, so members never get it. A learner who connected GitHub
+            # gets a read-only token for the submitted repo, but only when it is in their own account and they allowed it.
+            token = s.github_token if user.is_owner else None
+            ref = audit_svc.parse_repo_url(body.repo_url)
+            if link and link.installation_id and ref.owner.lower() == link.login.lower():
+                token = await gh_app.token(client, link.installation_id, repo=ref.repo) or token
             report = await audit_svc.audit_project(repo_url=body.repo_url, brief=mod["project"]["brief_markdown"],
                                                    rubric=mod["project"]["rubric"], pass_mark=s.pass_mark, llm=llm,
-                                                   # The server's token can read the owner's private repos, so members only get public ones.
-                                                   github_token=s.github_token if user.is_owner else None, client=client,
+                                                   github_token=token, client=client,
                                                    grader_notes=mod["grader_notes"])
-        except audit_svc.AuditError as e:
+        except (audit_svc.AuditError, github_sync.SyncError) as e:
             raise HTTPException(e.status, str(e))
         finally:
             await client.aclose()

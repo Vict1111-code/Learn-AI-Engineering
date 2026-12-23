@@ -32,12 +32,12 @@ function Shell({ me }: { me: Me }) {
   const hash = useHash();
   const { courses, course, choose } = useCourse();
   useEffect(() => { document.title = course ? `Learn ${course.title}` : "Learn"; }, [course]);
-  const [, a, b, item] = hash.split("/");
+  const [, a, b, item, extra] = hash.split("/");
   const pick = (id: string) => { choose(id); if (a === "module") location.hash = "/curriculum"; };
   let page = course ? <Dashboard key={course.id} course={course.id} /> : <p className="text-slate-500">Loading…</p>;
   if (a === "curriculum" && course) page = <CurriculumPage key={course.id} course={course.id} />;
   else if (a === "module" && b) page = <ModulePage key={`${b}/${item ?? ""}`} id={decodeURIComponent(b)} item={item && decodeURIComponent(item)} />;
-  else if (a === "settings") page = <Settings />;
+  else if (a === "settings") page = <Settings github={b === "github" && item && extra ? { code: decodeURIComponent(item), state: decodeURIComponent(extra) } : undefined} />;
   const link = (to: string, text: string, active: boolean) =>
     <a href={`#${to}`} className={`rounded-md px-3 py-1.5 text-sm font-medium ${active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-200"}`}>{text}</a>;
   return (

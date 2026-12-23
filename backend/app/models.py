@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timezone
 
-from sqlalchemy import JSON, Boolean, Date, DateTime, Float, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, BigInteger, Boolean, Date, DateTime, Float, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -56,6 +56,18 @@ class ProjectSubmission(Base):
     score: Mapped[float] = mapped_column(Float)
     passed: Mapped[bool] = mapped_column(Boolean)
     report: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class GitHubLink(Base):
+    """A learner's own GitHub account. Holds names and ids only; tokens are made when needed and never stored."""
+    __tablename__ = "github_links"
+    user_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    github_id: Mapped[int] = mapped_column(BigInteger, index=True)
+    login: Mapped[str] = mapped_column(String(80))
+    installation_id: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    repo: Mapped[str | None] = mapped_column(String(200), nullable=True)      # "owner/repo"
+    auto_save: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 

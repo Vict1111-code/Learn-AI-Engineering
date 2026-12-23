@@ -30,6 +30,11 @@ class Settings:
     pass_mark: int = 80
     github_token: str | None = field(default_factory=lambda: os.environ.get("GITHUB_TOKEN") or None)
     solutions_repo: str | None = field(default_factory=lambda: os.environ.get("SOLUTIONS_REPO") or None)  # "owner/repo"
+    # A GitHub App lets every learner save to their own account. See docs/GITHUB_APP.md.
+    github_app_client_id: str | None = field(default_factory=lambda: os.environ.get("GITHUB_APP_CLIENT_ID") or None)
+    github_app_client_secret: str | None = field(default_factory=lambda: os.environ.get("GITHUB_APP_CLIENT_SECRET") or None)
+    github_app_private_key: str | None = field(default_factory=lambda: os.environ.get("GITHUB_APP_PRIVATE_KEY") or None)
+    github_app_callback_url: str | None = field(default_factory=lambda: os.environ.get("GITHUB_APP_CALLBACK_URL") or None)
     openai_api_key: str | None = field(default_factory=lambda: os.environ.get("OPENAI_API_KEY") or None)
     openai_model: str = field(default_factory=lambda: os.environ.get("OPENAI_MODEL", "gpt-4.1"))
     anthropic_api_key: str | None = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY") or None)

@@ -56,7 +56,7 @@ def as_user(client, email):
 
 
 def test_every_api_route_except_public_ones_needs_sign_in(client):
-    public = {"/api/health", "/api/auth/config"}
+    public = {"/api/health", "/api/auth/config", "/api/github/callback"}      # the callback only forwards to the page
     checked = 0
     for path, methods in client.get("/openapi.json").json()["paths"].items():
         if path in public:
@@ -140,7 +140,7 @@ def test_members_cannot_manage_people_or_use_the_owners_repo(client):
     assert client.post("/api/members", json={"email": STRANGER}, headers=h).status_code == 403
     assert client.delete(f"/api/members/{FRIEND}", headers=h).status_code == 403
     client.post("/api/modules/m0.1/exercises/e01-vat-prices/attempts", json={"code": "x", "passed": True}, headers=h)
-    assert client.post("/api/modules/m0.1/exercises/e01-vat-prices/sync", headers=h).status_code == 403
+    assert client.post("/api/modules/m0.1/exercises/e01-vat-prices/sync", headers=h).status_code == 409
     cfg = client.get("/api/config", headers=h).json()
     assert cfg["solutions_repo"] is None and cfg["github_sync_configured"] is False
 

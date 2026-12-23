@@ -22,7 +22,7 @@ Each course has its own locks, XP and dashboard; study minutes and the streak ar
 | Lessons, examples, exercises, project briefs | `content/phase-*/m*/` | Written in plain Markdown/YAML, see `docs/CONTENT_GUIDE.md` |
 | API (FastAPI + SQLAlchemy) | `backend/` | Progress, gate, study log, GitHub sync, AI audit |
 | Web app (React + TypeScript + Tailwind) | `frontend/` | Dashboard, curriculum, lessons, playground, project submit |
-| Postgres schema | `supabase/migrations/0001_init.sql` | Generated from the models |
+| Postgres schema | `supabase/migrations/` | Apply every file, in order |
 | Checks | `scripts/` | Content validator, exercise verifier, DDL generator |
 
 ## Run it
@@ -42,11 +42,12 @@ Settings (environment variables, see `.env.example`):
 
 - `OPENAI_API_KEY`: required for the AI audit. Without it, submitting a project returns a clear 503.
 - `GITHUB_TOKEN` and `SOLUTIONS_REPO` (`owner/repo`): required to push exercise solutions to your solutions repo, and to audit private repos. Use a fine-grained token limited to that repo.
+- `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_APP_PRIVATE_KEY`: let every learner save to their own GitHub account. See `docs/GITHUB_APP.md`.
 - **Sign-in (hosted):** `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (public by design) and `OWNER_EMAILS` (comma-separated). Owners invite others on the Settings page. In Supabase, keep **Confirm email** on: access is granted by email address, so an unconfirmed address must never get a session.
 - `MEMBER_AUDITS_PER_DAY`: AI audits each invited person may run per day (default 5). Owners are not limited.
 - `PLATFORM_API_TOKEN`: a shared token, used only when Supabase sign-in is not configured. A hosted server with neither refuses every request. Locally, with neither set, there is no sign-in.
 - **Database changes:** Postgres tables come only from `supabase/migrations`. Add a new numbered file and apply it before deploying; `scripts/check_migrations.py` verifies the result against the models.
-- `DATABASE_URL`: defaults to local SQLite. For Postgres/Supabase, run `supabase/migrations/0001_init.sql` and use the Postgres URL.
+- `DATABASE_URL`: defaults to local SQLite. For Postgres/Supabase, run every file in `supabase/migrations/` in order and use the Postgres URL.
 
 ## How the learning loop works
 
