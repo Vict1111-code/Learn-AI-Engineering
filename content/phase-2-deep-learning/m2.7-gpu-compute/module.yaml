@@ -1,0 +1,40 @@
+id: m2.7
+title: GPU and compute practice
+hours: 9
+summary: >
+  Know what a training run needs before you pay for it. You estimate memory on paper, prove the estimate by measuring what
+  PyTorch really stores, train with large batches on small devices, use half precision without losing small numbers, and
+  find the bottleneck with an honest clock. Two exercises run in the browser and two on your own computer. Only the last
+  part of the project needs a GPU, and a free notebook is enough.
+objectives:
+  - Estimate weights, gradients, optimizer state and activations, and find the box that is too large.
+  - Get the gradient of a large batch in small pieces, and explain when batch norm spoils it.
+  - Use checkpointing, and choose the segment length on purpose.
+  - Explain what float16 and bfloat16 lose, and how loss scaling and float32 weights prevent it.
+  - Time a step correctly, find the bottleneck and calculate whether a faster GPU is worth its price.
+prerequisites:
+  - Module 2.3 (training loop, checkpoints) and Module 2.6 (sanity checks, nan).
+videos: []
+resources:
+  - title: Hugging Face, GPU memory usage (model training anatomy)
+    url: https://huggingface.co/docs/transformers/model_memory_anatomy
+    type: documentation
+    why: The four boxes again, for a large language model on a real GPU. Compare its bytes per parameter with your calculator.
+  - title: PyTorch, Automatic Mixed Precision examples
+    url: https://docs.pytorch.org/docs/main/notes/amp_examples.html
+    type: official docs
+    why: The exact order of calls with scaler, clipping and accumulation. Keep it open when you write Part C.
+  - title: Training Deep Nets with Sublinear Memory Cost
+    url: https://arxiv.org/abs/1604.06174
+    type: paper
+    why: The paper behind checkpointing and the square-root rule. The first three pages are enough.
+  - title: Hugging Face, Visualize and understand GPU memory in PyTorch
+    url: https://huggingface.co/blog/train_memory
+    type: article
+    why: Pictures of memory over time during a training step. Read it before you use a GPU in Part C.
+github_examples: []
+related_practice: []
+project:
+  title: The Memory Budget Calculator
+  hours_budget: 4
+  pass_mark: 80
