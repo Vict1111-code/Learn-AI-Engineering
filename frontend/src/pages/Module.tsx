@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, draftKeyFor, post } from "../api";
 import { useAuth } from "../auth";
+import CodeInput from "../components/CodeInput";
 import Markdown from "../components/Markdown";
 import VideoCard from "../components/Video";
 import { Button, Card, ErrorBox, Progress } from "../components/ui";
@@ -97,6 +98,7 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
   const base = `/modules/${moduleId}/exercises/${ex.id}`;
 
   const run = async () => {
+    if (busy) return;
     setBusy(true); setErr(""); setMsg(""); setRes(null);
     try {
       const r = await runExercise(code, ex.test_code);
@@ -118,10 +120,9 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
     <div className="space-y-4">
       <Card><Markdown>{ex.readme_markdown}</Markdown></Card>
       <Card>
-        <label className="mb-1 block text-sm font-medium" htmlFor="code">solution.py</label>
-        <textarea id="code" spellCheck={false} value={code} onChange={(e) => setCode(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Tab") { e.preventDefault(); const t = e.currentTarget; const s = t.selectionStart; setCode(code.slice(0, s) + "    " + code.slice(t.selectionEnd)); requestAnimationFrame(() => { t.selectionStart = t.selectionEnd = s + 4; }); } }}
-          className="h-72 w-full rounded-lg border border-slate-300 bg-slate-950 p-3 font-mono text-sm leading-relaxed text-slate-100" />
+        <p className="mb-1 text-sm font-medium">solution.py</p>
+        <CodeInput label="solution.py code editor" value={code} onChange={setCode} onRun={run} />
+        <p className="mt-1 hidden text-xs text-slate-500 sm:block">Ctrl+Enter (⌘+Enter on Mac) runs the tests. Tab indents; press Esc then Tab to leave the editor.</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Button onClick={run} disabled={busy}>{busy ? "Running…" : "Run tests"}</Button>
           <Button variant="ghost" onClick={() => setCode(ex.starter_code)}>Reset to starter</Button>
