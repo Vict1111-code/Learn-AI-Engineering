@@ -105,7 +105,7 @@ async def fetch_repo_files(ref: RepoRef, token: str | None, client: httpx.AsyncC
     if not branch:
         r = await client.get(f"{API}/repos/{ref.owner}/{ref.repo}", headers=h)
         if r.status_code == 404:
-            raise AuditError("Repository not found. If it is private, set GITHUB_TOKEN with read access.", 404)
+            raise AuditError("Repository not found. Check the address. If the repository is private, connect GitHub in Settings and allow this repository, or make it public.", 404)
         if r.status_code != 200:
             raise AuditError(f"GitHub returned {r.status_code} reading the repository.")
         branch = r.json()["default_branch"]

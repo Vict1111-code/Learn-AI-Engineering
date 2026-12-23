@@ -42,4 +42,5 @@ export interface AuditReport {
   repo?: { url: string; branch?: string; files_read?: number; truncated?: boolean };
 }
 export interface Submission { id: number; repo_url: string; score: number; passed: boolean; created_at: string; report: AuditReport }
-export interface AppConfig { pass_mark: number; audit_configured: boolean; github_sync_configured: boolean; solutions_repo: string | null; auth_required: boolean }
+export interface AppConfig { pass_mark: number; audit_configured: boolean; github_sync_configured: boolean; solutions_repo: string | null; auth_required: boolean; github: GitHubConfig }
+export interface GitHubConfig { available: boolean; repo: string | null; auto_save: boolean }
