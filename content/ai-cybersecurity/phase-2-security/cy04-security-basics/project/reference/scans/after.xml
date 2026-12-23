@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- Made up for the reference solution, in the form of a real scan. -->
+<nmaprun scanner="nmap" args="nmap -sT -sV -p- -oX scans/after.xml 127.0.0.1" start="1799751900" version="7.94SVN" xmloutputversion="1.05">
+<host><status state="up" reason="localhost-response" reason_ttl="0"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<ports><extraports state="closed" count="65533"/>
+<port protocol="tcp" portid="631"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="ipp" product="CUPS" version="2.4" method="probed" conf="10"/></port></ports>
+</host>
+<runstats><finished time="1799751995" exit="success"/><hosts up="1" down="0" total="1"/></runstats>
+</nmaprun>

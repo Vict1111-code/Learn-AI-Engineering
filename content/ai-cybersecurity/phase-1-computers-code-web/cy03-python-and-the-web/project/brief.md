@@ -14,7 +14,7 @@ They do not do this because they are careless. They do it because nobody gave th
 
 **Use only made-up names and made-up notes, now and always.** This is an exercise, not a medical product. Real notes about patients need more protection than one module can teach, and in most countries there are laws about them.
 
-And one more thing. **In Module 5, you will attack this site**, with professional tools. What you build carefully now, you will not have to repair then.
+And one more thing. **You will come back to this site.** In the security phase, you review it and look for its weaknesses. What you build carefully now, you will not have to repair then.
 
 ## Where to build it
 

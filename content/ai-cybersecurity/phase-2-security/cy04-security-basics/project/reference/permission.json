@@ -1,0 +1,8 @@
+{
+  "networks": ["127.0.0.1"],
+  "excluded": [],
+  "first_day": "2027-01-11",
+  "last_day": "2027-01-15",
+  "hours": [8, 20],
+  "actions": ["scan"]
+}

@@ -3,9 +3,12 @@ import { onPyStatus, runPractice, type RunResult } from "../py";
 import CodeInput from "./CodeInput";
 import { Button } from "./ui";
 
+/** The lesson's examples that can run in a page. The first line of a block says so if it cannot (docs/CONTENT_GUIDE.md). */
+export const runnable = (markdown: string) => [...markdown.matchAll(/```python\n([\s\S]*?)```/g)].map((m) => m[1]).filter((c) => !/^#.*(real terminal|needs the internet|not runnable)/i.test(c));
+
 /** Runs the lesson's own examples, and anything the learner tries, in the page. */
 export default function Scratchpad({ markdown }: { markdown: string }) {
-  const examples = [...markdown.matchAll(/```python\n([\s\S]*?)```/g)].map((m) => m[1]).filter((c) => !/real terminal/.test(c.split("\n")[0]));
+  const examples = runnable(markdown);
   const [code, setCode] = useState(examples[0] ?? 'print("hello")\n');
   const [out, setOut] = useState<RunResult | null>(null);
   const [busy, setBusy] = useState(false);

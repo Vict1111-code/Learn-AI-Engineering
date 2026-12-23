@@ -48,7 +48,8 @@
      "title": "Security basics",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy04-security-basics"
     },
     {
      "id": "cy05",

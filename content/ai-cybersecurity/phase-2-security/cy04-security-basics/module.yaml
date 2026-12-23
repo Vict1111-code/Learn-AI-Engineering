@@ -1,0 +1,153 @@
+id: cy04
+title: Security basics
+hours: 36
+scratchpad: python
+summary: >
+  Learn to think like the person who has to decide. Say what could go wrong, put it in order, choose the right
+  protection, and know what a listener and a scanner can see. Then do what professionals are paid for: a complete
+  security review of your own notes site, with a written permission before it and an honest report after it.
+objectives:
+  - Rank risks by likelihood and impact, give a reason for each number, and choose to reduce, avoid, share or accept.
+  - Draw a system with its trust boundaries, and find threats with four questions and STRIDE.
+  - Choose the right tool from encoding, hash, MAC, encryption and signature, and say who has the key.
+  - Record and read your own network traffic, and explain what HTTPS hides and what it does not.
+  - Scan your own computer with Nmap, and separate what the tool knows from what it guesses.
+  - Write a permission with seven points, and keep to it with a program that says no.
+  - Write findings that get repaired, and one page that a manager understands.
+prerequisites:
+  - "Module 3: the notes site from the project. You review it in this module."
+  - "Module 2: dictionaries, sets, files and Git."
+plan:
+  - day: 1
+    title: What do we do first?
+    focus: No computer in the first hour. Take paper, choose a shop or a school that you know, and write ten risks with a reason for each.
+    concepts: [c01, c02]
+    exercises: [e01-what-do-we-do-first, e02-what-did-we-forget]
+  - day: 2
+    title: The right tool for the right question
+    focus: Learn the table of five tools until you can say it without looking. Most mistakes with cryptography are a wrong choice and not a broken lock.
+    concepts: [c03]
+    exercises: [e03-is-the-evidence-untouched, e04-a-link-nobody-can-change]
+  - day: 3
+    title: What others can see
+    focus: Record your own notes site in the morning, and find your own password. Scan your own computer in the afternoon. Only your own.
+    concepts: [c04, c05]
+    exercises: [e05-what-can-a-listener-see, e06-what-is-new-this-month]
+  - day: 4
+    title: Permission first, report last
+    focus: Find the computer crime law of your country, and read the section on unauthorized access. Then write and commit the permission for your project.
+    concepts: [c06]
+    exercises: [e07-may-i, e08-a-report-without-secrets]
+  - day: 5
+    title: The review, part one
+    focus: Drawing and threats in the morning, if possible with another person. The program and your own scans in the afternoon.
+    concepts: []
+    exercises: []
+  - day: 6
+    title: The review, part two
+    focus: Repair one threat and prove it. Read the nephew's scans with your own eyes. Then write the page for Mrs. Bello, and read it aloud to somebody.
+    project: true
+videos:
+  - title: "Risk Analysis (Security+ SY0-701, 5.2)"
+    channel: Professor Messer
+    youtube_id: Ykx7t54y-oo
+    duration: about 10 min
+    why: The words of this lesson, as the most common entry exam in security uses them.
+    use_with: [c01]
+  - title: "Threat Modeling Series, with Adam Shostack"
+    channel: MITRE Center for Threat-Informed Defense
+    url: https://ctid.mitre.org/videos/threat-modeling-series/
+    duration: short episodes
+    why: The four questions, one after another, from the person who made them famous.
+    use_with: [c02]
+  - title: Hashing Algorithms and Security
+    channel: Computerphile (Tom Scott)
+    youtube_id: b4b8ktEV4Bg
+    duration: 8 min
+    why: What a hash must be able to do, and why old ones die.
+    use_with: [c03]
+  - title: "Cryptography: Crash Course Computer Science #33"
+    channel: PBS, Crash Course
+    url: https://www.pbs.org/video/cryptography-crash-course-computer-science-33-8zhx7o
+    duration: 12 min
+    why: From secret writing to the magic of two keys, with a picture for how two strangers can agree on a secret.
+    use_with: [c03]
+  - title: "Intro to Wireshark, Lesson 1"
+    channel: Chris Greer
+    youtube_id: OU-A2EmVrKQ
+    duration: about 15 min
+    why: The window, the columns, and the first filter, from somebody who reads packets for a living.
+    use_with: [c04]
+  - title: "Nmap Tutorial to find Network Vulnerabilities"
+    channel: NetworkChuck
+    youtube_id: 4t4kBkMsDbQ
+    duration: 17 min
+    why: Fast and funny. Watch it for the commands, and remember what he can forget because it is his own network. You scan 127.0.0.1.
+    use_with: [c05]
+  - title: "Penetration Testing (Security+ SY0-701, 4.3)"
+    channel: Professor Messer
+    youtube_id: -LevHAzXgFs
+    duration: about 10 min
+    why: Rules of engagement, and how a found weakness is reported in a responsible way.
+    use_with: [c06]
+resources:
+  - title: "NIST SP 800-30 Revision 1: Guide for Conducting Risk Assessments"
+    url: https://doi.org/10.6028/NIST.SP.800-30r1
+    type: official guide
+    why: The long version of lesson 1. Look at the tables for likelihood and impact near the end.
+    use_with: [c01]
+  - title: "OWASP Threat Modeling Cheat Sheet"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+    type: official guide
+    why: The four questions on one page, with STRIDE and what comes after it.
+    use_with: [c02]
+  - title: "Threat Modeling Quick Start (Shostack + Associates)"
+    url: https://adam.shostack.org/resources/threat-modeling-quick-start
+    type: short guide
+    why: A few pages, and links to a very short course.
+    use_with: [c02]
+  - title: CyberChef
+    url: https://gchq.github.io/CyberChef/
+    type: tool in the browser
+    why: Drag "From Base64", "SHA2" or "From Hex" into the middle and see what happens. Never paste a real secret into a web page.
+    use_with: [c03]
+  - title: "Wireshark User's Guide"
+    url: https://www.wireshark.org/docs/wsug_html_chunked/
+    type: official docs
+    why: Chapter 6 for filters, and chapter 7.2 for following a conversation.
+    use_with: [c04]
+  - title: "Nmap Reference Guide"
+    url: https://nmap.org/book/man.html
+    type: official docs
+    why: Every option explained. Read "Port Scanning Basics" first.
+    use_with: [c05]
+  - title: "Nmap: Legal Issues"
+    url: https://nmap.org/book/legal-issues.html
+    type: official docs
+    why: What has happened to real people who scanned without asking, and what you may do with scanme.nmap.org.
+    use_with: [c05, c06]
+  - title: "NIST SP 800-115: Technical Guide to Information Security Testing"
+    url: https://csrc.nist.gov/pubs/sp/800/115/final
+    type: official guide
+    why: Contains a template for rules of engagement that you can use.
+    use_with: [c06]
+  - title: "United Kingdom: Computer Misuse Act 1990, section 1"
+    url: https://www.legislation.gov.uk/ukpga/1990/18/section/1
+    type: law
+    why: One of the oldest laws of its kind, and short enough to read. Then find the one of your own country.
+    use_with: [c06]
+  - title: "Nigeria: Cybercrimes Act 2015 (as amended)"
+    url: https://www.judy.legal/legislation/akn/ng/act/2015/17
+    type: law
+    why: Section 6 is about unlawful access. It was amended in 2024.
+    use_with: [c06]
+github_examples:
+  - title: "Shostack's Four Question Frame"
+    url: https://github.com/adamshostack/4QuestionFrame
+    why: The four questions in their original words, and why each word was chosen.
+    use_with: [c02]
+related_practice: []
+project:
+  title: Is Ward Notes ready for the clinic?
+  hours_budget: 12
+  pass_mark: 80

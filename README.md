@@ -12,7 +12,7 @@ Each course has its own locks, XP and dashboard; study minutes and the streak ar
 | Course | State |
 |---|---|
 | AI Engineering | see `content/ai-engineering/curriculum.json` |
-| AI Cybersecurity (12 modules, from no coding at all) | modules 1 to 3 written, 4 to 12 planned: `content/ai-cybersecurity/curriculum.json` |
+| AI Cybersecurity (12 modules, from no coding at all) | modules 1 to 4 written, 5 to 12 planned: `content/ai-cybersecurity/curriculum.json` |
 
 ## What is in the box
 
