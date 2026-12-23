@@ -1,0 +1,42 @@
+id: m2.3
+title: PyTorch fundamentals
+hours: 14
+summary: >
+  PyTorch as professionals use it. You learn to read shapes like a second language, build models that register all their
+  parts, feed them with your own datasets, and write a training loop that can be stopped and continued without losing a
+  bit. The result is a template that you will reuse for the rest of the course. The exercises run on your own computer.
+objectives:
+  - Find and repair shape bugs, including the silent ones, and write tests that expose them.
+  - Build nn.Module models whose parameters, buffers and modes behave as expected.
+  - Write a Dataset, a collate function with a mask, and repeatable loaders.
+  - Write a complete training and evaluation loop from an empty file.
+  - Save and resume a run exactly, and load files from others safely.
+prerequisites:
+  - Module 2.1 (autograd) and Module 2.2 (optimizers, schedules, clipping).
+  - "Python on your own computer with room for PyTorch: pip install torch numpy pytest"
+videos:
+  - title: "Learn PyTorch in a day (freeCodeCamp page with the video)"
+    channel: Daniel Bourke
+    url: https://www.freecodecamp.org/news/learn-pytorch-for-deep-learning-in-day/
+    duration: about 25 hours in five parts
+    why: Far more than you need. Use the parts on fundamentals and workflow as a second explanation when a lesson is not clear.
+    use_with: [c01, c04]
+resources:
+  - title: PyTorch, Learn the Basics
+    url: https://docs.pytorch.org/tutorials/beginner/basics/intro.html
+    type: official tutorial
+    why: The official path through tensors, datasets, models, optimization and saving. Read it once from start to end.
+  - title: learnpytorch.io, PyTorch Fundamentals
+    url: https://www.learnpytorch.io/00_pytorch_fundamentals/
+    type: free online book
+    why: Slow and thorough, with exercises. Good practice before E01.
+github_examples:
+  - title: mrdbourke/pytorch-deep-learning
+    url: https://github.com/mrdbourke/pytorch-deep-learning
+    type: course code
+    why: Notebooks for the book above. Compare its training loop with yours after E03.
+related_practice: []
+project:
+  title: Your Training Template
+  hours_budget: 5
+  pass_mark: 80

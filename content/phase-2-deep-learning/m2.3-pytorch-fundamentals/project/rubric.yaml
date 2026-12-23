@@ -1,0 +1,37 @@
+pass_mark: 80
+criteria:
+  - id: training_engine
+    points: 20
+    description: >
+      Correct loop with modes set inside the functions, averages per example, warmup and cosine, clipping, logged gradient
+      norm, a true copy of the best weights and early stopping.
+  - id: data_and_model
+    points: 15
+    description: >
+      Own Dataset with statistics from the training part only, repeatable loaders, a batch description, a registered model
+      with normalization buffers, and a parameter count checked against paper.
+  - id: checkpoint_and_resume
+    points: 20
+    description: >
+      Safe saving of last and best, all states included, weights_only loading, and a shown test in which an interrupted run
+      ends with exactly the same weights as an uninterrupted one.
+  - id: reuse
+    points: 15
+    description: >
+      Both datasets trained by configuration alone, mean test accuracy over 5 seeds of at least 0.96 on digits and 0.95 on
+      cancer, compared honestly with logistic regression, and predict.py working from a checkpoint and raw rows only.
+  - id: break_it
+    points: 15
+    description: >
+      All five attempts to break the template shown with tests or logs, including the timing of the loader alone.
+  - id: readme_and_tests
+    points: 15
+    description: >
+      Quick start in at most five commands, steps for a new dataset, stated limits, at least 12 meaningful passing pytest
+      tests, readable typed code, pinned dependencies, and no secrets or checkpoint files committed.
+red_flags:
+  - A resume test that only checks that loading works, not that the results are equal.
+  - best_state = model.state_dict() without a copy.
+  - Statistics computed on validation or test data.
+  - Test data used for early stopping or for choosing settings.
+  - A training framework used instead of the learner's own loop.

@@ -16,7 +16,7 @@ export interface Dashboard {
 
 export interface Concept { id: string; title: string; minutes: number | null; markdown: string }
 export interface Exercise {
-  id: string; title: string; readme_markdown: string; starter_code: string; test_code: string; kind: string;
+  id: string; title: string; readme_markdown: string; starter_code: string; test_code: string; kind: string; runtime: "browser" | "local";
   passed: boolean; failed_attempts: number; solution_unlocked: boolean;
 }
 export interface Video { title: string; channel?: string; youtube_id?: string; url?: string; duration?: string; why?: string; use_with?: string[] }

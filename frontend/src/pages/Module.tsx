@@ -5,6 +5,7 @@ import CodeInput from "../components/CodeInput";
 import Markdown from "../components/Markdown";
 import VideoCard from "../components/Video";
 import { Button, Card, ErrorBox, Progress } from "../components/ui";
+import { checkFile, checkFileName, readResult } from "../localCheck";
 import { onPyStatus, runExercise, type RunResult } from "../py";
 import type { AppConfig, AuditReport, Exercise, ModuleDetail, Resource, Submission } from "../types";
 
@@ -96,6 +97,8 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
   const [solution, setSolution] = useState("");
+  const [resultLine, setResultLine] = useState("");
+  const local = ex.runtime === "local";
   useEffect(() => { onPyStatus(setStatus); }, []);
   useEffect(() => { try { localStorage.setItem(draftKey, code); } catch { /* ignore */ } }, [code, draftKey]);
   const base = `/modules/${moduleId}/exercises/${ex.id}`;
@@ -104,7 +107,12 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
     if (busy) return;
     setBusy(true); setErr(""); setMsg(""); setRes(null);
     try {
-      const r = await runExercise(code, ex.test_code);
+      let r: RunResult;
+      if (local) {
+        const got = await readResult(resultLine, code, ex.test_code);
+        if ("error" in got) { setErr(got.error); return; }
+        r = { ok: got.passed === got.total, ...got, output: "Reported from your computer." };
+      } else r = await runExercise(code, ex.test_code);
       setRes(r);
       await post(base + "/attempts", { code, passed: r.ok, tests_passed: r.passed, tests_total: r.total });
       reload();
@@ -122,16 +130,38 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
   return (
     <div className="space-y-4">
       <Card><Markdown>{ex.readme_markdown}</Markdown></Card>
+      {local && (
+        <Card>
+          <h3 className="mb-1 font-medium">This exercise runs on your computer</h3>
+          <p className="mb-3 text-sm text-slate-600">It needs PyTorch, which does not run in the browser. A normal laptop is enough.</p>
+          <ol className="list-decimal space-y-2 pl-5 text-sm">
+            <li>Save both files in one new folder:
+              <span className="mt-1 flex flex-wrap gap-2">
+                <Button variant="ghost" onClick={() => download("solution.py", code)}>Download solution.py</Button>
+                <Button variant="ghost" onClick={() => download(checkFileName(ex.id), checkFile(ex.id, ex.test_code))}>Download {checkFileName(ex.id)}</Button>
+              </span></li>
+            <li>Install once: <code className="rounded bg-slate-100 px-1">pip install torch numpy pytest</code></li>
+            <li>Edit solution.py, then run <code className="rounded bg-slate-100 px-1">python {checkFileName(ex.id)}</code> until all tests pass.</li>
+            <li>Paste your finished code into the editor below, and the last line of the output into the result box.</li>
+          </ol>
+        </Card>
+      )}
       <Card>
         <p className="mb-1 text-sm font-medium">solution.py</p>
         <CodeInput label="solution.py code editor" value={code} onChange={setCode} onRun={run} />
-        <p className="mt-1 hidden text-xs text-slate-500 sm:block">Ctrl+Enter (⌘+Enter on Mac) runs the tests. Tab indents; press Esc then Tab to leave the editor.</p>
+        <p className="mt-1 hidden text-xs text-slate-500 sm:block">{local ? "" : "Ctrl+Enter (⌘+Enter on Mac) runs the tests. "}Tab indents; press Esc then Tab to leave the editor.</p>
+        {local && (
+          <label className="mt-3 block text-sm font-medium">Result line
+            <input value={resultLine} onChange={(e) => setResultLine(e.target.value)} placeholder="RESULT 13/13 0a1b2c3d4e5f" spellCheck={false}
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm font-normal" />
+          </label>
+        )}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Button onClick={run} disabled={busy}>{busy ? "Running…" : "Run tests"}</Button>
+          <Button onClick={run} disabled={busy || (local && !resultLine.trim())}>{local ? "Record result" : busy ? "Running…" : "Run tests"}</Button>
           <Button variant="ghost" onClick={() => setCode(ex.starter_code)}>Reset to starter</Button>
           {isOwner && <Button variant="ghost" onClick={sync} disabled={!ex.passed}>Push to GitHub</Button>}
           <Button variant="ghost" onClick={reveal} disabled={!ex.solution_unlocked}>{ex.solution_unlocked ? "Show reference solution" : `Solution unlocks after 2 failed tries (${ex.failed_attempts}/2)`}</Button>
-          {status && <span className="text-xs text-slate-500">{status}</span>}
+          {status && !local && <span className="text-xs text-slate-500">{status}</span>}
         </div>
         {res && (
           <div className={`mt-3 rounded-lg border p-3 ${res.ok ? "border-emerald-200 bg-emerald-50" : "border-rose-200 bg-rose-50"}`}>
@@ -142,7 +172,7 @@ function ExercisePanel({ moduleId, ex, reload }: { moduleId: string; ex: Exercis
         {msg && <p className="mt-3 text-sm text-emerald-700">{msg}</p>}
         {err && <div className="mt-3"><ErrorBox message={err} /></div>}
         {solution && <div className="mt-3"><Markdown>{"```python\n" + solution + "\n```"}</Markdown></div>}
-        <p className="mt-3 text-xs text-slate-500">Tests run in your browser. Results are self-reported to the platform, so the graded project audit is what unlocks the next module.</p>
+        <p className="mt-3 text-xs text-slate-500">{local ? "The code in the result line ties it to this exact solution." : "Tests run in your browser."} Results are self-reported to the platform, so the graded project audit is what unlocks the next module.</p>
       </Card>
     </div>
   );

@@ -322,3 +322,15 @@ def test_every_ready_module_loads():
         m = store.load_module(u["id"])
         assert m["title"] and m["project"]["rubric"]["criteria"], u["id"]
         assert m["concepts"] and all(c["title"] and c["markdown"] for c in m["concepts"]), u["id"]
+
+
+def test_only_pytorch_exercises_run_on_the_learners_computer():
+    from app.config import REPO_ROOT
+    from app.content import ContentStore
+
+    store = ContentStore(REPO_ROOT / "content")
+    assert {e["runtime"] for e in store.list_exercises("m2.2")} == {"browser"}
+    for u in store.units():
+        for e in store.list_exercises(u["id"]):
+            assert (e["runtime"] == "local") == ("import torch" in e["test_code"]), (u["id"], e["id"])
+    assert any("import torch" in p.read_text() for p in store.root.rglob("exercises/*/test_solution.py"))
