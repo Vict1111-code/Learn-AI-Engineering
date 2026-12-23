@@ -172,7 +172,7 @@ function Project({ m, reload }: { m: ModuleDetail; reload: () => void }) {
       </Card>
       <Card>
         <h3 className="mb-2 font-medium">Submit for audit</h3>
-        <p className="mb-3 text-sm text-slate-600">Push your project to GitHub, then paste the repo (or folder) URL, e.g. <code>https://github.com/you/solutions/tree/main/m0.1-market-sales-cleaner</code>.</p>
+        <p className="mb-3 text-sm text-slate-600">Push your project to GitHub, then paste the repo (or folder) URL, e.g. <code className="break-all">https://github.com/you/solutions/tree/main/m0.1-market-sales-cleaner</code>.</p>
         {left > 0 && <p className="mb-3 text-sm text-amber-700">Finish the {left} remaining exercise{left > 1 ? "s" : ""} first.</p>}
         {cfg && !cfg.audit_configured && <p className="mb-3 text-sm text-amber-700">The server has no OPENAI_API_KEY, so audits will be refused until it is set.</p>}
         <div className="flex gap-2">
