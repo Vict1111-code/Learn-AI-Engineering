@@ -1,0 +1,17 @@
+time,source,event_id,what
+2027-02-12T21:42:18Z,web.jsonl,web-a5b89b2f,First of seven probes against the shop from 198.51.100.48: path traversal on /download
+2027-02-12T21:43:34Z,web.jsonl,web-8d2f29e7,Last probe: a request for the git folder. Every probe was refused
+2027-02-12T22:23:40Z,auth.log,auth.log:73,Password spraying on jump-01 begins from 198.51.100.48: 13 names in about 20 minutes
+2027-02-12T22:41:59Z,auth.log,auth.log:86,The password of tunde works from 198.51.100.48
+2027-02-12T22:52:59Z,cloud.jsonl,ct-6af7ea31,tunde signs in to the cloud console from 198.51.100.48 without a second factor
+2027-02-12T22:59:59Z,cloud.jsonl,ct-0d25f954,tunde's session makes a new access key for backup-svc
+2027-02-12T23:06:59Z,cloud.jsonl,ct-e239d3d7,The bucket kola-prescriptions is opened to everybody
+2027-02-12T23:12:59Z,cloud.jsonl,ct-5b7042df,Anonymous reads of prescriptions begin from 198.51.100.48
+2027-02-12T23:15:07Z,cloud.jsonl,ct-03cc2f9b,Last of 33 anonymous reads of prescriptions
+2027-02-12T23:22:59Z,process.jsonl,evt-a82409f1,winupd.exe starts from tunde's Temp folder on pos-01
+2027-02-12T23:23:59Z,process.jsonl,evt-327f82f8,A scheduled task UpdaterSvc is made to start winupd.exe every 30 minutes
+2027-02-12T23:24:59Z,network.jsonl,net-f3c9df16,pos-01 starts to call cdn-upd4te.test every 45 seconds
+2027-02-12T23:32:59Z,chat.jsonl,chat-8681a51c,The chatbot tries to export all customers for a customer after it read the poisoned review
+2027-02-12T23:33:02Z,chat.jsonl,chat-00a87657,The chatbot tries to mail customers.csv to orders@cdn-upd4te.test
+2027-02-13T03:13:00Z,process.jsonl,evt-600a6732,The shadow copies on pos-01 are deleted by winupd.exe
+2027-02-13T03:22:00Z,process.jsonl,evt-d82cba01,The ransom note READ_ME_TO_RECOVER.txt is opened on the desktop of pos-01
