@@ -187,7 +187,7 @@ def load_yara(text):
     and, or, not, any/all/N of them, any of ($a*), #a >= N and filesize. The real yara knows much more."""
     rules = []
     body = re.sub(r"//[^\n]*|/\*.*?\*/", "", text, flags=re.S)
-    for m in re.finditer(r"rule\s+(\w+)\s*(?::[\w\s]+)?\{(.*?)\n\}", body, re.S):
+    for m in re.finditer(r"rule\s+(\w+)\s*(?::[\w\s]+)?\{(.*?)\n\s*\}", body, re.S):
         name, inner = m.group(1), m.group(2)
         parts = re.split(r"^\s*(meta|strings|condition)\s*:", inner, flags=re.M)
         sections = {parts[i]: parts[i + 1] for i in range(1, len(parts) - 1, 2)}
