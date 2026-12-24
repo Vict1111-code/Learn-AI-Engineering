@@ -278,7 +278,8 @@
           "title": "Model APIs, prompting and structured output",
           "hours": 14,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m4.1-model-apis-prompting-structured-output"
         },
         {
           "id": "m4.2",
