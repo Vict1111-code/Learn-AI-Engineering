@@ -43,8 +43,11 @@ class LLM(Protocol):
 def llm_problem(e: Exception) -> AuditError:
     """A message the learner can act on. It never repeats the provider's text, which can contain part of the key."""
     status, code = getattr(e, "status_code", None), getattr(e, "code", None)
-    if code == "insufficient_quota" or status == 402:
-        why = "the AI account has no credit left. Add credit or raise its limit"
+    # OpenAI reports billing problems as 429 too, but waiting never fixes those.
+    if code in ("credit_balance_exhausted", "insufficient_quota") or getattr(e, "type", None) == "billing_error" or status == 402:
+        why = "the AI account has no credit left. Add credit in the provider's billing settings"
+    elif str(code).endswith(("spend_limit_exceeded", "usage_limit_exceeded")):
+        why = "the AI account reached its spending limit. Raise the limit or wait for the monthly reset"
     elif status in (401, 403):
         why = "the AI key on the server was rejected. Replace it with a valid key"
     elif status == 404:
