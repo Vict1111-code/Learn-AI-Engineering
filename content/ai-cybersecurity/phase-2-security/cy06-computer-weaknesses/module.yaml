@@ -1,0 +1,212 @@
+id: cy06
+title: "How computers are broken into, and how to stop it"
+hours: 36
+scratchpad: python
+summary: >
+  A break-in is a chain of ordinary steps: an old program, a forgotten account, a file that everybody may change.
+  Learn where the chain breaks most cheaply. This is the defender's view: you do not write attacks here. You build a
+  program that compares a computer with the rules of its owner, and with it you examine and repair the neglected
+  server of a clinic, and then your own computer.
+objectives:
+  - Describe a break-in as a chain, and choose the protection that breaks the most open chains.
+  - Compare versions correctly, and decide what to update first with CVSS, EPSS and the list of exploited weaknesses.
+  - Explain how programs trust too much, and limit what a broken program can do.
+  - Find forgotten accounts and doors, and check the effect of a setting and not only the file.
+  - Find the places where small rights become all rights, and repair them with rules that name exactly what is allowed.
+  - Judge copies by five questions, and restore one with a clock.
+  - Plan repairs with a test and a way back, so that people can go on working.
+prerequisites:
+  - "Module 1: rights in Linux, folders, and the command line."
+  - "Module 2: dictionaries, sets, files and tests."
+  - "Module 4: risk, open ports, and reports."
+plan:
+  - day: 1
+    title: The chain
+    focus: Take a story of a break-in from the news. Write its steps on cards, and lay them on the table. Which card would you take away, and what does it cost?
+    concepts: [c01, c02]
+    exercises: [e01-which-wall-next, e02-is-this-version-older, e03-one-evening-many-updates]
+  - day: 2
+    title: Doors and programs
+    focus: "In a real terminal: which programs of your own computer can be reached from outside? For each one: who needs it?"
+    concepts: [c03]
+    exercises: [e04-what-the-door-really-does]
+  - day: 3
+    title: People and rights
+    focus: The most important day. Do lesson 4 and E05 in the morning, lesson 5 and two exercises in the afternoon.
+    concepts: [c04, c05]
+    exercises: [e05-who-still-has-a-key, e06-who-may-change-the-recipe, e07-exactly-this-command]
+  - day: 4
+    title: A way back
+    focus: Make a real copy of something that you love, and restore it. Then read the clinic's server with a pencil.
+    concepts: [c06]
+    exercises: [e08-a-copy-or-a-hope]
+  - day: 5
+    title: The audit program
+    focus: One rule after another, each with a test. In the evening, look at the whole list, and think about the trace before you sleep.
+    concepts: []
+    exercises: []
+  - day: 6
+    title: Plan, repair, explain
+    focus: The plan in the morning, your own computer and the restore after it, and one full hour for Mrs. Bello's page.
+    project: true
+videos:
+  - title: MITRE ATT&CK Framework
+    channel: MITRE
+    url: https://www.mitre.org/news-insights/video/mitre-attckr-framework
+    duration: short video
+    why: The common language for the steps of an attack, from the people who collect them.
+    use_with: [c01]
+  - title: "Analyzing Vulnerabilities (Security+ SY0-701, 4.3)"
+    channel: Professor Messer
+    url: https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/analyzing-vulnerabilities-sy0-701/
+    duration: about 10 min
+    why: CVE, CVSS and why a number alone is not a decision, in the words of the exam.
+    use_with: [c02]
+  - title: "Vulnerability Remediation (Security+ SY0-701, 4.3)"
+    channel: Professor Messer
+    url: https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/vulnerability-remediation-sy0-701/
+    duration: about 10 min
+    why: What happens between "there is a hole" and "it is repaired", also when it cannot be repaired.
+    use_with: [c02]
+  - title: "Buffer Overflows (Security+ SY0-701, 2.3)"
+    channel: Professor Messer
+    url: https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/buffer-overflows-sy0-701/
+    duration: a few minutes
+    why: The row of boxes from the lesson, drawn on a screen.
+    use_with: [c03]
+  - title: "Password Attacks (Security+ SY0-701, 2.4)"
+    channel: Professor Messer
+    url: https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-attacks-sy0-701/
+    duration: about 10 min
+    why: Spraying and guessing, and why a lock on the account is not enough.
+    use_with: [c04]
+  - title: How to Choose a Password
+    channel: Computerphile (Mike Pound)
+    youtube_id: 3NjQ9b3pgIg
+    duration: 12 min
+    why: Good advice for people, with reasons. Send it to somebody in your family.
+    use_with: [c04]
+  - title: "Mitigation Techniques (Security+ SY0-701, 2.5)"
+    channel: Professor Messer
+    url: https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/mitigation-techniques-sy0-701/
+    duration: about 10 min
+    why: Least privilege, updates and isolation in one overview.
+    use_with: [c05]
+  - title: Linux Permissions and Hardening
+    channel: media.ccc.de, WHY2025 (simonmicro)
+    url: https://app.media.ccc.de/v/why2025-192-linux-permissions-and-hardening
+    duration: 25 min
+    why: From user numbers to the walls around single programs. The second half goes further than this lesson.
+    use_with: [c05]
+  - title: "Protecting Your Small Business: Ransomware"
+    channel: NIST Small Business Cybersecurity Corner
+    url: https://www.nist.gov/itl/smallbusinesscyber/guidance-topic/ransomware
+    duration: short animated story
+    why: The red page in a small company, told as a story. A longer talk is on the same page.
+    use_with: [c06]
+  - title: "Backups (Security+ SY0-701, 3.4)"
+    channel: Professor Messer
+    url: https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/backups-sy0-701/
+    duration: about 10 min
+    why: Kinds of copies, where they live, and how often.
+    use_with: [c06]
+resources:
+  - title: "MITRE ATT&CK: get started"
+    url: https://attack.mitre.org/resources/
+    type: official docs
+    why: Open the matrix, choose one box, and read how it is detected and stopped.
+    use_with: [c01]
+  - title: "Verizon: 2026 Data Breach Investigations Report, summary"
+    url: https://www.verizon.com/about/news/breach-industry-wide-dbir-finds
+    type: report
+    why: How real break-ins began, with numbers. The full report is linked there.
+    use_with: [c01]
+  - title: "CISA: Known Exploited Vulnerabilities"
+    url: https://www.cisa.gov/known-exploited-vulnerabilities
+    type: official list
+    why: What attackers use today. Look for a program that you have.
+    use_with: [c02]
+  - title: "FIRST: Exploit Prediction Scoring System"
+    url: https://www.first.org/epss/
+    type: official docs
+    why: What the number means, and what it does not mean.
+    use_with: [c02]
+  - title: "Debian: how versions are compared"
+    url: https://manpages.debian.org/trixie/dpkg-dev/deb-version.7.en.html
+    type: official docs
+    why: The exact rules for E02, in half a page.
+    use_with: [c02]
+  - title: "Why backporting confuses scanners"
+    url: https://ubuntu.com/blog/stability-backports-and-hidden-risks-of-the-bleeding-edge
+    type: article
+    why: Ubuntu explains why the old number is often the safe one.
+    use_with: [c02]
+  - title: "Google: Rust in Android, move fast and fix things"
+    url: https://blog.google/security/rust-in-android-move-fast-fix-things/
+    type: article
+    why: What happens to a whole family of holes when the language makes the mistake impossible.
+    use_with: [c03]
+  - title: "NIST SP 800-63B: passwords"
+    url: https://pages.nist.gov/800-63-4/sp800-63b/passwords
+    type: official guide
+    why: The present rules, and the reasons. You can show them to anybody who still wants a new password every month.
+    use_with: [c04]
+  - title: "Manual page: sshd_config"
+    url: https://man7.org/linux/man-pages/man5/sshd_config.5.html
+    type: official docs
+    why: Read the first paragraph ("the first obtained value will be used"), and the part about Match.
+    use_with: [c04]
+  - title: "Manual page: sudoers"
+    url: https://man7.org/linux/man-pages/man5/sudoers.5.html
+    type: official docs
+    why: Look for "Wildcards" and for the notes about "!". The authors warn about exactly the rules that people write.
+    use_with: [c05]
+  - title: "Microsoft: the tier model"
+    url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model
+    type: official docs
+    why: The levels for administrators in a Windows network, with pictures.
+    use_with: [c05]
+  - title: "Ubuntu Server: security suggestions"
+    url: https://documentation.ubuntu.com/server/explanation/security/security_suggestions
+    type: official docs
+    why: Updates, firewall and rights on one page. A good list for your own computer.
+    use_with: [c05, c06]
+  - title: "CISA: Back Up Business Data"
+    url: https://www.cisa.gov/back-business-data
+    type: official guide
+    why: The rule 3-2-1 for small organisations, on one page.
+    use_with: [c06]
+  - title: "CISA: StopRansomware Guide"
+    url: https://www.cisa.gov/stopransomware/ransomware-guide
+    type: official guide
+    why: Part 2 is a list for the bad morning. Print it.
+    use_with: [c06]
+github_examples:
+  - title: Lynis
+    url: https://github.com/CISOfy/lynis
+    why: A well-known audit program for Linux. Run it on your own computer after your own program. What did it find that you did not?
+    use_with: [c05]
+  - title: DevSec Hardening
+    url: https://github.com/dev-sec/ansible-collection-hardening
+    why: The wanted state of a server as text, used by many companies. Look at the settings for SSH, and compare them with your repaired.txt.
+    use_with: [c06]
+related_practice:
+  - title: "auto-jobs"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/auto-jobs
+    type: "exercise, 1 h"
+    why: "Write jobs with a fixed time, as in a crontab. Then ask for each one: as whom does it run, and who may change the file?"
+    use_with: [c05]
+  - title: "Escalator"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/12-Cybersecurity/escalator
+    type: "project, after the module, needs a virtual machine"
+    why: "A machine that was built for practice and belongs to nobody. Keep it in a network without internet. Do the defender's part: list what your audit program would find on it, repair it, and write the report. Do not try anything on another computer."
+    use_with: [c05]
+  - title: "backup_manager"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/raids/backup_manager
+    type: "small project, 1 day"
+    why: "Two Python programs that make copies at fixed times. Add what is missing there: a hash, a restore, and a message when a copy did NOT happen."
+    use_with: [c06]
+project:
+  title: The computer in the corner
+  hours_budget: 12
+  pass_mark: 80

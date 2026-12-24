@@ -1,0 +1,14 @@
+{
+  "services": ["22/tcp", "104/tcp", "443/tcp"],
+  "ssh": {"passwordauthentication": "no", "permitrootlogin": "no", "x11forwarding": "no"},
+  "ssh_defaults": {"passwordauthentication": "yes", "permitrootlogin": "prohibit-password", "x11forwarding": "no"},
+  "staff": ["sani", "ngozi", "chuka", "amina", "bello", "musa"],
+  "admins": ["sani"],
+  "admin_groups": ["sudo", "admin", "docker", "lxd", "disk"],
+  "setuid": ["/usr/bin/chfn", "/usr/bin/chsh", "/usr/bin/fusermount3", "/usr/bin/gpasswd", "/usr/bin/mount", "/usr/bin/newgrp", "/usr/bin/passwd",
+             "/usr/bin/su", "/usr/bin/sudo", "/usr/bin/umount", "/usr/lib/dbus-1.0/dbus-daemon-launch-helper", "/usr/lib/openssh/ssh-keysign", "/usr/lib/polkit-1/polkit-agent-helper-1"],
+  "secrets": ["/etc/booking/secret.env", "/etc/shadow", "/etc/ssh/ssh_host_ed25519_key"],
+  "sudo": {"root": ["ALL"], "%sudo": ["ALL"], "chuka": ["/usr/bin/systemctl restart booking.service"], "sani": ["/opt/backup/backup.sh now"]},
+  "backups": {"bookings": 24, "photos": 168},
+  "days": {"no-password": 0, "second-root": 0, "open-service": 2, "ssh-setting": 2, "old-account": 2, "admin-group": 2, "root-runs": 2, "sudo-rule": 7, "setuid": 0, "open-secret": 2, "service-login": 14, "backup": 7}
+}

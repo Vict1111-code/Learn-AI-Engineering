@@ -1,0 +1,12 @@
+[
+  {"id": "HC-2026-118", "package": "vsftpd", "fixed": "3.0.5-0ubuntu3.1", "published": "2026-10-05", "cvss": 6.5, "epss": 0.02, "known_exploited": false},
+  {"id": "HC-2026-131", "package": "openssh-server", "fixed": "1:9.6p1-3ubuntu13.4", "published": "2026-11-20", "cvss": 8.1, "epss": 0.55, "known_exploited": true},
+  {"id": "HC-2026-140", "package": "rayview", "fixed": "4.0-1", "published": "2026-12-01", "cvss": 7.8, "epss": 0.03, "known_exploited": false},
+  {"id": "HC-2026-144", "package": "openssl", "fixed": "3.0.13-0ubuntu3.15", "published": "2026-12-20", "cvss": 7.4, "epss": 0.04, "known_exploited": false},
+  {"id": "HC-2027-002", "package": "openssl", "fixed": "3.0.13-0ubuntu3.18", "published": "2027-01-12", "cvss": 5.3, "epss": 0.01, "known_exploited": false},
+  {"id": "HC-2027-004", "package": "apache2", "fixed": "2.4.58-1ubuntu8.12", "published": "2027-01-11", "cvss": 7.5, "epss": 0.61, "known_exploited": true},
+  {"id": "HC-2027-005", "package": "nginx", "fixed": "1.24.0-2ubuntu7.6", "published": "2027-01-13", "cvss": 9.8, "epss": 0.44, "known_exploited": true},
+  {"id": "HC-2027-006", "package": "sudo", "fixed": "1.9.15p5-3ubuntu5.24.04.5", "published": "2027-01-14", "cvss": 7.8, "epss": 0.12, "known_exploited": false},
+  {"id": "HC-2027-007", "package": "unzip", "fixed": "6.0-28ubuntu4.1", "published": "2027-01-04", "cvss": 4.4, "epss": 0.001, "known_exploited": false},
+  {"id": "HC-2027-008", "package": "curl", "fixed": "8.5.0-2ubuntu10.6", "published": "2027-01-15", "cvss": 6.1, "epss": 0.01, "known_exploited": false}
+]

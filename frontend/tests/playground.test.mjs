@@ -46,7 +46,7 @@ const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
   "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e02-token-accounting",
   "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e03-validate-and-repair",
   "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e04-prompt-regression-tests"];
-const cyber = ["phase-1-computers-code-web/cy02-python-basics", "phase-1-computers-code-web/cy03-python-and-the-web", "phase-2-security/cy04-security-basics", "phase-2-security/cy05-website-weaknesses", "phase-2-security/cy07-defending"].map((m) => `content/ai-cybersecurity/${m}`);
+const cyber = ["phase-1-computers-code-web/cy02-python-basics", "phase-1-computers-code-web/cy03-python-and-the-web", "phase-2-security/cy04-security-basics", "phase-2-security/cy05-website-weaknesses", "phase-2-security/cy06-computer-weaknesses", "phase-2-security/cy07-defending"].map((m) => `content/ai-cybersecurity/${m}`);
 for (const m of cyber) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
 const wheel = async (name) => new Uint8Array(readFileSync(join(root, "frontend/public/wheels", name)));
 let id = 1;

@@ -1,0 +1,10 @@
+[
+  {
+    "rule": "old-software",
+    "thing": "rayview",
+    "why": "The maker takes away the approval of the X-ray machine if we update it ourselves",
+    "instead": "The firewall lets only the X-ray machine itself reach door 104, and the program runs in a closed room of its own (systemd)",
+    "who": "Mrs. Bello, 19 January 2027",
+    "until": "2027-03-01"
+  }
+]
