@@ -1,0 +1,21 @@
+title: Somebody without an account reads prescriptions
+id: 5f2b7c96-48e1-4a54-93c7-ad6f1b2c3d05
+status: experimental
+description: >
+  Prescriptions are read by staff with their own accounts. An anonymous read means the bucket is open, and somebody
+  outside is taking the files.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: 'GetObject'
+    userIdentity.principalId: 'ANONYMOUS_PRINCIPAL'
+    requestParameters.bucketName: 'kola-prescriptions'
+  condition: selection
+falsepositives:
+  - None. This bucket must never be read without an account.
+level: critical
+tags:
+  - attack.exfiltration
+  - attack.t1530

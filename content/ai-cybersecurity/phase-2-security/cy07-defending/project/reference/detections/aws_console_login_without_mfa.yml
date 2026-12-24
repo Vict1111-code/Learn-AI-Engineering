@@ -1,0 +1,20 @@
+title: A person signs in to the console without a second factor
+id: 7b4d9eb8-6a03-4c76-b5e9-cf8b3d4e5f07
+status: experimental
+description: >
+  Every person at Kola must use a second factor. A sign-in without one means the rule is not enforced for this
+  account, and a stolen password is enough.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: 'ConsoleLogin'
+    additionalEventData.MFAUsed: 'No'
+  condition: selection
+falsepositives:
+  - None that we accept. Fix the account instead of the rule.
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1078

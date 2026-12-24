@@ -1,0 +1,24 @@
+title: The chatbot wants a tool that this person may not use
+id: bf8bd2fc-0e47-4aba-b9cd-03cf7b8c9d11
+status: experimental
+description: >
+  A customer may ask about stock and orders, and may get a receipt by mail to their own address. Exporting all
+  customers, or mailing anybody else, is never what a customer asked for. When the chatbot tries it, something that
+  it read has given it orders: prompt injection.
+logsource:
+  product: kola_chatbot
+  category: llm
+detection:
+  export_for_a_customer:
+    tool: 'export_customers'
+    user_role: 'customer'
+  mail_to_somebody_else:
+    tool: 'send_email'
+    args.to_self: false
+  condition: export_for_a_customer or mail_to_somebody_else
+falsepositives:
+  - None. The tool layer must refuse these calls anyway, and this rule tells us that it had to.
+level: high
+tags:
+  - attack.exfiltration
+  - owasp.llm01

@@ -1,0 +1,20 @@
+title: A program starts from a user's Temp folder on the till server
+id: 2c9e4f63-15b8-4d21-a0f4-7a3c8d9e0f03
+status: experimental
+description: >
+  On a till server, people start the till program and a browser. A new .exe in a user's Temp folder was downloaded
+  or unpacked a moment ago.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|contains: '\AppData\Local\Temp\'
+    Image|endswith: '.exe'
+  condition: selection
+falsepositives:
+  - Some installers unpack themselves into Temp. On a till server, someone should know about every installation.
+level: medium
+tags:
+  - attack.execution
+  - attack.t1204.002

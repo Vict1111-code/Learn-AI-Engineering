@@ -1,0 +1,22 @@
+title: A scheduled task starts a program from a user's Temp folder
+id: 0b7d2e41-93a6-4c0f-8e2d-5f1a6b7c8d02
+status: experimental
+description: >
+  Real updaters live in Program Files. A task that starts something from a user's Temp folder is how a downloaded
+  program makes sure that it comes back after a restart.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains|all:
+      - '/create'
+      - '\AppData\Local\Temp\'
+  condition: selection
+falsepositives:
+  - Badly written installers. Rare on a till server.
+level: high
+tags:
+  - attack.persistence
+  - attack.t1053.005

@@ -1,0 +1,22 @@
+title: A request tries to climb out of the download folder
+id: 8c5eafc9-7b14-4d87-86fa-d09c4e5f6a08
+status: experimental
+description: >
+  The shop's download page takes a file name. Two dots and a slash, plain or encoded, ask for a file in a folder
+  above it. No leaflet is called like that.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+      - '../'
+      - '..\'
+      - '..%2f'
+      - '..%5c'
+  condition: selection
+falsepositives:
+  - None expected on this shop.
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190
