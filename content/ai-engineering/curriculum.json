@@ -260,7 +260,8 @@
           "title": "Paper reading (seven papers)",
           "hours": 10,
           "kind": "project",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m3.8-paper-reading"
         }
       ]
     },
