@@ -29,7 +29,9 @@ export default function ModulePage({ id, item }: { id: string; item?: string }) 
   if (err) return <div className="space-y-3"><ErrorBox message={err} /><a className="text-sm text-sky-700 underline" href="#/curriculum">← Back to curriculum</a></div>;
   if (!m) return <p className="text-slate-500">Loading…</p>;
   const tabs: [Tab, string][] = m.kind === "project"
-    ? [["project", "Project"], ["learn", "Guides"], ["examples", "Example report"], ["resources", "Links"]]
+    ? [["project", "Project"], ["learn", "Guides"], ["examples", "Example report"],
+       ...(m.exercises.length ? [["practice", `Exercises ${m.exercises.filter((e) => e.passed).length}/${m.exercises.length}`] as [Tab, string]] : []),
+       ["resources", "Links"]]
     : [["learn", "Concepts"], ["examples", "Examples"], ["practice", `Exercises ${m.exercises.filter((e) => e.passed).length}/${m.exercises.length}`], ["project", "Project"], ["resources", "Videos & links"]];
   if (m.plan.length) tabs.unshift(["plan", `Daily plan ${m.plan.filter((d) => d.done).length}/${m.plan.length}`]);
   const linked: Tab | null = item === "project" ? "project" : m.concepts.some((c) => c.id === item) ? "learn" : m.exercises.some((e) => e.id === item) ? "practice" : null;
