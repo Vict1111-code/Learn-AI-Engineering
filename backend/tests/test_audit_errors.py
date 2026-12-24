@@ -60,9 +60,15 @@ def test_clear_message_without_the_key(make, status, code, words, caplog):
     assert "SECRETVALUE" not in shown
 
 
-def test_no_credit_is_not_reported_as_a_busy_service():
-    with pytest.raises(AuditError, match="no credit left"):
-        asyncio.run(failing(OpenAILLM(KEY, "m"), 429, "insufficient_quota").complete("s", "u"))
+@pytest.mark.parametrize("code, words", [
+    ("credit_balance_exhausted", "no credit left"), ("insufficient_quota", "no credit left"),
+    ("organization_spend_limit_exceeded", "spending limit"), ("project_spend_limit_exceeded", "spending limit"),
+    ("api_key_spend_limit_exceeded", "spending limit"), ("organization_usage_limit_exceeded", "spending limit"),
+    ("slow_down", "too many requests"),
+])
+def test_billing_problems_are_not_reported_as_a_busy_service(code, words):
+    with pytest.raises(AuditError, match=words):
+        asyncio.run(failing(OpenAILLM(KEY, "m"), 429, code).complete("s", "u"))
 
 
 def test_settings_ignore_line_breaks_around_values(monkeypatch):
