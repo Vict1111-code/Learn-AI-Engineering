@@ -1,0 +1,144 @@
+id: cy07
+title: Defending
+hours: 36
+scratchpad: python
+summary: >
+  Learn how real attacks work as ideas, and what traces each step leaves: guessed passwords, open cloud settings,
+  poisoned packages, ransomware and hidden orders for AI apps. Then write the rules that recognise those traces, in the
+  languages that defenders share (Sigma for logs, YARA for files, Suricata for the network), hunt for what one log line
+  cannot show, and respond when an alert fires. You never write an attack here. You read samples, all made up and
+  harmless, and you write detections for them. At the end, you investigate one night at a pharmacy and write the
+  incident report.
+objectives:
+  - Name the steps of an attack with MITRE ATT&CK, and say which log would see each one.
+  - Tell an indicator from a behaviour, and explain why rules for behaviour last longer.
+  - Recognise password spraying, brute force and logins without a second factor in a login log, and name the repairs.
+  - Write Sigma rules that fire on the attack and not on ordinary work, and test them on more than one night.
+  - Write YARA rules that recognise a family of files by what it carries, not by its hash.
+  - Write Suricata rules for website probes and for the names that an attack calls.
+  - Hunt in Python for what a single event cannot show, such as spraying and regular calls home.
+  - Find opened buckets, keys for other accounts and changed dependencies, and protect AI tools with permissions in code.
+  - Contain an incident without destroying evidence, build a timeline in UTC, and write a report that separates knowledge from guesses.
+prerequisites:
+  - "Module 2: Python with files, dictionaries and tests."
+  - "Module 4: logs, hashes, risk and reports."
+  - "Module 5: the website weaknesses and their repairs, which you now watch for in logs."
+plan:
+  - day: 1
+    title: Traces, and the login log
+    focus: Before you read lesson 1, think of your own phone. If somebody used it for one night, which apps would show it? That list is a defender's first map.
+    concepts: [c01, c02]
+    exercises: [e01-read-the-login-log, e02-spraying-or-a-typo]
+  - day: 2
+    title: Rules that others can read
+    focus: Write one sentence in plain words before every rule. If you cannot say what it looks for, a log cannot either.
+    concepts: [c03]
+    exercises: [e03-a-small-sigma]
+  - day: 3
+    title: Ransomware, files and the cloud
+    focus: Lesson 4 before lunch, lesson 6 after it. For every rule today, write down one ordinary file or event that must not fit.
+    concepts: [c04, c06]
+    exercises: [e04-who-opened-the-bucket, e05-a-small-yara]
+  - day: 4
+    title: The network, the website and the chatbot
+    focus: The beacon and the chatbot are both about permissions. Ask for each one which line of ordinary code would have stopped it.
+    concepts: [c05]
+    exercises: [e06-the-regular-caller, e07-a-guard-for-the-chatbot]
+  - day: 5
+    title: The morning after
+    focus: Lesson 7, then make the lab with make_lab.py and read README.txt. Read every log once with your eyes, before you write a single rule.
+    concepts: [c07]
+    exercises: [e08-one-clock-for-every-log]
+  - day: 6
+    title: The night at Kola Pharmacy
+    focus: Detections first, then hunt.py, then the timeline and findings, and the report last. Run the self-check only when you think you are done.
+    project: true
+videos: []
+resources:
+  - title: MITRE ATT&CK
+    url: https://attack.mitre.org/
+    type: free catalogue
+    why: The shared names for what attackers do. Look up every technique that appears in a lesson, and read its "Detection" part.
+    use_with: [c01, c02]
+  - title: The Pyramid of Pain
+    url: https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html
+    type: short article
+    why: The picture behind indicators and behaviours, from the person who drew it.
+    use_with: [c01]
+  - title: "NIST SP 800-63B: Authentication"
+    url: https://pages.nist.gov/800-63-4/sp800-63b.html
+    type: official guide
+    why: What a good password rule is, and why forced changes every quarter are not one. Read the part on passwords and the part on phishing resistance.
+    use_with: [c02]
+  - title: "Sigma: rule format"
+    url: https://sigmahq.io/docs/basics/rules.html
+    type: official documentation
+    why: Every field of a rule, the modifiers and the condition, explained with examples.
+    use_with: [c03]
+  - title: SigmaHQ rule collection
+    url: https://github.com/SigmaHQ/sigma
+    type: repository
+    why: Thousands of shared rules. Read five for Windows process creation, and find their false positives. Compare them with yours.
+    use_with: [c03]
+  - title: "YARA: writing rules"
+    url: https://yara.readthedocs.io/en/stable/writingrules.html
+    type: official documentation
+    why: Strings, hex with wildcards, conditions and modifiers. The engine in the project understands a part of this.
+    use_with: [c04]
+  - title: "#StopRansomware Guide"
+    url: https://www.cisa.gov/stopransomware/ransomware-guide
+    type: official guide, free PDF
+    why: Prevention and a checklist for the response, from CISA and its partners. The part on backups is the most important page.
+    use_with: [c04, c07]
+  - title: "Suricata: rules"
+    url: https://docs.suricata.io/en/latest/rules/intro.html
+    type: official documentation
+    why: The parts of a rule, from action to sid. Then read the pages on HTTP, DNS and TLS keywords.
+    use_with: [c05]
+  - title: "Suricata: HTTP keywords"
+    url: https://docs.suricata.io/en/latest/rules/http-keywords.html
+    type: official documentation
+    why: The sticky buffers http.uri, http.host and others, and why they make a rule precise.
+    use_with: [c05]
+  - title: "AWS: Block Public Access for S3"
+    url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+    type: official documentation
+    why: The guardrail that turns an open bucket from a breach into an alert.
+    use_with: [c06]
+  - title: "OWASP Top 10 for LLM Applications: Prompt Injection"
+    url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    type: official guide
+    why: Direct and indirect injection, with the defences that do not depend on the model.
+    use_with: [c06]
+  - title: "SLSA: supply chain levels"
+    url: https://slsa.dev/
+    type: framework
+    why: The steps from "we pin versions" to "we can prove how this was built".
+    use_with: [c06]
+  - title: "pip: secure installs"
+    url: https://pip.pypa.io/en/stable/topics/secure-installs/
+    type: official documentation
+    why: Hash-checking mode, the simplest protection against a package that changed.
+    use_with: [c06]
+  - title: "NIST SP 800-61r3: Incident Response"
+    url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    type: official guide
+    why: How incident response fits into the rest of security. Read the overview and the part on lessons learned.
+    use_with: [c07]
+github_examples:
+  - title: SigmaHQ rules
+    url: https://github.com/SigmaHQ/sigma
+    why: Look at rules/windows/process_creation. Each rule has a description, false positives and tags, like yours.
+    use_with: [c03]
+  - title: YARA
+    url: https://github.com/VirusTotal/yara
+    why: The real tool. When your rules pass the self-check, install it and run them on the lab's samples folder.
+    use_with: [c04]
+  - title: Suricata
+    url: https://github.com/OISF/suricata
+    why: The real sensor. Its rules folder shows how the project's own rules are written and tested.
+    use_with: [c05]
+project:
+  title: The night at Kola Pharmacy
+  hours_budget: 12
+  pass_mark: 80

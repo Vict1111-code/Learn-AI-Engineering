@@ -72,7 +72,8 @@
      "title": "Defending",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy07-defending"
     }
    ]
   },

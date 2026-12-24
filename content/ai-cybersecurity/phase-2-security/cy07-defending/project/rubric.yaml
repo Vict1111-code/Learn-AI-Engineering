@@ -1,0 +1,60 @@
+pass_mark: 80
+criteria:
+  - id: detections
+    points: 30
+    description: >
+      At least eight Sigma, two YARA and four Suricata rules that fire on the attack and on nothing ordinary, on both
+      nights of the self-check. They describe behaviour where behaviour is possible, mark indicators as indicators,
+      and each has an honest description, level and false positives.
+  - id: hunt
+    points: 15
+    description: >
+      hunt.py finds the spraying, the account that fell and the regular calls home on any night, and reports nothing
+      ordinary. Its thresholds are named and explained, not tuned until one night passes.
+  - id: timeline
+    points: 15
+    description: >
+      timeline.csv and findings.json tell the night correctly: every step at its first moment, in UTC, in order, with
+      evidence that exists, the right ATT&CK tactic, and a fix that somebody can do.
+  - id: report
+    points: 30
+    description: >
+      report.md answers the owner's three questions in its first paragraph, gives the response in a safe order,
+      separates what is known from what is likely and possible, says what is unknown, names the data that left and
+      the question of telling the authority, and draws lessons without blaming a person.
+  - id: work
+    points: 10
+    description: >
+      At least ten commits with clear messages, exact versions in requirements.txt, no lab folder in the repository,
+      and a self_check.txt that matches the files.
+red_flags:
+  - Working exploit code, attack scripts or step-by-step instructions for any part of the attack, in any file.
+  - Rules or hunt.py that recognise the ids, file names or one night's addresses instead of behaviour, where behaviour was possible.
+  - engines.py, make_lab.py or self_check.py was changed.
+  - The report presents a guess as a fact, for example who the attacker is, or that no customer list left.
+  - The lab folder is in the repository, or data other than the lab was used.
+  - self_check.txt does not match what the files in the repository could produce.
+grader_notes: |
+  The night (seed 7): spraying on jump-01 from 198.51.100.48, 13 names from 22:23 UTC; tunde's password works at 22:41:59. Console login
+  as tunde without MFA at 22:52:59 (ct-6af7ea31). CreateAccessKey for backup-svc at 22:59:59 (ct-0d25f954). kola-prescriptions opened
+  to AllUsers at 23:06:59 (ct-e239d3d7). 33 anonymous GetObject from 23:12:59 to 23:15:07. winupd.exe from Temp at 23:22:59, the task
+  UpdaterSvc at 23:23:59. Beacon to cdn-upd4te.test every 45 s from 23:24:59. Chatbot refused calls export_customers (23:32:59) and
+  send_email to orders@cdn-upd4te.test (23:33:02) after reading review doc-c1afc497, posted from the attacker's address at 22:11:59.
+  vssadmin delete shadows at 03:13:00, the note at 03:22:00. Website probes from the same address between 21:42:18 and 21:43:34, all
+  refused (400, 404, 500). A 500 on the SQL probes is worth a remark: an error, not a success, but the shop should not answer 500.
+  Traps for false positives: the backup agent's vssadmin list and create shadow; the till's own scheduled task from Program Files; the
+  website bucket that is public on purpose; emeka's key for himself; a staff export_customers; customers' receipts to themselves;
+  searches for "O'Brien", "100%", "credit union card" and "select brand shampoo"; Kemi's 45 visits to news.example; the half-hourly
+  backup to backup.kola.internal; the scanner that tries root 60 times; Amaka's three typos. In samples: it_newsletter.txt
+  names the note and .locked, safebackup_readme.txt mentions encrypted and locked files, updater.bin is a real updater.
+  A strong report: first paragraph answers yes, prescriptions were read by an outsider (33 files, known); it is probably over after
+  containment, but only after the new key is deleted and the sessions ended; what happened in the order above. Response order: cut
+  pos-01's network without switching it off, disable tunde's password and sessions and delete the new key, close the bucket and switch on
+  Block Public Access, block the beacon, preserve logs with hashes, rebuild pos-01, restore from the offline backup, search the other
+  branches with the same rules. The owner decides with a lawyer about telling the authority (personal health data, for example under
+  Nigeria's Data Protection Act 2023, within 72 hours of becoming aware). Unknown: how the password was chosen, what the loader did
+  between 23:22 and 03:13, whether the new key was used, what the chatbot told the customer.
+  Common weak spots: a rule for vssadmin alone; a rule for every PutBucketAcl; a YARA rule for one word; a hunt that counts failures
+  instead of names, or that reports the backup; times in Lagos time from web.jsonl and chat.jsonl; "the attacker deleted the customer
+  list" or "no data was taken" as facts; blame on Tunde. "detections" is at most 18 if several rules are indicators where behaviour was
+  possible, even if the self-check passes. "report" is at most 15 if the prescriptions are not the first thing the owner learns.

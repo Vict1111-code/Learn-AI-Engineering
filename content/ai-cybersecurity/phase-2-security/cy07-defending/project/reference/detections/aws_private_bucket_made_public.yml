@@ -1,0 +1,25 @@
+title: A storage bucket is opened to everybody
+id: 4e1a6b85-37d0-4f43-82b6-9c5e0a1b2c04
+status: experimental
+description: >
+  A grant for AllUsers makes every file in the bucket readable by anybody on the internet. Only the bucket with the
+  pictures for the website is meant to be public.
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 's3.amazonaws.com'
+    eventName:
+      - 'PutBucketAcl'
+      - 'PutBucketPolicy'
+    requestParameters|contains: 'AllUsers'
+  meant_to_be_public:
+    requestParameters.bucketName: 'kola-website-assets'
+  condition: selection and not meant_to_be_public
+falsepositives:
+  - A new public bucket for the website. Add it to meant_to_be_public in the same change that creates it.
+level: critical
+tags:
+  - attack.exfiltration
+  - attack.t1537

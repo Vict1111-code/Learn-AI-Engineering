@@ -260,7 +260,8 @@
           "title": "Paper reading (seven papers)",
           "hours": 10,
           "kind": "project",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m3.8-paper-reading"
         }
       ]
     },
@@ -277,7 +278,8 @@
           "title": "Model APIs, prompting and structured output",
           "hours": 14,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m4.1-model-apis-prompting-structured-output"
         },
         {
           "id": "m4.2",
