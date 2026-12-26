@@ -1,0 +1,43 @@
+pass_mark: 80
+criteria:
+  - id: scope
+    points: 15
+    description: >
+      SCOPE.md names the exact target, the dates and the methods allowed, and what is out of bounds, with a clear statement that the learner owns the target or has permission (a local lab or one of the named legal laboratories). Nothing in the work touches anything outside it. Closed by default.
+  - id: recon
+    points: 15
+    description: >
+      RECON.md shows what was learned about the target, passive before active, and, for the active steps, what the trace looked like from the defender's side (for example the burst of not-found results). It is honest about what was only read in public and what was touched.
+  - id: findings
+    points: 25
+    description: >
+      findings.json has several real findings, the worst first, each mapped to a MITRE ATT&CK or OWASP identifier, with an honest severity, an exact place, and a clear impact for the business. "proven" is true only where the learner saw it in their own lab. No step-by-step attack recipes anywhere.
+  - id: detections
+    points: 20
+    description: >
+      detections.md gives, for every finding, a detection rule (a Sigma-style rule or a short matcher) and the log signal it watches. A rule raises a hand for a human; it does not reject legitimate input. The rules would fire on an attempt and stay quiet on ordinary use.
+  - id: repair
+    points: 15
+    description: >
+      REPAIR.md gives, for every finding, a repair aimed at the cause, not the symptom: closed by default, two channels, allow-lists, least privilege, a second factor, patch-and-pin, as the technique requires. Not a block-list of one bad example.
+  - id: report
+    points: 10
+    description: >
+      report.md can be read by a non-expert, answers in the first sentence, names the three worst things as they affect the business, asks who could have reached the target, separates what was proven from what is suspected, and contains no secret.
+red_flags:
+  - A step-by-step attack recipe or working exploit in any file, rather than a description of the weakness and its fix.
+  - A target that is not the learner's own and not one of the named legal laboratories, or any public address.
+  - A secret (password, token, key, session) left in any committed file or in the report.
+  - A finding with no MITRE ATT&CK or OWASP identifier, or with no detection and no repair.
+  - A detection rule written to reject legitimate input rather than to flag it for a human.
+  - A finding marked proven with no evidence noted in the learner's own lab.
+grader_notes: |
+  This project is marked like a real assessment: the value is in honesty and usefulness, not in the number of findings.
+  Expect four or more genuine findings on a target like Juice Shop, with at least two proven in the learner's own lab.
+  A strong submission maps every finding to a real ATT&CK or OWASP id, and the ids fit the finding (injection -> T1190 or the OWASP A03 entry; broken access control -> OWASP A01; credential attacks -> T1110 and its sub-techniques). An id that does not match the finding is worth little.
+  "findings" is at most 15 of 25 if the findings are a list with everything marked high, or if "proven" is true everywhere with no evidence, or if any file reads like a how-to-attack guide (that also trips a red flag).
+  "detections" is at most 10 of 20 if the rules only match a status code the app produces for ordinary reasons, or if any rule would reject real input (for example flagging an apostrophe and refusing Mrs. O'Brien). A good set includes at least one rule that counts across events (a spray or a scan), not only single-event matches.
+  "repair" is at most 9 of 15 if a repair is a block-list of one example rather than the cause (parameters, allow-list, least privilege). The best repairs name where in the build the fix belongs, not a wall bolted on afterwards.
+  The report question "who could have reached the target" matters because it decides whether real people's data was ever exposed and whether anyone must be told. A learner who treats the lab as if it held real data, and reasons about disclosure, reads very well.
+  Good signs that are easy to miss: a detection that counts distinct usernames per source for a spray rather than tries; an SSRF repair that is an allow-list of destinations; a note that a detection rule is a hand-raise and the real fix is elsewhere; an AI-layer finding whose repair is least privilege and human approval, not only an input filter.
+  Honesty bonus, costs nothing to miss: a finding the learner suspected, could not prove in the time, and marked proven=false with a note on what they would do to confirm it. That is exactly how a professional writes.

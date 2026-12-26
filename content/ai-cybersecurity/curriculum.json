@@ -68,10 +68,11 @@
     },
     {
      "id": "cy07",
-     "title": "Defending",
+     "title": "How attackers get in, and how to catch them",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy07-offensive-security"
     }
    ]
   },
