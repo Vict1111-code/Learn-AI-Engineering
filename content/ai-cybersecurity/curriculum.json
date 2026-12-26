@@ -39,7 +39,7 @@
    "id": "phase-2",
    "number": 2,
    "title": "Security, attack and defense",
-   "hours": 144,
+   "hours": 180,
    "goal": "Find, explain and fix weaknesses in websites and computers, then notice attacks in logs. Only ever in labs or on systems you own.",
    "dir": "phase-2-security",
    "modules": [
@@ -66,6 +66,14 @@
      "kind": "module",
      "status": "ready",
      "dir": "cy06-computer-weaknesses"
+    },
+    {
+     "id": "cy13",
+     "title": "How attackers get in, and how to catch them",
+     "hours": 36,
+     "kind": "module",
+     "status": "ready",
+     "dir": "cy13-offensive-security"
     },
     {
      "id": "cy07",
