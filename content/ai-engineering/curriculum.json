@@ -442,7 +442,8 @@
           "title": "MLOps",
           "hours": 8,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m6.5-mlops"
         },
         {
           "id": "m6.6",

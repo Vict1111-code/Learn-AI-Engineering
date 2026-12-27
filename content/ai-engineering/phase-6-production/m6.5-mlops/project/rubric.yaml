@@ -1,0 +1,31 @@
+pass_mark: 80
+criteria:
+  - id: checks
+    points: 40
+    description: >
+      mlops_check.py passes: tracked runs, a consistent registry with saved models and fingerprints, monitoring with no
+      early false alarms, the launch caught in time, a gated retrain that recovers accuracy, and a correct gate().
+  - id: pipeline-design
+    points: 25
+    description: >
+      Clear, separate steps (train, log, register, monitor, decide, gate, promote); the golden set never used in
+      training; holdouts used fairly for both models; thresholds and cooldown chosen from observed normal weeks.
+  - id: write-up
+    points: 25
+    description: >
+      MLOPS.md shows the weekly signals, explains thresholds and the weak PSI signal, and reasons soundly about label
+      delay, label noise and the mapping to real tools.
+  - id: reproducibility
+    points: 10
+    description: >
+      Running the pipeline twice gives identical outputs; parameters, data fingerprints and code version are enough to
+      rebuild any registered model.
+red_flags:
+  - Training on the golden set, or measuring the gate on data the candidate was trained on.
+  - Thresholds tuned until the checker passes with no reasoning about normal weeks.
+  - Retraining every week whatever the signals say.
+  - Changes to tickets.py, ticket_model.py or mlops_check.py.
+grader_notes: >
+  reference/pipeline.py is one good answer (OOV alarm 0.02, PSI alarm 0.1, accuracy floor 0.75, three-week training
+  window, two-week cooldown; one retrain at week 8 promoted as v2). scripts/verify_phase6_projects.py runs
+  mlops_check.py on it and on a copy whose alarms can never fire, which must fail to catch the launch.
