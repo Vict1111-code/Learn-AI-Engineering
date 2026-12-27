@@ -1,0 +1,21 @@
+title: A search contains pieces of SQL
+id: 9d6fb0da-8c25-4e98-97ab-e1ad5f6a7b09
+status: experimental
+description: >
+  Somebody tests whether the search glues text into SQL. Single words like "union" or "select" are normal in a shop
+  ("credit union card"), so the rule looks for the pieces that only make sense together.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+      - "%27+or+%27"
+      - 'union+select'
+      - '%27%3d%27'
+  condition: selection
+falsepositives:
+  - A customer who copies strange text into the search. Look at the next requests from the same address.
+level: medium
+tags:
+  - attack.initial_access
+  - attack.t1190

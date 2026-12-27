@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import re
 from dataclasses import dataclass
 from typing import Protocol
 
 import httpx
 
+log = logging.getLogger(__name__)
 API = "https://api.github.com"
 MAX_FILES = 60
 MAX_FILE_CHARS = 12_000
@@ -38,6 +40,27 @@ class LLM(Protocol):
     async def complete(self, system: str, user: str) -> str: ...
 
 
+def llm_problem(e: Exception) -> AuditError:
+    """A message the learner can act on. It never repeats the provider's text, which can contain part of the key."""
+    status, code = getattr(e, "status_code", None), getattr(e, "code", None)
+    # OpenAI reports billing problems as 429 too, but waiting never fixes those.
+    if code in ("credit_balance_exhausted", "insufficient_quota") or getattr(e, "type", None) == "billing_error" or status == 402:
+        why = "the AI account has no credit left. Add credit in the provider's billing settings"
+    elif str(code).endswith(("spend_limit_exceeded", "usage_limit_exceeded")):
+        why = "the AI account reached its spending limit. Raise the limit or wait for the monthly reset"
+    elif status in (401, 403):
+        why = "the AI key on the server was rejected. Replace it with a valid key"
+    elif status == 404:
+        why = "the AI model set on the server is not available. Set another model"
+    elif status == 429:
+        why = "the AI service is receiving too many requests. Try again in a minute"
+    elif status == 400:
+        why = "the AI service refused the request. The repository may be too large"
+    else:
+        why = "the AI service could not be reached. Try again in a minute"
+    return AuditError(f"The audit did not run: {why}. Your submission was not counted.", 502)
+
+
 class AnthropicLLM:
     def __init__(self, api_key: str, model: str):
         import anthropic
@@ -45,8 +68,13 @@ class AnthropicLLM:
         self._model = model
 
     async def complete(self, system: str, user: str) -> str:
-        msg = await self._client.messages.create(model=self._model, max_tokens=4000, system=system,
-                                                 messages=[{"role": "user", "content": user}])
+        import anthropic
+        try:
+            msg = await self._client.messages.create(model=self._model, max_tokens=4000, system=system,
+                                                     messages=[{"role": "user", "content": user}])
+        except anthropic.APIError as e:
+            log.error("audit model call failed: %s status=%s", type(e).__name__, getattr(e, "status_code", None))
+            raise llm_problem(e) from None       # "from None": the original error can hold the key
         return "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
 
 
@@ -57,9 +85,14 @@ class OpenAILLM:
         self._model = model
 
     async def complete(self, system: str, user: str) -> str:
-        r = await self._client.chat.completions.create(
-            model=self._model,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+        import openai
+        try:
+            r = await self._client.chat.completions.create(
+                model=self._model,
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+        except openai.APIError as e:
+            log.error("audit model call failed: %s status=%s code=%s", type(e).__name__, getattr(e, "status_code", None), getattr(e, "code", None))
+            raise llm_problem(e) from None       # "from None": the original error can hold the key
         return r.choices[0].message.content or ""
 
 

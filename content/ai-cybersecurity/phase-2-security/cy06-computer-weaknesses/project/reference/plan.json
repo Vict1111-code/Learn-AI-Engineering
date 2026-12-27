@@ -1,0 +1,186 @@
+[
+  {
+    "when": "2027-01-18T20:30",
+    "closes": [
+      [
+        "second-root",
+        "systemd-help"
+      ],
+      [
+        "setuid",
+        "/usr/lib/systemd-help/.x"
+      ]
+    ],
+    "do": "Pull the network cable. Do not switch off, delete or change anything. Copy the memory and the whole disk to a new disk, with hashes. Call Mrs. Bello and somebody who investigates such things. From now on, the old computer is evidence and not a server.",
+    "test": "From another computer, nothing answers any more on hope-server. The hash of the copied disk is written down by two people.",
+    "back": "The cable can go back in. We will not do this, and the nurses use the paper forms from the drawer for one day."
+  },
+  {
+    "when": "2027-01-19T08:00",
+    "closes": [
+      [
+        "old-software",
+        "apache2"
+      ],
+      [
+        "old-software",
+        "openssl"
+      ],
+      [
+        "old-software",
+        "sudo"
+      ],
+      [
+        "old-software",
+        "vsftpd"
+      ],
+      [
+        "old-software",
+        "unzip"
+      ]
+    ],
+    "do": "Install a new computer from a fresh Ubuntu 24.04, with all updates of today and automatic security updates. Only the packages that we need: no vsftpd, no unzip. Nothing is copied from the old disk except data: the bookings, the photos, and the settings after reading them line by line.",
+    "test": "audit.py on the new computer shows no old-software. Ngozi signs in to a test copy of the booking site and sees Monday.",
+    "back": "The new computer is not connected yet. If it does not work, we format it and begin again, and the clinic does not notice it."
+  },
+  {
+    "when": "2027-01-19T11:00",
+    "closes": [
+      [
+        "open-service",
+        "21/tcp"
+      ],
+      [
+        "open-service",
+        "8081/tcp"
+      ]
+    ],
+    "do": "Do not install the FTP program and the test page of HostCo. Switch on the firewall ufw: only 22, 104 (only from the X-ray machine) and 443.",
+    "test": "nmap from the reception shows exactly 22 and 443. From the X-ray machine, 104 answers, and a test picture arrives.",
+    "back": "sudo ufw disable, from the keyboard in the room and not over the network."
+  },
+  {
+    "when": "2027-01-19T12:00",
+    "closes": [
+      [
+        "admin-group",
+        "hostco"
+      ],
+      [
+        "old-account",
+        "hostco"
+      ],
+      [
+        "no-password",
+        "trainee"
+      ],
+      [
+        "old-account",
+        "trainee"
+      ]
+    ],
+    "do": "Do not create the accounts hostco and trainee on the new computer. Each trainee gets a personal account with an end date. All staff choose new passwords, because the old ones may be known.",
+    "test": "getent passwd hostco and getent passwd trainee print nothing. The trainee Musa signs in with his own name.",
+    "back": "sudo adduser creates an account again in one minute, if I have forgotten somebody."
+  },
+  {
+    "when": "2027-01-19T14:00",
+    "closes": [
+      [
+        "ssh-setting",
+        "passwordauthentication (everybody)"
+      ],
+      [
+        "ssh-setting",
+        "passwordauthentication (User hostco)"
+      ],
+      [
+        "ssh-setting",
+        "x11forwarding (everybody)"
+      ]
+    ],
+    "do": "Create a new key for Sani. Remove the file 50-cloud-init.conf and the Match block, set X11Forwarding no, check with sshd -t, then reload. My first session stays open the whole time.",
+    "test": "sudo sshd -T shows the wanted values. A second session with the key works. A session with a password is refused.",
+    "back": "In the session that is still open: copy sshd_config.2027-01-19 back and reload."
+  },
+  {
+    "when": "2027-01-19T15:00",
+    "closes": [
+      [
+        "root-runs",
+        "/opt"
+      ],
+      [
+        "root-runs",
+        "/opt/backup"
+      ]
+    ],
+    "do": "chown root:root /opt, chmod 755 /opt and /opt/backup. Write backup.sh new, and not copy it from the old computer, because everybody could change it there.",
+    "test": "As Chuka, touch /opt/backup/test is refused. The backup runs once by hand, and the file is there.",
+    "back": "The old rights are in the snapshot. chmod puts them back."
+  },
+  {
+    "when": "2027-01-19T16:00",
+    "closes": [
+      [
+        "open-secret",
+        "/etc/booking/secret.env"
+      ]
+    ],
+    "do": "chmod 640 for the secret file. More important: make a new secret and a new database password, because everybody on the old computer could read the old ones.",
+    "test": "As Chuka, cat of the file is refused. The booking site starts, and Ngozi can sign in.",
+    "back": "The new secret is in the safe on paper. chmod 644 would bring back the old rights."
+  },
+  {
+    "when": "2027-01-19T17:00",
+    "closes": [
+      [
+        "admin-group",
+        "chuka"
+      ],
+      [
+        "sudo-rule",
+        "chuka: /usr/bin/systemctl"
+      ],
+      [
+        "service-login",
+        "booking"
+      ]
+    ],
+    "do": "No group docker on the new computer. Chuka gets the exact rule for restarting the booking site, written with visudo. The account booking gets the shell nologin.",
+    "test": "Chuka restarts the booking site himself. Chuka tries to stop ssh, and it is refused. sudo -l -U chuka shows one line.",
+    "back": "visudo keeps the old file. usermod -s puts back the shell of booking."
+  },
+  {
+    "when": "2027-01-19T19:00",
+    "closes": [
+      [
+        "backup",
+        "bookings: always connected"
+      ],
+      [
+        "backup",
+        "bookings: fewer than 3"
+      ],
+      [
+        "backup",
+        "bookings: never tested"
+      ],
+      [
+        "backup",
+        "bookings: nothing outside"
+      ],
+      [
+        "backup",
+        "bookings: one kind of medium"
+      ],
+      [
+        "backup",
+        "photos: no good copy"
+      ]
+    ],
+    "do": "Repair the nightly job for the photos, which has been silent since November. Two USB disks, encrypted, that change every day: one is always in Mrs. Bello's safe at home. Restore both once on my laptop, with a clock.",
+    "test": "The hashes of the restored files are the same. The date of the next test, 25 April, is in Mrs. Bello's calendar.",
+    "back": "The job of the old computer is in the snapshot. New copies destroy nothing, because each has its date in the name."
+  }
+]

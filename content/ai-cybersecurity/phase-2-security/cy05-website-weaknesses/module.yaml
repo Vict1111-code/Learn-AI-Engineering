@@ -1,0 +1,213 @@
+id: cy05
+title: Finding and fixing website weaknesses
+hours: 36
+scratchpad: python
+summary: >
+  Learn to read a website as a reviewer reads it, find the weaknesses that cause most real break-ins, repair the cause,
+  and prove it with tests. This is the defender's view: you do not write attacks here. For the other side, each lesson
+  links to free laboratories that are made for it, where it is legal. At the end, you review and repair a whole
+  booking site that somebody else left behind.
+objectives:
+  - Make a map of a website, with who may and who can open each door, and find the difference.
+  - Follow a value from its source to its sink, and recognise where data becomes a command or a page.
+  - Repair a search, an order and a page so that every name works and nothing typed becomes code.
+  - Write access rules once, in one place, closed by default, and test them for every role.
+  - Protect logins, links for new passwords and forms against guessing, forging and reuse.
+  - Accept files from strangers safely, and hide errors, secrets and settings.
+  - Write a finding with place, meaning, risk, repair and a test that notices if it comes back.
+prerequisites:
+  - "Module 3: Flask, forms, sessions and SQLite, from your notes site."
+  - "Module 4: risk from likelihood and impact, permission, and reports."
+plan:
+  - day: 1
+    title: Read before you judge
+    focus: Take your own notes site from Module 3, print the code or put it next to you, and draw the way of each value with a pen. You will find something.
+    concepts: [c01, c02]
+    exercises: [e01-no-door-without-a-rule, e02-the-first-reader, e03-a-search-for-everybody]
+  - day: 2
+    title: Data that becomes a page
+    focus: Look at one page with "View source" and mark every place where a value from a person appears. In which of the five places does it stand?
+    concepts: [c03]
+    exercises: [e04-only-text-on-our-paper]
+  - day: 3
+    title: Who may do what
+    focus: Ask somebody from a shop, a school or a clinic who may do what there. Write the table in ten minutes. Then notice how many questions are open.
+    concepts: [c04]
+    exercises: [e05-one-table-of-rules]
+  - day: 4
+    title: Logins, forms and files
+    focus: The longest day. Do lesson 5 with its two exercises before lunch, and lesson 6 after it.
+    concepts: [c05, c06]
+    exercises: [e06-a-link-that-works-once, e07-is-this-our-form, e08-a-file-from-a-stranger]
+  - day: 5
+    title: The booking site, reading
+    focus: No repairs today. Rules, map, three readings, findings. Do not start the self-check. Write down what you think before a program tells you.
+    concepts: []
+    exercises: []
+  - day: 6
+    title: The booking site, repairing
+    focus: A test, a repair, the siblings, a commit. The worst first. Leave one full hour for Mrs. Bello's page.
+    project: true
+videos:
+  - title: "2021 OWASP Top Ten, Lightboard Series"
+    channel: F5 DevCentral (John Wagnon)
+    url: https://community.f5.com/kb/technicalarticles/2021-owasp-top-ten-lightboard-series/291897
+    duration: ten short videos
+    why: The most common weaknesses on one board. Watch the first ones today, and the others with the lessons.
+    use_with: [c01]
+  - title: Hacking Websites with SQL Injection
+    channel: Computerphile (Tom Scott)
+    youtube_id: _jKylhJtPmI
+    duration: 9 min
+    why: The idea behind lesson 2 in nine minutes, and why the repair is so simple. Only an explanation, do not try it on any site.
+    use_with: [c02]
+  - title: Cracking Websites with Cross Site Scripting
+    channel: Computerphile (Tom Scott)
+    youtube_id: L5l9lSnNMxg
+    duration: 9 min
+    why: How a text becomes part of a page, told as a story.
+    use_with: [c03]
+  - title: "OWASP Top 10: Broken Access Control"
+    channel: F5 DevCentral (John Wagnon)
+    url: https://community.f5.com/kb/technicalarticles/lightboard-lessons-owasp-top-10---broken-access-control/281565
+    duration: short video
+    why: The most common weakness of all, drawn on a board.
+    use_with: [c04]
+  - title: Cross Site Request Forgery
+    channel: Computerphile (Tom Scott)
+    youtube_id: vRBihr41JTo
+    duration: 9 min
+    why: Why a browser helps the wrong person, and what the hidden value does about it.
+    use_with: [c05]
+  - title: "OWASP Top 10: Broken Authentication"
+    channel: F5 DevCentral (John Wagnon)
+    url: https://community.f5.com/kb/technicalarticles/lightboard-lessons-owasp-top-10---broken-authentication/281047
+    duration: short video
+    why: What goes wrong around the login, although the password is stored correctly.
+    use_with: [c05]
+  - title: "OWASP Top 10: Security Misconfiguration"
+    channel: F5 DevCentral (John Wagnon)
+    url: https://community.f5.com/kb/technicalarticles/lightboard-lessons-owasp-top-10---security-misconfiguration/281561
+    duration: short video
+    why: Debug mode, standard passwords and talkative errors, the subject of lesson 6.
+    use_with: [c06]
+resources:
+  - title: "OWASP Code Review Guide"
+    url: https://wiki.owasp.org/images/2/29/Code_review_Guide_08.pdf
+    type: book, free PDF
+    why: How professionals read code. Do not read all of it. Take the chapter about the method, and look up the rest when you need it.
+    use_with: [c01]
+  - title: "OWASP Secure Coding Practices: Checklist"
+    url: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/stable-en/02-checklist/05-checklist.html
+    type: checklist
+    why: A list for your last reading of the booking site. What did you not think of?
+    use_with: [c01, c06]
+  - title: "OWASP: SQL Injection Prevention"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+    type: official guide
+    why: Placeholders first, and what to do where they are not possible, as with ORDER BY.
+    use_with: [c02]
+  - title: "Laboratory: SQL injection"
+    url: https://portswigger.net/web-security/sql-injection
+    type: legal laboratory, free account
+    why: See this weakness from the other side, on sites that are made for it. Everything that you learn there stays there.
+    use_with: [c02]
+  - title: "OWASP: Cross Site Scripting Prevention"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+    type: official guide
+    why: The rules for each place in a page.
+    use_with: [c03]
+  - title: "OWASP: Content Security Policy"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+    type: official guide
+    why: Every part of the header explained, with small examples.
+    use_with: [c03, c06]
+  - title: "Laboratory: cross-site scripting"
+    url: https://portswigger.net/web-security/cross-site-scripting
+    type: legal laboratory, free account
+    why: The first few laboratories are enough. After each one, ask which line would have prevented it.
+    use_with: [c03]
+  - title: "OWASP: Authorization"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+    type: official guide
+    why: Closed by default, check every request, and test it.
+    use_with: [c04]
+  - title: "OWASP Top 10 (2025): Broken Access Control"
+    url: https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/
+    type: official guide
+    why: Number one of the list. Compare its examples with the booking site.
+    use_with: [c04]
+  - title: "Laboratory: access control"
+    url: https://portswigger.net/web-security/access-control
+    type: legal laboratory, free account
+    why: The best one to begin with. It needs almost no technique, only the right question.
+    use_with: [c04]
+  - title: "OWASP: Forgot Password"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
+    type: official guide
+    why: Everything that a link for a new password needs, on one page.
+    use_with: [c05]
+  - title: "OWASP: Cross-Site Request Forgery Prevention"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+    type: official guide
+    why: The hidden value, the cookie setting, and why you want both.
+    use_with: [c05]
+  - title: "Laboratories: authentication"
+    url: https://portswigger.net/web-security/authentication
+    type: legal laboratory, free account
+    why: Logins that say too much and links that can be calculated.
+    use_with: [c05]
+  - title: "Laboratories: CSRF"
+    url: https://portswigger.net/web-security/csrf
+    type: legal laboratory, free account
+    why: Do the first one, and then read your E07 again.
+    use_with: [c05]
+  - title: "OWASP: File Upload"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+    type: official guide
+    why: The long list behind E08.
+    use_with: [c06]
+  - title: "OWASP: Error Handling"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+    type: official guide
+    why: One sentence for the visitor, everything else for the log.
+    use_with: [c06]
+  - title: "OWASP: Vulnerable Dependency Management"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+    type: official guide
+    why: What to do when the weakness is in the code of somebody else.
+    use_with: [c06]
+  - title: "Laboratories: file upload"
+    url: https://portswigger.net/web-security/file-upload
+    type: legal laboratory, free account
+    why: Why the ending of a file name proves nothing.
+    use_with: [c06]
+  - title: "Laboratories: information disclosure"
+    url: https://portswigger.net/web-security/information-disclosure
+    type: legal laboratory, free account
+    why: How much a site tells in its errors and forgotten files.
+    use_with: [c06]
+github_examples:
+  - title: OWASP Juice Shop
+    url: https://github.com/juice-shop/juice-shop
+    why: A shop that is weak on purpose, and the best known of its kind. Start it only on your own computer. Read its code as a reviewer.
+    use_with: [c01, c04]
+  - title: OWASP Cheat Sheet Series
+    url: https://github.com/OWASP/CheatSheetSeries
+    why: The source of the guides in this module. Look at the open issues to see how experts discuss a rule.
+    use_with: [c01]
+related_practice:
+  - title: "Vuln hunter"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/12-Cybersecurity/vuln-hunter
+    type: "project, after the module, needs Docker"
+    why: "A review of the Juice Shop on your own computer, with a report. Write each finding as in this module, with a repair and a test. Only your local copy."
+    use_with: [c01, c04]
+  - title: "Forum: security"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/01-Imperative-Go/forum/security
+    type: "project, after the module"
+    why: "Encryption between browser and site, limits for requests, and safe sessions. The text asks for Go. The same tasks fit your Flask notes site."
+    use_with: [c05, c06]
+project:
+  title: The site that nobody knows any more
+  hours_budget: 12
+  pass_mark: 80

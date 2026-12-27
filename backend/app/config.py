@@ -11,6 +11,16 @@ def parse_emails(raw: str) -> frozenset[str]:
     return frozenset(e.strip().lower() for e in raw.split(",") if e.strip())
 
 
+def clean_env(environ=os.environ) -> None:
+    """Remove spaces and line breaks around our settings. A key pasted into a dashboard often brings a line break along,
+    and an HTTP header that contains one is refused before the request leaves the server."""
+    for name in ("DATABASE_URL", "PLATFORM_API_TOKEN", "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "GITHUB_TOKEN", "SOLUTIONS_REPO",
+                 "GITHUB_APP_CLIENT_ID", "GITHUB_APP_CLIENT_SECRET", "GITHUB_APP_CALLBACK_URL",
+                 "OPENAI_API_KEY", "OPENAI_MODEL", "ANTHROPIC_API_KEY", "ANTHROPIC_MODEL"):
+        if name in environ and environ[name] != environ[name].strip():
+            environ[name] = environ[name].strip()
+
+
 def default_database_url() -> str:
     # Serverless filesystems are read-only except /tmp, and /tmp is not shared between instances:
     # set DATABASE_URL (Postgres) for progress that survives. SQLite in /tmp is only a demo fallback.
@@ -36,8 +46,12 @@ class Settings:
     github_app_private_key: str | None = field(default_factory=lambda: os.environ.get("GITHUB_APP_PRIVATE_KEY") or None)
     github_app_callback_url: str | None = field(default_factory=lambda: os.environ.get("GITHUB_APP_CALLBACK_URL") or None)
     openai_api_key: str | None = field(default_factory=lambda: os.environ.get("OPENAI_API_KEY") or None)
-    openai_model: str = field(default_factory=lambda: os.environ.get("OPENAI_MODEL", "gpt-4.1"))
+    openai_model: str = field(default_factory=lambda: os.environ.get("OPENAI_MODEL", "gpt-6-luna"))
     anthropic_api_key: str | None = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY") or None)
     anthropic_model: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"))
     cors_origins: list[str] = field(default_factory=lambda: os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(","))
     solution_reveal_after_failures: int = 2
+
+    def __new__(cls, *args, **kwargs):
+        clean_env()              # before the field defaults read the environment
+        return super().__new__(cls)

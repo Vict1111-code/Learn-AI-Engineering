@@ -1,0 +1,73 @@
+id: m4.1
+title: Model APIs, prompting and structured output
+hours: 14
+summary: >
+  The first module of applied AI engineering: calling hosted models from code you can trust. You learn what a request
+  really contains, how tokens become cost, why streaming and prompt caching matter, how to survive errors and rate limits,
+  how to get answers your code can parse with Pydantic and repair loops, and how to test prompts like code. All four
+  exercises run in the browser with a simulated model, so they need no API key.
+objectives:
+  - Build requests for two providers from one provider-neutral conversation, and read stop reasons and usage.
+  - Count tokens and cost the same way across providers, including cached tokens, and estimate a feature's cost.
+  - Retry the right errors with jittered backoff, timeouts and a waiting budget.
+  - Define output schemas with Pydantic, use structured outputs, validate business rules and repair failures.
+  - Version prompts and protect them with regression tests on recorded answers.
+prerequisites:
+  - Module 3.6 (sampling settings and the KV cache).
+  - Python classes and exceptions (Phase 0).
+videos:
+  - title: "Prompting 101 | Code w/ Claude"
+    channel: Anthropic
+    url: https://www.youtube.com/watch?v=ysPbXH0LpIE
+    youtube_id: ysPbXH0LpIE
+    why: A real prompt improved step by step, with the reasons for each change.
+    use_with: [c05]
+  - title: "AI prompt engineering: A deep dive"
+    channel: Anthropic
+    url: https://www.youtube.com/watch?v=T9aRN5JkmL8
+    youtube_id: T9aRN5JkmL8
+    why: People who write prompts for a living discuss what works and why. Good after lesson 1.
+    use_with: [c01, c05]
+resources:
+  - title: Structured model outputs (OpenAI)
+    url: https://developers.openai.com/api/docs/guides/structured-outputs
+    type: docs
+    why: responses.parse with a Pydantic model, refusals and incomplete answers.
+  - title: Structured outputs (Anthropic)
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+    type: docs
+    why: messages.parse and output_config.format, and which constraints the API does not enforce.
+  - title: Prompt caching (OpenAI)
+    url: https://developers.openai.com/api/docs/guides/prompt-caching
+    type: docs
+    why: Automatic caching from 1,024 tokens and the cached_tokens field.
+  - title: Prompt caching (Anthropic)
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+    type: docs
+    why: cache_control, cache lifetimes, prices and the usage fields.
+  - title: Streaming API responses (OpenAI)
+    url: https://developers.openai.com/api/docs/guides/streaming-responses
+    type: docs
+    why: The events of a streamed response.
+  - title: Rate limits (OpenAI)
+    url: https://developers.openai.com/api/docs/guides/rate-limits
+    type: docs
+    why: Limits per minute, and backoff when you hit them.
+  - title: Pydantic documentation
+    url: https://docs.pydantic.dev/latest/
+    type: docs
+    why: Models, fields, validators and JSON schema, used in E03 and the project.
+github_examples:
+  - title: openai/openai-python
+    url: https://github.com/openai/openai-python
+    type: library
+    why: Read its README sections on retries, timeouts and errors.
+  - title: anthropics/anthropic-sdk-python
+    url: https://github.com/anthropics/anthropic-sdk-python
+    type: library
+    why: The same topics for the other provider; compare the two error classes.
+related_practice: []
+project:
+  title: A Provider-Agnostic Model Client You Can Trust
+  hours_budget: 5
+  pass_mark: 80

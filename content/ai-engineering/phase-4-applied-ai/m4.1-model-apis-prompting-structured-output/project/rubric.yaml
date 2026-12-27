@@ -1,0 +1,34 @@
+pass_mark: 80
+criteria:
+  - id: interface
+    points: 20
+    description: >
+      Provider-neutral request and reply types; working OpenAI and Anthropic adapters that map system text, messages, output
+      limit, stop reasons, usage and request id correctly; model names and prices from config; keys only from the environment.
+  - id: reliability
+    points: 20
+    description: >
+      Retries only for retryable errors, with jittered backoff, Retry-After, a waiting budget and SDK retries disabled;
+      timeouts on every call; distinct exception classes for retryable, invalid and refused requests.
+  - id: structured
+    points: 20
+    description: >
+      structured() returns validated Pydantic objects, uses provider structured outputs where available, checks business
+      rules, repairs at most twice with the field-level error, and reports the number of calls.
+  - id: observability
+    points: 20
+    description: >
+      One JSON log line per call with provider, model, prompt id, latency, stop reason, normalized usage, cost, retries and
+      outcome; a summary script by prompt id with cache hit rate; a test that proves keys never reach the log.
+  - id: tests-and-report
+    points: 20
+    description: >
+      Offline unit tests covering retries, errors, repair, stop reasons and both usage shapes; at least 10 prompt regression
+      tests on recorded answers for two prompts; a run of 50 requests (real or clearly labelled fake) with valid rates,
+      latency percentiles and cost; exact run steps in the README.
+red_flags:
+  - An API key in the repository, in a log or in a test file.
+  - Tests that need the network or a key to pass.
+  - Retrying 400, 401 or 403 errors.
+  - Model output used without validation.
+  - Numbers in the report that the code and logs cannot reproduce.

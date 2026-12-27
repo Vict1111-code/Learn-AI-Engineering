@@ -1,0 +1,32 @@
+pass_mark: 80
+criteria:
+  - id: coverage
+    points: 10
+    description: >
+      Seven summaries in notes/, one per paper with the two scaling papers together, each with its arXiv link and version,
+      passing check_notes.py.
+  - id: understanding
+    points: 35
+    description: >
+      Each Problem and Idea is correct and in the learner's own words, specific to the paper, and the Idea could be explained
+      to a classmate. The scaling summary explains both papers and their disagreement correctly.
+  - id: evidence
+    points: 25
+    description: >
+      Each Evidence section names the main result with its baseline and measure and at least one correct number; the summaries
+      say who or what judged outputs where that matters; at least two summaries contain a number the learner checked, with how.
+  - id: limitations
+    points: 15
+    description: >
+      Each Limitation points to something specific that the experiments do not cover or show, with a reason, rather than a
+      generic complaint or an opinion.
+  - id: connections
+    points: 15
+    description: >
+      notes/README.md gives a sensible reading order and at least four correct connections between the papers in the
+      learner's own words.
+red_flags:
+  - Sentences copied from abstracts or other summaries, or quotations longer than 15 words.
+  - Numbers that do not appear in the paper or are attached to the wrong measure.
+  - A scaling summary that describes only one of the two papers.
+  - Limitations that are only about cost or personal taste.

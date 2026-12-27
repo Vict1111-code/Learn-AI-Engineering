@@ -1,0 +1,63 @@
+id: m3.7
+title: Hugging Face and open-weight models
+hours: 8
+summary: >
+  From your own GPT to models trained by others. You read model cards, licences and config files, load open-weight models
+  with transformers, look at their probabilities and attention, run their tokenizers and chat templates, control generation
+  without hidden defaults, and compare two models in a way that survives a second look. Two exercises run in the browser and
+  two on your own computer.
+objectives:
+  - Read a model card and config before downloading, and give a first answer on licence, size and memory.
+  - Load a model and tokenizer with transformers, pin a revision, and read next-token probabilities and attention weights.
+  - Use the right tokenizer and chat template, and see what the template adds to every prompt.
+  - Set generation settings explicitly, knowing that generation_config.json can change the defaults.
+  - Compare two models on the same questions with paired counts, a sign test and a bootstrap interval.
+prerequisites:
+  - Module 3.3 (your GPT) and Module 3.6 (generation and samplers).
+  - Module 3.1 (tokenizers) for lesson 3.
+videos:
+  - title: "What happens inside the pipeline function? (PyTorch)"
+    channel: Hugging Face
+    url: https://www.youtube.com/watch?v=1pedAIvTWXk
+    youtube_id: 1pedAIvTWXk
+    duration: short
+    why: Tokenizer, model and output in one picture, from the official Hugging Face course.
+    use_with: [c02]
+  - title: "Instantiate a Transformers model (PyTorch)"
+    channel: Hugging Face
+    url: https://www.youtube.com/watch?v=AhChOFRegn4
+    youtube_id: AhChOFRegn4
+    duration: short
+    why: What from_pretrained reads from the config and the weights, before you open a model yourself.
+    use_with: [c01, c02]
+resources:
+  - title: Model cards (Hugging Face Hub documentation)
+    url: https://huggingface.co/docs/hub/model-cards
+    type: docs
+    why: The fields of a model card header, licences included. Read it next to E03.
+  - title: "SmolLM2: When Smol Goes Big"
+    url: https://arxiv.org/abs/2502.02737
+    type: paper
+    why: How the small models of this module were trained, and on what. The introduction and the data section are enough.
+  - title: Efficient Streaming Language Models with Attention Sinks
+    url: https://arxiv.org/abs/2309.17453
+    type: paper
+    why: Why so much attention goes to the first token, and why dropping it from the cache breaks a model. Figure 2 first.
+  - title: Text generation (transformers documentation)
+    url: https://huggingface.co/docs/transformers/llm_tutorial
+    type: docs
+    why: generate, generation settings and common pitfalls, in the library's own words.
+github_examples:
+  - title: huggingface/transformers
+    url: https://github.com/huggingface/transformers
+    type: library
+    why: Open the Llama model file and compare its attention and MLP with your block from Module 3.2.
+  - title: huggingface/huggingface_hub
+    url: https://github.com/huggingface/huggingface_hub
+    type: library
+    why: The client that downloads files and reads model information, used in lesson 1.
+related_practice: []
+project:
+  title: Two Open Models, Ten Questions, One Honest Answer
+  hours_budget: 3
+  pass_mark: 80

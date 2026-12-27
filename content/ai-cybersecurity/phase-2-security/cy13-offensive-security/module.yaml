@@ -1,0 +1,151 @@
+id: cy13
+title: How attackers get in, and how to catch them
+hours: 36
+scratchpad: python
+summary: >
+  A penetration tester finds the way in before a criminal does, with written permission, and then helps close it. This
+  module teaches the attacker's map, the way a professional holds it in their head, so that you can see your own systems
+  the way an attacker sees them, and so that for every move there is an alarm that notices it. This is the defender's
+  view: you do not write working attacks here. You learn how each class of attack works well enough to recognise it, to
+  detect it in logs, and to repair the cause. The side where you run the attacks yourself lives in the free, legal
+  laboratories linked under each lesson. At the end, you assess one lab target that you own, and leave behind a report
+  and a set of detections.
+objectives:
+  - State what a penetration test is, agree a scope and rules of engagement in writing, and never touch what is outside them.
+  - "See a system the way an attacker does first: what is public, what is exposed, and what each of those looks like from the defender's side."
+  - Recognise the common ways in, identity, the web, the cloud, the supply chain and the AI layer, at the level needed to detect and fix them.
+  - For every technique, write the detection that notices it and the repair that removes the cause, and test both.
+  - Map what you find to a shared language (MITRE ATT&CK) so a defender knows exactly what to watch for.
+  - Write an assessment that a non-expert can act on, separates what you proved from what you suspect, and holds no attack recipe.
+prerequisites:
+  - "Module 4: risk from likelihood and impact, permission, scanning, and reports."
+  - "Module 5: reading code as a reviewer, injection, access control, logins and files."
+  - "Module 6: how a single computer is broken into and hardened."
+plan:
+  - day: 1
+    title: The job and the rules
+    focus: Before any technique, the paperwork that makes it legal. Read lesson 1, then write a one-page scope for a system you own, with its address, its dates and what is out of bounds.
+    concepts: [c01, c02]
+    exercises: [e01-is-this-in-scope, e02-what-did-the-scanner-touch]
+  - day: 2
+    title: Doors with locks, identity
+    focus: Most break-ins are a login, not a clever trick. Learn the three shapes of credential attack and the one log line that gives each of them away.
+    concepts: [c03]
+    exercises: [e03-one-password-many-doors, e04-the-same-door-from-everywhere]
+  - day: 3
+    title: Through the application
+    focus: Revisit the weaknesses of Module 5 from the attacker's side, and turn each into a rule that fires when somebody tries it.
+    concepts: [c04]
+    exercises: [e05-a-rule-that-matches]
+  - day: 4
+    title: The cloud and the supply chain
+    focus: The two ways in that need no clever payload at all, a setting left open and a dependency nobody checked. Learn what to look for and what to run.
+    concepts: [c05]
+    exercises: [e06-a-dependency-we-should-not-ship]
+  - day: 5
+    title: Attacking the AI layer
+    focus: Your own course has an AI part. Learn why an instruction can hide inside data, and the two walls that help. Then write the flag for it.
+    concepts: [c06]
+    exercises: [e07-instructions-hidden-in-data, e08-a-report-without-secrets]
+  - day: 6
+    title: The assessment
+    focus: One lab target that you own. Scope, recon, findings mapped to ATT&CK, a detection for each, a repair plan, and a report a manager can read. No recipes.
+    project: true
+videos:
+  - title: "MITRE ATT&CK Framework"
+    channel: MITRE
+    url: https://www.mitre.org/news-insights/video/mitre-attckr-framework
+    duration: short video
+    why: The map the whole module hangs on. Attacker behaviour named and ordered, so a defender knows what to watch for.
+    use_with: [c01]
+  - title: "Generative AI's Greatest Flaw"
+    channel: Computerphile (Mike Pound)
+    youtube_id: rAEqP9VEhe8
+    duration: 20 min
+    why: Why an LLM cannot always tell your instructions from the data it reads, told as a story and compared to SQL injection. Watch it with lesson 6. An explanation, not a recipe.
+    use_with: [c06]
+resources:
+  - title: "MITRE ATT&CK"
+    url: https://attack.mitre.org/
+    type: reference
+    why: The catalogue of real attacker behaviour, with a detection and mitigation note on almost every technique. You will link each finding to one of these.
+    use_with: [c01, c04, c05]
+  - title: "MITRE D3FEND"
+    url: https://d3fend.mitre.org/
+    type: reference
+    why: The defender's twin of ATT&CK. For a technique, it names the countermeasures. Use it to turn a finding into a repair.
+    use_with: [c01, c04]
+  - title: "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment"
+    url: https://csrc.nist.gov/pubs/sp/800/115/final
+    type: official guide, free PDF
+    why: How a professional test is planned, run and reported, from the people who write the standards. Read the parts on planning and rules of engagement for lesson 1.
+    use_with: [c01]
+  - title: "OWASP Web Security Testing Guide"
+    url: https://owasp.org/www-project-web-security-testing-guide/
+    type: official guide
+    why: The method behind lesson 4, written for the tester. Read it as a checklist of what to look for, then write the detection for each.
+    use_with: [c04]
+  - title: "Laboratory: PortSwigger Web Security Academy"
+    url: https://portswigger.net/web-security
+    type: legal laboratory, free account
+    why: Where you run the web attacks yourself, legally, on targets made for it. Everything you learn there stays there. After each lab, come back and write the detection.
+    use_with: [c04]
+  - title: "Laboratory: TryHackMe"
+    url: https://tryhackme.com/
+    type: legal laboratory, free tier
+    why: Guided, in-the-browser labs that need no setup. The free rooms are enough for this module.
+    use_with: [c02, c03]
+  - title: "Laboratory: Hack The Box"
+    url: https://www.hackthebox.com/
+    type: legal laboratory, free tier
+    why: Harder targets for when you want them, and a free tier to start. Only ever the machines they give you.
+    use_with: [c02]
+  - title: "OWASP Top 10 (2025)"
+    url: https://owasp.org/Top10/
+    type: official guide
+    why: The ten web weaknesses that cause most real break-ins, each with how it happens and how to prevent it.
+    use_with: [c04]
+  - title: "CIS Benchmarks"
+    url: https://www.cisecurity.org/cis-benchmarks
+    type: official guide, free
+    why: The settings that a cloud account or server should have. Lesson 5's misconfigurations are the ones these benchmarks exist to catch.
+    use_with: [c05]
+  - title: "OWASP Dependency-Check"
+    url: https://owasp.org/www-project-dependency-check/
+    type: tool, free
+    why: Finds known weaknesses in the libraries you ship. The idea behind E06, done properly.
+    use_with: [c05]
+  - title: "OWASP Top 10 for Large Language Model Applications"
+    url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    type: official guide
+    why: Prompt injection, data leakage and the other AI-layer risks, named and explained. The source for lesson 6.
+    use_with: [c06]
+  - title: "CISA: Secure by Design"
+    url: https://www.cisa.gov/securebydesign
+    type: official guide
+    why: Why the repair almost always belongs in how the system is built, not in a wall bolted on afterwards.
+    use_with: [c01]
+github_examples:
+  - title: SigmaHQ / sigma
+    url: https://github.com/SigmaHQ/sigma
+    why: Thousands of real detection rules in a plain, shared format. Read a few for the techniques in this module, and see how a rule is written. The idea behind E05.
+    use_with: [c03, c04]
+  - title: OWASP Juice Shop
+    url: https://github.com/juice-shop/juice-shop
+    why: A web app that is weak on purpose, the best known of its kind. Start it only on your own computer. A good target for the project.
+    use_with: [c04]
+related_practice:
+  - title: "Vuln hunter"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/12-Cybersecurity/vuln-hunter
+    type: "project, needs Docker, your own machine"
+    why: "A full review of a weak app on your own computer, with a report. Write every finding as in this module, with a detection and a repair. Only your local copy, never a public address."
+    use_with: [c04]
+  - title: "Active"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/12-Cybersecurity/active
+    type: "project, your own machine"
+    why: "A port scanner that grows to ranges and to UDP. Recon from lesson 2, done in code. Only 127.0.0.1, whatever the text shows."
+    use_with: [c02]
+project:
+  title: One target, start to finish
+  hours_budget: 12
+  pass_mark: 80

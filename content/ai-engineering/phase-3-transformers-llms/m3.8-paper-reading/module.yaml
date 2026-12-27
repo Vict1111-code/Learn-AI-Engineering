@@ -1,0 +1,76 @@
+id: m3.8
+title: Paper reading (seven papers)
+hours: 10
+summary: >
+  The papers behind everything you built in Phase 3. You learn to read a paper in passes, to question its evidence, and to
+  check its numbers yourself, then write seven short summaries that each answer four questions: the problem, the idea, the
+  evidence and the limitation. Three exercises in the browser rebuild numbers from the papers' own tables.
+objectives:
+  - Read a paper in three passes and stop when you have the four answers.
+  - Find the baseline, the measure, the noise and the scale behind a result before you believe it.
+  - Rebuild a paper's key numbers (parameter counts, training compute, accuracy gains) and note where they disagree.
+  - Explain how the seven papers connect, including where the two scaling papers disagree.
+  - Write summaries in your own words that a colleague can act on.
+prerequisites:
+  - Modules 3.1 to 3.7. The papers assume what you built there.
+videos:
+  - title: "Stanford CS230, Lecture 8: Career Advice / Reading Research Papers"
+    channel: Stanford Online (Andrew Ng)
+    url: https://www.youtube.com/watch?v=733m6qBH-jI
+    duration: about 1 h 20 min
+    why: How an experienced researcher reads many papers in passes. The reading part is in the first half.
+    use_with: [c01]
+  - title: "Let's build GPT: from scratch, in code, spelled out."
+    channel: Andrej Karpathy
+    url: https://www.youtube.com/watch?v=kCc8FmEb1nY
+    youtube_id: kCc8FmEb1nY
+    duration: about 2 h
+    why: Watch it next to "Attention Is All You Need" and find each part of the paper in the code.
+    use_with: [c03]
+resources:
+  - title: Attention Is All You Need
+    url: https://arxiv.org/abs/1706.03762
+    type: paper
+    why: Paper 1. Table 3 is the subject of E01.
+  - title: Language Models are Few-Shot Learners
+    url: https://arxiv.org/abs/2005.14165
+    type: paper
+    why: Paper 2 (GPT-3). Long; read sections 1 to 3 and the limitations section.
+  - title: Scaling Laws for Neural Language Models
+    url: https://arxiv.org/abs/2001.08361
+    type: paper
+    why: Paper 3, part one. Read with Chinchilla.
+  - title: Training Compute-Optimal Large Language Models
+    url: https://arxiv.org/abs/2203.15556
+    type: paper
+    why: Paper 3, part two (Chinchilla). Table 3 is used in E02.
+  - title: Training language models to follow instructions with human feedback
+    url: https://arxiv.org/abs/2203.02155
+    type: paper
+    why: Paper 4 (InstructGPT). Figure 2 shows the three steps.
+  - title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+    url: https://arxiv.org/abs/2305.18290
+    type: paper
+    why: Paper 5. Compare its loss with what you wrote in Module 3.5.
+  - title: Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
+    url: https://arxiv.org/abs/2201.11903
+    type: paper
+    why: Paper 6. Appendix table 2 is the data of E03.
+  - title: Efficient Memory Management for Large Language Model Serving with PagedAttention
+    url: https://arxiv.org/abs/2309.06180
+    type: paper
+    why: Paper 7. Figure 2 shows how much cache memory older systems wasted.
+github_examples:
+  - title: karpathy/nanoGPT
+    url: https://github.com/karpathy/nanoGPT
+    type: code
+    why: A small GPT you can read next to papers 1 and 2.
+  - title: vllm-project/vllm
+    url: https://github.com/vllm-project/vllm
+    type: library
+    why: The code behind paper 7.
+related_practice: []
+project:
+  title: Seven Papers, Four Questions Each
+  hours_budget: 7
+  pass_mark: 80

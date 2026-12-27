@@ -1,0 +1,34 @@
+pass_mark: 80
+criteria:
+  - id: reading
+    points: 15
+    description: >
+      Licence, base model, training data, limitations and pinned revision for both models, parameters calculated from the
+      config and matching the loaded model, weight size and cache per token.
+  - id: questions
+    points: 20
+    description: >
+      Ten questions written before the runs, covering format, numbers, a second language and a known trap, each with a strict
+      and a loose check, and checks that reject replies which only mention the right answer.
+  - id: fair-runs
+    points: 25
+    description: >
+      Both models at pinned revisions with their own tokenizers and chat templates, generation_config printed and explained,
+      all generation settings explicit and equal, attention mask used, every reply saved with its settings, and speed measured
+      on a named computer.
+  - id: statistics
+    points: 20
+    description: >
+      Both scores for both models, paired counts, an exact sign test and a paired bootstrap interval that are correct, an
+      honest conclusion about what ten questions show, and an estimate of the number of questions needed.
+  - id: recommendation
+    points: 20
+    description: >
+      A one-page recommendation for a named product that weighs quality, speed, memory, licence and tokenization, names the
+      two main limits of the comparison, and is backed by at least six meaningful passing tests and exact run steps.
+red_flags:
+  - Questions or checks changed after looking at the replies, without saying so.
+  - A model's default generation settings left in place, or different settings for the two models.
+  - No revision recorded.
+  - A winner declared from ten questions without any measure of uncertainty.
+  - A loose check that passes replies which never give the answer.

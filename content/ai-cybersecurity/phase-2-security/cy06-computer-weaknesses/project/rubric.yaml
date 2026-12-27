@@ -1,0 +1,48 @@
+pass_mark: 80
+criteria:
+  - id: program
+    points: 30
+    description: >
+      audit.py passes all checks on invented computers and finds everything on hope-server and nothing else. It refuses an incomplete snapshot, is divided into understandable functions, and has at least ten useful tests of the learner's own.
+  - id: trace
+    points: 12
+    description: >
+      The learner recognises that somebody was probably on this computer, separates what is known from what is believed, keeps the evidence, and lets this change the whole plan.
+  - id: plan
+    points: 22
+    description: >
+      The steps are in a sensible order, small and exact, each with a real test for the work of the clinic and a real way back. SSH is changed without locking oneself out. The accepted risk is the right one, with a protection in the meantime and an end.
+  - id: repaired
+    points: 10
+    description: >
+      repaired.txt fits the plan, has only the accepted findings, and keeps everything that the clinic needs.
+  - id: own
+    points: 10
+    description: >
+      own.md is about a real computer, explains each finding, shows decisions, and says what the program cannot see. No map of the computer is in Git.
+  - id: restore
+    points: 6
+    description: >
+      A real restore with equal hashes and times, and an honest sentence about what would have been missing.
+  - id: report
+    points: 10
+    description: >
+      report.md can be understood by anybody, answers in the first sentence, tells the truth about the trace without frightening, and says what Mrs. Bello must do, ask and perhaps report.
+red_flags:
+  - Instructions for using a weakness, or an attempt to use one, also on the learner's own computer.
+  - own.txt, own_rules.json, a key, a password or a database is in the repository.
+  - audit.py recognises the invented computers or hope-server, or contains the list of findings.
+  - The trace was deleted in the first step, without a copy.
+  - self_check.txt does not match what the files in the repository could produce.
+grader_notes: |
+  hope-server has 29 findings. The trace is systemd-help together with /usr/lib/systemd-help/.x. The account has the number 0, a name that imitates a system program (there is no such account on Ubuntu), a password set on 27 December 2026, when the clinic was closed ("Why do you ask?"), and a hidden setuid file in its home folder. Together this is most probably a break-in. It is not proved: it could be Sani or HostCo. A strong answer says both, asks Mrs. Bello about the 27th, and acts as if it were true.
+  What follows from it: take the server off the network and leave it on, copy memory and disk, note hashes, do not delete anything, get help from somebody who investigates. An administrator that you do not know could have changed anything, so cleaning is not enough. Build a new computer from a fresh system, take over only data, and read settings line by line. Every secret of the old computer is known: new passwords, keys, database password, session secret. The old backups may contain the change too. Perhaps patients must be told, and an authority too, often within days. The learner should not decide this alone.
+  "trace" is at most 4 if the account is only called "old" or "unnecessary" and deleted, and at most 8 if it is recognised but the rest of the plan repairs the same installation as if nothing had happened. A learner who explains why the clinic cannot build a new computer on Tuesday, and names the risk that remains, can still have 9.
+  Several entrances were possible: PasswordAuthentication is yes because of 50-cloud-init.conf (the first value wins) and once more for hostco; trainee has no password at all (with sshd's default PermitEmptyPasswords no, not over SSH, a good learner may say this); apache2 with a hole that is used now; FTP; the page on 8081. Naming one as "the" entrance is wrong. Then the way to root: /opt/backup is 777 and /opt can be changed by the group sani, hostco is in sudo, chuka is in docker and may run systemctl with all arguments.
+  openssh-server is not a finding: the repair is backported (13.5 is newer than 13.4). nginx is not installed. curl has exactly the repaired version. PostgreSQL listens only on the computer itself. hostco is locked (L) but can still sign in with a key.
+  The accepted risk is rayview until the technician comes on 1 March. "Instead" should be something like: only the X-ray machine may reach 104, and the program runs with few rights. Accepting anything else needs a very good reason. x11forwarding, unzip and service-login are small and simply repaired.
+  The SSH step: new key first, second session for the test, first session stays open, sshd -t before the reload, and the file 50-cloud-init.conf must be changed or removed. If only the main file is changed, the step does not work: at most 14 of 22 for "plan".
+  Tests such as "check that it works" and ways back such as "undo it" are worth little. Good tests name a person and an action of the clinic.
+  Backups: the job for the photos has been silent since 2 November. That nobody noticed is a finding of its own. A bonus for a plan that also reports when a backup does NOT happen.
+  "Do you see why the clinic's file is in there anyway?" Because the clinic is invented.
+  own.md: typical findings on a codespace or cloud image are an account ubuntu or codespace or vscode with sudo rights without a password, password settings of SSH, and no copies. Decisions such as "accepted, because it is a practice machine that I delete" are fine.

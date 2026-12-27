@@ -37,10 +37,19 @@ const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
   "content/ai-engineering/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e03-clean-the-data",
   "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e01-chat-data",
   "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards",
-  "content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e04-latency-and-throughput"];
-const lessons = ["phase-1-computers-code-web/cy02-python-basics", "phase-1-computers-code-web/cy03-python-and-the-web", "phase-2-security/cy04-security-basics"].map((m) => `content/ai-cybersecurity/${m}`);
-lessons.push("content/blockchain/phase-1-foundations/bc01-hashes-keys-signatures");
-for (const m of lessons) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
+  "content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e04-latency-and-throughput",
+  "content/ai-engineering/phase-3-transformers-llms/m3.7-hugging-face-open-models/exercises/e03-model-cards-and-configs",
+  "content/ai-engineering/phase-3-transformers-llms/m3.8-paper-reading/exercises/e01-check-the-transformer-table",
+  "content/ai-engineering/phase-3-transformers-llms/m3.8-paper-reading/exercises/e02-scaling-laws-by-hand",
+  "content/ai-engineering/phase-3-transformers-llms/m3.8-paper-reading/exercises/e03-read-a-results-table",
+  "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e01-retries-with-backoff",
+  "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e02-token-accounting",
+  "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e03-validate-and-repair",
+  "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e04-prompt-regression-tests"];
+const cyber = ["phase-1-computers-code-web/cy02-python-basics", "phase-1-computers-code-web/cy03-python-and-the-web", "phase-2-security/cy04-security-basics", "phase-2-security/cy05-website-weaknesses", "phase-2-security/cy06-computer-weaknesses", "phase-2-security/cy07-defending"].map((m) => `content/ai-cybersecurity/${m}`);
+for (const m of cyber) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
+const chain = ["phase-1-foundations/bc01-hashes-keys-signatures"].map((m) => `content/blockchain/${m}`);
+for (const m of chain) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
 const wheel = async (name) => new Uint8Array(readFileSync(join(root, "frontend/public/wheels", name)));
 let id = 1;
 for (const d of dirs) {
@@ -58,7 +67,7 @@ for (const d of dirs) {
 const practice = (code) => py.globals.get("run_practice")(code).toJs({ dict_converter: Object.fromEntries });
 const lines = (t) => t.trim().split("\n").map((l) => l.trimEnd()).filter((l) => !/^\s*[~^]+\s*$/.test(l)).join("\n");
 const notHere = /^#.*(real terminal|needs the internet)/i;         // the first line of a block that the page does not offer
-for (const m of lessons) for (const f of [...readdirSync(join(root, m, "concepts")).sort().map((c) => `concepts/${c}`), "examples.md"]) {
+for (const m of [...cyber, ...chain]) for (const f of [...readdirSync(join(root, m, "concepts")).sort().map((c) => `concepts/${c}`), "examples.md"]) {
   const pairs = [...readFileSync(join(root, m, f), "utf8").matchAll(/```python\n((?:(?!```)[\s\S])*)```\n\nIt (prints|stops with):\n\n```text\n([\s\S]*?)```/g)].filter(([, code]) => !notHere.test(code));
   const wrong = [];
   for (const [, code, how, want] of pairs) {

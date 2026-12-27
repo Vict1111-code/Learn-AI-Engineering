@@ -25,12 +25,16 @@ export async function readResult(line: string, solution: string, tests: string):
   return { passed, total };
 }
 
+/** The packages the tests need. Hugging Face exercises also need transformers. */
+export const pipInstall = (tests: string) =>
+  `pip install torch${/^(import|from) transformers/m.test(tests) ? " transformers" : ""} numpy pytest`;
+
 export function checkFile(exId: string, tests: string): string {
   // JSON strings are valid Python string literals once characters outside ASCII are escaped.
   const literal = JSON.stringify(clean(tests)).replace(/[\u007f-\uffff]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
   return `"""Checks your solution.py for exercise ${exId}. Keep both files in the same folder and run:
 
-    pip install torch numpy pytest
+    ${pipInstall(tests)}
     python ${checkFileName(exId)}
 
 Then copy the last line, which starts with RESULT, into the exercise page.
