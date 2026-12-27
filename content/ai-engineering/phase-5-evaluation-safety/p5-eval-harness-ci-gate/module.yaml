@@ -1,0 +1,71 @@
+id: p5
+title: "Project 5: Eval harness and CI gate"
+hours: 6
+summary: >
+  Put Phase 5 together into the eval gate every change to Kora Home's support assistant must pass. You build a harness
+  that scores a candidate and production on the same 160 golden cases, reports overall and per-slice pass rates,
+  must-pass safety failures, cost, p95 latency and the cases each change fixed and broke, and decides pass or fail
+  from rules kept in one place. You wire it into a GitHub Actions workflow that blocks the merge and keeps the report,
+  then decide five waiting pull requests and explain each decision, the thresholds and how the golden set stays honest.
+objectives:
+  - Build a harness that scores two versions on the same cases and compares them case by case and by slice.
+  - Write gate rules (must-pass cases, overall and slice regressions, cost and latency budgets) in one reviewed place.
+  - Read paired results with fixed and broken counts and a McNemar test, and know each threshold's blind spot.
+  - Run the gate in CI with the right exit codes, a visible summary and a report kept even when it fails.
+  - Set ownership and review rules that keep the golden set and the thresholds honest over time.
+prerequisites:
+  - Modules 5.1 to 5.5.
+videos:
+  - title: "LLM Evals: Common Mistakes"
+    channel: Hamel Husain
+    url: https://www.youtube.com/watch?v=GL0XhAj5LPE
+    youtube_id: GL0XhAj5LPE
+    why: Watch it again before you set thresholds; most mistakes it shows are ones a gate can lock in or catch.
+    use_with: [c01, c02]
+  - title: "GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker"
+    channel: TechWorld with Nana
+    url: https://www.youtube.com/watch?v=R8_veQiYBjI
+    youtube_id: R8_veQiYBjI
+    why: Workflows, events, jobs and runners from the start. The first 15 minutes are all this project needs.
+    use_with: [c03]
+resources:
+  - title: "Demystifying evals for AI agents (Anthropic Engineering)"
+    url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    type: article
+    why: Capability and regression suites, and how evals run on every change. The regression suite is what this gate protects.
+    use_with: [c01, c03]
+  - title: "Your AI Product Needs Evals (Hamel Husain)"
+    url: https://hamel.dev/blog/posts/evals/
+    type: article
+    why: Unit-test style assertions run in CI on every change, the level-one evals this harness automates.
+    use_with: [c01]
+  - title: "Workflow syntax for GitHub Actions (GitHub Docs)"
+    url: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
+    type: official docs
+    why: Pull-request triggers with path filters, permissions, timeouts and conditions such as always().
+    use_with: [c03]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 4"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Designing an evaluation pipeline, including how to compare systems and choose what to measure.
+    use_with: [c02]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: The harness
+    focus: Guide 1. Generate the data, write the scorer, and print overall and per-slice rates for all six versions.
+    concepts: [c01]
+  - day: 2
+    title: The gate
+    focus: Guide 2. Write gate() with RULES, the fixed and broken lists, and the command line with exit codes.
+    concepts: [c02]
+  - day: 3
+    title: CI and the report
+    focus: Guide 3. Write the workflow, run gate_check.py, and write REPORT.md on the five pull requests.
+    concepts: [c03]
+    project: true
+project:
+  title: An Eval Harness and a Release Gate
+  hours_budget: 6
+  pass_mark: 80

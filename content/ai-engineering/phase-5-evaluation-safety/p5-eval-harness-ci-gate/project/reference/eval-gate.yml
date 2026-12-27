@@ -1,0 +1,39 @@
+# Runs the eval gate on every pull request that touches the assistant, and blocks the merge if it fails.
+name: eval-gate
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "retrieval/**"
+      - "config/**"
+      - "runs/**"
+      - "harness.py"
+      - "golden.jsonl"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the eval gate
+        # CANDIDATE_VERSION names the recorded run this pull request proposes, such as v2
+        run: python harness.py "$(cat CANDIDATE_VERSION)"
+      - name: Show the gate summary
+        if: always()
+        run: cat gate_summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-report
+          path: |
+            gate_report.json
+            gate_summary.md

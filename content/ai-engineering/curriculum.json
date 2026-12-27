@@ -392,7 +392,8 @@
           "title": "Project 5: Eval harness and CI gate",
           "hours": 6,
           "kind": "project",
-          "status": "planned"
+          "status": "ready",
+          "dir": "p5-eval-harness-ci-gate"
         }
       ]
     },
