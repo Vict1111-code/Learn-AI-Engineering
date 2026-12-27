@@ -360,7 +360,8 @@
           "title": "Scoring methods",
           "hours": 12,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m5.2-scoring-methods"
         },
         {
           "id": "m5.3",

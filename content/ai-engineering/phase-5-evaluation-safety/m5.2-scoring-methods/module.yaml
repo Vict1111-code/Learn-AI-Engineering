@@ -1,0 +1,106 @@
+id: m5.2
+title: Scoring methods
+hours: 12
+summary: >
+  How to turn an AI system's outputs into scores you can trust. You learn the three families of scorers and when to use
+  each: code-based checks (normalised exact match, token F1, numeric tolerance, schemas and assertions from your failure
+  taxonomy); similarity metrics such as BLEU, ROUGE and embedding cosine, and why they mislead on correctness; and LLM
+  judges, designed as one binary criterion with a critique, a reference and few-shot examples. Then you validate a judge
+  like any classifier, with true positive and true negative rates on train, dev and test splits, correct its raw pass rate
+  with the Rogan-Gladen formula and a bootstrap interval, and handle position, verbosity and self-preference bias in
+  pairwise judging, ending with Elo and Bradley-Terry ratings. The four exercises run in the browser; the project builds
+  and validates a policy judge and reports a corrected weekly pass rate.
+objectives:
+  - Choose between code, similarity, model and human scorers for a given check, and justify the choice.
+  - Write normalised exact match, token F1, numeric and assertion scorers that catch real failure modes.
+  - Design an LLM judge with one binary criterion, a critique, a reference and few-shot examples from the train split.
+  - Validate a judge with TPR and TNR on held-out data and correct its pass rate with an honest interval.
+  - Run pairwise comparisons in both orders, report win rates with intervals and turn matches into ratings.
+prerequisites:
+  - Module 5.1 (golden datasets, splits and agreement).
+  - Module 0.4 (probability basics).
+videos:
+  - title: "LLM as a Judge: Scaling AI Evaluation Strategies"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=trfUBIDeI1Y
+    youtube_id: trfUBIDeI1Y
+    why: A six-minute overview of judging strategies, their benefits and their biases. Watch it before lesson 3.
+    use_with: [c03]
+  - title: "LLM-as-a-Judge Explained: Golden Datasets, Rubrics, Bias & Cohen's Kappa"
+    channel: Slav Kurochkin
+    url: https://www.youtube.com/watch?v=OTu6xZUKK2U
+    youtube_id: OTu6xZUKK2U
+    why: Ten minutes connecting judges, rubrics, bias, kappa and how many labels you need, the core of lessons 3 and 4.
+    use_with: [c03, c04]
+  - title: "Why AI evals are the hottest new skill for product builders | Hamel Husain & Shreya Shankar"
+    channel: Lenny's Podcast
+    url: https://www.youtube.com/watch?v=BsWxPI9UM4c
+    youtube_id: BsWxPI9UM4c
+    why: The part on LLM judges explains binary verdicts, critiques and checking judges against a domain expert.
+    use_with: [c03, c04]
+resources:
+  - title: "Using LLM-as-a-Judge For Evaluation: A Complete Guide (Hamel Husain)"
+    url: https://hamel.dev/blog/posts/llm-judge/
+    type: article
+    why: Binary pass or fail, written critiques, one principal expert and iterating the judge until it agrees. Read it all.
+    use_with: [c03, c04]
+  - title: "Evaluating the Effectiveness of LLM-Evaluators (Eugene Yan)"
+    url: https://eugeneyan.com/writing/llm-evaluators/
+    type: article
+    why: A survey of judge research, from pairwise versus direct scoring to the metrics for evaluating evaluators.
+    use_with: [c03, c05]
+  - title: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng and others)"
+    url: https://arxiv.org/abs/2306.05685
+    type: paper
+    why: The paper that named position, verbosity and self-enhancement bias. Read the bias section.
+    use_with: [c04, c05]
+  - title: "How to Correctly Report LLM-as-a-Judge Evaluations (Lee and others)"
+    url: https://arxiv.org/abs/2511.21140
+    type: paper
+    why: Correcting a judge's score with its sensitivity and specificity, with intervals, as in lesson 4.
+    use_with: [c04]
+  - title: "Define success criteria and build evaluations (Anthropic docs)"
+    url: https://platform.claude.com/docs/en/test-and-evaluate/define-success
+    type: official docs
+    why: Code-based, human and model-based grading, with tips for writing model-graded rubrics.
+    use_with: [c01, c03]
+  - title: "Evals for AI Engineers (Shreya Shankar and Hamel Husain, O'Reilly, 2026)"
+    url: https://www.oreilly.com/library/view/-/9798341660717/
+    type: book
+    why: The chapters on automated evaluators and on aligning judges with people cover this module in depth.
+    use_with: [c03, c04]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 3"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Exact, similarity and AI-as-a-judge evaluation, with comparative evaluation and its limits.
+    use_with: [c02, c05]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Code first
+    focus: Lessons 1 and 2. Exercise 1. Write the code checks for your own project's top failure modes.
+    concepts: [c01, c02]
+    exercises: [e01-answer-checkers]
+  - day: 2
+    title: Designing a judge
+    focus: Lesson 3, the IBM video and Hamel's guide. Start the project's judge on the train split.
+    concepts: [c03]
+  - day: 3
+    title: Validating a judge
+    focus: Lesson 4 and exercise 2. Iterate the project's judge on dev.
+    concepts: [c04]
+    exercises: [e02-judge-scorecard]
+  - day: 4
+    title: Pairs and ratings
+    focus: Lesson 5, Zheng and others' bias section, exercises 3 and 4.
+    concepts: [c05]
+    exercises: [e03-position-swap, e04-ratings-from-pairs]
+  - day: 5
+    title: The validated judge
+    focus: Measure test once, correct the production rate, write the report.
+    project: true
+project:
+  title: Build and Validate a Policy Judge
+  hours_budget: 5
+  pass_mark: 80

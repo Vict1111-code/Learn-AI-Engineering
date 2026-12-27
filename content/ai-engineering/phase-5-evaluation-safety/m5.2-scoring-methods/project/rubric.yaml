@@ -1,0 +1,35 @@
+pass_mark: 80
+criteria:
+  - id: judge-design
+    points: 25
+    description: >
+      One clear criterion; the policy reference used; a critique for every verdict. For an LLM judge, few-shot examples
+      from train only, a pinned model and cached verdicts. For a code judge, rules traceable to train critiques rather
+      than to dev or test answers.
+  - id: validation
+    points: 35
+    description: >
+      judge_check.py passes; dev used for iteration and test measured once; TPR and TNR reported rather than accuracy;
+      every dev disagreement listed and read; plausible expert label mistakes identified but not changed.
+  - id: correction-and-interval
+    points: 20
+    description: >
+      The production pass rate corrected with test TPR and TNR; a bootstrap interval resampling both the labelled set and
+      the production sample; the write-up explains why the raw rate is biased and what drives the interval's width.
+  - id: report
+    points: 20
+    description: >
+      Clear design changes tied to specific disagreements, an honest weakness with a monitoring plan, and (for an LLM
+      judge) cost and a bias check.
+red_flags:
+  - Test answers, ids or labels inside judge.py, or few-shot examples from dev or test.
+  - Iterating on the test split, or editing test labels to raise the measured rates.
+  - Reporting the judge's raw production pass rate as the system's pass rate.
+  - Reporting only accuracy.
+  - A judge that passes answers because they are long or polite.
+grader_notes: >
+  make_answers.hidden_truth() gives the true production labels (about 75 percent pass). The planted traps are long friendly
+  answers with wrong figures, correct answers written in words, answers that give the right figure and then contradict it
+  or add a false condition, and invented phone numbers. A figures-only judge scores about 0.90 TPR and 0.80 TNR on test and
+  fails the 0.85 bar; a judge that handles words and added conditions passes comfortably. Check that the corrected rate's
+  interval is reasonable, and read REPORT.md for how dev disagreements were used.

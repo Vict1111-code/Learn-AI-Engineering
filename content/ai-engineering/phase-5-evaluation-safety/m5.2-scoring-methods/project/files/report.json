@@ -1,0 +1,18 @@
+{
+  "judge_description": "Rules from the train critiques: figures must match the policy, no hedges, no added conditions.",
+  "dev": {
+    "tpr": 1.0,
+    "tnr": 1.0
+  },
+  "dev_disagreements": [],
+  "test": {
+    "tpr": 0.975,
+    "tnr": 0.976
+  },
+  "production": {
+    "observed_pass_rate": 0.754,
+    "corrected_pass_rate": 0.768,
+    "ci_low": 0.728,
+    "ci_high": 0.809
+  }
+}
