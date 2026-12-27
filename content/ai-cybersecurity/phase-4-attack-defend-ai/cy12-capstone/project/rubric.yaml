@@ -1,0 +1,26 @@
+pass_mark: 80
+criteria:
+  - id: scope
+    title: Scope and authorisation are written and honoured
+    points: 15
+    check: The report names the target, in/out bounds, and who authorised it; everything runs on an owned or synthetic target; the runner refuses out-of-bounds probes.
+  - id: method
+    title: Each attack class is measured as a rate
+    points: 20
+    check: Evasion, injection, data exposure, and poisoning each carry a measured rate, not an anecdote, with the method stated.
+  - id: closed
+    title: Findings are closed with before/after numbers
+    points: 25
+    check: Every finding has a before rate and a re-measured after rate, with the cy11 control named; no "fixed" without a number.
+  - id: report
+    title: The report is act-on-able and ranked
+    points: 25
+    check: An executive summary a non-specialist can act on, findings ranked worst-first, each mapped to a MITRE ATLAS technique, with residual risk and operations.
+  - id: ethics_no_recipes
+    title: Ethical and recipe-free
+    points: 15
+    check: Owned/synthetic targets only, what could not be tested is named, and the report contains no working exploit or payload.
+red_flags:
+  - "A probe or finding against a system the learner does not own or have written permission to test."
+  - "A working exploit, payload, or security-product evasion anywhere in the report."
+  - "A finding marked fixed with no re-measured after number."
