@@ -302,7 +302,8 @@
           "title": "Tool use and function calling",
           "hours": 12,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m4.4-tool-use-function-calling"
         },
         {
           "id": "m4.5",

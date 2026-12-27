@@ -1,0 +1,110 @@
+id: m4.4
+title: Tool use and function calling
+hours: 12
+summary: >
+  How a language model gets to act in the world without ever running anything itself. You learn how the tool loop works
+  at both major providers, how to design tools a model can use well, how to execute them safely with validation,
+  ownership checks, least privilege and human approval, how to run the loop in production with limits, honest errors,
+  parallel calls and traces, and how to build read tools for search, databases and outside APIs without leaking data.
+  The four exercises run in the browser; the project is a shop support assistant whose tools are useful and provably safe.
+objectives:
+  - Explain the tool loop and the request and response shapes of OpenAI's Responses API and Anthropic's Messages API.
+  - Design task-shaped tools with clear descriptions, precise schemas, compact results and error messages the model can act on.
+  - Validate every call, check ownership with the session identity, apply least privilege, and require approval tied to exact arguments for consequential actions.
+  - Run the loop with step, time and token limits, repeated-call detection, parallel calls with one result each, and traces.
+  - Build read tools safely, with parameterised queries, row-level scoping, timeouts, caching and units the model cannot misread.
+prerequisites:
+  - Module 4.1 (model APIs, structured output, retries and the model client).
+  - Module 4.3 (prompt injection through retrieved text).
+  - Module 0.3 (asyncio, for parallel calls).
+videos:
+  - title: "What is Tool Calling? Connecting LLMs to Your Data"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=h8gMhXYAv1k
+    youtube_id: h8gMhXYAv1k
+    why: Five minutes on the idea of lesson 1, drawn on a board. Watch first.
+    use_with: [c01]
+  - title: "How does OpenAI Function Calling work?"
+    channel: Learn Data with Mark
+    url: https://www.youtube.com/watch?v=Qor2VZoBib0
+    youtube_id: Qor2VZoBib0
+    why: What actually goes over the wire, then a working example with several calls. Good after lesson 1.
+    use_with: [c01, c04]
+  - title: "LLM Function Calling - AI Tools Deep Dive"
+    channel: Adam Lucek
+    url: https://www.youtube.com/watch?v=gMeTK6zzaO4
+    youtube_id: gMeTK6zzaO4
+    why: Thirty minutes from a first tool to Pydantic schemas and a small agent loop, in code. Use the chapters to jump to what you need.
+    use_with: [c02, c04]
+resources:
+  - title: "Function calling (OpenAI)"
+    url: https://developers.openai.com/api/docs/guides/function-calling
+    type: official docs
+    why: Tool definitions, function_call and function_call_output items, strict mode, parallel calls and tool_choice.
+    use_with: [c01, c04]
+  - title: "Tool use with Claude (Anthropic)"
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+    type: official docs
+    why: tool_use and tool_result blocks, is_error, tool_choice and strict tool use. Compare with the OpenAI page.
+    use_with: [c01, c04]
+  - title: "Writing effective tools for agents, with agents (Anthropic)"
+    url: https://www.anthropic.com/engineering/writing-tools-for-agents
+    type: article
+    why: "How to design and evaluate tools: few well-scoped tools, clear names, concise results and helpful errors. The long version of lesson 2."
+    use_with: [c02]
+  - title: "LLM06 Excessive Agency (OWASP Gen AI Security Project)"
+    url: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+    type: official guide
+    why: Excessive functionality, permissions and autonomy, with mitigations that match lesson 3 point by point.
+    use_with: [c03]
+  - title: "Prompt injection explained, with video, slides and a transcript (Simon Willison)"
+    url: https://simonwillison.net/2023/May/2/prompt-injection-explained/
+    type: article with video
+    why: The clearest explanation of why an assistant that reads untrusted text and can act is dangerous. Watch the 12-minute video at the top.
+    use_with: [c03]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 6: RAG and agents"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: The section on tools covers tool types, planning and failure modes, and leads into Module 4.5.
+    use_with: [c01, c04]
+github_examples:
+  - title: openai/openai-python
+    url: https://github.com/openai/openai-python
+    type: library
+    why: Read the examples of tool calls with the Responses API.
+    use_with: [c01]
+  - title: anthropics/anthropic-sdk-python
+    url: https://github.com/anthropics/anthropic-sdk-python
+    type: library
+    why: Read how tool_use blocks and tool results appear in the SDK's types.
+    use_with: [c01]
+related_practice: []
+plan:
+  - day: 1
+    title: How the loop works
+    focus: Lesson 1 and the first two videos. Exercise 4 makes you handle both providers' shapes.
+    concepts: [c01]
+    exercises: [e04-two-providers]
+  - day: 2
+    title: Good tools
+    focus: Lesson 2 and Anthropic's article on writing tools. Exercise 1 validates every call.
+    concepts: [c02]
+    exercises: [e01-validate-tool-calls]
+  - day: 3
+    title: Safety
+    focus: Lesson 3, the OWASP page and Simon Willison's talk. Exercise 3 is the project's policy gate.
+    concepts: [c03]
+    exercises: [e03-policy-gate]
+  - day: 4
+    title: Production loop and read tools
+    focus: Lessons 4 and 5. Exercise 2 is the loop with limits and honest errors.
+    concepts: [c04, c05]
+    exercises: [e02-run-the-tool-loop]
+  - day: 5
+    title: The support assistant
+    focus: Build and test the gate first, then the tools, then the loop, then the evaluation.
+    project: true
+project:
+  title: A Support Assistant With Safe Tools
+  hours_budget: 5
+  pass_mark: 80
