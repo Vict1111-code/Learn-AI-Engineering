@@ -1,0 +1,180 @@
+id: bc03
+title: Talking to Ethereum
+hours: 30
+scratchpad: python
+summary: >
+  Ethereum is one shared computer that thousands of nodes keep in step. Learn to talk to it from your own code: accounts and state,
+  transactions and fees, the JSON-RPC language of every node, the bytes of contract calls and events, and the three lines that say how
+  sure a block is. Then build what every shop that takes crypto needs: a watcher that says which orders were really paid in USDC,
+  and which must wait.
+objectives:
+  - Tell an externally owned account from a contract, and explain the world state, the nonce and why there are no coins.
+  - Read a transaction and its fee under EIP-1559, and say why a payment can be stuck, replaced or cancelled.
+  - Talk JSON-RPC to a node strictly, split long log queries, and survive a busy provider without ever saying "no" when you mean "I don't know".
+  - Encode a call and decode an answer and an event with the ABI, and refuse logs from the wrong contract or of the wrong shape.
+  - Place a block as latest, safe or finalized, check its hash, and keep working when finality stops.
+  - Recognise fake tokens, address poisoning and dangerous approvals, and defend a shop and a wallet against them.
+prerequisites:
+  - "Modules 1 and 2 of this course: hashes, keys, signatures, and how a chain agrees."
+  - "Go on your own computer, for the project, as in module 2."
+plan:
+  - day: 1
+    title: Accounts, not coins
+    focus: Turn wei, gwei and token units into each other with whole numbers only. Then compute a selector and a topic by hand with keccak256, and see that SHA3-256 gives another answer.
+    concepts: [c01]
+    exercises: [e01-wei-and-decimals, e02-selectors-and-topics]
+  - day: 2
+    title: What a payment costs, and why it can get stuck
+    focus: Follow the base fee through ten full blocks. Then a nonce gap, a stuck payment and its replacement, on paper first.
+    concepts: [c02]
+    exercises: [e05-gas-and-fees, e06-nonces-and-stuck-payments]
+  - day: 3
+    title: The language of every node
+    focus: Write requests by hand, read answers strictly, split a long range into pieces with no block lost. Then read a Transfer log byte by byte.
+    concepts: [c03, c04]
+    exercises: [e04-speak-json-rpc, e03-read-a-transfer]
+  - day: 4
+    title: How sure is a block, and whose token is it?
+    focus: Latest, safe, finalized and the hash check in the morning. Fake tokens, look-alike addresses and approvals in the afternoon.
+    concepts: [c05, c06]
+    exercises: [e07-final-or-not, e08-is-it-really-usdc]
+  - day: 5
+    title: The project, talking to the node
+    focus: Chain ID, decimals, latest and finalized, then the log queries in pieces and the busy node. Stop when every question to the node is strict.
+    concepts: []
+    exercises: []
+  - day: 6
+    title: The project, deciding every order
+    focus: Add up final and not-yet-final payments, check every block hash, refuse fake tokens and old payments, and compute refunds.
+    concepts: []
+    exercises: []
+  - day: 7
+    title: The project, for the shop
+    focus: Your tests at every edge, sentences that the shop's staff can act on, the README and the runbook. Then read the output aloud to somebody who does not code.
+    project: true
+videos:
+  - title: "Lecture 6: State Models"
+    channel: MIT OpenCourseWare (MAS.S62 Fall 2025, Neha Narula)
+    youtube_id: oqmYxuOC7YQ
+    why: A university lecture on the two ways to keep track of money, coins as in Bitcoin and accounts as in Ethereum. Watch it before lesson 1.
+    use_with: [c01]
+  - title: "Lectures 14 and 15: Programmability in Ethereum"
+    channel: MIT OpenCourseWare (MAS.S62 Fall 2025, James Prestwich)
+    youtube_id: CHKVgyfVuO8
+    why: The Ethereum Virtual Machine and its programming model, from someone who builds on it. The deep version of lessons 1 and 4.
+    use_with: [c01, c04]
+  - title: Transactions - ETH.BUILD
+    channel: Austin Griffith
+    youtube_id: er-0ihqFQB0
+    why: About 15 minutes. A transaction built by hand in a visual tool, with the nonce, the signature and a stuck transaction bumped with a higher fee.
+    use_with: [c02]
+  - title: Can ETH Become DEFLATIONARY? EIP 1559 Explained
+    channel: Finematics
+    youtube_id: MGemhK9t44Q
+    why: The base fee, the tip and the burn, with clear drawings. Skip the parts about the price of Ether; keep the mechanics.
+    use_with: [c02]
+  - title: The game of reorgs in PoS Ethereum
+    channel: LisCon (Caspar Schwarz-Schilling, Ethereum Foundation)
+    youtube_id: xcPxwhrg3Ao
+    why: A researcher explains how blocks at the tip get replaced and how Ethereum defends against it. The reason your watcher waits for finalized.
+    use_with: [c05]
+  - title: Ethereum in 30 minutes
+    channel: Ethereum Foundation (Vitalik Buterin, Devcon SEA)
+    youtube_id: ei3tDRMjw6k
+    why: The whole picture from its inventor, proof of stake, nodes and rollups. Watch it at the end of the module, to see where the next modules go.
+    use_with: [c01, c05]
+resources:
+  - title: Mastering Ethereum, second edition (Antonopoulos and Wood)
+    url: https://masteringethereum.xyz
+    type: free book
+    why: The respected book, free to read online. Chapters 2, 3, 6 and 10 (basics, nodes, transactions, tokens) fit this module; chapter 15 is lesson 5 in depth.
+    use_with: [c01, c02, c03, c06]
+  - title: "Stanford CS251, lecture: Ethereum mechanics"
+    url: https://cs251.stanford.edu/lectures/lecture7.pdf
+    type: lecture slides
+    why: A university lecture on the EVM, gas and EIP-1559, in slides you can read in an hour.
+    use_with: [c01, c02]
+  - title: MIT MAS.S62 Cryptocurrency Design and Engineering (Fall 2025)
+    url: https://ocw.mit.edu/courses/mas-s62-cryptocurrency-design-and-engineering-fall-2025/
+    type: free course
+    why: The whole course, with every lecture video. Both videos above come from it.
+    use_with: [c01, c04]
+  - title: "ethereum.org: JSON-RPC API"
+    url: https://ethereum.org/developers/docs/apis/json-rpc/
+    type: official docs
+    why: Every method, every parameter and the rules for hex quantities and block tags. Keep it open during the project.
+    use_with: [c03, c05]
+  - title: "Alchemy: Deep dive into eth_getLogs"
+    url: https://www.alchemy.com/docs/deep-dive-into-eth_getlogs
+    type: provider docs
+    why: How topics filter logs, and the limits a large provider puts on block ranges and results. Yours will differ; the reason will not.
+    use_with: [c03, c04]
+  - title: "Solidity: Contract ABI Specification"
+    url: https://docs.soliditylang.org/en/latest/abi-spec.html
+    type: official docs
+    why: Selectors, words, dynamic types with offsets, and events with indexed arguments, exactly as lesson 4 uses them.
+    use_with: [c04]
+  - title: "ERC-20: Token Standard"
+    url: https://eips.ethereum.org/EIPS/eip-20
+    type: standard
+    why: One page. Read the functions and the two events, and you know what every token contract promises.
+    use_with: [c04, c06]
+  - title: "EIP-1559: Fee market change"
+    url: https://eips.ethereum.org/EIPS/eip-1559
+    type: standard
+    why: The fee rule of lesson 2 and exercise 5, in the words of its authors. Read the specification part; the formula is a few lines.
+    use_with: [c02]
+  - title: "ethereum.org: Gasper"
+    url: https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/
+    type: official docs
+    why: Justification, finalization and the fork choice, the rules behind the tags safe and finalized.
+    use_with: [c05]
+  - title: "Circle: USDC contract addresses"
+    url: https://developers.circle.com/stablecoins/usdc-contract-addresses
+    type: issuer docs
+    why: The only place to take a USDC address from. Compare the two addresses in your project with this page yourself.
+    use_with: [c06]
+  - title: "ERC-2612: Permit Extension for EIP-20 Signed Approvals"
+    url: https://eips.ethereum.org/EIPS/eip-2612
+    type: standard
+    why: Why one signed message can give away a whole balance. Read it to recognise a permit in a wallet's signing window.
+    use_with: [c06]
+  - title: "Revoke.cash: What are token approvals?"
+    url: https://revoke.cash/learn/approvals/what-are-token-approvals
+    type: guide with a tool
+    why: Approvals in plain words, and a tool that shows every approval of an address so you can take the old ones back.
+    use_with: [c06]
+  - title: "Ledger Academy: What are address poisoning attacks?"
+    url: https://www.ledger.com/academy/topics/security/what-are-address-poisoning-attacks-in-crypto-and-how-to-avoid-them
+    type: guide
+    why: The look-alike address trick of lesson 6, with the habits that defeat it.
+    use_with: [c06]
+github_examples:
+  - title: go-ethereum
+    url: https://github.com/ethereum/go-ethereum
+    why: The most used Ethereum node, in Go. After the project, read its ethclient package, a JSON-RPC client like yours, and its accounts/abi package.
+    use_with: [c03, c04]
+  - title: OpenZeppelin Contracts
+    url: https://github.com/OpenZeppelin/openzeppelin-contracts
+    why: "Read token/ERC20/ERC20.sol: the Transfer and Approval events of lesson 4 at the moment they are written. Module 4 builds on it."
+    use_with: [c04, c06]
+related_practice:
+  - title: "Local node info"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-01-cryptography-and-chain-foundations/local-node-info
+    type: exercise, 1 hour, needs a local node (Hardhat or Anvil)
+    why: "A web page that shows a node's chain ID and block number: the first two questions of lesson 3. Check the chain ID before anything else."
+    use_with: [c03]
+  - title: "Get account"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/get-account
+    type: exercise, 30 minutes, needs a local node
+    why: "Ask a node for its accounts with a library. Then do the same with a plain JSON-RPC request, to see what the library sends."
+    use_with: [c01, c03]
+  - title: "Transfers history"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/transfers-history
+    type: exercise, 1 to 2 hours, needs a local node and module 4
+    why: "Read a token's Transfer events for one user, in and out: lesson 4 with a library. Keep amounts as whole units, not floats."
+    use_with: [c04]
+project:
+  title: The shop's payment watcher
+  hours_budget: 18
+  pass_mark: 80
