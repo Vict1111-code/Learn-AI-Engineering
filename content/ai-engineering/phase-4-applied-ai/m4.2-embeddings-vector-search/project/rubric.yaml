@@ -1,0 +1,40 @@
+pass_mark: 80
+criteria:
+  - id: ingest
+    points: 15
+    description: >
+      Articles embedded in batches with a disk cache keyed by model, version and text; the model name and version are stored
+      with every vector, and searching with a vector from another model is refused.
+  - id: search-methods
+    points: 25
+    description: >
+      Exact, approximate (own IVF, FAISS or pgvector HNSW, with a configurable setting) and hybrid BM25 + vector search with
+      RRF behind one interface; metadata filters applied inside the search so rare filter values still return results.
+  - id: evaluation
+    points: 25
+    description: >
+      An eval command with recall@5, MRR and nDCG@10 per query kind and overall, a list of failed queries, recall against exact
+      search and p50/p95 latency for at least three index settings, and every run saved as a JSON line.
+  - id: report
+    points: 20
+    description: >
+      REPORT.md with at least four configurations compared in one table, a reasoned choice, and a failure analysis of at least
+      five failed queries with causes and fixes; real-model and fake-embedder numbers clearly labelled.
+  - id: tests
+    points: 15
+    description: >
+      Offline tests for the cache, the model-version check, filters with a single matching document, the metrics, and
+      maximum nprobe or ef_search equal to exact search; pytest passes without network or key; exact run steps in the README.
+red_flags:
+  - Fake-embedder numbers presented as the quality of a real model.
+  - Filters applied after an approximate top-k, so rare values return nothing.
+  - Settings tuned on the golden set and the same numbers reported as final without saying so.
+  - An API key in the repository or in a log.
+  - Vectors from two models mixed in one index.
+grader_notes: >
+  With fake_embedder.py and exact search, question queries reach recall@5 of roughly 0.85 to 0.9; code queries are often
+  found by vector search alone with the fake embedder because codes are hashed into dimensions, but a real model usually
+  misses them, so a strong report shows BM25 or hybrid helping code queries with a real model. Filtered (French) queries
+  must return the French article; a post-filtered approximate search often returns nothing. A strong failure analysis
+  names concrete causes (missing synonyms, near-duplicate notices, Pidgin phrasing such as "where my order dey") rather
+  than "the model is not good enough".

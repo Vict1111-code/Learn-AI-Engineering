@@ -1,0 +1,156 @@
+id: m4.2
+title: Embeddings and vector search
+hours: 14
+summary: >
+  How a computer finds "texts that mean the same thing", and how you prove that it works. You learn what an embedding is
+  and how to compare two of them, how embedding models are trained and chosen, how exact search works and how to score a
+  search with a golden set (recall, MRR, nDCG), how approximate indexes (IVF, HNSW, quantization) trade a little recall
+  for a lot of speed and memory, and how real systems add filters and keyword search (BM25 with reciprocal rank fusion).
+  The four exercises run in the browser with no API key; the project is a measured search service for a help centre that
+  Module 4.3 turns into a question-answering system.
+objectives:
+  - Explain embeddings, cosine similarity, dot product and normalisation, and size an index in memory before building it.
+  - Choose an embedding model with your own queries, use prefixes, batching and caching, and version every vector.
+  - Build exact search and score it with recall@k, precision@k, MRR and nDCG on a golden set, and read the failures.
+  - Build an IVF index and choose its setting by measuring recall against exact search; explain HNSW and quantization.
+  - Combine BM25 and vector search with reciprocal rank fusion, and apply metadata filters inside the search.
+prerequisites:
+  - Module 4.1 (calling model APIs, costs and caching).
+  - Module 1.5 (k-means) and Module 1.4 (evaluation on a held-out set).
+  - Module 2.5 (what an embedding layer is).
+videos:
+  - title: "Transformers, the tech behind LLMs | Deep Learning Chapter 5"
+    channel: 3Blue1Brown
+    url: https://www.youtube.com/watch?v=wjZofJX0v4M
+    youtube_id: wjZofJX0v4M
+    why: The best picture of what an embedding is. Watch the part on word embeddings and directions in the space before lesson 1.
+    use_with: [c01]
+  - title: "3 Vector-based Methods for Similarity Search (TF-IDF, BM25, SBERT)"
+    channel: James Briggs
+    url: https://www.youtube.com/watch?v=ziiF1eFM3_4
+    youtube_id: ziiF1eFM3_4
+    why: Keyword scoring and sentence embeddings side by side, built in Python. Good with lessons 2 and 5.
+    use_with: [c02, c05]
+  - title: "Evaluation Measures for Search and Recommender Systems"
+    channel: James Briggs
+    url: https://www.youtube.com/watch?v=BD9TkvEsKwM
+    youtube_id: BD9TkvEsKwM
+    why: Recall@k, MRR and nDCG worked through slowly, the same metrics as lesson 3 and exercise 2.
+    use_with: [c03]
+  - title: "Faiss - Introduction to Similarity Search"
+    channel: James Briggs
+    url: https://www.youtube.com/watch?v=sKyvsdEv6rk
+    youtube_id: sKyvsdEv6rk
+    why: Exact (flat) search, then IVF, in the library most teams use. Watch after lesson 3.
+    use_with: [c03, c04]
+  - title: "Choosing Indexes for Similarity Search (Faiss in Python)"
+    channel: James Briggs
+    url: https://www.youtube.com/watch?v=B7wmo_NImgM
+    youtube_id: B7wmo_NImgM
+    why: How to pick an index by measuring recall, speed and memory, the method of lesson 4.
+    use_with: [c04]
+  - title: "HNSW for Vector Search Explained and Implemented with Faiss (Python)"
+    channel: James Briggs
+    url: https://www.youtube.com/watch?v=QvKMwLjdK-s
+    youtube_id: QvKMwLjdK-s
+    why: The layered graph of lesson 4, drawn step by step, then M and ef_search tried in code.
+    use_with: [c04]
+  - title: "Product Quantization for Vector Similarity Search (+ Python)"
+    channel: James Briggs
+    url: https://www.youtube.com/watch?v=t9mRf2S5vDI
+    youtube_id: t9mRf2S5vDI
+    why: How vectors are compressed to a few bytes, built from scratch. Optional, for the quantization part of lesson 4.
+    use_with: [c04]
+  - title: "Metadata Filtering for Vector Search + Latest Filter Tech"
+    channel: James Briggs
+    url: https://www.youtube.com/watch?v=H_kJDHvu-v8
+    youtube_id: H_kJDHvu-v8
+    why: Pre-filtering, post-filtering and filtering inside the index, the problem of lesson 5.
+    use_with: [c05]
+resources:
+  - title: "Introduction to Information Retrieval (Manning, Raghavan and Schütze), free online edition"
+    url: https://nlp.stanford.edu/IR-book/
+    type: book, free online
+    why: The standard textbook on search. Read chapter 6 (scoring, tf-idf), the BM25 section of chapter 11, and chapter 8 (evaluation). Older than embeddings, and still the foundation.
+    use_with: [c03, c05]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024)"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: The book for this whole phase. Its chapter on RAG explains embedding-based and keyword retrieval and how to evaluate them for real products.
+    use_with: [c02, c05]
+  - title: "Faiss: The Missing Manual (Pinecone)"
+    url: https://www.pinecone.io/learn/series/faiss/
+    type: free online book
+    why: Seven illustrated chapters on flat search, LSH, product quantization, HNSW and composite indexes. The written companion to the videos.
+    use_with: [c04]
+  - title: "Efficient and robust approximate nearest neighbor search using HNSW graphs (Malkov and Yashunin)"
+    url: https://arxiv.org/abs/1603.09320
+    type: paper
+    why: The HNSW paper. Read the introduction and the figures of the layered search; skip the proofs.
+    use_with: [c04]
+  - title: "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods (Cormack, Clarke and Büttcher)"
+    url: https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf
+    type: paper
+    why: The two-page paper behind RRF, with the k = 60 that everyone still uses.
+    use_with: [c05]
+  - title: "Practical BM25, Part 2: the BM25 algorithm and its variables (Elastic)"
+    url: https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables
+    type: article
+    why: BM25's formula explained term by term, with what k1 and b do. Read before exercise 4.
+    use_with: [c05]
+  - title: "Vector embeddings (OpenAI)"
+    url: https://developers.openai.com/api/docs/guides/embeddings
+    type: official docs
+    why: Calling an embedding API, the dimensions parameter, and use cases. Compare with the open models below.
+    use_with: [c02]
+  - title: "Sentence Transformers documentation"
+    url: https://sbert.net/
+    type: official docs
+    why: Running open embedding and reranking (cross-encoder) models on your own machine, with pretrained models to choose from.
+    use_with: [c02]
+  - title: "MTEB leaderboard"
+    url: https://huggingface.co/spaces/mteb/leaderboard
+    type: leaderboard
+    why: A starting list of embedding models by task and language. Then test the top few on your own queries, as lesson 2 says.
+    use_with: [c02]
+  - title: "AI & Vectors (Supabase docs)"
+    url: https://supabase.com/docs/guides/ai
+    type: official docs
+    why: pgvector on the Postgres that this platform already uses, with HNSW indexes and hybrid search guides.
+    use_with: [c05]
+github_examples:
+  - title: pgvector/pgvector
+    url: https://github.com/pgvector/pgvector
+    type: library
+    why: Read the README sections on querying, HNSW and IVFFlat indexes, and filtering. Short and exact.
+    use_with: [c05]
+related_practice: []
+plan:
+  - day: 1
+    title: What an embedding is
+    focus: Read lesson 1 and watch the 3Blue1Brown chapter. Do exercise 1 and check the memory arithmetic by hand.
+    concepts: [c01]
+    exercises: [e01-similarity-and-top-k]
+  - day: 2
+    title: Models and measurement
+    focus: Lessons 2 and 3. Exercise 2 gives you the scoring code that the rest of the module uses.
+    concepts: [c02, c03]
+    exercises: [e02-retrieval-metrics]
+  - day: 3
+    title: Fast search
+    focus: Lesson 4 and the HNSW video. In exercise 3, watch recall grow with nprobe.
+    concepts: [c04]
+    exercises: [e03-ivf-index]
+  - day: 4
+    title: Filters and keywords
+    focus: Lesson 5 and the BM25 article. Exercise 4 is the core of the project's hybrid search.
+    concepts: [c05]
+    exercises: [e04-hybrid-search]
+  - day: 5
+    title: The help-centre search
+    focus: Generate the data, write the eval command first, then add one search method at a time and measure each.
+    project: true
+project:
+  title: Semantic Search for a Help Centre, Measured
+  hours_budget: 5
+  pass_mark: 80
