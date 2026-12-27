@@ -1,0 +1,32 @@
+pass_mark: 80
+criteria:
+  - id: checks
+    points: 35
+    description: >
+      cost_check.py passes: at most 35% of the baseline cost, quality within 1 point overall and 2 points per route,
+      every must-pass case correct, p95 no worse than the baseline and no request over 20 seconds.
+  - id: method
+    points: 25
+    description: >
+      tune.py reaches config.json by measurement: one change at a time, the effect of each printed, free wins first,
+      context trimmed to the smallest safe value, the model chosen per route, and the cascade threshold swept.
+  - id: report
+    points: 25
+    description: >
+      REPORT.md has a step table with real numbers from the simulation, separates free savings from quality trades,
+      shows one rejected change with its numbers, and is readable by a finance lead.
+  - id: production-risks
+    points: 15
+    description: >
+      Credible risks and monitoring for the chosen configuration (drift in small-model quality, cascade escalation
+      rate, cache staleness) and spend guards with per-tenant daily budgets and rate limits.
+red_flags:
+  - A config.json edited by hand until it passed, with no tune.py or no numbers to back it.
+  - Changes to workload.py or cost_check.py.
+  - Numbers in REPORT.md that do not match what the simulation prints.
+  - The response cache recommended for answers that depend on the customer's own orders or account.
+grader_notes: >
+  reference/config.json and reference/tune.py are one good answer (about 26% of the baseline cost, quality 96.1 vs
+  97.1). scripts/verify_phase6_projects.py runs cost_check.py on the reference and on a copy that sends every route to
+  the small model, which must fail the refund and complaint quality checks. Several configurations pass; grade the
+  reasoning, not the exact values.

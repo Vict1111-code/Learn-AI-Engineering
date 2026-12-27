@@ -418,7 +418,8 @@
           "title": "Cost and latency control",
           "hours": 10,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m6.2-cost-latency-control"
         },
         {
           "id": "m6.3",

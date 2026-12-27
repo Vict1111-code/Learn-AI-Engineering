@@ -1,0 +1,11 @@
+{
+  "routes": {
+    "faq": {"model": "small", "top_k": 3, "history_turns": 4, "max_output_tokens": 600},
+    "order_status": {"model": "small", "top_k": 3, "history_turns": 4, "max_output_tokens": 600},
+    "refund": {"model": "cascade", "cascade_threshold": 0.4, "top_k": 3, "history_turns": 4, "max_output_tokens": 600},
+    "complaint": {"model": "large", "top_k": 3, "history_turns": 4, "max_output_tokens": 800}
+  },
+  "prompt_caching": true,
+  "response_cache": true,
+  "nightly_batch": true
+}
