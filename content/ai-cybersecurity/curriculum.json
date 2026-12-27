@@ -106,7 +106,8 @@
      "title": "Building an AI app",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy09-building-an-ai-app"
     }
    ]
   },
