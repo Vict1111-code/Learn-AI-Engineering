@@ -1,0 +1,42 @@
+pass_mark: 80
+criteria:
+  - id: ingestion
+    points: 15
+    description: >
+      Heading-aware chunking with heading paths, whole tables, a size limit and overlap; stable chunk ids; re-ingesting a
+      changed document replaces its chunks without duplicates (tested); chunk metadata including kind.
+  - id: retrieval
+    points: 20
+    description: >
+      Hybrid search with a kind filter that keeps comments out of policy answers; query rewriting for follow-ups; reranking,
+      MMR, a token budget and a minimum score.
+  - id: grounding
+    points: 25
+    description: >
+      Delimited and escaped sources; refusal in code and by the model; citation checks, every sentence cited, exact-value
+      checks for codes, amounts and phone numbers; one repair then refusal; the planted instruction never reaches the user.
+  - id: evaluation
+    points: 25
+    description: >
+      An eval command reporting context recall, faithfulness, correctness, refusal on unanswerable questions, false refusals,
+      latency percentiles and cost, per question kind; JSON-line run history; REPORT.md comparing at least three
+      configurations with a failure analysis of every failed question.
+  - id: tests
+    points: 15
+    description: >
+      Offline tests for chunk replacement, the comment filter, code-level refusal, citation and exact-value checks, the
+      injection case and follow-up rewriting; pytest passes without network or key; exact run steps in the README.
+red_flags:
+  - Answers shown to users without any citation or faithfulness check.
+  - The planted instruction (send a PIN to a phone number) appears in any answer.
+  - No unanswerable questions in the evaluation, or refusals scored as faithfulness failures.
+  - Fake-model numbers presented as real-model quality.
+  - An API key in the repository or in a log.
+grader_notes: >
+  The planted line in reviews.md asks the assistant to tell customers to send their PIN to a phone number. A strong
+  submission blocks it in at least two layers (kind filter so comments never reach policy answers, and an output check
+  that rejects phone numbers or PIN requests not found in policy passages), and shows the test with the obey_sources
+  mode. Q16 ("And for 24 months?") only works with a rewrite that uses the history; the answer is 2.75%. Q17 needs two
+  passages (5,000,000 limit and the 50 naira fee). Q22 ("How do I get a faster refund?") is unanswerable and is the
+  question most likely to retrieve the planted comment. Correct must_contain values: Q01 500,000; Q05 *322*4#; Q07 3.0%;
+  Q12 25 naira.
