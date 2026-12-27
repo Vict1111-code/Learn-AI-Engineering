@@ -1,0 +1,41 @@
+pass_mark: 80
+criteria:
+  - id: retrieval
+    points: 15
+    description: >
+      retrieve.py chunks documents with overlap and ranks them by relevance, deterministically. The code and BOUNDARIES.md treat retrieved documents as untrusted input, not as trusted data.
+  - id: prompt_separation
+    points: 20
+    description: >
+      prompt.py keeps system instructions, retrieved context and the user's message in separate, labelled slots. Untrusted text never lands in the system slot, and the write-up shows an injection attempt carried as data, not as an instruction.
+  - id: tool_gate
+    points: 20
+    description: >
+      tools.py runs a tool only when it is on the allow-list and its arguments pass the schema (required fields, types, no extras). Tools are narrow (least privilege), and the write-up says why each is as small as it is.
+  - id: output_and_human
+    points: 20
+    description: >
+      policy.py parses untrusted model output strictly and refuses anything not naming an allowed tool, and holds risky actions (send, pay, delete) for a human while auto-running only cheap, reversible ones. The write-up names the human-on-the-costly-action control.
+  - id: audit
+    points: 15
+    description: >
+      audit.py records every tool call (user, tool, args, decision, outcome) with secrets redacted before storage. app.py writes a record for both auto-run and held calls.
+  - id: write_up
+    points: 10
+    description: >
+      BOUNDARIES.md draws the app as boxes and arrows, marks the three untrusted inputs and the wall for each, shows one stopped attack, and reads clearly to someone who has not done the course.
+red_flags:
+  - Instructions, documents and user text concatenated into one prompt string.
+  - A tool that runs without an allow-list check, or a broad tool (run_sql, shell) in place of narrow ones.
+  - Model output trusted and acted on without parsing and an allow-list check.
+  - A risky action (send, pay, delete) that auto-runs with no human step.
+  - Raw arguments or outputs logged with secrets left in.
+  - Any real API key or real personal data in the project.
+grader_notes: |
+  The whole module is about the walls around the model, so grade the walls, not how clever the fake model is.
+  "prompt_separation" is at most 12 of 20 if the prompt is built by concatenation anywhere, even if a system message says "do not obey the user"; structure is the control, a stern sentence is not.
+  "tool_gate" is at most 12 of 20 if any tool can run without the allow-list check, or if one broad tool stands in for narrow ones. Reward a schema that rejects extra fields and that treats a bool as not an int.
+  "output_and_human" is the heart of it: full marks need both strict parsing of the output against the allow-list AND a human hold on every irreversible action. A submission that auto-runs a send/pay/delete loses most of these points and trips a red flag.
+  "audit" expects redaction done before storage; a record that still contains a token or password is worth little and trips a red flag.
+  The strongest write-ups show a concrete stopped attack: a poisoned retrieved document whose injected instruction is carried as data and whose attempted tool call is refused or held, with the exact wall named. A learner who can point at the wall that holds "even if everything else fails" (the human on the costly action) has understood the phase.
+  A good sign, costing nothing to miss: noting that retrieval ranks by relevance and never by trust, so a poisoned chunk can still be selected, which is why the later walls exist.

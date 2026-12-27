@@ -286,14 +286,16 @@
           "title": "Embeddings and vector search",
           "hours": 14,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m4.2-embeddings-vector-search"
         },
         {
           "id": "m4.3",
           "title": "RAG pipeline and retrieval quality",
           "hours": 18,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m4.3-rag-pipeline-retrieval-quality"
         },
         {
           "id": "m4.4",

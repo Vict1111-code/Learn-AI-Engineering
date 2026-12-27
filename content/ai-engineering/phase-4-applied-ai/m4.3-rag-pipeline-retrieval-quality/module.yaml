@@ -1,0 +1,157 @@
+id: m4.3
+title: RAG pipeline and retrieval quality
+hours: 18
+summary: >
+  Retrieval-augmented generation from start to finish: how to give a model your own documents and make it answer only
+  from them. You learn when RAG is the right tool, how to turn messy documents into good chunks, how query rewriting,
+  reranking, MMR and a token budget decide what the model sees, how to write grounded prompts with citations and safe
+  refusals, how documents can attack your model and how to defend, and how to measure retrieval and generation separately.
+  The four exercises run in the browser; the project is a policy assistant that cites its sources, refuses honestly and
+  proves it with an evaluation report.
+objectives:
+  - Explain the RAG pipeline step by step, when to use RAG, and when long context, fine-tuning or a tool is better.
+  - Chunk documents by structure with heading paths, whole tables, overlap and stable ids, and keep the index fresh.
+  - Improve retrieval with query rewriting, reranking with a cross-encoder, MMR and a token budget with a minimum score.
+  - Build grounded prompts with delimited sources, check citations and exact values in code, and refuse safely.
+  - Defend against prompt injection through retrieved documents with several layers.
+  - Evaluate RAG with context recall, faithfulness, correctness and refusal rates on a golden set with unanswerable questions.
+prerequisites:
+  - Module 4.2 (embeddings, hybrid search and retrieval metrics).
+  - Module 4.1 (prompts, structured output and the model client).
+videos:
+  - title: "RAG From Scratch: Part 1 (Overview)"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=wd7TZ4w1mSw
+    youtube_id: wd7TZ4w1mSw
+    why: Five minutes on the whole pipeline. The series is short videos with code; parts 1 to 4 match lesson 1.
+    use_with: [c01]
+  - title: "RAG From Scratch: Part 2 (Indexing)"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=bjb_EMsTDKI
+    youtube_id: bjb_EMsTDKI
+    why: Loading, splitting and embedding documents, the start of lesson 2.
+    use_with: [c02]
+  - title: "RAG From Scratch: Part 3 (Retrieval)"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=LxNVgdIz9sU
+    youtube_id: LxNVgdIz9sU
+    why: Retrieval with k nearest neighbours, as a bridge from Module 4.2.
+    use_with: [c01, c03]
+  - title: "RAG From Scratch: Part 4 (Generation)"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=Vw52xyyFsB8
+    youtube_id: Vw52xyyFsB8
+    why: Putting retrieved passages into a prompt and generating the answer.
+    use_with: [c04]
+  - title: "RAG from scratch: Part 5 (Query Translation -- Multi Query)"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=JChPi0CRnDY
+    youtube_id: JChPi0CRnDY
+    why: Multi-query, one of the rewrites of lesson 3.
+    use_with: [c03]
+  - title: "RAG from scratch: Part 6 (Query Translation -- RAG Fusion)"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=77qELPbNgxA
+    youtube_id: 77qELPbNgxA
+    why: Several queries fused with reciprocal rank fusion, the RRF of Module 4.2 used for rewriting.
+    use_with: [c03]
+  - title: "RAG from scratch: Part 9 (Query Translation -- HyDE)"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=SaDzIVkYqyY
+    youtube_id: SaDzIVkYqyY
+    why: Searching with an imagined answer, and when it helps.
+    use_with: [c03]
+  - title: "RAG from scratch: Part 10 (Routing)"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=pfpIndq7Fi8
+    youtube_id: pfpIndq7Fi8
+    why: Sending each question to the right index or to no retrieval at all.
+    use_with: [c03]
+  - title: "RAG from scratch: Part 12 (Multi-Representation Indexing)"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=gTCU9I6QqCE
+    youtube_id: gTCU9I6QqCE
+    why: Search with small summaries and send the full document, the parent-child idea of lesson 2.
+    use_with: [c02]
+resources:
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 6: RAG and agents"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: The best book chapter on building RAG for real products, including retrieval evaluation and the trade-offs of this module.
+    use_with: [c01, c03, c05]
+  - title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis and others, 2020)"
+    url: https://arxiv.org/abs/2005.11401
+    type: paper
+    why: The paper that named RAG. Read the introduction and figure 1 to see the original idea.
+    use_with: [c01]
+  - title: "Introducing Contextual Retrieval (Anthropic)"
+    url: https://www.anthropic.com/news/contextual-retrieval
+    type: article
+    why: Adding context to each chunk before embedding, with contextual BM25 and reranking, and measured gains. Lesson 2's expensive fix.
+    use_with: [c02, c03]
+  - title: "Rerankers and Two-Stage Retrieval (Pinecone)"
+    url: https://www.pinecone.io/learn/series/rag/rerankers/
+    type: article
+    why: Why a cross-encoder reranks better than an embedding model, with code.
+    use_with: [c03]
+  - title: "Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE, Gao and others)"
+    url: https://arxiv.org/abs/2212.10496
+    type: paper
+    why: The HyDE paper; read the method section after the video.
+    use_with: [c03]
+  - title: "Lost in the Middle: How Language Models Use Long Contexts (Liu and others)"
+    url: https://arxiv.org/abs/2307.03172
+    type: paper
+    why: The evidence behind lesson 4's advice to send fewer, better passages and put the best first.
+    use_with: [c04]
+  - title: "LLM01 Prompt Injection (OWASP Gen AI Security Project)"
+    url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+    type: official guide
+    why: Direct and indirect prompt injection, with prevention steps. Indirect injection is the RAG case.
+    use_with: [c04]
+  - title: "Your AI Product Needs Evals (Hamel Husain)"
+    url: https://hamel.dev/blog/posts/evals/
+    type: article
+    why: A practitioner's case for building evaluations early, with unit tests, model judges and human review in one loop.
+    use_with: [c05]
+  - title: Ragas documentation
+    url: https://docs.ragas.io/
+    type: library
+    why: A library of RAG metrics (faithfulness, context precision and recall). Read how each metric is computed before you trust it.
+    use_with: [c05]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: The whole pipeline
+    focus: Lesson 1 and parts 1 to 4 of the video series. Draw the nine steps for a system you know.
+    concepts: [c01]
+    exercises: []
+  - day: 2
+    title: Good chunks
+    focus: Lesson 2 and the contextual retrieval article. Exercise 1 gives you the project's chunker.
+    concepts: [c02]
+    exercises: [e01-chunk-a-policy]
+  - day: 3
+    title: What the model sees
+    focus: Lesson 3, the rewriting videos and the reranker article. Exercise 2 decides which passages are sent.
+    concepts: [c03]
+    exercises: [e02-choose-the-passages]
+  - day: 4
+    title: Grounded answers
+    focus: Lesson 4 and the OWASP page. Exercise 3 checks citations in code.
+    concepts: [c04]
+    exercises: [e03-grounded-answers]
+  - day: 5
+    title: Measuring
+    focus: Lesson 5 and Hamel Husain's article. Exercise 4 is the core of the project's eval command.
+    concepts: [c05]
+    exercises: [e04-rag-report]
+  - day: 6
+    title: The policy assistant
+    focus: Generate the data, build the eval command first with the simplest pipeline, then improve one step at a time.
+    project: true
+project:
+  title: A Policy Assistant That Cites Its Sources, and Knows When It Does Not Know
+  hours_budget: 7
+  pass_mark: 80

@@ -98,14 +98,16 @@
      "title": "Machine learning",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy08-machine-learning"
     },
     {
      "id": "cy09",
      "title": "Building an AI app",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy09-building-an-ai-app"
     }
    ]
   },
