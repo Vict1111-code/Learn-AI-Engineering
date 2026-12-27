@@ -1,0 +1,34 @@
+pass_mark: 80
+criteria:
+  - id: checks
+    points: 40
+    description: >
+      reliability_check.py passes: high availability through every incident, bounded latency, a breaker that leaves the
+      sick primary alone and recovers, no retry storms, the fallback used only when needed, and burn-rate alerts that
+      page for real incidents and stay quiet for noise.
+  - id: policy-design
+    points: 20
+    description: >
+      Timeouts, breaker thresholds and fallback order are justified with numbers from the simulation; the deadline is
+      respected across attempts; state is kept per dependency; the code is small and readable.
+  - id: slos-and-alerts
+    points: 20
+    description: >
+      Sensible SLIs and SLOs for availability, latency and quality with their error budgets; alert rules explained by
+      what they catch and ignore; paging only for user-facing harm.
+  - id: runbook-and-postmortem
+    points: 20
+    description: >
+      A runbook a tired on-call engineer could follow; a blameless postmortem with a clear timeline, causes rather than
+      culprits, and specific actions with owners.
+red_flags:
+  - Reading sim.INCIDENTS to decide which provider to use.
+  - Retrying the primary several times per request.
+  - Alerting on raw error rates over short windows only.
+  - A postmortem that names a person as the cause.
+  - Changes to sim.py or reliability_check.py.
+grader_notes: >
+  reference/resilience.py is one good answer (4 s primary timeout, breaker opening at 5 failures in the last 10 calls
+  with a 10 s cool-down and a single probe, then fallback, then cache; about 99.96% availability), and
+  reference/alerts.py implements the SRE Workbook's multiwindow burn-rate rules. scripts/verify_phase6_projects.py
+  runs the checker on them and on a copy whose breaker never opens, which must fail the "sick primary" checks.

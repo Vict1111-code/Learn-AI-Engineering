@@ -97,10 +97,20 @@ def m65(project):
     expect("m6.5 pipeline whose alarms never fire is caught", failed(sh(["mlops_check.py"], t)),
            {"the launch is flagged as drift", "a retrained model is promoted"})
 
+def m66(project):
+    t = workspace(project)
+    expect("m6.6 reference policy and alerts", failed(sh(["reliability_check.py"], t)), None)
+    src = (t / "resilience.py").read_text()
+    no_breaker = src.replace("OPEN_AFTER = 5 ", "OPEN_AFTER = 10**9 ")
+    assert no_breaker != src, "m6.6 mutation did not apply"
+    (t / "resilience.py").write_text(no_breaker)
+    expect("m6.6 policy without a working breaker is caught", failed(sh(["reliability_check.py"], t)),
+           {"the sick primary is left alone"})
+
 
 CHECKS = {"m6.1-service-architecture-data-stores": m61, "m6.2-cost-latency-control": m62,
           "m6.3-serving-open-weight-models": m63, "m6.4-cicd-containers-releases": m64,
-          "m6.5-mlops": m65}
+          "m6.5-mlops": m65, "m6.6-reliability": m66}
 
 for name, fn in CHECKS.items():
     project = ROOT / name / "project"

@@ -1,0 +1,98 @@
+id: m6.6
+title: Reliability
+hours: 7
+summary: >
+  How to keep an AI service answering when its dependencies fail, and how to know when users are being hurt. You set
+  SLIs and SLOs for availability, latency and answer quality and manage an error budget; protect the service with
+  timeouts from the deadline, retry budgets, circuit breakers, fallbacks and bulkheads; survive overload with load
+  shedding and backpressure; alert on burn rate with runbooks and a sustainable on-call; and run incidents and
+  blameless postmortems. The four exercises run in the browser; the project keeps Kora Assist answering through a
+  provider outage, a slowdown and a blip, with alerts that page only for real harm.
+objectives:
+  - Write SLIs and SLOs for an AI service, including answer quality, and manage its error budget.
+  - Set timeouts from the user's deadline and limit retries so they cannot become a storm.
+  - Build a circuit breaker and choose fallbacks that fail independently of the primary.
+  - Shed load by priority and signal backpressure before a dependency's limits are reached.
+  - Alert on error budget burn rate with long and short windows, and link every page to a runbook.
+  - Run an incident with clear roles and write a blameless postmortem with owned actions.
+prerequisites:
+  - Module 6.1 (service architecture, timeouts and retries).
+  - Module 6.4 (releases, canaries and rollbacks).
+videos:
+  - title: "SLO vs SLI vs SLA vs Error Budget | Google SRE in Plain English"
+    channel: Tech Tutorials with Piyush
+    url: https://www.youtube.com/watch?v=Akri1BlGp10
+    youtube_id: Akri1BlGp10
+    why: The four terms with worked numbers, before lesson 1.
+    use_with: [c01]
+  - title: "Circuit Breaker Pattern in Microservices"
+    channel: ByteMonk
+    url: https://www.youtube.com/watch?v=dJI2saoM5_k
+    youtube_id: dJI2saoM5_k
+    why: Ten minutes on cascading failures and how a breaker's three states stop them, with clear animations.
+    use_with: [c02]
+  - title: "Site Reliability Engineering (SRE) Fundamentals"
+    channel: Google Cloud Events
+    url: https://www.youtube.com/watch?v=eopc_ijIfLg
+    youtube_id: eopc_ijIfLg
+    why: An hour from Google's own engineers on SLOs, error budgets, alerting and how teams use them; watch in parts.
+    use_with: [c01, c04]
+  - title: "How to run a Post-Mortem meeting, step-by-step"
+    channel: Bran van der Meer
+    url: https://www.youtube.com/watch?v=9JYVOUKNQ3A
+    youtube_id: 9JYVOUKNQ3A
+    why: A practical walk through a blameless post-mortem meeting, from preparation to actions.
+    use_with: [c05]
+resources:
+  - title: "Service Level Objectives (Site Reliability Engineering, chapter 4)"
+    url: https://sre.google/sre-book/service-level-objectives/
+    type: book
+    why: Google's definitions of SLIs, SLOs and SLAs and how to choose targets, free online.
+    use_with: [c01]
+  - title: "Alerting on SLOs (The Site Reliability Workbook, chapter 5)"
+    url: https://sre.google/workbook/alerting-on-slos/
+    type: book
+    why: Builds up to the multiwindow, multi-burn-rate rules used in exercise 3 and the project.
+    use_with: [c04]
+  - title: "Circuit Breaker (Martin Fowler)"
+    url: https://martinfowler.com/bliki/CircuitBreaker.html
+    type: article
+    why: The classic short description of closed, open and half-open, with code.
+    use_with: [c02]
+  - title: "Using load shedding to avoid overload (Amazon Builders' Library)"
+    url: https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload
+    type: article
+    why: How Amazon prioritises requests and makes refusals cheap when a service is near capacity.
+    use_with: [c03]
+  - title: "Postmortem Culture: Learning from Failure (Site Reliability Engineering, chapter 15)"
+    url: https://sre.google/sre-book/postmortem-culture/
+    type: book
+    why: Why postmortems are blameless and what makes them useful.
+    use_with: [c05]
+  - title: "Release It! Second Edition (Michael Nygard, Pragmatic Bookshelf 2018)"
+    url: https://pragprog.com/titles/mnee2/release-it-second-edition/
+    type: book
+    why: The book on stability patterns (timeouts, circuit breakers, bulkheads, shedding load) with production war stories.
+    use_with: [c02, c03]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Promises and protection
+    focus: Lessons 1 and 2, the SLO and circuit breaker videos, exercises 1 and 2. Add timeouts, a fallback and a breaker to resilience.py.
+    concepts: [c01, c02]
+    exercises: [e01-error-budget, e02-circuit-breaker]
+  - day: 2
+    title: Load and alerts
+    focus: Lessons 3 and 4, the SRE Workbook chapter, exercises 3 and 4. Write alerts.py until every alert check passes.
+    concepts: [c03, c04]
+    exercises: [e03-burn-rate-alerts, e04-load-shedding]
+  - day: 3
+    title: When it breaks anyway
+    focus: Lesson 5 and the post-mortem video. Finish the checks, then write RELIABILITY.md with the runbook and postmortem.
+    concepts: [c05]
+    project: true
+project:
+  title: Keep Kora Assist Answering
+  hours_budget: 3
+  pass_mark: 80

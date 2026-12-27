@@ -450,7 +450,8 @@
           "title": "Reliability",
           "hours": 7,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m6.6-reliability"
         },
         {
           "id": "p6",
