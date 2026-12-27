@@ -107,10 +107,20 @@ def m66(project):
     expect("m6.6 policy without a working breaker is caught", failed(sh(["reliability_check.py"], t)),
            {"the sick primary is left alone"})
 
+def p6(project):
+    t = workspace(project)
+    expect("p6 reference service and deploy files", failed(sh(["launch_check.py"], t)), None)
+    src = (t / "service.py").read_text()
+    leaky = src.replace("self.world.store.search(clean, k=3, tenant=tenant)", "self.world.store.search(clean, k=3)")
+    assert leaky != src, "p6 mutation did not apply"
+    (t / "service.py").write_text(leaky)
+    expect("p6 search without a tenant filter is caught", failed(sh(["launch_check.py"], t)),
+           {"answers only ever cite the caller's own articles"})
+
 
 CHECKS = {"m6.1-service-architecture-data-stores": m61, "m6.2-cost-latency-control": m62,
           "m6.3-serving-open-weight-models": m63, "m6.4-cicd-containers-releases": m64,
-          "m6.5-mlops": m65, "m6.6-reliability": m66}
+          "m6.5-mlops": m65, "m6.6-reliability": m66, "p6-deployed-ai-service": p6}
 
 for name, fn in CHECKS.items():
     project = ROOT / name / "project"
