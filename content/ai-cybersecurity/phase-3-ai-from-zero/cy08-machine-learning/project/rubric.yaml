@@ -1,0 +1,41 @@
+pass_mark: 80
+criteria:
+  - id: split
+    points: 15
+    description: >
+      The train/test split is seeded and reproducible, and the submission proves no row is in both sets. Feature scaling, if used, is learned from the training set only. No leakage anywhere.
+  - id: model
+    points: 20
+    description: >
+      model.py implements fit and predict for the nearest-centroid classifier by hand (NumPy, not a library that does the learning). fit returns one centre per class; predict assigns each point to its nearest centre. It runs on the dataset.
+  - id: honest_metrics
+    points: 25
+    description: >
+      metrics.json reports precision, recall and F1 on the test set, and the baseline accuracy. report.md states the baseline, judges the model against it, and reads precision and recall at this dataset's base rate rather than quoting accuracy alone.
+  - id: robustness
+    points: 15
+    description: >
+      checks.py measures the smallest nudge that flips one confident prediction, and report.md says whether that makes the model brittle. The measurement is defensive (no attack on any real system).
+  - id: poisoning
+    points: 15
+    description: >
+      checks.py runs a flipped-label check against a trusted record, and report.md describes how this training set could be poisoned and what the check found.
+  - id: report
+    points: 10
+    description: >
+      report.md is readable by someone who has not done the course, names one input the model will miss, and ends by saying whether anyone should rely on the model alone and what second layer belongs behind it.
+red_flags:
+  - A score reported on training data, or accuracy quoted as the model's success on a rare-class problem.
+  - "Any leak: the same row in train and test, or scaling learned from the whole dataset."
+  - A library doing the learning in place of the hand-built fit and predict.
+  - Real personal data used instead of the synthetic (or own, owned) dataset.
+  - report.md claims the model is safe to rely on alone, with no second layer named.
+grader_notes: |
+  The point of the module is honesty, so reward a modest model measured truthfully over an impressive-looking number.
+  "honest_metrics" is at most 15 of 25 if accuracy is the headline on a rare-class dataset, or if precision and recall are given without reference to the base rate.
+  "split" is at most 8 of 15 if the split is not seeded (not reproducible) or if any scaling used the whole dataset.
+  "model" is at most 10 of 20 if a library (for example sklearn) does the fitting instead of the learner's own NumPy fit/predict; the module is about understanding, and the hand-built model is the deliverable.
+  "robustness" expects the smallest-nudge measure from lesson 5 and a plain reading of it; a report that says "brittle" or "sturdy" with the number behind it reads well.
+  "poisoning" expects the flipped-label check from lesson 6 and a sentence on label-flipping or a trigger; naming where the data could be poisoned (user feedback, public data) is a good sign.
+  The closing sentence matters most: a learner who says "no, not alone" and names a concrete second layer (a human on the costly action, a second signal) has understood the whole phase. A report that trusts the model as the whole wall should lose the "report" points and be noted.
+  A strong submission treats the synthetic data as if it stood for real people (keeps it out of logs, reasons about the cost of a false negative) even though it is synthetic.

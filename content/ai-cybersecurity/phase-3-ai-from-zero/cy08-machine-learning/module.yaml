@@ -1,0 +1,120 @@
+id: cy08
+title: Machine learning
+hours: 36
+scratchpad: python
+summary: >
+  Train a small model with your own hands, measure it honestly, and learn the two ways it lets you down: it can be
+  fooled by a tiny, deliberate change to its input, and it can be poisoned by bad training data. You build a classifier
+  from nothing but NumPy, so there is no magic left in it, then you learn why accuracy lies when attacks are rare, why a
+  model that is perfect on its training data can be useless, and why a model is one layer of defence and never the whole
+  wall. This is the ground you stand on for the rest of the course, where you attack and defend AI.
+objectives:
+  - Split data into training and test with a seed, and explain why a leak between them makes every later number a lie.
+  - Build a classifier by hand (a baseline and a nearest-centroid model) and say exactly what it learned.
+  - Measure a model honestly with precision, recall and the confusion matrix, and show why accuracy is the wrong number when the thing you look for is rare.
+  - Tell overfitting from learning, and use a held-out set to catch it.
+  - "Explain and measure an adversarial example: the smallest nudge that flips a prediction."
+  - Check a training set for poisoned labels and for leakage, and treat a model as one layer with a human behind it.
+prerequisites:
+  - "Module 2: Python, functions, loops and files."
+  - "Module 3: reading data, JSON, and simple tests."
+  - "Comfort with lists and numbers; NumPy is introduced here as you need it."
+plan:
+  - day: 1
+    title: What a model learns
+    focus: Read lesson 1, then split a small dataset by hand with a seed and prove to yourself that nothing leaked from test into train.
+    concepts: [c01, c02]
+    exercises: [e01-a-split-you-can-repeat, e02-the-baseline-you-must-beat]
+  - day: 2
+    title: A model you can see
+    focus: Build the nearest-centroid classifier. No library did the learning; you did. Then predict, and look at what it got wrong.
+    concepts: [c03]
+    exercises: [e03-a-classifier-by-hand, e04-count-what-matters]
+  - day: 3
+    title: When the number lies
+    focus: The base-rate trap. Work lesson 3's example on paper first, then in code, until you believe that 99 percent accuracy can be a failure.
+    concepts: [c04]
+    exercises: [e05-the-base-rate-trap, e06-scale-without-leaking]
+  - day: 4
+    title: Fooling it
+    focus: The attacker's first move against a model. Measure the smallest change that flips a prediction, and see why it is so small.
+    concepts: [c05]
+    exercises: [e07-the-smallest-nudge]
+  - day: 5
+    title: Poisoned at the source
+    focus: A model is only as honest as its training data. Find the flipped labels, and read lesson 6 on the human who must stay in the loop.
+    concepts: [c06]
+    exercises: [e08-find-the-flipped-labels]
+  - day: 6
+    title: The project
+    focus: "One dataset, start to finish: split, baseline, model, honest measurement, a poisoning check and a note on how it could be fooled."
+    project: true
+videos:
+  - title: "A Gentle Introduction to Machine Learning"
+    channel: StatQuest with Josh Starmer
+    youtube_id: Gv9_4yMHFhI
+    duration: 12 min
+    why: "The vocabulary of the whole module in twelve clear minutes: training, testing, and why you keep them apart."
+    use_with: [c01]
+  - title: "Machine Learning Fundamentals: Bias and Variance"
+    channel: StatQuest with Josh Starmer
+    youtube_id: EuBBz3bI-aA
+    duration: 6 min
+    why: Overfitting and underfitting, drawn simply. Watch it with lesson 4.
+    use_with: [c04]
+resources:
+  - title: "Google Machine Learning Crash Course: Classification"
+    url: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    type: official course
+    why: Accuracy, precision and recall explained with worked examples. The source for lesson 3.
+    use_with: [c03]
+  - title: "MLU-Explain: The Bias-Variance Tradeoff"
+    url: https://mlu-explain.github.io/bias-variance
+    type: interactive explainer
+    why: Overfitting you can move with a slider. Play with it until lesson 4 is obvious.
+    use_with: [c04]
+  - title: "scikit-learn: Getting Started"
+    url: https://scikit-learn.org/stable/getting_started.html
+    type: official docs
+    why: The library you will use after this module. Here you build by hand first, so you know what it is doing for you.
+    use_with: [c02]
+  - title: "NumPy: the absolute basics for beginners"
+    url: https://numpy.org/doc/stable/user/absolute_beginners.html
+    type: official docs
+    why: Arrays, shapes and the few operations this module leans on. Keep it open for the exercises.
+    use_with: [c02]
+  - title: "An Introduction to Statistical Learning (free PDF)"
+    url: https://www.statlearning.com/
+    type: book, free PDF
+    why: The friendliest serious textbook on how models learn and how to measure them. Read chapters 2 (what learning is) and 4 (classification) for this module.
+    use_with: [c01, c03, c04]
+  - title: "Mathematics for Machine Learning (free PDF)"
+    url: https://mml-book.github.io/
+    type: book, free PDF
+    why: When you want the maths under the arrays, this is the clear, free reference. Optional, for the curious.
+    use_with: [c02]
+  - title: "OWASP Machine Learning Security Top 10"
+    url: https://owasp.org/www-project-machine-learning-security-top-10/
+    type: official guide
+    why: Data poisoning, evasion (fooling) and the rest, named. The security thread of lessons 5 and 6.
+    use_with: [c05, c06]
+  - title: "NIST: Adversarial Machine Learning (AI 100-2)"
+    url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+    type: official guide
+    why: The standards body's taxonomy of attacks on models. Skim the evasion and poisoning sections.
+    use_with: [c05, c06]
+github_examples:
+  - title: numpy / numpy
+    url: https://github.com/numpy/numpy
+    why: The one library this module uses. You do not need its source, but its issues and docs are where real answers live.
+    use_with: [c02]
+related_practice:
+  - title: "Clean the list"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-05-python-fundamentals/clean-the-list
+    type: "practice, short"
+    why: "Cleaning and de-duplicating a list is most of the work before any model. The text uses another language; do it in Python."
+    use_with: [c01]
+project:
+  title: One dataset, honestly
+  hours_budget: 12
+  pass_mark: 80
