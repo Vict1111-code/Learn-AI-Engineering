@@ -1,0 +1,104 @@
+id: m5.4
+title: Observability
+hours: 7
+summary: >
+  How to see what an AI system does with real users. You trace each request as a tree of spans (model calls, tool
+  calls, retrieval) with the OpenTelemetry GenAI conventions plus your own attributes such as route and prompt version.
+  You turn traces into the golden signals, plus cost and quality, report percentiles instead of averages, and set SLOs
+  with error budgets and alerts that use baselines, traffic minimums and persistence. You keep personal data out of
+  telemetry with redaction at the source, retention and access rules. Finally you work an incident from signal to
+  cause to fix, and feed it back into your evals. The four exercises run in the browser; the project finds three
+  incidents in a week of traces and produces an export that is safe to share.
+objectives:
+  - Read a trace as a span tree and say where its time and cost went.
+  - Record the OpenTelemetry GenAI attributes and the product attributes you will group by in an incident.
+  - Compute latency percentiles, cost and quality rates per route, and judge an SLO with its error budget.
+  - Write alerts that compare with a baseline, require minimum traffic and persist before they fire.
+  - Redact personal data from telemetry without destroying the ids needed to debug, and set retention.
+  - Localise an incident by attribute and hour, explain it from traces, and turn it into eval cases and checks.
+prerequisites:
+  - Module 5.3 (component and agent evals).
+  - Module 4.5 (agents and tool loops).
+videos:
+  - title: "Spans vs. Traces in OpenTelemetry: Which is Which?"
+    channel: Adam Gardner
+    url: https://www.youtube.com/watch?v=KPGjqus5qFo
+    youtube_id: KPGjqus5qFo
+    why: Four minutes on spans, trace ids and parents. Watch it before lesson 1.
+    use_with: [c01]
+  - title: "LLM Observability with OpenTelemetry - Ultimate Guide"
+    channel: Agenta AI
+    url: https://www.youtube.com/watch?v=crEyMDJ4Bp0
+    youtube_id: crEyMDJ4Bp0
+    why: Nine minutes from the three pillars to tracing LLM calls with OpenTelemetry, by hand and with auto-instrumentation.
+    use_with: [c01]
+  - title: "Observability and Evals for AI Agents: A Simple Breakdown"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=FDVdLrloFOw
+    youtube_id: FDVdLrloFOw
+    why: Why agents need traces, and how production traces turn into evals, the loop of lesson 4.
+    use_with: [c01, c04]
+  - title: "The Art of SLOs (Service Level Objectives)"
+    channel: Google Cloud Tech
+    url: https://www.youtube.com/watch?v=E3ReKuJ8ewA
+    youtube_id: E3ReKuJ8ewA
+    why: SLIs, SLOs and error budgets in four minutes, from the team that wrote the SRE book.
+    use_with: [c02]
+resources:
+  - title: "Inside the LLM Call: GenAI Observability with OpenTelemetry (OpenTelemetry blog)"
+    url: https://opentelemetry.io/blog/2026/genai-observability/
+    type: article
+    why: The GenAI span and metric attributes, and why prompt and completion capture is opt-in.
+    use_with: [c01, c03]
+  - title: "OpenTelemetry GenAI semantic conventions (GitHub)"
+    url: https://github.com/open-telemetry/semantic-conventions-genai
+    type: official docs
+    why: The source of truth for gen_ai attribute names, span names and metrics, including agent and tool spans.
+    use_with: [c01]
+  - title: "Monitoring Distributed Systems (Google SRE book, chapter 6)"
+    url: https://sre.google/sre-book/monitoring-distributed-systems/
+    type: book
+    why: The four golden signals, why the tail matters more than the mean, and what makes a good page. Free online.
+    use_with: [c02]
+  - title: "Presidio: data protection and de-identification (documentation)"
+    url: https://presidio.dataprivacystack.org/
+    type: official docs
+    why: An open-source toolkit for finding and masking personal data in text, with an honest note on its limits.
+    use_with: [c03]
+  - title: "Demystifying evals for AI agents (Anthropic Engineering)"
+    url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    type: article
+    why: How production monitoring, transcripts and offline evals fit together. Reread the part on transcripts.
+    use_with: [c04]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 10"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Monitoring, observability and user feedback for AI applications, including implicit feedback signals.
+    use_with: [c02, c04]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Reading traces
+    focus: Lesson 1, the two OpenTelemetry videos, exercise 1. Run make_traces.py and print three traces as trees.
+    concepts: [c01]
+    exercises: [e01-span-tree]
+  - day: 2
+    title: Signals and promises
+    focus: Lesson 2, the SLO video, SRE chapter 6, exercises 2 and 4. Compute the project's daily metrics.
+    concepts: [c02]
+    exercises: [e02-latency-slo, e04-hourly-alerts]
+  - day: 3
+    title: Keeping people's data out
+    focus: Lesson 3 and exercise 3. Write the project's redacted export and test it on every phone format.
+    concepts: [c03]
+    exercises: [e03-redaction]
+  - day: 4
+    title: The incidents
+    focus: Lesson 4 and the LangChain video. Find the three incidents, read their traces, write REPORT.md.
+    concepts: [c04]
+    project: true
+project:
+  title: A Week of Traces, Three Incidents
+  hours_budget: 3
+  pass_mark: 80

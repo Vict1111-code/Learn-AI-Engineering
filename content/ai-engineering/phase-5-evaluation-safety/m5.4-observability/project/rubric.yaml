@@ -1,0 +1,34 @@
+pass_mark: 80
+criteria:
+  - id: redaction
+    points: 25
+    description: >
+      Every email and phone number removed from every text attribute in the export, in all formats present; ids,
+      times, numbers and order ids unchanged. The write-up names a real gap in the approach and a retention period.
+  - id: metrics
+    points: 20
+    description: >
+      Daily traces, nearest-rank p95 latency, error rate, cost per trace and thumbs-down rate that match obs_check.py,
+      and a clear statement of what the daily view hides.
+  - id: incidents
+    points: 35
+    description: >
+      All three incidents found with the right cause, a start within 3 hours, real example traces, and no false alarms.
+      Detection compares hours with a baseline and requires the signal to persist, rather than hard-coding the answers.
+  - id: report
+    points: 20
+    description: >
+      Each incident explained with one trace walked through span by span, a plausible fix, and a concrete alert
+      (signal, grouping, threshold, window). Useful extra trace attributes, with reasons.
+red_flags:
+  - Incident causes, start times or trace ids typed in from reading make_traces.py rather than found in the data.
+  - Raw traces, unredacted, shared or committed anywhere.
+  - Redaction that also removes order ids or changes numbers.
+  - Alerts on daily averages only.
+grader_notes: >
+  make_traces.hidden_truth() lists the incidents. A: refund prompt v7 from 2027-01-06 14:00 runs 3 to 5 model steps
+  instead of 1 to 2, about tripling cost per refund trace. B: from 2027-01-08 03:00, 30 percent of order_lookup calls
+  time out after 10 seconds, so the request errors. C: from 2027-01-09 12:00 the new kb-2027-01 index returns nothing
+  for 40 percent of searches, and thumbs-down on those rises to 50 percent. The reference detects A at 16:00, B at
+  03:00 and C at 12:00. Daily p95 latency jumps on 6 January because of A's extra model calls, not B; a report that
+  blames the tool for that jump has not looked at the spans.
