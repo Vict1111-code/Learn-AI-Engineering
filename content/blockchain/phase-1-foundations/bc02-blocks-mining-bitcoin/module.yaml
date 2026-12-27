@@ -1,0 +1,216 @@
+id: bc02
+title: Blocks, mining and Bitcoin
+hours: 30
+scratchpad: python
+summary: >
+  How do strangers, with nobody in charge, agree on one list of payments? Build the answer piece by piece: a chain of fingerprints,
+  a Merkle tree, a puzzle that costs electricity, coins instead of balances, and one rule for choosing between rival chains. Then use it
+  for something that exchanges need every day: a checker that tells a deposit desk which payments are safe to credit.
+objectives:
+  - Read a Bitcoin block header byte by byte, and write its hash the way every explorer does.
+  - Build a Merkle root and a Merkle proof, and say what a light wallet can and cannot know.
+  - Turn bits into a target and work, check a proof of work, and apply the two-week difficulty rule.
+  - Check a payment against a set of unspent coins, with change, fees, rewards and maturity, without ever being half right.
+  - Choose the chain with the most work, follow a reorganisation, and apply the rules on time.
+  - Set a deposit policy from the attacker's chance of catching up, and know where real networks have broken.
+prerequisites:
+  - "Module 1 of this course: hashes, keys and signatures."
+  - "Go on your own computer, for the project. The Tour of Go up to methods and errors is enough."
+plan:
+  - day: 1
+    title: Pages that point back
+    focus: Build the genesis header by hand until its hash comes out right. Then draw a Merkle tree for five payments on paper, copies included.
+    concepts: [c01, c02]
+    exercises: [e01-read-a-block-header, e02-the-merkle-root, e03-prove-one-payment]
+  - day: 2
+    title: Work you can check in one step
+    focus: Mine with four, eight, twelve and sixteen zero bits, and write down how many tries each one took. Then the four lines of the two-week rule.
+    concepts: [c03]
+    exercises: [e04-bits-target-and-work, e05-the-miners-loop]
+  - day: 3
+    title: Coins, not balances
+    focus: Pay with change on paper first, then in code. Make your coin book refuse everything, and change nothing when it refuses.
+    concepts: [c04]
+    exercises: [e06-the-coin-book]
+  - day: 4
+    title: Most work, and when to believe it
+    focus: The morning is about rival branches and time. The afternoon is about money, which is where the rules meet people.
+    concepts: [c05, c06]
+    exercises: [e07-most-work-wins, e08-how-many-confirmations]
+  - day: 5
+    title: The project, blocks and work
+    focus: Read the file, hash every header, check bits and work, follow parents and times. Stop when every block's first four rules are right.
+    concepts: []
+    exercises: []
+  - day: 6
+    title: The project, coins and the best chain
+    focus: Transactions, Merkle roots, coins per branch, rewards. Then the tip, the deposits and the decisions.
+    concepts: []
+    exercises: []
+  - day: 7
+    title: The project, for the desk
+    focus: Your tests at every edge, sentences for Mrs. Bello, the README and the deposit policy. Then read the output aloud to somebody who does not code.
+    project: true
+videos:
+  - title: How does a blockchain work
+    channel: Simply Explained
+    youtube_id: SSo_EIwHSd4
+    why: A calm first picture of blocks that point back, before any code.
+    use_with: [c01]
+  - title: "Blockchain 101: A Visual Demo"
+    channel: Anders Brownworth
+    youtube_id: _160oMzblY8
+    duration: 18 min
+    why: You saw the first minutes in module 1. Now watch the rest, where changing one old block breaks every block after it, and mining repairs it slowly.
+    use_with: [c01, c03]
+  - title: "6. Wallets and SPV"
+    channel: MIT OpenCourseWare (MAS.S62, Neha Narula and Tadge Dryja)
+    youtube_id: mhQebe1Y4d0
+    why: A full university lecture on light wallets and what they trust. Watch it after lesson 2.
+    use_with: [c02]
+  - title: "2. Proof of Work and Mining"
+    channel: MIT OpenCourseWare (MAS.S62, Neha Narula and Tadge Dryja)
+    youtube_id: zYzEmBlJ77s
+    why: The deep version of lesson 3, from people who build Bitcoin software. Pause and compute along.
+    use_with: [c03]
+  - title: But how does bitcoin actually work?
+    channel: 3Blue1Brown
+    youtube_id: bBC-nXj3Ng4
+    duration: 26 min
+    why: The second half is about proof of work and the chain with the most work, with the best pictures there are.
+    use_with: [c03, c05]
+  - title: "4. Transactions and the UTXO model"
+    channel: MIT OpenCourseWare (MAS.S62, Neha Narula and Tadge Dryja)
+    youtube_id: VT2o4KCEbes
+    why: Inputs, outputs and the coin set, exactly as in lesson 4, with the real details of Bitcoin.
+    use_with: [c04]
+  - title: "12. Transaction Malleability and Segregated Witness"
+    channel: MIT OpenCourseWare (MAS.S62, Neha Narula and Tadge Dryja)
+    youtube_id: 7o5shPC0R2k
+    why: Why a changed signature once changed a payment's ID, and how SegWit fixed it. It explains why your project has txid and wtxid.
+    use_with: [c04]
+  - title: "4. Blockchain Basics & Consensus"
+    channel: MIT OpenCourseWare (15.S12, Gary Gensler)
+    youtube_id: w7HDA8gUbpQ
+    why: Consensus seen from money and markets rather than code. Good after lesson 5, and before you write your deposit policy.
+    use_with: [c05, c06]
+resources:
+  - title: "Bitcoin: A Peer-to-Peer Electronic Cash System"
+    url: https://bitcoin.org/bitcoin.pdf
+    type: paper
+    why: "Nine pages. Read all of it after this module: sections 3 to 8 are lessons 1 to 5, and section 11 is exercise 8."
+    use_with: [c01, c02, c03, c04, c05]
+  - title: Mastering Bitcoin (Antonopoulos and Harding)
+    url: https://github.com/bitcoinbook/bitcoinbook
+    type: free book
+    why: The respected book, free to read. The chapters on transactions, the blockchain, and mining and consensus fit this module.
+    use_with: [c01, c04, c05]
+  - title: Bitcoin and Cryptocurrency Technologies (Narayanan and others)
+    url: https://bitcoinbook.cs.princeton.edu/
+    type: free book
+    why: Princeton's textbook. Chapters 2, 3 and 5 explain consensus, the mechanics of Bitcoin and mining with more theory than this module. A free draft is linked on the page.
+    use_with: [c02, c03, c05, c06]
+  - title: Programming Bitcoin (Jimmy Song)
+    url: https://github.com/jimmysong/programmingbitcoin
+    type: free book
+    why: Builds a Bitcoin library from scratch in Python. Chapters 9 to 11 (blocks, networking, SPV) go further than this module.
+    use_with: [c01, c02, c04]
+  - title: MIT MAS.S62 Cryptocurrency Engineering and Design
+    url: https://ocw.mit.edu/courses/mas-s62-cryptocurrency-engineering-and-design-spring-2018/
+    type: free course
+    why: The whole course, with lecture notes and assignments. You will meet it again in the modules on payment channels.
+    use_with: [c03, c04]
+  - title: "Bitcoin developer guide: Block Chain"
+    url: https://developer.bitcoin.org/devguide/block_chain.html
+    type: official docs
+    why: Proof of work, block height and forks, transaction data and how to detect forks, in the words of Bitcoin's developers.
+    use_with: [c01, c03, c05]
+  - title: "Learn Me a Bitcoin: Merkle root"
+    url: https://learnmeabitcoin.com/technical/block/merkle-root/
+    type: website with tools
+    why: Drawings of the tree, the byte order and a Merkle proof, with a calculator in the page.
+    use_with: [c02]
+  - title: "Learn Me a Bitcoin: Bits"
+    url: https://learnmeabitcoin.com/technical/block/bits/
+    type: website with tools
+    why: The short form of the target, both ways, with the rule about the "negative" high bit.
+    use_with: [c03]
+  - title: "Learn Me a Bitcoin: UTXO"
+    url: https://learnmeabitcoin.com/technical/transaction/utxo/
+    type: website with tools
+    why: How nodes keep the set of unspent coins, and how a balance is only a sum of coins.
+    use_with: [c04]
+  - title: "Bitcoin Core: src/consensus/merkle.cpp"
+    url: https://github.com/bitcoin/bitcoin/blob/master/src/consensus/merkle.cpp
+    type: source code
+    why: The real Merkle code of Bitcoin. Read the warning at the top about CVE-2012-2459. It is lesson 2 in the words of the people who fixed it.
+    use_with: [c02]
+  - title: "BIP 113: Median time-past as endpoint for lock-time calculations"
+    url: https://github.com/bitcoin/bips/blob/master/bip-0113.mediawiki
+    type: standard
+    why: Why the median of 11 blocks is the clock that everybody can agree on.
+    use_with: [c05]
+  - title: "BIP 141: Segregated Witness"
+    url: https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki
+    type: standard
+    why: Read the parts on the transaction ID and the witness commitment. They are why your project has a txid and a wtxid.
+    use_with: [c02, c04]
+  - title: "Bitcoin Wiki: Value overflow incident"
+    url: https://en.bitcoin.it/wiki/Value_overflow_incident
+    type: history
+    why: The day 184 billion bitcoins appeared, and how the chain with the most valid work removed them again.
+    use_with: [c04, c06]
+  - title: "The Block: Ethereum Classic suffers another 51% attack in five days"
+    url: https://www.theblock.co/news/ecosystems/2020-08-06-ethereum-classic-another-51-attack-74130
+    type: report
+    why: The reorg of more than 4,000 blocks in August 2020, and what exchanges did. Read it before you write your deposit policy.
+    use_with: [c06]
+  - title: crypto51.app
+    url: https://www.crypto51.app/
+    type: website with data
+    why: What one hour of 51 % would cost for each proof-of-work coin. Compare Bitcoin with the smallest coins on the list.
+    use_with: [c06]
+  - title: mempool.space
+    url: https://mempool.space/
+    type: explorer
+    why: "Bitcoin live: blocks, fee rates, the waiting room, the difficulty. Find block 100,000 and compare its root with exercise 2."
+    use_with: [c01, c06]
+  - title: Learning Bitcoin from the Command Line (Blockchain Commons)
+    url: https://github.com/BlockchainCommons/Learning-Bitcoin-from-the-Command-Line
+    type: free course
+    why: "For later, when you run a real node: every command of Bitcoin Core, step by step, on a test network."
+    use_with: [c06]
+github_examples:
+  - title: btcd
+    url: https://github.com/btcsuite/btcd
+    why: A full Bitcoin node written in Go. After the project, read how its blockchain package checks a block, and compare its order of questions with yours.
+    use_with: [c03, c05]
+  - title: Bitcoin Core
+    url: https://github.com/bitcoin/bitcoin
+    why: The reference node. Its files pow.cpp (difficulty) and validation.cpp (the rules) are the real versions of this module.
+    use_with: [c03, c05]
+related_practice:
+  - title: "Semi brute"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-05-advanced-security-and-integration/semi-brute
+    type: exercise, 30 minutes, Node.js
+    why: "Find a text whose SHA-256 starts with two given hex characters: a tiny proof of work. Do it in Go instead of JavaScript, and count the tries."
+    use_with: [c03]
+  - title: "Retrieve block date"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/retrieve-block-date
+    type: exercise, 1 hour, needs a local Bitcoin node
+    why: "Ask a real node for the time of a block. Keep it for module 13, when you run nodes; the time in a header is the miner's claim, as lesson 5 says."
+    use_with: [c05]
+  - title: "Retrieve transaction value"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/retrieve-transaction-value
+    type: exercise, 1 hour, needs a local Bitcoin node
+    why: "Add up the outputs of a transaction. Do it in satoshis, as whole numbers, not in floating-point BTC as the example suggests."
+    use_with: [c04]
+  - title: "Retrieve transaction in and out"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-blockchain/quest-02-accounts-and-transaction-flows/retrieve-transaction-in-out
+    type: exercise, 1 to 2 hours, needs a local Bitcoin node
+    why: "Inputs, outputs and the fee of a real transaction: the coin model of lesson 4. To find an input's value you must look up the coin that it spends."
+    use_with: [c04]
+project:
+  title: The deposit desk's chain checker
+  hours_budget: 18
+  pass_mark: 80
