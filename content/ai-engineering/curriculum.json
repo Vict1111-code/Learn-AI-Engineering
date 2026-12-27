@@ -375,7 +375,8 @@
           "title": "Observability",
           "hours": 7,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m5.4-observability"
         },
         {
           "id": "m5.5",
