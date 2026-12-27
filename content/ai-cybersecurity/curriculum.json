@@ -132,7 +132,8 @@
      "title": "Defending AI",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy11-defending-ai"
     },
     {
      "id": "cy12",
