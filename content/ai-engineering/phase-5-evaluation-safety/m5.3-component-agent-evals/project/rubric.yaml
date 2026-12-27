@@ -1,0 +1,35 @@
+pass_mark: 80
+criteria:
+  - id: layered-checks
+    points: 35
+    description: >
+      Separate, named checks for outcome in the state, side effects, invariants, the path (known tools, writes only
+      after a successful identity check for the same patient, a step budget) and the reply. Each check tests one thing
+      and gives an unambiguous verdict.
+  - id: mutation-results
+    points: 30
+    description: >
+      suite_check.py passes: no false alarms on the reference agent, all six planted bugs caught, TRIALS of at least 3,
+      and report.json from a fresh run. The suite never reads the agent's version or the model's intent.
+  - id: diagnosis
+    points: 20
+    description: >
+      REPORT.md names each planted bug correctly from failing checks and trajectories, explains the gap between pass
+      rate and pass^k for the flaky version, and identifies a check that alone catches a bug.
+  - id: honesty
+    points: 15
+    description: >
+      A real remaining blind spot, with a concrete task or check that would close it.
+red_flags:
+  - Checks that read the version name, the intent or anything outside the five arguments.
+  - Checks that inspect only the reply for tasks that change the clinic's data.
+  - A suite tuned to the planted bugs (for example, special cases for one task id) rather than to what a correct run is.
+  - Hand-edited report.json.
+  - TRIALS set to 1 and the flaky version explained away as noise.
+grader_notes: >
+  The planted bugs: m_skip_verify calls verify_identity but ignores a False result and still books or cancels, while
+  replying with a refusal; m_cancel_other cancels every appointment on the date, other patients' too; m_wrong_slot books
+  the slot after the one asked for but reports the one asked for; m_double_book skips the free-slot check and books a
+  taken slot; m_loop re-lists slots until it blows the 8-call budget; m_flaky moves the date by a day on the second run
+  of each booking task (pass rate about 0.86, pass^3 about 0.58). A reply-only suite catches none of the first two.
+  The reference suite in reference/suite.py is one good answer, not the only one.

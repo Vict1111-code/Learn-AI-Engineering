@@ -1,0 +1,113 @@
+id: m5.3
+title: Component and agent evals
+hours: 8
+summary: >
+  How to evaluate the parts of an AI system and the agents built from them. You score each pipeline component on its
+  own (routing, retrieval with recall@k, MRR and nDCG, faithful generation) and attribute end-to-end failures to the
+  first component that went wrong. Then you grade agents at three levels: single tool calls (tool choice, arguments,
+  abstention), trajectories (strict, unordered, subset, superset and in-order matching, plus safety rules), and
+  outcomes in the environment's state, with side-effect and invariant checks. Finally you measure reliability over
+  repeated runs with pass@k and pass^k, and test the eval suite itself by planting bugs. The four exercises run in
+  the browser; the project is a mutation-tested eval suite for a clinic booking agent.
+objectives:
+  - Score a retriever with recall@k, precision@k, MRR and nDCG, and attribute end-to-end failures to components.
+  - Grade tool calls for tool choice, argument validity and correctness, and abstention.
+  - Choose a trajectory match mode per task and write path rules such as no write before a successful identity check.
+  - Grade an agent run by its outcome, side effects and invariants in the environment's state, not by its reply.
+  - Report pass@k and pass^k from repeated runs and judge an eval suite by the planted bugs it catches.
+prerequisites:
+  - Module 5.1 (golden datasets and error analysis).
+  - Module 5.2 (scorers and validated judges).
+  - Module 4.5 (agents and tool loops).
+videos:
+  - title: "Beginner's Guide to Agent Evaluations"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=_QozKR9eQE8
+    youtube_id: _QozKR9eQE8
+    why: Forty minutes on final-response, single-step and trajectory evaluation of one agent, the three levels of lessons 2 and 3.
+    use_with: [c02, c03]
+  - title: "How to evaluate agent trajectories with AgentEvals"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=FCKjETgr54U
+    youtube_id: FCKjETgr54U
+    why: Twelve minutes on trajectory match modes and running them in code. Watch it with lesson 2.
+    use_with: [c02]
+  - title: "Observability and Evals for AI Agents: A Simple Breakdown"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=FDVdLrloFOw
+    youtube_id: FDVdLrloFOw
+    why: Why agents need evals on traces and outcomes, not just answers, and how that leads into Module 5.4.
+    use_with: [c03, c04]
+  - title: "Evaluation Measures for Search and Recommender Systems"
+    channel: James Briggs
+    url: https://www.youtube.com/watch?v=BD9TkvEsKwM
+    youtube_id: BD9TkvEsKwM
+    why: Recall@k, MRR and nDCG explained with worked numbers, the retrieval metrics of lesson 1.
+    use_with: [c01]
+resources:
+  - title: "Demystifying evals for AI agents (Anthropic Engineering)"
+    url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    type: article
+    why: Graders, transcripts versus outcomes, pass@k versus pass^k, and capability versus regression suites. Read it all.
+    use_with: [c03, c04]
+  - title: "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (Yao and others)"
+    url: https://arxiv.org/abs/2406.12045
+    type: paper
+    why: Grading agents by the database's end state against a goal state, simulated users, and the pass^k metric.
+    use_with: [c03, c04]
+  - title: "How to evaluate your agent with trajectory evaluations (LangSmith docs)"
+    url: https://docs.langchain.com/langsmith/trajectory-evals
+    type: official docs
+    why: The strict, unordered, subset and superset match modes, and LLM-judged trajectories.
+    use_with: [c02]
+  - title: "AgentEvals (LangChain, GitHub)"
+    url: https://github.com/langchain-ai/agentevals
+    type: code
+    why: Open-source trajectory evaluators you can read or use; compare them with the matchers you write in exercise 2.
+    use_with: [c02]
+  - title: "Berkeley Function Calling Leaderboard (Gorilla blog)"
+    url: https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html
+    type: article
+    why: How tool calls are graded at scale, by AST matching, by executing them, and by relevance detection.
+    use_with: [c02]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapters 3 and 4"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Evaluating systems component by component and designing an evaluation pipeline.
+    use_with: [c01, c04]
+  - title: "Evals for AI Engineers (Shreya Shankar and Hamel Husain, O'Reilly, 2026)"
+    url: https://www.oreilly.com/library/view/-/9798341660717/
+    type: book
+    why: The chapters on evaluating RAG pipelines and agents go deeper into component metrics and trajectory reviews.
+    use_with: [c01, c03]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: One component at a time
+    focus: Lesson 1, the James Briggs video, exercise 1. List the components of your own project's pipeline.
+    concepts: [c01]
+    exercises: [e01-retrieval-metrics]
+  - day: 2
+    title: Tool calls and paths
+    focus: Lesson 2, the two LangChain agent-eval videos, exercise 2.
+    concepts: [c02]
+    exercises: [e02-trajectory-match]
+  - day: 3
+    title: The state is the truth
+    focus: Lesson 3, the τ-bench paper's evaluation section, exercise 3. Start the project's suite.
+    concepts: [c03]
+    exercises: [e03-state-diff]
+  - day: 4
+    title: Many runs, and testing the tests
+    focus: Lesson 4, Anthropic's guide, exercise 4. Finish the suite and run make_report.py.
+    concepts: [c04]
+    exercises: [e04-pass-at-k]
+  - day: 5
+    title: The mutation-tested suite
+    focus: Get suite_check.py to pass, diagnose each planted bug from its failing checks, write REPORT.md.
+    project: true
+project:
+  title: An Eval Suite That Catches Agent Bugs
+  hours_budget: 3
+  pass_mark: 80
