@@ -426,7 +426,8 @@
           "title": "Serving open-weight models",
           "hours": 14,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m6.3-serving-open-weight-models"
         },
         {
           "id": "m6.4",
