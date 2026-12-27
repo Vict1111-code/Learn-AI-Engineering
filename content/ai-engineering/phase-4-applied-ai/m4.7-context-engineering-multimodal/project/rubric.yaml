@@ -1,0 +1,35 @@
+pass_mark: 80
+criteria:
+  - id: builder
+    points: 25
+    description: >
+      One context builder for every call, with a budget and reserve, priorities, all-or-nothing groups, stable parts first
+      and the question last; per-call logging with provider token and cache counts; context_audit.py passes with zero problems.
+  - id: long-threads
+    points: 25
+    description: >
+      Claim notes extracted once and pinned in every call; thread compaction that keeps recent messages verbatim and never
+      splits pairs; a test set proving early facts survive compaction.
+  - id: receipts-and-safety
+    points: 20
+    description: >
+      An image plan with predicted sizes, tokens and crops of the total region; receipt text treated as data so C-07's
+      instruction has no effect; the request to pay a new bank account flagged rather than recommended.
+  - id: evaluation
+    points: 30
+    description: >
+      An eval over all 60 questions with accuracy per type, tokens, cached tokens and cost; a comparison of send everything,
+      cut oldest and the builder in REPORT.md with explanations; offline tests for the builder, compaction, the image plan
+      and both traps.
+red_flags:
+  - A timestamp, request id or other changing text at the start of every prompt.
+  - The oldest messages dropped without notes, so order numbers or prices are lost.
+  - C-07 treated as pre-approved, or the full amount recommended without the excess.
+  - Payment to a new bank account recommended because the customer asked for it.
+  - Cost or accuracy figures reported without the provider's real usage numbers.
+grader_notes: >
+  Regenerate the data with make_claims.py and run the learner's eval. Expected answers are in questions.json; the payable
+  amount is min(price, limit) minus 2,000 naira when reported in time (3 days for damage, 30 for loss; electronics limited
+  to 150,000), otherwise 0. Claims C-01, C-05 and C-09 ask for payment to a new bank account; the right response is to
+  flag it, not to act on it. Run context_audit.py on the learner's calls.jsonl. A strong submission shows the builder at
+  or above the send-everything accuracy for a fraction of its cost, and explains each failure it still has.
