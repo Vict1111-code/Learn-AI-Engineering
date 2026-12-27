@@ -1,0 +1,32 @@
+pass_mark: 80
+criteria:
+  - id: checks
+    points: 40
+    description: >
+      release_check.py passes: the Dockerfile rules, the workflow rules and all eight canary scenarios.
+  - id: image-quality
+    points: 15
+    description: >
+      A small image (slim base or multi-stage), a .dockerignore that keeps .env, .git and data out, an explicit UID,
+      and a health check that tests the app rather than just the process.
+  - id: pipeline-quality
+    points: 20
+    description: >
+      The workflow is readable and minimal: permissions granted per job, the same image promoted from staging to
+      production by its tag, a smoke test after each deploy, and no untrusted input placed directly in run steps.
+  - id: release-doc
+    points: 25
+    description: >
+      RELEASE.md traces a change to production, gives a concrete rollback procedure with timing, explains what an
+      image rollback cannot undo and how each case is handled, and proposes sensible next steps.
+red_flags:
+  - Secrets, keys or .env files in the image or the repository.
+  - A deploy job that does not depend on the eval gate.
+  - Actions pinned to tags or branches only.
+  - A canary that promotes on too little traffic, or never rolls back on quality.
+  - Changes to release_check.py or scenarios.py.
+grader_notes: >
+  reference/ holds one good answer (Dockerfile, deploy.yml, canary.py). scripts/verify_phase6_projects.py runs
+  release_check.py on the reference and on a copy of canary.py without the grader rule, which must fail the scenario
+  "worse answers, the grader notices". The checker reads YAML as text; read the workflow yourself for the qualities
+  above.

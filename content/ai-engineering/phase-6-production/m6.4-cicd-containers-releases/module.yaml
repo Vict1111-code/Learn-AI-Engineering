@@ -1,0 +1,89 @@
+id: m6.4
+title: CI/CD, containers and releases
+hours: 12
+summary: >
+  How to take an AI service from a pull request to every customer, the same way every time and without surprises. You
+  build a pipeline where tests and the eval gate stand in the path of every release, build one image and promote it
+  from staging to production, and keep configuration and secrets out of the image. You write Dockerfiles that are
+  pinned, cache-friendly, small, non-root and healthy; release gradually with canaries, flags and shadow traffic, and
+  roll back automatically when users are hurt; secure the pipeline with read-only tokens, OIDC and pinned actions;
+  and version every part of an AI release, from prompts to indexes. The four exercises run in the browser; the project
+  sets up Kora Assist's image, workflow and canary rules.
+objectives:
+  - Design a CI/CD pipeline where every safety check blocks the steps after it, and the tested image is the one shipped.
+  - Write a Dockerfile that is pinned, cache-friendly, small, non-root, secret-free and health-checked.
+  - Choose between rolling, blue-green, canary, feature-flag and shadow releases, and automate canary decisions.
+  - Secure a CI workflow with least-privilege tokens, OIDC, pinned actions and safe handling of untrusted input.
+  - Version code, images, prompts, models, indexes and configuration, and keep a release record.
+  - Plan rollbacks, including what an image rollback cannot undo.
+prerequisites:
+  - Project 5 (eval harness and CI gate).
+  - Module 6.1 (service architecture and data stores).
+videos:
+  - title: "Top 8 Docker Best Practices for using Docker in Production"
+    channel: TechWorld with Nana
+    url: https://www.youtube.com/watch?v=8vXoMqWgbQQ
+    youtube_id: 8vXoMqWgbQQ
+    why: Pinned official base images, layer order, .dockerignore, multi-stage builds and non-root users, in one video.
+    use_with: [c02]
+  - title: "Docker Image BEST Practices - From 1.2GB to 10MB"
+    channel: Better Stack
+    url: https://www.youtube.com/watch?v=t779DVjCKCs
+    youtube_id: t779DVjCKCs
+    why: Seven minutes of shrinking a real image step by step, so you see what each change is worth.
+    use_with: [c02]
+  - title: "Top 5 Most-Used Deployment Strategies"
+    channel: ByteByteGo
+    url: https://www.youtube.com/watch?v=AWVTKBUnoIg
+    youtube_id: AWVTKBUnoIg
+    why: Rolling, blue-green, canary and feature-flag releases with clear diagrams, before lesson 3.
+    use_with: [c03]
+resources:
+  - title: "Building best practices (Docker docs)"
+    url: https://docs.docker.com/build/building/best-practices/
+    type: official docs
+    why: Multi-stage builds, pinning by tag or digest, non-root users, .dockerignore and exec-form commands.
+    use_with: [c02]
+  - title: "Canarying Releases (Google SRE Workbook, chapter 16)"
+    url: https://sre.google/workbook/canarying-releases/
+    type: book
+    why: How to compare a canary with its control, choose metrics, size the canary and automate the decision.
+    use_with: [c03]
+  - title: "Security hardening for GitHub Actions (GitHub docs)"
+    url: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+    type: official docs
+    why: Pinning actions, least-privilege tokens, OIDC and script injection, from the source.
+    use_with: [c04]
+  - title: "Conventional Commits 1.0.0"
+    url: https://www.conventionalcommits.org/en/v1.0.0/
+    type: official docs
+    why: The commit message format behind exercise 2, and how it maps to version numbers.
+    use_with: [c05]
+  - title: "Semantic Versioning 2.0.0"
+    url: https://semver.org/
+    type: official docs
+    why: What MAJOR, MINOR and PATCH promise, in a page.
+    use_with: [c05]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: The pipeline and the image
+    focus: Lessons 1 and 2, the two Docker videos, exercises 1 and 4. Write the project's Dockerfile.
+    concepts: [c01, c02]
+    exercises: [e01-dockerfile-review, e04-pipeline-stages]
+  - day: 2
+    title: Releasing gradually
+    focus: Lesson 3, the deployment strategies video, the SRE chapter, exercise 3. Write canary.py and pass every scenario.
+    concepts: [c03]
+    exercises: [e03-feature-flags]
+  - day: 3
+    title: Locks and labels
+    focus: Lessons 4 and 5, exercise 2. Write deploy.yml until release_check.py passes, then RELEASE.md.
+    concepts: [c04, c05]
+    exercises: [e02-next-version]
+    project: true
+project:
+  title: Ship Kora Assist Safely
+  hours_budget: 4
+  pass_mark: 80
