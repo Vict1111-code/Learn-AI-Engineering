@@ -87,6 +87,8 @@ jobs:
         run: pip install cryptography && python scripts/verify_certcheck_project.py
       - name: The chain checker project's self-check accepts the references and catches known mistakes
         run: pip install cryptography && python scripts/verify_chaincheck_project.py
+      - name: The payment watcher project's self-check accepts the references and catches known mistakes
+        run: python scripts/verify_paywatch_project.py
   project-2:
     runs-on: ubuntu-latest
     steps:

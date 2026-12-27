@@ -51,7 +51,7 @@ const applied = ["phase-4-applied-ai/m4.2-embeddings-vector-search", "phase-4-ap
 for (const m of applied) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
 const cyber = ["phase-1-computers-code-web/cy02-python-basics", "phase-1-computers-code-web/cy03-python-and-the-web", "phase-2-security/cy04-security-basics", "phase-2-security/cy05-website-weaknesses", "phase-2-security/cy06-computer-weaknesses", "phase-2-security/cy07-defending"].map((m) => `content/ai-cybersecurity/${m}`);
 for (const m of cyber) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
-const chain = ["phase-1-foundations/bc01-hashes-keys-signatures", "phase-1-foundations/bc02-blocks-mining-bitcoin"].map((m) => `content/blockchain/${m}`);
+const chain = ["phase-1-foundations/bc01-hashes-keys-signatures", "phase-1-foundations/bc02-blocks-mining-bitcoin", "phase-2-ethereum-solidity/bc03-talking-to-ethereum"].map((m) => `content/blockchain/${m}`);
 for (const m of chain) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
 const wheel = async (name) => new Uint8Array(readFileSync(join(root, "frontend/public/wheels", name)));
 let id = 1;

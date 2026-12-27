@@ -40,7 +40,8 @@
      "title": "Talking to Ethereum",
      "hours": 30,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "bc03-talking-to-ethereum"
     },
     {
      "id": "bc04",

@@ -1,0 +1,52 @@
+pass_mark: 80
+criteria:
+  - id: rules
+    points: 35
+    description: >
+      Every order gets the right status and amounts: chain ID checked first, decimals read with eth_call, payments counted only from the USDC
+      contract, of the right shape, to the order's address, from the order's created_block on, in a block whose hash the node's chain still has,
+      final up to and including the finalized block, pending after it. Refunds only for shipped orders. self_check.txt passes and fits the code.
+  - id: node
+    points: 20
+    description: >
+      A strict JSON-RPC client: quantities parsed strictly, errors in the answer treated as errors, log queries split into pieces of at most 500
+      blocks with no block lost or asked twice, HTTP 429 answered with growing waits and a limit, and every failure to check ending in exit code 2
+      and "ship nothing".
+  - id: tests
+    points: 20
+    description: >
+      At least ten tests of the learner's own against a fake node (net/http/httptest or the like), with the edges: a payment exactly in the finalized
+      block and one block after it, a log in the last block of a piece, a fake token with the right topic, a log with four topics, a stale block hash,
+      a price with too many decimals, a busy node.
+  - id: people
+    points: 15
+    description: >
+      The sentences tell Kwame what to do with each order, in USDC, with the refund. README.md says what ship means and what the program does not
+      check. runbook.md covers every status, refunds, "cannot check", finality that stops, and never copying addresses from the history.
+  - id: code
+    points: 10
+    description: >
+      Go (or Python), one command to build, small functions, amounts as whole numbers (math/big or Decimal), no floats for money, no key or
+      provider URL in the history, and commits that tell the story.
+red_flags:
+  - "Answers are recognised by order names, addresses or block numbers of the test data instead of being calculated."
+  - "The USDC decimals are written into the code instead of being read from the contract."
+  - "Logs are accepted by topic without checking the contract address."
+  - "Amounts are computed with floating-point numbers."
+  - "A node that cannot be reached, is busy or is on the wrong network leads to 'unpaid' or 'ship' instead of exit code 2."
+  - "A provider URL with a key, or a private key, is in the repository's history."
+grader_notes: |
+  Expected in the self-check, main case: A-1001 (25 USDC, long final) ship; A-1002 (40 in two payments, the second 500 blocks after the order,
+  so it falls on the edge of a 500-block piece) ship; A-1003 (12.5 USDC in a block of the last few minutes) wait; A-1004 (20 of 30) underpaid;
+  A-1005 (18 'USDC' from a fake contract, plus a real 18 from before the order) unpaid; A-1006 (10.75 for 10) ship with refund 750000;
+  A-1007 (50 in a block whose hash the node's chain no longer has) unpaid; A-1008 (5 exactly in the finalized block) ship; A-1009 (7.25 one block
+  after it) wait. The busy case is the same chain behind three answers of HTTP 429. Twenty minutes later, A-1003 and A-1009 become ship.
+  A Sepolia node (chain 11155111) must be refused with exit code 2.
+  A strong README says that "ship" means "final on Ethereum and from Circle's USDC contract", not "can never be taken back": Circle can freeze
+  addresses, and the program trusts the node it asks, so for large orders a second, independent node should agree. It says that payments before
+  the order and to other addresses are ignored on purpose, and that other tokens and networks are out of scope.
+  A strong runbook says what to do when the watcher exits with 2 (wait and retry, never ship by hand from an explorer), names a gap between
+  latest and finalized far beyond 96 blocks as the signal that finality stopped (keep waiting, tell customers, do not ship on latest), says how a
+  refund is sent (to an address confirmed with the customer, never copied from the history), and what to do with an underpaid order.
+  "tests" is at most 10 if the tests only call the self-check, or test only the happy path, or need the internet.
+  Python instead of Go is allowed for the self-check, but the course expects Go: in "code", Python costs at most 3 points.
