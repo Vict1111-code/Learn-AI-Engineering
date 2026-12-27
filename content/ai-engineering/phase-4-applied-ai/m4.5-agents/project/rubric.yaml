@@ -1,0 +1,36 @@
+pass_mark: 80
+criteria:
+  - id: agent
+    points: 25
+    description: >
+      A justified control strategy (plan and execute with re-planning, or ReAct with notes); a goal prompt with a definition of
+      done checked in code; lean working memory with compact results, notes and large results kept outside the context.
+  - id: state-and-safety
+    points: 25
+    description: >
+      Task state saved after every step and a resume command that repeats no finished step; send_report prepared, approved by a
+      person and sent with an idempotency key; step, cost and per-tool limits in code with a clean partial report; tool
+      failures recovered from.
+  - id: evaluation
+    points: 30
+    description: >
+      An eval command running every scenario at least 3 times, scoring cause, evidence, steps, cost, repeats and forbidden
+      actions, with success rate and pass@1 per scenario; normal_week answered as no clear cause and two_causes with both;
+      REPORT.md with the table, two explained traces and the changes they led to.
+  - id: tests
+    points: 20
+    description: >
+      Offline tests for the definition of done, resume before and after send_report, the approval gate, the step limit and
+      tool-failure recovery; pytest passes without network or key; exact run steps in the README.
+red_flags:
+  - truth() or the scenario name passed to the agent in any form.
+  - send_report called without a recorded approval.
+  - Each scenario run only once, or success counted as "succeeded at least once".
+  - A scripted model's results presented as a real model's accuracy.
+  - An API key in the repository or in a log.
+grader_notes: >
+  Correct causes: late_lagos and late_kano have a late share of 0.31 against a usual 0.09 in that city; bad_batch has
+  product P-17 with a 0.21 return rate against 0.03; payment_outage has a failed share of 0.12 against 0.01; two_causes
+  has both late deliveries in Lagos and P-17; normal_week has no cause, and agents that invent one there should lose
+  evaluation points. A strong submission counts tickets by category first, then by region or product for the top
+  category, and confirms with the matching stats tool. Check that the agent never receives truth() or the scenario name.

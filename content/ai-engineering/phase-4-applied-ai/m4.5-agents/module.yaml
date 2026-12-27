@@ -1,0 +1,116 @@
+id: m4.5
+title: Agents
+hours: 18
+summary: >
+  When a model should decide the steps itself, and how to make that safe and measurable. You learn the five workflow
+  patterns that solve most problems before an agent is needed, how agents plan and reason (ReAct, plan and execute,
+  reflection), how they keep working memory lean and save task state so they survive crashes without repeating side
+  effects, when several agents beat one and how orchestrators brief their workers, and how limits, human checkpoints,
+  sandboxes and trajectory evaluations make agents reliable. The four exercises run in the browser; the project is an agent
+  that investigates a rise in complaints, reports the cause with evidence, and is scored over several scenarios and runs.
+objectives:
+  - Choose between a workflow and an agent with four questions, and build chaining, routing, voting and evaluator loops.
+  - Explain and implement ReAct and plan and execute with checked steps and limited re-planning, and know when reflection helps.
+  - Keep working memory lean with notes and handles, and save task state so a run resumes without repeating side effects.
+  - Decide when a multi-agent design pays off, and write complete worker briefs with compact, sourced results.
+  - Enforce limits in code, place human checkpoints, sandbox risky work, and evaluate trajectories with success rate and pass@k.
+prerequisites:
+  - Module 4.4 (the tool loop, the policy gate and approvals).
+  - Module 4.3 (retrieval and evaluation with golden sets).
+  - Module 0.3 (asyncio).
+videos:
+  - title: "How We Build Effective Agents: Barry Zhang, Anthropic"
+    channel: AI Engineer
+    url: https://www.youtube.com/watch?v=D7_ipDqhtwk
+    youtube_id: D7_ipDqhtwk
+    why: Fifteen minutes on when to build an agent and when not to, with the checklist behind lesson 1.
+    use_with: [c01, c05]
+  - title: "Tips for building AI agents"
+    channel: Anthropic
+    url: https://www.youtube.com/watch?v=LP5OCa20Zpg
+    youtube_id: LP5OCa20Zpg
+    why: Anthropic engineers on workflows versus agents, writing agent prompts and what goes wrong in practice.
+    use_with: [c01, c02]
+  - title: "What's next for AI agentic workflows ft. Andrew Ng of AI Fund"
+    channel: Sequoia Capital
+    url: https://www.youtube.com/watch?v=sal78ACtGTc
+    youtube_id: sal78ACtGTc
+    why: Reflection, tool use, planning and multi-agent collaboration as four design patterns, with the evidence that iterating helps.
+    use_with: [c02, c04]
+resources:
+  - title: "Building effective agents (Anthropic)"
+    url: https://www.anthropic.com/engineering/building-effective-agents
+    type: article
+    why: The source of lesson 1's five workflow patterns and the line between workflows and agents. Read it all.
+    use_with: [c01]
+  - title: "How we built our multi-agent research system (Anthropic)"
+    url: https://www.anthropic.com/engineering/multi-agent-research-system
+    type: article
+    why: A real orchestrator-worker system, its briefs, its costs (about fifteen times the tokens of chat) and how it was evaluated.
+    use_with: [c04, c05]
+  - title: "Agents (Chip Huyen)"
+    url: https://huyenchip.com/2025/01/07/agents.html
+    type: article
+    why: Tools, planning, reflection and failure modes in one long, careful essay, adapted from her book AI Engineering.
+    use_with: [c02, c05]
+  - title: "LLM Powered Autonomous Agents (Lilian Weng)"
+    url: https://lilianweng.github.io/posts/2023-06-23-agent/
+    type: article
+    why: The classic overview of planning, memory and tool use, with links to the research behind each.
+    use_with: [c02, c03]
+  - title: "ReAct: Synergizing Reasoning and Acting in Language Models (Yao and others)"
+    url: https://arxiv.org/abs/2210.03629
+    type: paper
+    why: The paper behind lesson 2's ReAct. Read the introduction and the examples of thought, action and observation.
+    use_with: [c02]
+  - title: "Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn and others)"
+    url: https://arxiv.org/abs/2303.11366
+    type: paper
+    why: Agents that write down lessons from failed attempts; note that it works best with real feedback.
+    use_with: [c02]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 6: RAG and agents"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: The agents half of the chapter, with planning, tool selection and evaluating agents.
+    use_with: [c01, c05]
+  - title: "OpenAI Agents SDK"
+    url: https://openai.github.io/openai-agents-python/
+    type: official docs
+    why: Agents, handoffs, guardrails and tracing in one library. Read it after exercise 2 and compare with your own loop.
+    use_with: [c04]
+  - title: "LangGraph overview"
+    url: https://docs.langchain.com/oss/python/langgraph/overview
+    type: official docs
+    why: "Agents as state graphs with persistence, resumption and human-in-the-loop steps, the framework version of lesson 3."
+    use_with: [c03]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Workflow or agent
+    focus: Lesson 1, Anthropic's article and Barry Zhang's talk. Exercise 1 builds the workflow patterns.
+    concepts: [c01]
+    exercises: [e01-workflow-patterns]
+  - day: 2
+    title: How agents decide
+    focus: Lesson 2, the ReAct paper's examples and Andrew Ng's talk. Exercise 2 is an agent with notes and a definition of done.
+    concepts: [c02]
+    exercises: [e02-agent-with-notes]
+  - day: 3
+    title: Memory and state
+    focus: Lesson 3. Exercise 3 makes a plan survive a crash without repeating an email.
+    concepts: [c03]
+    exercises: [e03-resume-after-a-crash]
+  - day: 4
+    title: Many agents, and reliable agents
+    focus: Lessons 4 and 5 and the multi-agent research article. Exercise 4 scores whole runs.
+    concepts: [c04, c05]
+    exercises: [e04-score-trajectories]
+  - day: 5
+    title: The complaint investigator
+    focus: Write the evaluator against the truth first, then build the agent and improve it one change at a time.
+    project: true
+project:
+  title: An Agent That Investigates a Rise in Complaints
+  hours_budget: 7
+  pass_mark: 80
