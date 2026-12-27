@@ -1,0 +1,99 @@
+id: m6.3
+title: Serving open-weight models
+hours: 14
+summary: >
+  How to run an open-weight model yourself, and how to decide whether you should. You weigh data control, cost at
+  volume and latency control against idle GPUs and the work of operating them, and compute the break-even with a hosted
+  API. You work out GPU memory for weights and the KV cache, why grouped-query attention and PagedAttention matter, and
+  how prefill and decode differ. You see why decode is limited by memory bandwidth, how continuous batching raises
+  throughput, and what quantization (8-bit, 4-bit, GPTQ, AWQ, GGUF) gains and costs. Finally you load-test, autoscale
+  around cold starts, monitor queues and the KV cache, and treat model updates as releases. The four exercises run in
+  the browser; the project plans Kora's own model server against latency, quality and cost targets.
+objectives:
+  - Decide between a hosted API, a hosted open-weight endpoint and your own GPUs, with a break-even calculation.
+  - Compute weight memory and KV cache per token, and how many sequences a GPU can serve at once.
+  - Explain prefill and decode, why decode is memory-bandwidth bound, and how batching and continuous batching help.
+  - Choose a batch size that meets a time-per-token target, and size replicas for a peak with headroom.
+  - Quantize weights with per-group scales, and judge a quantized model on your own eval set and its slices.
+  - Plan a production deployment with load tests, autoscaling around cold starts, health checks, monitoring and safe updates.
+prerequisites:
+  - Module 6.2 (cost and latency control).
+  - Phase 2 (how transformers work), especially attention.
+videos:
+  - title: "Fast LLM Serving with vLLM and PagedAttention"
+    channel: Anyscale
+    url: https://www.youtube.com/watch?v=5ZlavKF_98U
+    youtube_id: 5ZlavKF_98U
+    why: The vLLM authors explain the KV cache memory problem and PagedAttention themselves, from Ray Summit 2023.
+    use_with: [c02, c03]
+  - title: "What is vLLM? Efficient AI Inference for Large Language Models"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=McLdlg5Gc9s
+    youtube_id: McLdlg5Gc9s
+    why: Five minutes on why serving is hard and what an inference engine does about it.
+    use_with: [c03]
+  - title: "LLM Quantization Explained"
+    channel: KodeKloud
+    url: https://www.youtube.com/watch?v=jUIjgp4puvw
+    youtube_id: jUIjgp4puvw
+    why: Four minutes on why a 70B model needs 140 GB and how quantization shrinks it, before lesson 4.
+    use_with: [c04]
+  - title: "Which Quantization Method is Right for You? (GPTQ vs. GGUF vs. AWQ)"
+    channel: Maarten Grootendorst
+    url: https://www.youtube.com/watch?v=mNE_d-C82lI
+    youtube_id: mNE_d-C82lI
+    why: Loading pre-quantized models in each of the three formats, with the trade-offs between them.
+    use_with: [c04]
+resources:
+  - title: "Efficient Memory Management for Large Language Model Serving with PagedAttention (arXiv)"
+    url: https://arxiv.org/abs/2309.06180
+    type: paper
+    why: The vLLM paper. Read the introduction and the section on memory waste in earlier systems.
+    use_with: [c02, c03]
+  - title: "vLLM documentation"
+    url: https://docs.vllm.ai/en/latest/
+    type: official docs
+    why: Continuous batching, chunked prefill, prefix caching, quantized formats and the OpenAI-compatible server.
+    use_with: [c03, c04, c05]
+  - title: "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration (arXiv)"
+    url: https://arxiv.org/abs/2306.00978
+    type: paper
+    why: Why a small share of weights matter most, and how protecting them makes 4-bit models better.
+    use_with: [c04]
+  - title: "llama.cpp (GitHub)"
+    url: https://github.com/ggml-org/llama.cpp
+    type: official docs
+    why: Running quantized models on laptops and CPUs, the GGUF format and an OpenAI-compatible server.
+    use_with: [c03, c04]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 9"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Inference optimization end to end, including batching, quantization and the latency metrics to watch.
+    use_with: [c02, c03, c04]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Should we, and will it fit?
+    focus: Lessons 1 and 2, exercises 1 and 4. Read serving_sim.py and compute memory for each model and GPU by hand.
+    concepts: [c01, c02]
+    exercises: [e01-memory-planner, e04-break-even]
+  - day: 2
+    title: Prefill, decode and batching
+    focus: Lesson 3, the two vLLM videos, exercise 2. Plot time per token against batch size for one option.
+    concepts: [c03]
+    exercises: [e02-continuous-batching]
+  - day: 3
+    title: Fewer bits
+    focus: Lesson 4, the two quantization videos, exercise 3. Add precision to your planner and rule out options.
+    concepts: [c04]
+    exercises: [e03-quantization]
+  - day: 4
+    title: The plan
+    focus: Lesson 5. Finish planner.py until serving_check.py passes, then write PLAN.md for the CTO.
+    concepts: [c05]
+    project: true
+project:
+  title: Plan Kora's Own Model Server
+  hours_budget: 5
+  pass_mark: 80

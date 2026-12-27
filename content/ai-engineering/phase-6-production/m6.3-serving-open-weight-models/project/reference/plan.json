@@ -1,0 +1,8 @@
+{
+  "model": "open-8b",
+  "precision": "bf16",
+  "gpu": "A100-80",
+  "gpus_per_replica": 1,
+  "max_batch": 294,
+  "replicas": 3
+}

@@ -1,0 +1,31 @@
+pass_mark: 80
+criteria:
+  - id: checks
+    points: 35
+    description: >
+      serving_check.py passes: the batch fits in memory, quality, time to first token, time per output token and p95
+      end-to-end targets are met, capacity covers the peak with headroom, and the cost is within 10% of the cheapest.
+  - id: method
+    points: 25
+    description: >
+      planner.py reaches the plan by reasoning, not trial: it rules out options below the quality bar or out of memory,
+      sizes the batch from memory and the time-per-token target, sizes replicas from the peak, and prints the best few.
+  - id: plan-document
+    points: 25
+    description: >
+      PLAN.md gives the recommendation with its cost against the API, explains model, precision and GPU with numbers,
+      names the constraint behind the batch size and the replica count, and works out the break-even traffic.
+  - id: risks-and-validation
+    points: 15
+    description: >
+      Honest limits of the simulation and a concrete validation plan: a load test with a real engine, the quantized
+      model on the full eval set, cold starts, failure of a GPU or replica, and operational ownership.
+red_flags:
+  - A plan.json edited by hand until it passed, with no planner.py or no numbers to support it.
+  - Changes to serving_sim.py or serving_check.py.
+  - A recommendation to self-host that ignores the break-even or the cost of idle GPUs.
+  - Claims about real GPU prices or speeds presented as facts without a source.
+grader_notes: >
+  reference/planner.py and reference/plan.json are one good answer (open-8b in bf16 on three A100-80s, $5,475 a
+  month, against $13,876 for the API). An int8 plan at the same cost is equally good. scripts/verify_phase6_projects.py
+  runs serving_check.py on the reference and on a copy with one replica, which must fail the capacity check.

@@ -65,7 +65,17 @@ def m62(project):
            {"refund quality drops", "complaint quality drops"})
 
 
-CHECKS = {"m6.1-service-architecture-data-stores": m61, "m6.2-cost-latency-control": m62}
+def m63(project):
+    t = workspace(project)
+    expect("m6.3 reference plan", failed(sh(["serving_check.py"], t)), None)
+    plan = json.loads((t / "plan.json").read_text())
+    plan["replicas"] = 1
+    (t / "plan.json").write_text(json.dumps(plan))
+    expect("m6.3 too few replicas is caught", failed(sh(["serving_check.py"], t)), {"capacity covers the peak"})
+
+
+CHECKS = {"m6.1-service-architecture-data-stores": m61, "m6.2-cost-latency-control": m62,
+          "m6.3-serving-open-weight-models": m63}
 
 for name, fn in CHECKS.items():
     project = ROOT / name / "project"
