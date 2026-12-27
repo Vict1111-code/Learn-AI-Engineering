@@ -140,7 +140,8 @@
      "title": "Capstone security assessment",
      "hours": 36,
      "kind": "project",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy12-capstone"
     }
    ]
   }
