@@ -74,8 +74,22 @@ def m63(project):
     expect("m6.3 too few replicas is caught", failed(sh(["serving_check.py"], t)), {"capacity covers the peak"})
 
 
+def m64(project):
+    t = workspace(project)
+    expect("m6.4 reference release setup", failed(sh(["release_check.py"], t)), None)
+    src = (t / "canary.py").read_text()
+    weak = src.replace('''    if canary["eval_score"] is not None and baseline["eval_score"] is not None \\
+            and canary["eval_score"] < baseline["eval_score"] - MAX_EVAL_DROP:
+        return "rollback"
+''', "")
+    assert weak != src, "m6.4 mutation did not apply"
+    (t / "canary.py").write_text(weak)
+    expect("m6.4 canary that ignores the grader is caught", failed(sh(["release_check.py"], t)),
+           {"canary: worse answers, the grader notices"})
+
+
 CHECKS = {"m6.1-service-architecture-data-stores": m61, "m6.2-cost-latency-control": m62,
-          "m6.3-serving-open-weight-models": m63}
+          "m6.3-serving-open-weight-models": m63, "m6.4-cicd-containers-releases": m64}
 
 for name, fn in CHECKS.items():
     project = ROOT / name / "project"

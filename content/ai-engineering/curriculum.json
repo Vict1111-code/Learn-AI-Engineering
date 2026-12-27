@@ -434,7 +434,8 @@
           "title": "CI/CD, containers and releases",
           "hours": 12,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m6.4-cicd-containers-releases"
         },
         {
           "id": "m6.5",
