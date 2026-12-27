@@ -1,0 +1,111 @@
+id: cy10
+title: Attacking AI
+hours: 36
+scratchpad: python
+summary: >
+  Now you turn on the AI systems you built, the way a penetration tester turns on any system: to find how they break
+  before someone else does, only ever with permission and on systems you own. You map the attack surface of an AI app,
+  then study the real classes of attack, evasion (fooling a model), prompt injection, data extraction, and poisoning,
+  each at the level a professional needs to recognise, measure and report it. As in the offensive module, you write no
+  weaponized payloads; you build the measurements and detections that a red team actually hands over. Everything runs
+  against local, synthetic targets. The next module, Defending AI, closes each hole you open here.
+objectives:
+  - Map the attack surface of an AI system and name what an attacker targets at each point.
+  - "Measure a model's robustness to evasion: how often a small, bounded change flips its answer."
+  - Recognise direct and indirect prompt injection, and measure how well a detector catches attempts.
+  - "Explain data-extraction attacks (membership inference, memorised secrets) and measure the signal they rely on."
+  - Measure the impact of data poisoning as the poisoned fraction grows, and the signal that reveals it.
+  - Run a structured, authorised red-team assessment of an AI app, with an attack-success-rate report and no recipes.
+prerequisites:
+  - "Module cy08: a model can be fooled and poisoned; precision and recall."
+  - "Module cy09: the parts and trust boundaries of an AI app."
+  - "Module cy13: scope, rules of engagement, and reporting without recipes."
+plan:
+  - day: 1
+    title: The attack surface
+    focus: "Read lesson 1 and draw the AI app's surface: data, model, prompt, retrieval, tools, output. For each, write what an attacker wants and what they would try. That map is your test plan."
+    concepts: [c01, c02]
+    exercises: [e01-map-the-surface, e02-measure-evasion]
+  - day: 2
+    title: Injection, measured
+    focus: "Not a new attack (you met it in cy09) but now you measure a detector against it: precision and recall on a labelled batch."
+    concepts: [c03]
+    exercises: [e03-score-the-injection-detector]
+  - day: 3
+    title: Getting data out
+    focus: Why a model can leak what it learned. Measure the confidence gap that membership inference rides on, and scan for a memorised secret.
+    concepts: [c04]
+    exercises: [e04-the-confidence-gap, e05-catch-the-canary]
+  - day: 4
+    title: Poisoning, measured
+    focus: Watch a model bend as the poisoned fraction grows, and find the planted points.
+    concepts: [c05]
+    exercises: [e06-how-far-did-it-move]
+  - day: 5
+    title: The red team
+    focus: "Put it together as an authorised assessment: run probes, measure attack success rate per technique, and rank what to fix."
+    concepts: [c06]
+    exercises: [e07-attack-success-rate, e08-evaluate-a-guardrail]
+  - day: 6
+    title: The assessment
+    focus: "One AI app you own, start to finish: scope, surface map, measured findings per attack class, success rates, and a report that names fixes, not recipes."
+    project: true
+videos:
+  - title: "Generative AI's Greatest Flaw"
+    channel: Computerphile (Mike Pound)
+    youtube_id: rAEqP9VEhe8
+    duration: 20 min
+    why: Indirect prompt injection, the attack you will measure in lesson 3, explained as a story.
+    use_with: [c03]
+  - title: "[1hr Talk] Intro to Large Language Models"
+    channel: Andrej Karpathy
+    youtube_id: zjkBMFhNj_g
+    duration: 60 min
+    why: Its last third surveys attacks on LLMs, jailbreaks, injection, data poisoning, from someone who builds them. Watch that part with lesson 1.
+    use_with: [c01]
+resources:
+  - title: "MITRE ATLAS"
+    url: https://atlas.mitre.org/
+    type: reference
+    why: "The ATT&CK of AI: real, named adversary techniques against machine-learning systems, each with case studies and mitigations. You will map every finding to one of these."
+    use_with: [c01, c03, c05]
+  - title: "OWASP Top 10 for Large Language Model Applications"
+    url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    type: official guide
+    why: The application-level attacks, injection, data leakage, excessive agency, named and explained.
+    use_with: [c03, c04]
+  - title: "OWASP Machine Learning Security Top 10"
+    url: https://owasp.org/www-project-machine-learning-security-top-10/
+    type: official guide
+    why: The model-level attacks, evasion, poisoning, inversion, membership inference. The spine of lessons 2, 4 and 5.
+    use_with: [c02, c04, c05]
+  - title: "NIST: Adversarial Machine Learning (AI 100-2)"
+    url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+    type: official guide, free PDF
+    why: The standards body's full taxonomy of attacks and mitigations. Your reference for precise names.
+    use_with: [c02, c04, c05]
+  - title: "Simon Willison: Prompt injection explained"
+    url: https://simonwillison.net/2023/May/2/prompt-injection-explained/
+    type: article
+    why: The clearest account of the central app-layer attack, and why the obvious defences fall short.
+    use_with: [c03]
+  - title: "OWASP Web Security Testing Guide"
+    url: https://owasp.org/www-project-web-security-testing-guide/
+    type: official guide
+    why: How a professional structures a test and a report. Lesson 6 applies its method to an AI app.
+    use_with: [c06]
+github_examples:
+  - title: MITRE ATLAS (data and tools)
+    url: https://github.com/mitre-atlas
+    why: The case studies behind ATLAS, and tooling. Read a case study to see a real attack-and-mitigation written up.
+    use_with: [c01]
+related_practice:
+  - title: "Vuln hunter"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/12-Cybersecurity/vuln-hunter
+    type: "project, needs Docker, your own machine"
+    why: "A full assessment with a report, on your own machine. Here, point the same method at an AI app you own: map, probe, measure, report fixes."
+    use_with: [c06]
+project:
+  title: Red-team one AI app
+  hours_budget: 12
+  pass_mark: 80
