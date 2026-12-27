@@ -1,0 +1,101 @@
+id: m5.1
+title: Eval design and golden datasets
+hours: 12
+summary: >
+  How to know whether an AI system works, and whether a change made it better. You learn the evaluation-driven loop and
+  its three levels (assertions, human and model grading, A/B tests), how to write success criteria that are specific and
+  measurable, how to build a golden dataset that is representative, covers the slices that matter, is labelled to a
+  guideline people agree on (Cohen's kappa) and is big enough (Wilson intervals); how to find your system's real failure
+  modes through error analysis with open and axial coding; how to keep datasets honest with dev and test splits, leakage
+  checks, deduplication, versions and redaction; and how to compare two systems fairly with paired counts, McNemar's test
+  and the bootstrap. The four exercises run in the browser; the project turns a month of support traces into a versioned
+  golden dataset and a fair comparison report.
+objectives:
+  - Write specific, measurable success criteria across quality, safety, cost and latency for an AI feature.
+  - Run an error analysis on real traces and turn it into a ranked failure taxonomy that decides which evals to build.
+  - Build a golden dataset with slices, a labelling guide, measured agreement, the right size and honest splits.
+  - Detect leakage and near duplicates, version datasets, and redact personal data before cases are shared.
+  - Compare two systems with paired counts, McNemar's test and bootstrap intervals, and decide with a rule written in advance.
+prerequisites:
+  - Module 4.3 (golden questions for RAG).
+  - Module 4.5 (scoring agent runs).
+  - Module 0.4 (probability basics).
+videos:
+  - title: "Why AI evals are the hottest new skill for product builders | Hamel Husain & Shreya Shankar"
+    channel: Lenny's Podcast
+    url: https://www.youtube.com/watch?v=BsWxPI9UM4c
+    youtube_id: BsWxPI9UM4c
+    why: The two people who teach error analysis most widely walk through reading traces, coding failures and building evals from them.
+    use_with: [c01, c03]
+  - title: "LLM Evals: Common Mistakes"
+    channel: Hamel Husain
+    url: https://www.youtube.com/watch?v=GL0XhAj5LPE
+    youtube_id: GL0XhAj5LPE
+    why: Half an hour on the mistakes lessons 1 to 4 warn about, with real examples. Watch it before you build your dataset.
+    use_with: [c02, c04]
+resources:
+  - title: "Your AI Product Needs Evals (Hamel Husain)"
+    url: https://hamel.dev/blog/posts/evals/
+    type: article
+    why: The three levels of evaluation and why looking at data comes first. Read it all.
+    use_with: [c01]
+  - title: "Why is error analysis so important, and how is it performed? (Hamel Husain)"
+    url: https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html
+    type: article
+    why: The open coding, axial coding and saturation steps of lesson 3, in their authors' own words.
+    use_with: [c03]
+  - title: "Define success criteria and build evaluations (Anthropic docs)"
+    url: https://platform.claude.com/docs/en/test-and-evaluate/define-success
+    type: official docs
+    why: Specific, measurable, achievable and relevant criteria, edge cases to include and grading methods with examples.
+    use_with: [c01, c02]
+  - title: "Who Validates the Validators? (Shankar and others)"
+    url: https://arxiv.org/abs/2404.12272
+    type: paper
+    why: Criteria drift, the reason your labelling guide will change as you label. Read the introduction and findings.
+    use_with: [c02]
+  - title: "Adding Error Bars to Evals (Evan Miller)"
+    url: https://arxiv.org/abs/2411.00640
+    type: paper
+    why: Treating evals as experiments, with clustered errors and paired comparisons, the basis of lesson 5.
+    use_with: [c05]
+  - title: "Evals for AI Engineers (Shreya Shankar and Hamel Husain, O'Reilly, 2026)"
+    url: https://www.oreilly.com/library/view/-/9798341660717/
+    type: book
+    why: The book-length version of this module, from error analysis to judges and production monitoring. Chapter 3 matches lesson 3.
+    use_with: [c02, c03]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapters 3 and 4"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Evaluation methodology and evaluating AI systems, with the trade-offs between methods.
+    use_with: [c01, c05]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Why evals
+    focus: Lesson 1, Hamel's article and the Anthropic page. Write criteria for the Kora assistant.
+    concepts: [c01]
+    exercises: [e01-slice-report]
+  - day: 2
+    title: Reading traces
+    focus: Lesson 3 and the podcast. Start the project's error analysis on 50 traces.
+    concepts: [c03]
+  - day: 3
+    title: Building the dataset
+    focus: Lessons 2 and 4. Exercises 2 and 3. Write the labelling guide and measure agreement.
+    concepts: [c02, c04]
+    exercises: [e02-labeller-agreement, e03-leaks-and-duplicates]
+  - day: 4
+    title: Comparing fairly
+    focus: Lesson 5 and Miller's paper. Exercise 4.
+    concepts: [c05]
+    exercises: [e04-compare-two-systems]
+  - day: 5
+    title: The golden dataset and report
+    focus: Finish the error analysis, build and check the dataset, run the comparison and write the report.
+    project: true
+project:
+  title: A Golden Dataset and Eval Report for a Support Assistant
+  hours_budget: 5
+  pass_mark: 80

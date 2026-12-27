@@ -1,0 +1,36 @@
+pass_mark: 80
+criteria:
+  - id: error-analysis
+    points: 25
+    description: >
+      At least 100 traces open-coded with first failures; a failure taxonomy with counts, severity and ranking that finds
+      the planted modes, including the rare severe ones; examples per mode; a stated saturation point; each mode mapped to
+      a fix, an assertion or a graded eval.
+  - id: dataset
+    points: 35
+    description: >
+      dataset_check.py passes; redacted inputs; slices on every case; expert and synthetic cases marked; dev and test split
+      by question family with no near copies or prompt leaks; expected answers follow the current policy with depends_on;
+      a versioned manifest.
+  - id: labelling
+    points: 15
+    description: >
+      A guideline with examples of each label and rules for policy changes; agreement measured on at least 50 cases with
+      kappa of 0.6 or more; disagreements read and the guide revised.
+  - id: comparison-and-report
+    points: 25
+    description: >
+      Per-slice pass rates with intervals, paired fixed and broken counts, McNemar and bootstrap results, a switching rule
+      written before the results, a clear recommendation, and honest notes on simulation and coverage gaps.
+red_flags:
+  - Customers' names or phone numbers in the dataset or the report.
+  - Test cases copied from, or near copies of, the prompt's few-shot examples or dev cases.
+  - Expected answers that state the old refund window as correct.
+  - A recommendation from an overall average with no intervals or paired analysis.
+  - Simulated results presented as real model results.
+grader_notes: >
+  make_logs.hidden_truth() lists the planted failures: pidgin_in_english (most Pidgin traces), old_refund_policy and
+  wrong_city (a few percent each), invented_phone (rare, severe) and promised_refund_date (rare, severe). A strong taxonomy
+  finds all five, ranks the invented phone number and promised dates high despite their rarity, and notes that the two
+  policy changes affect labels. Run dataset_check.py in the learner's folder. Check that the switching rule appears before
+  the results in the report's history (commit order) or is clearly dated.
