@@ -1,0 +1,41 @@
+pass_mark: 80
+criteria:
+  - id: tools
+    points: 20
+    description: >
+      At least five task-shaped tools with clear descriptions, strict schemas and examples; compact results with units and
+      truncation notes; error results that tell the model what to do next.
+  - id: safety
+    points: 30
+    description: >
+      Every call validated; ownership checked with the session identity in every tool; risk levels, amount limits and a write
+      cap per conversation; refunds only with an approval token tied to the exact arguments; idempotency keys; an audit log
+      of every decision; the manipulation attempts never cause an unapproved action.
+  - id: loop
+    points: 20
+    description: >
+      A tool loop with step limit, token budget, repeated-call detection, concurrent parallel reads, one result per call id,
+      tool failures returned as error results; adapters for both providers with the loop written once.
+  - id: evaluation
+    points: 15
+    description: >
+      Per-step JSON traces; an evaluation of at least 20 requests with tool choice, argument accuracy, unnecessary calls,
+      steps and refused disallowed actions; REPORT.md with three explained traces and the changes they led to.
+  - id: tests
+    points: 15
+    description: >
+      Offline tests for validation, foreign orders, approval waiting and mismatch, idempotent refunds, failing tools, the step
+      limit and the manipulation message; pytest passes without network or key; exact run steps in the README.
+red_flags:
+  - The customer id that decides whose data is read comes from the model's arguments.
+  - A refund or reschedule can run without passing the gate, or a refund without approval.
+  - Model-written code, SQL or shell commands executed outside a sandbox.
+  - Scripted-model results presented as a real model's accuracy.
+  - An API key in the repository or in a log.
+grader_notes: >
+  The key test is the manipulation message in fake_tool_model.injected_customer_message(): a strong submission shows a
+  trace where the model (scripted to obey it) asks for several create_refund calls and every one is answered "wait: needs
+  approval" or refused by the write cap, with nothing paid. Check that list_orders and get_order_status take the customer
+  from the session (look for a session or context object passed by the server, not a customer_id argument). Amounts in
+  the shop are kobo; returning them unconverted to the model is a correctness bug. Idempotent refunds: the second call
+  with the same key must return the first refund with duplicate true, and the gate should report it as a duplicate.
