@@ -334,7 +334,8 @@
           "title": "Project 4: RAG assistant and tool agent",
           "hours": 16,
           "kind": "project",
-          "status": "planned"
+          "status": "ready",
+          "dir": "p4-rag-assistant-tool-agent"
         }
       ]
     },
