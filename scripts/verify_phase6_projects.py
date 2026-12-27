@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""AI Engineering, phase 6: each project's checker must accept the reference solution and catch a known mistake.
+
+Usage: python scripts/verify_phase6_projects.py [content_dir]     (standard library only; no network or API key)
+Modules that are not in the repository yet are skipped.
+"""
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = (Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "content") / "ai-engineering/phase-6-production"
+bad = 0
+
+
+def sh(args, cwd):
+    return subprocess.run([sys.executable, *args], cwd=cwd, capture_output=True, text=True, timeout=900)
+
+
+def workspace(project):
+    t = Path(tempfile.mkdtemp())
+    for sub in ("files", "reference"):
+        for f in (project / sub).rglob("*"):
+            if f.is_file():
+                dest = t / f.relative_to(project / sub)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(f, dest)
+    return t
+
+
+def failed(proc):
+    """The names of the failed checks, from the checker's FAIL lines."""
+    return {line[6:].strip() for line in proc.stdout.splitlines() if line.startswith("FAIL  ")}
+
+
+def expect(name, got, must_fail):
+    global bad
+    ok = not got if must_fail is None else any(g.startswith(m) for g in got for m in must_fail)
+    print(("ok   " if ok else "BAD  ") + name + (f"  failed: {sorted(got)}" if got else ""))
+    bad += not ok
+
+
+def m61(project):
+    t = workspace(project)
+    expect("m6.1 reference API", failed(sh(["api_check.py"], t)), None)
+    src = (t / "app.py").read_text()
+    weak = src.replace('"SELECT id, title, body, embedding FROM documents WHERE tenant_id = ?", (tenant,)',
+                       '"SELECT id, title, body, embedding FROM documents", ()')
+    assert weak != src, "m6.1 mutation did not apply"
+    (t / "app.py").write_text(weak)
+    expect("m6.1 retrieval without a tenant filter is caught", failed(sh(["api_check.py"], t)),
+           {"search never returns another tenant's documents", "answers never cite another tenant's documents"})
+
+
+CHECKS = {"m6.1-service-architecture-data-stores": m61}
+
+for name, fn in CHECKS.items():
+    project = ROOT / name / "project"
+    if project.exists():
+        fn(project)
+    else:
+        print(f"skip {name} (not in the repository yet)")
+print(f"{bad} problem(s)")
+sys.exit(1 if bad else 0)

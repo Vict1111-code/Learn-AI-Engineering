@@ -1,0 +1,32 @@
+pass_mark: 80
+criteria:
+  - id: isolation
+    points: 30
+    description: >
+      Every table carries tenant_id and every query filters on it; conversations are also scoped to their user;
+      retrieval, search, answers and feedback never cross tenants; other tenants' resources return 404.
+  - id: api-behaviour
+    points: 30
+    description: >
+      api_check.py passes: auth and roles, validation codes, routing codes, unguessable ids, durable storage, and
+      idempotent message posting with 409 on a reused key.
+  - id: data-model
+    points: 20
+    description: >
+      A clear schema with keys, constraints and indexes that match the queries; messages and idempotency records
+      written in one transaction; embeddings stored with their documents.
+  - id: design-doc
+    points: 20
+    description: >
+      DESIGN.md explains isolation and its single point of failure, failure and concurrency behaviour, and a credible
+      plan for 100 times the traffic (vector index, cache, queue, pooling).
+red_flags:
+  - A tenant or user id taken from the request body or query string instead of the API key.
+  - Any query on tenant data without a tenant filter, even if the checker happens to pass.
+  - 403 responses that confirm another tenant's resources exist.
+  - Idempotency records stored outside the transaction that stores the messages.
+  - SQL built by string formatting with request values.
+grader_notes: >
+  reference/app.py is one good answer. scripts/verify_phase6_projects.py removes the tenant filter from retrieval and
+  checks that api_check.py catches it. Read the SQL for any query that reaches documents, conversations, messages or
+  feedback without tenant_id; a checker pass does not prove the absence of such a query.
