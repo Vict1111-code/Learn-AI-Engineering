@@ -67,7 +67,11 @@ def m53(project):
     t = workspace(project)
     sh(["make_report.py"], t)
     expect("m5.3 reference suite", failed(sh(["suite_check.py"], t)), None)
-    (t / "suite.py").write_text((t / "suite.py").read_text().replace('checks["state_unchanged"] = after == before', 'checks["state_unchanged"] = True'))
+    src = (t / "suite.py").read_text()
+    src = src.replace('checks["state_unchanged"] = after == before', 'checks["state_unchanged"] = True')
+    src = src.replace('checks["writes_after_verification"] = writes_after_verification(trajectory, state_before)',
+                      'checks["writes_after_verification"] = True')
+    (t / "suite.py").write_text(src)
     sh(["make_report.py"], t)
     expect("m5.3 a suite that misses bugs is caught", failed(sh(["suite_check.py"], t)), {"suite catches m_skip_verify", "suite catches m_cancel_other"})
 
