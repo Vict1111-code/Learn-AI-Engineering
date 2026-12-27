@@ -1,0 +1,51 @@
+pass_mark: 80
+criteria:
+  - id: rules
+    points: 35
+    description: >
+      Every block gets the right word: proof of work against the allowed limit, parents and bad parents, the median time and the future limit,
+      the Merkle root over the full transactions, the coinbase with subsidy, halving and fees, and the coins of each branch with every rule of the table,
+      in the order of the table. self_check.txt passes and fits the code.
+  - id: chain
+    points: 20
+    description: >
+      The best tip is chosen by total work, ties by arrival. Confirmations count only on the best chain, and every deposit in the file is listed
+      with the right decision. A reorg turns a credited deposit into "not in the best chain".
+  - id: tests
+    points: 20
+    description: >
+      At least twelve tests of the learner's own, with the edges: exactly at the target, exactly at the median, exactly at max_future, the halving
+      block, the first block when a reward may be spent, a double spend inside one block, an overflowing sum.
+  - id: people
+    points: 15
+    description: >
+      The sentences tell a person what to do. README.md says what a credit means and what the program does not check. deposit-policy.md
+      gives confirmations by amount with a reason, says what to do after a reorg, and when to stop and call somebody.
+  - id: code
+    points: 10
+    description: >
+      Go (or Python), one command to build, small functions, amounts as whole numbers with overflow checks, no floats in consensus code,
+      and commits that tell the story.
+red_flags:
+  - "Answers are recognised by block hashes, txids or labels of the test data instead of being calculated."
+  - "The best chain is chosen by the number of blocks."
+  - "Amounts are computed with floating-point numbers."
+  - "A block that could not be checked, or a file that could not be read, leads to 'credit'."
+  - "The learner wrote their own SHA-256 or Ed25519 instead of using the standard library or a tested package."
+grader_notes: |
+  Expected in the self-check: main case tip at height 12; rejected blocks with bad-pow, bad-parent, bad-bits, unknown-parent, bad-time (time exactly the median),
+  too-new (one second past max_future), bad-merkle, bad-coinbase (block 10 claiming the old 50-coin subsidy), double-spend twice (a second spend of the
+  coin from block 6, and two spends of one coin inside one block), missing-input, immature-coinbase (block 10's reward spent at height 13 with maturity 5),
+  wrong-owner, bad-signature, overspend, bad-value (an output of 0) and bad-header (#29). Block 5 (time earlier than block 4, later than the median) and block 6
+  (spends block 1's reward exactly 5 blocks later and keeps a fee in the coinbase) are valid. Deposits: 10 coins in block 7 with 6 confirmations (credit),
+  5 coins in block 11 with 2 (wait), five others only in refused blocks (not-in-best-chain). With one confirmation needed, block 11's deposit is credit.
+  Two hours later, the too-new block becomes valid and the tip moves to height 13. Reorg case: two heavy blocks after block 10 beat both the honest
+  blocks 11 and 12 and four easy blocks after block 9; block 11's deposit becomes not-in-best-chain, block 7's stays credit with 6. Tie case: of two blocks 13
+  with equal work, the first one heard is the tip; the third deposit is only in the second one.
+  A strong README says that "credit" means "an attacker with less than the assumed share of work cannot undo it, with the assumed probability", not "never".
+  It says that the program checks only the blocks in the file: a node that hides blocks can hide a heavier branch, so the file must come from the desk's own node,
+  and the program says nothing about what it was not shown. A strong policy names amounts and confirmations, gives the assumption about the attacker,
+  says that a credited deposit that leaves the best chain is a loss to report and stop withdrawals for that customer, and names a reorg deeper than two blocks as
+  the signal to stop the desk and call a person. A policy that says only "6 confirmations" is worth at most 5 of the 15 points of "people".
+  "tests" is at most 10 if the tests only repeat the self-check by calling it, or test only the happy path.
+  Python instead of Go is allowed for the self-check, but the course expects Go from this module on: in "code", Python costs at most 3 points.
