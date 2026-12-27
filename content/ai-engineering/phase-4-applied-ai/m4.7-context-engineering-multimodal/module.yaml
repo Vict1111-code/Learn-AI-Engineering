@@ -1,0 +1,118 @@
+id: m4.7
+title: Context engineering and multimodal inputs
+hours: 8
+summary: >
+  Deciding what each model call sees. You learn why a bigger context window is not a free lunch (cost, latency, context
+  rot and distraction), how to assemble a prompt with clear structure, the right order for quality and for prompt caching,
+  and a budget with priorities; how long conversations and long agent runs stay within budget through tool-result
+  clearing, compaction, pinned notes, just-in-time loading and sub-agents; how images and documents become tokens, what
+  they cost and when to send text instead; and how audio and video become transcripts, timestamps and sampled frames,
+  with privacy and injection risks handled. The four exercises run in the browser; the project is a claims assistant that
+  answers questions about long email threads and receipts accurately within a budget.
+objectives:
+  - Explain context rot and the costs of long prompts, and write a token budget with priorities for a real assistant.
+  - Assemble prompts with labelled sections, long documents before the question, and stable content first for caching.
+  - Keep long conversations and agent runs within budget with compaction, pinned notes and just-in-time loading, without losing early facts.
+  - Predict image tokens and downscaling, crop to what matters, and choose between text, images or both for documents.
+  - Turn audio and video into compact, timestamped context, measure transcription with word error rate, and protect personal data.
+prerequisites:
+  - Module 4.3 (retrieval and grounded answers).
+  - Module 4.5 (agents, notes and task state).
+  - Module 4.1 (calling model APIs and reading usage numbers).
+videos:
+  - title: "What Is Context Engineering? Why It Matters for AI Agents"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=Qx0fCqpkBus
+    youtube_id: Qx0fCqpkBus
+    why: Ten minutes on how context engineering differs from prompt engineering, before lesson 1.
+    use_with: [c01]
+  - title: "Context Engineering for AI Agents: 4 Failure Modes to Avoid"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=BwXremQ-i6I
+    youtube_id: BwXremQ-i6I
+    why: Context rot and the other ways a long context goes wrong, with the fixes from lessons 2 and 3.
+    use_with: [c01, c03]
+  - title: "Context Engineering for Agents"
+    channel: LangChain
+    url: https://www.youtube.com/watch?v=4GiqzUHD5AA
+    youtube_id: 4GiqzUHD5AA
+    why: Writing, selecting, compressing and isolating context, with examples from real agents. Watch it with lesson 3.
+    use_with: [c02, c03]
+  - title: "What Are Vision Language Models? How AI Sees & Understands Images"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=lOD_EE96jhM
+    youtube_id: lOD_EE96jhM
+    why: How an image is turned into tokens a language model can read, and where vision models still struggle.
+    use_with: [c04]
+resources:
+  - title: "Effective context engineering for AI agents (Anthropic)"
+    url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+    type: article
+    why: The source of the attention budget, the right altitude for system prompts, compaction, notes and sub-agents. Read it all.
+    use_with: [c01, c03]
+  - title: "Lost in the Middle: How Language Models Use Long Contexts (Liu and others)"
+    url: https://arxiv.org/abs/2307.03172
+    type: paper
+    why: The experiments behind putting key information at the start or end. Read the introduction and the figures.
+    use_with: [c01, c02]
+  - title: "Context Rot (Chroma research)"
+    url: https://www.trychroma.com/research/context-rot
+    type: article
+    why: Measurements of how recall falls as inputs grow, even on simple tasks, across many current models.
+    use_with: [c01]
+  - title: "Long context prompting tips (Anthropic docs)"
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips
+    type: official docs
+    why: Documents first, question last, XML-tagged documents and quoting before answering, as in lesson 2.
+    use_with: [c02]
+  - title: "Prompt caching (Anthropic docs)"
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+    type: official docs
+    why: Prefix order, breakpoints, minimum lengths, lifetimes, prices and what invalidates the cache.
+    use_with: [c02]
+  - title: "Prompt caching (OpenAI docs)"
+    url: https://developers.openai.com/api/docs/guides/prompt-caching
+    type: official docs
+    why: The same idea with automatic caching, and the advice to put static content first and dynamic content last.
+    use_with: [c02]
+  - title: "Vision (Anthropic docs)"
+    url: https://platform.claude.com/docs/en/build-with-claude/vision
+    type: official docs
+    why: The image token formula, resolution tiers, limits per request and the list of known weaknesses in lesson 4.
+    use_with: [c04]
+  - title: "Robust Speech Recognition via Large-Scale Weak Supervision (Radford and others)"
+    url: https://arxiv.org/abs/2212.04356
+    type: paper
+    why: The Whisper paper. Read the introduction and the section on robustness to see why your own audio needs its own test.
+    use_with: [c05]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapters 5 and 6"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Prompt engineering, context length and retrieval, with the trade-offs between long context and RAG.
+    use_with: [c01, c03]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: The budget
+    focus: Lessons 1 and 2, Anthropic's context engineering article and the caching pages. Exercises 1 and 4.
+    concepts: [c01, c02]
+    exercises: [e01-a-context-budget, e04-cache-friendly-prompts]
+  - day: 2
+    title: Long conversations
+    focus: Lesson 3 and the LangChain talk. Exercise 2 compacts a conversation without losing pinned facts.
+    concepts: [c03]
+    exercises: [e02-compact-a-conversation]
+  - day: 3
+    title: Images, audio and video
+    focus: Lessons 4 and 5 and the vision docs. Exercise 3 plans image inputs within a budget.
+    concepts: [c04, c05]
+    exercises: [e03-plan-image-inputs]
+  - day: 4
+    title: The claims assistant
+    focus: Build the send-everything baseline and the evaluation first, then the builder, notes and compaction, and compare.
+    project: true
+project:
+  title: A Claims Assistant That Reads Long Threads and Receipts Within a Budget
+  hours_budget: 4
+  pass_mark: 80

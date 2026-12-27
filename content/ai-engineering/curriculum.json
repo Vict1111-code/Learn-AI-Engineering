@@ -326,7 +326,8 @@
           "title": "Context engineering and multimodal inputs",
           "hours": 8,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m4.7-context-engineering-multimodal"
         },
         {
           "id": "p4",
