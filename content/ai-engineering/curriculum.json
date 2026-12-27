@@ -310,7 +310,8 @@
           "title": "Agents",
           "hours": 18,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m4.5-agents"
         },
         {
           "id": "m4.6",
