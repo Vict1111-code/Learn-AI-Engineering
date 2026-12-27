@@ -1,0 +1,92 @@
+id: m6.5
+title: MLOps
+hours: 8
+summary: >
+  How to keep a model healthy after it ships. You record every training run with its parameters, data fingerprint,
+  code version and metrics; register models with their lineage and status; monitor inputs, outputs and quality for
+  drift with signals such as the out-of-vocabulary rate, PSI and KS; and retrain on clear triggers through a gate that
+  refuses a worse model. The four exercises run in the browser; the project builds the weekly pipeline that keeps
+  Kora's ticket router accurate through a product launch.
+objectives:
+  - Describe a model's lifecycle in production and the MLOps maturity levels, and choose what to automate first.
+  - Track training runs and fingerprint datasets so any registered model can be rebuilt and audited.
+  - Keep a model registry with versions, lineage, evaluation results and a single production model.
+  - Measure data, output and quality drift with the out-of-vocabulary rate, PSI and KS, and set thresholds from normal weeks.
+  - Write a retraining policy with triggers, a cooldown and a gate on golden and recent data.
+  - Run the whole loop as a rerunnable, reproducible weekly job with reports.
+prerequisites:
+  - Module 5.1 (evaluation sets, golden data and labelling).
+  - Module 6.4 (CI/CD, releases and canaries).
+videos:
+  - title: "What is MLOps?"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=OejCJL2EC3k
+    youtube_id: OejCJL2EC3k
+    why: Seven minutes on why models stall before production and how the MLOps loop fixes it.
+    use_with: [c01]
+  - title: "MLOps Explained - What It Is, Why You Need It and How It Works"
+    channel: TechWorld with Nana
+    url: https://www.youtube.com/watch?v=biqYkVf-a7Y
+    youtube_id: biqYkVf-a7Y
+    why: The full workflow and the tools for each step, with clear diagrams, before lessons 2 and 5.
+    use_with: [c02, c05]
+  - title: "ML Drift: Identifying Issues Before You Have a Problem"
+    channel: Fiddler AI
+    url: https://www.youtube.com/watch?v=uOG685WFO00
+    youtube_id: uOG685WFO00
+    why: Data and concept drift, what to watch when labels lag, and how monitoring finds them early.
+    use_with: [c03]
+  - title: "Machine Learning Engineering for Production (MLOps), course 1, lesson 1"
+    channel: DeepLearningAI
+    url: https://www.youtube.com/watch?v=NgWujOrCZFo
+    youtube_id: NgWujOrCZFo
+    why: Andrew Ng's opening lesson on the gap between a model in a notebook and one in production; the playlist goes deeper.
+    use_with: [c01, c04]
+resources:
+  - title: "MLOps: Continuous delivery and automation pipelines in machine learning (Google Cloud)"
+    url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+    type: official docs
+    why: The maturity levels 0 to 2 and the triggers for continuous training, from lessons 1 and 4.
+    use_with: [c01, c04]
+  - title: "Hidden Technical Debt in Machine Learning Systems (Sculley et al., NeurIPS 2015)"
+    url: https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html
+    type: paper
+    why: Why the model is the small part of an ML system, and the kinds of debt (entanglement, feedback loops) MLOps pays down.
+    use_with: [c01, c04]
+  - title: "MLflow Tracking (MLflow docs)"
+    url: https://mlflow.org/docs/latest/ml/tracking/
+    type: official docs
+    why: What a widely used tracker records for each run, and how its Model Registry links to runs.
+    use_with: [c02, c05]
+  - title: "Model Cards for Model Reporting (Mitchell et al., 2018)"
+    url: https://arxiv.org/abs/1810.03993
+    type: paper
+    why: The short document that should travel with every registered model version.
+    use_with: [c02]
+  - title: "Designing Machine Learning Systems (Chip Huyen, O'Reilly 2022)"
+    url: https://www.oreilly.com/library/view/designing-machine-learning/9781098107956/
+    type: book
+    why: Chapter 8 on distribution shifts and monitoring and chapter 9 on continual learning are the best long read for lessons 3 and 4.
+    use_with: [c03, c04]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Runs, data and the registry
+    focus: Lessons 1 and 2, the IBM and Nana videos, exercises 1 and 2. In the project, write the fingerprint and the run log.
+    concepts: [c01, c02]
+    exercises: [e01-run-tracker, e02-dataset-fingerprint]
+  - day: 2
+    title: Drift and retraining
+    focus: Lessons 3 and 4, the drift video, exercises 3 and 4. Look at weeks 3 to 6 before choosing thresholds.
+    concepts: [c03, c04]
+    exercises: [e03-drift-psi, e04-retrain-policy]
+  - day: 3
+    title: The weekly pipeline
+    focus: Lesson 5. Finish pipeline.py until mlops_check.py passes, then write MLOPS.md.
+    concepts: [c05]
+    project: true
+project:
+  title: Keep the Ticket Router Healthy
+  hours_budget: 3
+  pass_mark: 80

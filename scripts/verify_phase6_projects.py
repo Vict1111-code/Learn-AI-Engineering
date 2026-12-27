@@ -87,9 +87,20 @@ def m64(project):
     expect("m6.4 canary that ignores the grader is caught", failed(sh(["release_check.py"], t)),
            {"canary: worse answers, the grader notices"})
 
+def m65(project):
+    t = workspace(project)
+    expect("m6.5 reference pipeline", failed(sh(["mlops_check.py"], t)), None)
+    src = (t / "pipeline.py").read_text()
+    blind = src.replace("OOV_ALARM = 0.02", "OOV_ALARM = 0.5").replace("ACCURACY_FLOOR = 0.75", "ACCURACY_FLOOR = 0.0")
+    assert blind.count("= 0.5") > src.count("= 0.5") and "ACCURACY_FLOOR = 0.0" in blind, "m6.5 mutation did not apply"
+    (t / "pipeline.py").write_text(blind)
+    expect("m6.5 pipeline whose alarms never fire is caught", failed(sh(["mlops_check.py"], t)),
+           {"the launch is flagged as drift", "a retrained model is promoted"})
+
 
 CHECKS = {"m6.1-service-architecture-data-stores": m61, "m6.2-cost-latency-control": m62,
-          "m6.3-serving-open-weight-models": m63, "m6.4-cicd-containers-releases": m64}
+          "m6.3-serving-open-weight-models": m63, "m6.4-cicd-containers-releases": m64,
+          "m6.5-mlops": m65}
 
 for name, fn in CHECKS.items():
     project = ROOT / name / "project"
