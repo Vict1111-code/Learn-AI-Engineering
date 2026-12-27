@@ -4,6 +4,7 @@
 Usage: python scripts/verify_phase6_projects.py [content_dir]     (standard library only; no network or API key)
 Modules that are not in the repository yet are skipped.
 """
+import json
 import shutil
 import subprocess
 import sys
@@ -53,7 +54,18 @@ def m61(project):
            {"search never returns another tenant's documents", "answers never cite another tenant's documents"})
 
 
-CHECKS = {"m6.1-service-architecture-data-stores": m61}
+def m62(project):
+    t = workspace(project)
+    expect("m6.2 reference configuration", failed(sh(["cost_check.py"], t)), None)
+    config = json.loads((t / "config.json").read_text())
+    for rc in config["routes"].values():
+        rc["model"] = "small"
+    (t / "config.json").write_text(json.dumps(config))
+    expect("m6.2 small model everywhere is caught", failed(sh(["cost_check.py"], t)),
+           {"refund quality drops", "complaint quality drops"})
+
+
+CHECKS = {"m6.1-service-architecture-data-stores": m61, "m6.2-cost-latency-control": m62}
 
 for name, fn in CHECKS.items():
     project = ROOT / name / "project"

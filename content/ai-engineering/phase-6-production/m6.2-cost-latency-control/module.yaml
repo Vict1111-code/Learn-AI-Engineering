@@ -1,0 +1,99 @@
+id: m6.2
+title: Cost and latency control
+hours: 10
+summary: >
+  How to make an AI feature cheaper and faster without customers noticing anything but the speed. You build a cost
+  ledger and measure cost per successful outcome, where input and output tokens go, and what dominates time to first
+  token and total time. You cut tokens safely (prompt caching with a stable prefix, output caps, smaller retrieval and
+  history, batch for work nobody waits for), match the model to the request with per-route choices and cascades, and
+  make answers appear sooner with streaming, parallel calls and fewer round trips. You add budgets, rate limits and
+  cost checks in CI so a runaway client cannot surprise you. The four exercises run in the browser; the project cuts a
+  week's bill to a third while keeping quality, must-pass cases and latency.
+objectives:
+  - Keep a cost ledger and report cost per successful outcome, per route and per tenant.
+  - Explain where input and output tokens go, and how they drive time to first token and total time.
+  - Cut tokens with prompt caching, output caps, smaller context and batch processing, measuring quality at each step.
+  - Choose a model per route from evals, and tune a cascade's threshold between cost and quality.
+  - Reduce perceived and real latency with streaming, parallel work, fewer sequential calls and timeouts.
+  - Protect the budget with per-tenant daily budgets, token-bucket rate limits, agent caps and cost checks in CI.
+prerequisites:
+  - Module 6.1 (service architecture and data stores).
+  - Module 5.2 (scoring methods) and Module 5.4 (observability).
+videos:
+  - title: "LLM Inference Performance: Latency and Throughput Metrics"
+    channel: Ready Tensor
+    url: https://www.youtube.com/watch?v=DW-mo65DJ-Q
+    youtube_id: DW-mo65DJ-Q
+    why: Time to first token, time between tokens and end-to-end latency, measured in Python and read as percentiles.
+    use_with: [c01, c04]
+  - title: "What is Prompt Caching? Optimize LLM Latency with AI Transformers"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=u57EnkQaUTY
+    youtube_id: u57EnkQaUTY
+    why: Nine minutes on what gets cached, why the prefix must match, and what that does to cost and latency.
+    use_with: [c02]
+  - title: "RouteLLM achieves 90% GPT4o Quality AND 80% CHEAPER"
+    channel: Matthew Berman
+    url: https://www.youtube.com/watch?v=GhXQKz5WKSA
+    youtube_id: GhXQKz5WKSA
+    why: A walk through the RouteLLM paper and code. Treat the headline numbers as the paper's benchmarks, not yours.
+    use_with: [c03]
+resources:
+  - title: "Latency optimization (OpenAI API docs)"
+    url: https://developers.openai.com/api/docs/guides/latency-optimization
+    type: official docs
+    why: The seven principles behind lesson 4, with examples that apply to any provider.
+    use_with: [c01, c04]
+  - title: "Batch API (OpenAI API docs)"
+    url: https://developers.openai.com/api/docs/guides/batch
+    type: official docs
+    why: Half price for work that can wait up to 24 hours, and how to submit and collect a batch.
+    use_with: [c02]
+  - title: "Prompt caching (Anthropic docs)"
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+    type: official docs
+    why: Prefix order, cache lifetimes, write and read prices, and what breaks the cache.
+    use_with: [c02]
+  - title: "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (arXiv)"
+    url: https://arxiv.org/abs/2305.05176
+    type: paper
+    why: The paper that framed cascades and routing for LLM cost; read the abstract and the cascade section.
+    use_with: [c03]
+  - title: "RouteLLM: Learning to Route LLMs with Preference Data (arXiv)"
+    url: https://arxiv.org/abs/2406.18665
+    type: paper
+    why: Learned routers between a strong and a weak model, and how they were evaluated.
+    use_with: [c03]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapters 9 and 10"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Inference optimisation, and where caches, routers and gateways sit in an AI application.
+    use_with: [c02, c03, c04]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Measure first
+    focus: Lesson 1, the latency metrics video, exercise 1. Run the baseline in the project and read where the money goes.
+    concepts: [c01]
+    exercises: [e01-cost-ledger]
+  - day: 2
+    title: Fewer tokens
+    focus: Lesson 2, the prompt caching video, exercise 2. In the project, take the free wins and trim context.
+    concepts: [c02]
+    exercises: [e02-context-budget]
+  - day: 3
+    title: The right model
+    focus: Lesson 3, the RouteLLM video, exercise 3. Choose a model per route and sweep the cascade threshold.
+    concepts: [c03]
+    exercises: [e03-model-cascade]
+  - day: 4
+    title: Fast, and safe from surprises
+    focus: Lessons 4 and 5, exercise 4. Finish config.json until cost_check.py passes, then write REPORT.md.
+    concepts: [c04, c05]
+    exercises: [e04-spend-guard]
+    project: true
+project:
+  title: Cut the Bill by Two Thirds, Keep the Customers
+  hours_budget: 3
+  pass_mark: 80
