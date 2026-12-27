@@ -368,7 +368,8 @@
           "title": "Component and agent evals",
           "hours": 8,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m5.3-component-agent-evals"
         },
         {
           "id": "m5.4",
