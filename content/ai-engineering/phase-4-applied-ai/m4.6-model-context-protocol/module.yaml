@@ -1,0 +1,103 @@
+id: m4.6
+title: Model Context Protocol
+hours: 10
+summary: >
+  The open protocol that lets any AI application use any tool server. You learn the problem MCP solves (N applications
+  times M systems), the roles of host, client and server, and what tools, resources and prompts are for; read the JSON-RPC
+  messages underneath every SDK, including the current stateless version with per-request metadata, server/discover,
+  paged tools/list and tools/call, and the difference between protocol errors and tool errors; build servers with the
+  official Python SDK and design their tools for models; connect your own agent to several servers with prefixed,
+  allow-listed tools; and defend against poisoned tool descriptions, rug pulls, over-powered tokens and token passthrough.
+  The four exercises run in the browser; the project is a help-centre MCP server with access control, an agent that uses
+  it safely, and a security review.
+objectives:
+  - Explain host, client and server, choose between tools, resources and prompts, and choose stdio or Streamable HTTP.
+  - Read and write MCP's JSON-RPC messages, including per-request metadata, version errors, paging and both kinds of failure.
+  - Build an MCP server with the Python SDK whose tools are well described, validated and safe to call over stdio.
+  - Connect an agent to several servers with unique, provider-safe names, an allow-list and correct routing.
+  - Pin approved tools, detect poisoned or changed descriptions, apply least privilege, and explain why token passthrough is forbidden.
+prerequisites:
+  - Module 4.4 (tool calling, the tool loop and the policy gate).
+  - Module 4.5 (agents and approvals), helpful for the project.
+  - Module 0.3 (asyncio), for the SDK client.
+videos:
+  - title: "Model Context Protocol Clearly Explained | MCP Beyond the Hype"
+    channel: codebasics
+    url: https://www.youtube.com/watch?v=tzrwxLNHtRY
+    youtube_id: tzrwxLNHtRY
+    why: "Fifteen minutes from the glue-code problem to hosts, clients and servers, in plain words. Watch it before lesson 1."
+    use_with: [c01]
+  - title: "What is MCP? Integrate AI Agents with Databases & APIs"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=eur8dUO9mvE
+    youtube_id: eur8dUO9mvE
+    why: A four-minute whiteboard summary of the architecture and a request travelling through it.
+    use_with: [c01, c02]
+  - title: "Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic"
+    channel: AI Engineer
+    url: https://www.youtube.com/watch?v=kQmXtrmQ5Zg
+    youtube_id: kQmXtrmQ5Zg
+    why: "The long workshop from one of MCP's builders: servers, clients, agents and where the protocol is going. It predates the stateless version, so its handshake is the legacy initialize of lesson 2."
+    use_with: [c03, c04]
+resources:
+  - title: "Model Context Protocol specification (latest)"
+    url: https://modelcontextprotocol.io/specification/latest
+    type: official docs
+    why: The source for every message in lesson 2. Read the overview, Versioning, and the Tools page under server features.
+    use_with: [c02]
+  - title: "MCP architecture overview"
+    url: https://modelcontextprotocol.io/docs/learn/architecture
+    type: official docs
+    why: Hosts, clients, servers and the primitives with diagrams, matching lesson 1.
+    use_with: [c01]
+  - title: "MCP Python SDK documentation"
+    url: https://py.sdk.modelcontextprotocol.io
+    type: official docs
+    why: MCPServer, running over stdio and Streamable HTTP, the Client class and the Inspector. Use it with lessons 3 and 4.
+    use_with: [c03, c04]
+  - title: "MCP Security Best Practices"
+    url: https://modelcontextprotocol.io/specification/latest/basic/security_best_practices
+    type: official docs
+    why: Confused deputies, token passthrough, SSRF, state handle hijacking and local server compromise, with the required mitigations.
+    use_with: [c05]
+  - title: "OWASP MCP Security Cheat Sheet"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
+    type: article
+    why: A defender's checklist for tool poisoning, rug pulls, least privilege and monitoring, to compare with your SECURITY.md.
+    use_with: [c05]
+  - title: "Introducing the Model Context Protocol (Anthropic)"
+    url: https://www.anthropic.com/news/model-context-protocol
+    type: article
+    why: The short announcement that explains why the protocol was made open. Read it for the history behind lesson 1.
+    use_with: [c01]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 6: RAG and agents"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: The tools and agents sections give the background on tool design and tool-use failures that MCP servers inherit.
+    use_with: [c03, c05]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Why MCP, and the messages
+    focus: Lessons 1 and 2 with the codebasics and IBM videos. Exercise 1 parses and answers JSON-RPC lines.
+    concepts: [c01, c02]
+    exercises: [e01-json-rpc-messages]
+  - day: 2
+    title: Building a server
+    focus: Lesson 3 and the SDK docs. Exercise 2 builds discover, paged listing and validated calls.
+    concepts: [c03]
+    exercises: [e02-a-minimal-server]
+  - day: 3
+    title: Hosts and security
+    focus: Lessons 4 and 5 and the security best practices page. Exercises 3 and 4 build the host adapter and the audit.
+    concepts: [c04, c05]
+    exercises: [e03-a-host-tool-adapter, e04-audit-tool-descriptions]
+  - day: 4
+    title: The help-centre server
+    focus: Get mcp_smoke.py passing on one tool, add access control and tests, then connect your agent and write SECURITY.md.
+    project: true
+project:
+  title: An MCP Server for the Help Centre, and an Agent That Uses It Safely
+  hours_budget: 5
+  pass_mark: 80
