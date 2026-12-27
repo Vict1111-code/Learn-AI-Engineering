@@ -1,0 +1,104 @@
+id: m6.1
+title: Service architecture and data stores
+hours: 14
+summary: >
+  How an AI feature becomes a service that many people and programs can call safely. You choose between
+  synchronous, streaming and background-job requests, and set timeouts, retries with backoff and jitter, and
+  idempotency keys so a retry never does the work twice. You design the relational schema for conversations,
+  messages, feedback and documents, store vectors with pgvector or a dedicated store, and learn why filtered
+  approximate search can silently return too few results. You add caches and queues without serving stale or
+  foreign answers, and keep tenants isolated in every store, with Postgres row-level security as a second wall.
+  The four exercises run in the browser; the project builds a multi-tenant assistant API that passes 29 checks.
+objectives:
+  - Pick the right request shape (synchronous, streaming or background job) and set nested timeouts for it.
+  - Retry passing failures with backoff and jitter, and make writes safe to repeat with idempotency keys.
+  - Design a relational schema for conversations, messages, feedback and documents that records how each answer was made.
+  - Choose between pgvector and a dedicated vector database, and keep filtered vector search from losing results.
+  - Cache embeddings, retrieval and answers with keys that cannot serve another tenant's or an outdated answer.
+  - Run slow work through a queue with retries and a dead-letter list, with jobs that are safe to run twice.
+  - Keep tenants isolated in the database, vector index, cache and logs, and test that promise in CI.
+prerequisites:
+  - Module 5.4 (observability).
+  - Phase 3 (retrieval and RAG).
+videos:
+  - title: "Idempotency - What it is and How to Implement it"
+    channel: Alex Hyett
+    url: https://www.youtube.com/watch?v=XAccGbtl3Z8
+    youtube_id: XAccGbtl3Z8
+    why: Eight minutes on why retries need idempotency keys and how a server stores and replays responses.
+    use_with: [c01]
+  - title: "Why should you use PostgreSQL + pgvector? (as opposed to specialized vector databases)"
+    channel: Attila Toth
+    url: https://www.youtube.com/watch?v=EZ5KtRgRj34
+    youtube_id: EZ5KtRgRj34
+    why: Five minutes on when pgvector is enough and when it is not, the decision at the start of lesson 3.
+    use_with: [c03]
+  - title: "PGVector: Turn PostgreSQL Into A Vector Database"
+    channel: NeuralNine
+    url: https://www.youtube.com/watch?v=j1QcPSLj7u0
+    youtube_id: j1QcPSLj7u0
+    why: A hands-on walk through installing pgvector, storing embeddings and querying by distance.
+    use_with: [c03]
+  - title: "Everything you need to know about Postgres Row Level Security | POSETTE 2024"
+    channel: Microsoft Developer
+    url: https://www.youtube.com/watch?v=vZT1Qx2xUCo
+    youtube_id: vZT1Qx2xUCo
+    why: A clear 18-minute talk on policies, USING and WITH CHECK, and the do's and don'ts of RLS.
+    use_with: [c05]
+resources:
+  - title: "Timeouts, retries, and backoff with jitter (Amazon Builders' Library)"
+    url: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
+    type: article
+    why: How Amazon sets timeouts, limits retries and adds jitter, and why retried APIs should be idempotent.
+    use_with: [c01]
+  - title: "Idempotent requests (Stripe API reference)"
+    url: https://docs.stripe.com/api/idempotent_requests
+    type: official docs
+    why: A real idempotency design. Compare its choice to remember server errors with the one in exercise 1.
+    use_with: [c01]
+  - title: "pgvector (GitHub README)"
+    url: https://github.com/pgvector/pgvector
+    type: official docs
+    why: HNSW and IVFFlat, recall tuning, and the filtering section on why approximate search can return fewer rows.
+    use_with: [c03]
+  - title: "Row Security Policies (PostgreSQL documentation)"
+    url: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+    type: official docs
+    why: The rules behind lesson 5, including default deny, FORCE ROW LEVEL SECURITY and who bypasses policies.
+    use_with: [c05]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 10"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: The architecture of an AI application step by step, including gateways, caches and guardrails.
+    use_with: [c01, c04]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Requests that survive the real world
+    focus: Lesson 1, the idempotency video and the Amazon article, exercise 1. Sketch the project's API and its time budget.
+    concepts: [c01]
+    exercises: [e01-idempotency-keys]
+  - day: 2
+    title: Where the conversations live
+    focus: Lesson 2. Write the project's schema and the conversation endpoints, and run api_check.py.
+    concepts: [c02]
+  - day: 3
+    title: Vectors and filters
+    focus: Lesson 3, the two pgvector videos and the README's filtering section, exercise 2. Add search and documents to the project.
+    concepts: [c03]
+    exercises: [e02-tenant-scoped-retrieval]
+  - day: 4
+    title: Caches and queues
+    focus: Lesson 4 and exercises 3 and 4. Add idempotency to the message endpoint.
+    concepts: [c04]
+    exercises: [e03-response-cache, e04-job-queue]
+  - day: 5
+    title: One tenant never sees another
+    focus: Lesson 5 and the RLS talk. Finish the project until api_check.py shows no problems, then write DESIGN.md.
+    concepts: [c05]
+    project: true
+project:
+  title: Kora Assist API, a Multi-Tenant AI Service
+  hours_budget: 5
+  pass_mark: 80

@@ -410,7 +410,8 @@
           "title": "Service architecture and data stores",
           "hours": 14,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m6.1-service-architecture-data-stores"
         },
         {
           "id": "m6.2",
