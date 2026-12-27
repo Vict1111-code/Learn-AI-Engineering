@@ -98,7 +98,8 @@
      "title": "Machine learning",
      "hours": 36,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "cy08-machine-learning"
     },
     {
      "id": "cy09",
