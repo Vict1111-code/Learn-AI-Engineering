@@ -1,0 +1,33 @@
+pass_mark: 80
+criteria:
+  - id: harness
+    points: 30
+    description: >
+      A deterministic scorer that matches the spec; baseline and candidate scored on the same cases; per-slice rates,
+      must-pass failures, cost and p95 latency reported; fixed and broken case ids listed; rules in one RULES dictionary.
+  - id: decisions
+    points: 30
+    description: >
+      gate_check.py passes: v2 and v6 ship, v3, v4 and v5 are blocked, each with a reason that names the cause, and the
+      reported numbers match a fresh scoring. Decisions come from the data, never from version names.
+  - id: ci
+    points: 20
+    description: >
+      The command line exits 0 or 1 as CI needs, writes the report and summary, and the workflow runs on pull requests,
+      fails the check on a failing gate and keeps the report even then.
+  - id: report
+    points: 20
+    description: >
+      A clear table of the five decisions, failing cases to read first, thresholds justified with their blind spots,
+      and a credible plan for keeping the golden set honest.
+red_flags:
+  - Decisions or reasons hard-coded per version, or must-pass ids written into the harness.
+  - Comparing only averages, with no slice or must-pass rules.
+  - A workflow that always passes, for example by ignoring the exit code.
+  - Thresholds tuned until the expected decisions come out, with no reasoning.
+grader_notes: >
+  make_golden.hidden_truth() lists the right decisions. v2 (+1.2 points) and v6 (-0.6 points, 40 percent cheaper)
+  should ship. v3 holds the overall rate within a point but the refund slice falls 17.5 points; a gate without slice
+  rules ships it. v4 falls 4.4 points overall. v5 looks like v2 on quality but fails must-pass case g069. A strong
+  report notes that with 40 cases per slice one case is 2.5 points, so the 5-point slice rule reacts to 3 or more
+  broken cases, and suggests a paired test or more cases where that is too coarse.
