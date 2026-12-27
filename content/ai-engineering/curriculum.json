@@ -318,7 +318,8 @@
           "title": "Model Context Protocol",
           "hours": 10,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m4.6-model-context-protocol"
         },
         {
           "id": "m4.7",

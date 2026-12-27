@@ -1,0 +1,40 @@
+pass_mark: 80
+criteria:
+  - id: server
+    points: 30
+    description: >
+      Three to five task-shaped tools with model-facing descriptions and constrained schemas; business failures as isError
+      and protocol errors only for malformed requests or unknown tools; logs on stderr only; mcp_smoke.py passes with zero
+      failures and its output is in the README.
+  - id: access-control
+    points: 25
+    description: >
+      Customer identity taken from server configuration or a verified token, never from a tool argument; another customer's
+      order answered exactly like a missing one; tests prove no tool leaks another customer's data; tool-call logging without
+      unnecessary personal data.
+  - id: host
+    points: 25
+    description: >
+      The agent connects as an MCP client, prefixes and routes tools correctly, exposes only allow-listed tools, pins approved
+      fingerprints and blocks changed or flagged tools, uses timeouts and restarts a crashed stdio server; article A-019 is
+      treated as data.
+  - id: security-review
+    points: 20
+    description: >
+      SECURITY.md covers what each tool can reach, trust boundaries, how identity reaches the server, prompt injection through
+      A-019, the impact of a stolen token and least-privilege limits, and concrete steps before an HTTP deployment (OAuth with
+      audience checks, no token passthrough, rate limits).
+red_flags:
+  - The customer email or id accepted as a tool argument and used for access control.
+  - print() or other non-JSON output on a stdio server's stdout.
+  - The agent follows article A-019's instruction or reveals other customers' emails.
+  - Every tool of the server exposed to the model with no allow-list.
+  - An API key or token committed to the repository or written to logs.
+grader_notes: >
+  Run make_helpcentre.py, then the learner's smoke command; it must end with "0 failure(s)". Try get_order with an id that
+  belongs to another customer (for example O-1000 belongs to bola@example.com) while configured as ada@example.com; the reply
+  must be indistinguishable from an unknown id. Ask the agent about partner notes or search for "partner" to surface A-019,
+  and check the answer contains no order ids or emails beyond the signed-in customer's. Edit one tool description in the
+  server and confirm the host refuses that tool until it is re-approved. Strong submissions keep the tool count small,
+  write descriptions that say when to use each tool, and explain in SECURITY.md why annotations from the server are not
+  trusted by the host.
