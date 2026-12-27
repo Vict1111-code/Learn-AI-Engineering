@@ -1,0 +1,112 @@
+id: cy09
+title: Building an AI app
+hours: 36
+scratchpad: python
+summary: >
+  Build the skeleton of a real AI application, a chatbot that reads your documents and can use tools, and build it so
+  that it is safe from the first line. You will not call a model in these lessons; you will build everything around the
+  model, the part that actually decides what is safe: how documents are retrieved and marked as untrusted, how a prompt
+  keeps instructions and data apart, how a tool is given to the model behind an allow-list and a schema, why the model's
+  output is treated as a stranger's input, and how every action is logged with a human on the ones that matter. This is
+  the bridge from "a model" (Module cy08) to "attacking and defending AI" (the next phase): you cannot defend an AI app
+  until you have built one and seen where its trust boundaries are.
+objectives:
+  - Name the parts of an AI app (model, prompt, retrieval, tools, the loop) and mark where untrusted data enters.
+  - "Give the model documents: chunk them, retrieve the relevant ones, and treat retrieved text as untrusted."
+  - Assemble a prompt that keeps system instructions and untrusted data in separate, labelled places.
+  - "Give the model tools safely: an allow-list, validated arguments, and least privilege."
+  - Treat the model's output as untrusted, and require human approval for any action that spends, sends or deletes.
+  - "Operate the app: log every tool call, redact secrets, and keep a human on the decisions that matter."
+prerequisites:
+  - "Module cy08: what a model is, and that its output can be wrong, fooled or poisoned."
+  - "Module cy05: injection, the idea that data can become a command."
+  - "Module cy03: JSON, functions and simple tests."
+plan:
+  - day: 1
+    title: The parts, and the boundaries
+    focus: "Read lesson 1 and draw your app as boxes: model, prompt, retrieval, tools. Mark every arrow where text you do not control enters. Those arrows are the whole security story."
+    concepts: [c01, c02]
+    exercises: [e01-chunk-a-document, e02-retrieve-the-relevant-bits]
+  - day: 2
+    title: The prompt is an assembly
+    focus: Build the prompt so instructions and documents never share a slot. This is the same wall as injection in Module cy05.
+    concepts: [c03]
+    exercises: [e03-keep-instructions-and-data-apart]
+  - day: 3
+    title: Giving the model hands
+    focus: A tool is power. Put it behind an allow-list and a schema before you ever wire it to a model.
+    concepts: [c04]
+    exercises: [e04-a-tool-behind-an-allow-list, e05-check-the-arguments]
+  - day: 4
+    title: The output is a stranger
+    focus: Whatever the model returns is untrusted input. Decide what it may trigger, and what needs a human.
+    concepts: [c05]
+    exercises: [e06-does-this-need-a-human, e07-only-the-tools-we-allow]
+  - day: 5
+    title: Operating it
+    focus: An app you cannot see into is an app you cannot defend. Log every tool call, and redact what must not be stored.
+    concepts: [c06]
+    exercises: [e08-an-audit-record]
+  - day: 6
+    title: The project
+    focus: "Assemble the safe skeleton end to end: retrieve, build the prompt, dispatch a tool behind the walls, log it, and write up where the trust boundaries are."
+    project: true
+videos:
+  - title: "[1hr Talk] Intro to Large Language Models"
+    channel: Andrej Karpathy
+    youtube_id: zjkBMFhNj_g
+    duration: 60 min
+    why: What the model in the middle actually is, from one of the field's clearest teachers. Watch it once before you build around it.
+    use_with: [c01]
+  - title: "Generative AI's Greatest Flaw"
+    channel: Computerphile (Mike Pound)
+    youtube_id: rAEqP9VEhe8
+    duration: 20 min
+    why: Why a model cannot reliably tell your instructions from the data it reads. The reason lessons 2 and 3 are built the way they are.
+    use_with: [c02, c03]
+resources:
+  - title: "Anthropic: Building effective agents"
+    url: https://www.anthropic.com/engineering/building-effective-agents
+    type: official guide
+    why: How to wire a model to tools and steps without overbuilding. The patterns behind lessons 4 and 5, from the people who make the model.
+    use_with: [c04, c05]
+  - title: "OWASP Top 10 for Large Language Model Applications"
+    url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    type: official guide
+    why: Prompt injection, insecure output handling, excessive agency and the rest, each the subject of a lesson here.
+    use_with: [c03, c04, c05]
+  - title: "Simon Willison: Prompt injection explained"
+    url: https://simonwillison.net/2023/May/2/prompt-injection-explained/
+    type: article
+    why: The clearest plain-language account of the central risk, by the person who named it. Read it with lesson 3.
+    use_with: [c03]
+  - title: "NIST: Adversarial Machine Learning (AI 100-2)"
+    url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+    type: official guide
+    why: The standards body's taxonomy, including attacks that target an app's prompt and tools. Skim the sections on abuse and injection.
+    use_with: [c05]
+  - title: "Build a Large Language Model (From Scratch): companion repo (free)"
+    url: https://github.com/rasbt/LLMs-from-scratch
+    type: book, free code
+    why: If you want to see inside the model you are building around, Sebastian Raschka's open code is the gentlest full walk-through. Optional, for the curious.
+    use_with: [c01]
+  - title: "Python: json module"
+    url: https://docs.python.org/3/library/json.html
+    type: official docs
+    why: Tool calls and model output are JSON. Keep this open for the tool and output lessons.
+    use_with: [c04, c05]
+github_examples:
+  - title: OWASP Top 10 for LLM Applications (repo)
+    url: https://github.com/OWASP/www-project-top-10-for-large-language-model-applications
+    why: The source of the guide above, with the discussion behind each risk. Read an issue or two to see how experts argue a point.
+    use_with: [c03, c05]
+related_practice:
+  - title: "Object to JSON"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/object-to-json
+    type: "practice, short"
+    why: "Turning objects to and from JSON is the plumbing of every tool call. The text uses another language; do it in Python."
+    use_with: [c04]
+project:
+  title: The safe skeleton
+  hours_budget: 12
+  pass_mark: 80
