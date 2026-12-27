@@ -22,7 +22,8 @@
      "title": "Blocks, mining and Bitcoin",
      "hours": 30,
      "kind": "module",
-     "status": "planned"
+     "status": "ready",
+     "dir": "bc02-blocks-mining-bitcoin"
     }
    ]
   },
