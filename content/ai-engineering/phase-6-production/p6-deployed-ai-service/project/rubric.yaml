@@ -1,0 +1,37 @@
+pass_mark: 80
+criteria:
+  - id: checks
+    points: 40
+    description: >
+      launch_check.py passes: endpoints, auth and validation, tenant isolation, idempotency, fair rate limits, cost and
+      quality, reliability through an outage, structured logs without secrets or personal data, and deploy files that
+      are pinned, non-root, gated and described by SLOs and burn-rate alerts.
+  - id: service-design
+    points: 20
+    description: >
+      Clear structure with each concern in one place; tenant filtering inside retrieval; per-tenant cache and
+      idempotency keys; timeouts from the deadline; fallback answers kept out of the cache; no secrets or questions
+      in logs.
+  - id: launch-review
+    points: 30
+    description: >
+      LAUNCH.md explains architecture and every decision with numbers from the check; a credible cost estimate at
+      ten times the traffic; SLOs, alerts, runbook, rollout and rollback; a plan to monitor and update the router and
+      prompts; honest risks with mitigations.
+  - id: delivery
+    points: 10
+    description: >
+      Small, reviewable code; the workflow would really build and ship one image; the optional live deploy, if done,
+      is described with what was different from the simulation.
+red_flags:
+  - Filtering another tenant's documents out after the model has seen them.
+  - Returning 200 with an empty answer to look available.
+  - Reading the outage times or the question kind from the traffic instead of handling what happens.
+  - API keys, emails or full questions in logs.
+  - Changes to kora_world.py or launch_check.py.
+grader_notes: >
+  reference/service.py is one good answer (tenant-filtered search, per-tenant cache that skips fallback answers,
+  small model first for short questions and large first otherwise, a breaker per provider, a token bucket per
+  tenant, an idempotency store per tenant, structured logs with emails stripped). reference/deploy holds a Dockerfile,
+  workflow and slo.json that pass. scripts/verify_phase6_projects.py runs the check on the reference and on a copy
+  whose search is not filtered by tenant, which must fail the isolation check.

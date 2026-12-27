@@ -1,0 +1,15 @@
+{
+  "service": "kora-assist",
+  "slos": [
+    {"name": "answered", "sli": "availability", "description": "POST /v1/answer requests that return 200 within 8 s, measured at the gateway", "target": 0.995, "window_days": 30},
+    {"name": "fast", "sli": "latency", "description": "answers returned within 4 s", "target": 0.95, "window_days": 30},
+    {"name": "grounded", "sli": "quality", "description": "sampled answers that cite the caller's own articles and pass validation", "target": 0.98, "window_days": 30}
+  ],
+  "alerts": [
+    {"slo": "answered", "severity": "page", "long_window_minutes": 60, "short_window_minutes": 5, "burn_rate": 14.4},
+    {"slo": "answered", "severity": "page", "long_window_minutes": 360, "short_window_minutes": 30, "burn_rate": 6},
+    {"slo": "answered", "severity": "ticket", "long_window_minutes": 4320, "short_window_minutes": 360, "burn_rate": 1},
+    {"slo": "grounded", "severity": "page", "long_window_minutes": 360, "short_window_minutes": 30, "burn_rate": 6},
+    {"slo": "fast", "severity": "ticket", "long_window_minutes": 4320, "short_window_minutes": 360, "burn_rate": 1}
+  ]
+}

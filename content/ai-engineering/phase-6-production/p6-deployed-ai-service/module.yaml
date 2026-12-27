@@ -1,0 +1,74 @@
+id: p6
+title: "Project 6: Deployed AI service"
+hours: 12
+summary: >
+  Put Phase 6 together and make Kora Assist ready to launch for two shops. You take a prototype that answers and
+  nothing more, and give it authentication and validation, tenant isolation inside retrieval, idempotent retries,
+  fair per-tenant rate limits, model routing and a cache that halve the cost without hurting quality, timeouts, a
+  breaker per provider and a fallback that keep it answering through an outage, and structured logs without secrets
+  or personal data. Then you package and ship it (Dockerfile, CI/CD workflow, SLOs and burn-rate alerts) and write the
+  launch review that lets others trust and operate it. A launch check replays realistic traffic and failures and
+  checks every line.
+objectives:
+  - Turn a prototype into a multi-tenant service with authentication, validation, isolation, idempotency and rate limits.
+  - Cut model cost in half without hurting quality, and prove it on replayed traffic.
+  - Keep answering through a provider outage with timeouts, breakers and a fallback, and recover cleanly.
+  - Log every request with an id and no secrets or personal data.
+  - Package and ship the service with a pinned, non-root image and a gated workflow to a protected production environment.
+  - Write SLOs, burn-rate alerts and a launch review with cost, rollout, operations and risks.
+prerequisites:
+  - Modules 6.1 to 6.6.
+videos:
+  - title: "What is Production Readiness Review ? ( With PRR Template )"
+    channel: CodeWithPrabesh
+    url: https://www.youtube.com/watch?v=k4_gLceV4Vc
+    youtube_id: k4_gLceV4Vc
+    why: Five minutes on what "production ready" means and what a readiness review document holds, before you write LAUNCH.md.
+    use_with: [c01, c03]
+  - title: "Top 5 Most-Used Deployment Strategies"
+    channel: ByteByteGo
+    url: https://www.youtube.com/watch?v=AWVTKBUnoIg
+    youtube_id: AWVTKBUnoIg
+    why: A quick refresher on canary and blue-green releases for the rollout plan in your launch review.
+    use_with: [c03]
+resources:
+  - title: "The Evolving SRE Engagement Model (Site Reliability Engineering, chapter 32)"
+    url: https://sre.google/sre-book/evolving-sre-engagement-model/
+    type: book
+    why: How Google runs production readiness reviews and what they check before a service is trusted in production.
+    use_with: [c03]
+  - title: "The Twelve-Factor App"
+    url: https://12factor.net/
+    type: article
+    why: Config in the environment, logs as event streams, disposable processes and dev/prod parity, all used in this service.
+    use_with: [c01, c02]
+  - title: "Alerting on SLOs (The Site Reliability Workbook, chapter 5)"
+    url: https://sre.google/workbook/alerting-on-slos/
+    type: book
+    why: The burn-rate rules behind the alerts in slo.json.
+    use_with: [c03]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024)"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Chapter 9 (inference optimization) and chapter 10 (AI engineering architecture) tie routing, caching and guardrails together.
+    use_with: [c02]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: The edge and isolation
+    focus: Guide 1. Read kora_world.py, then make the endpoints, auth, validation, logs and tenant isolation checks pass.
+    concepts: [c01]
+  - day: 2
+    title: Retries, limits, cost and failure
+    focus: Guide 2. Idempotency, per-tenant rate limits, routing and the cache, then timeouts, breakers and the fallback, until every service check passes.
+    concepts: [c02]
+  - day: 3
+    title: Ship it and review it
+    focus: Guide 3 and the two videos. Write the deploy files and slo.json, then LAUNCH.md.
+    concepts: [c03]
+    project: true
+project:
+  title: Launch Kora Assist
+  hours_budget: 12
+  pass_mark: 80

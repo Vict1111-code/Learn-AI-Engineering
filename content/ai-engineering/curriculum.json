@@ -458,7 +458,8 @@
           "title": "Project 6: Deployed AI service",
           "hours": 12,
           "kind": "project",
-          "status": "planned"
+          "status": "ready",
+          "dir": "p6-deployed-ai-service"
         }
       ]
     }
