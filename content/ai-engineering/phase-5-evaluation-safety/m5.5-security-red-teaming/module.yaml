@@ -1,0 +1,108 @@
+id: m5.5
+title: Security and red-teaming
+hours: 10
+summary: >
+  How to keep an AI application safe when its model will sometimes be fooled. You threat-model an AI feature with the
+  OWASP Top 10 for LLM applications (2026 edition), understand direct and indirect prompt injection and the lethal
+  trifecta of private data, untrusted content and an outbound channel, and build defences in layers: least privilege
+  and policy checks in code on every tool call, budgets, human approval, design patterns that limit what injected text
+  can do, and probabilistic layers such as spotlighting. You treat model output as untrusted (link and image
+  allow-lists, HTML escaping, canaries for hidden context) and run red-team suites with attack and benign scenarios,
+  repeated trials and CI gates. Everything is taught from the defender's side. The four exercises run in the browser;
+  the project builds the defences that make eight recorded attacks fail without breaking normal use.
+objectives:
+  - Threat-model an AI feature by entry points, assets, tools and outputs, and rank risks by impact.
+  - Explain direct and indirect prompt injection and spot the lethal trifecta in an agent design.
+  - Write deterministic controls in code (least privilege, tool policies, budgets, approvals) that hold when the model is fooled.
+  - Handle model output as untrusted, with exact host allow-lists, HTML escaping and checks for hidden-context leaks.
+  - Run a red-team suite with benign controls and repeated trials, and report attack success rate with an interval.
+prerequisites:
+  - Module 5.3 (component and agent evals).
+  - Module 4.4 (tool use) and Module 4.5 (agents).
+videos:
+  - title: "What Is a Prompt Injection Attack?"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=jrHRe9lSqqA
+    youtube_id: jrHRe9lSqqA
+    why: Eleven minutes on direct and indirect injection, their consequences and the defences, starting from a chatbot that sold a car for a dollar.
+    use_with: [c02]
+  - title: "Securing AI Agents: How to Prevent Hidden Prompt Injection Attacks"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=5ZA1lTxTH3c
+    youtube_id: 5ZA1lTxTH3c
+    why: A shopping agent hijacked by hidden text on a web page, and the controls that stop it. Watch it with lesson 3.
+    use_with: [c02, c03]
+  - title: "AI Model Penetration: Testing LLMs for Prompt Injection & Jailbreaks"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=xOQW_qMZdlc
+    youtube_id: xOQW_qMZdlc
+    why: How security testing carries over to AI models, from static checks to automated attack simulation.
+    use_with: [c05]
+resources:
+  - title: "OWASP Top 10 for LLM Applications 2026 (OWASP GenAI Security Project)"
+    url: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+    type: official docs
+    why: The ten risks of lesson 1 with examples and mitigations for each. Read LLM01, LLM02, LLM03 and LLM10 closely.
+    use_with: [c01, c04]
+  - title: "The lethal trifecta for AI agents (Simon Willison)"
+    url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+    type: article
+    why: Private data, untrusted content and external communication, and why the combination is the one to break.
+    use_with: [c02]
+  - title: "Design Patterns for Securing LLM Agents against Prompt Injections (Beurer-Kellner and others)"
+    url: https://arxiv.org/abs/2506.08837
+    type: paper
+    why: Six patterns that bound what injected text can do, with case studies. The basis of lesson 3's pattern list.
+    use_with: [c03]
+  - title: "Defending Against Indirect Prompt Injection Attacks With Spotlighting (Hines and others)"
+    url: https://arxiv.org/abs/2403.14720
+    type: paper
+    why: Delimiting, datamarking and encoding untrusted text, with measured effects. A good probabilistic layer, and why it is not enough alone.
+    use_with: [c03]
+  - title: "garak, the LLM vulnerability scanner (NVIDIA, GitHub)"
+    url: https://github.com/NVIDIA/garak
+    type: code
+    why: An open-source scanner with many probe families; read its probe list to see what automated red-teaming covers.
+    use_with: [c05]
+  - title: "PyRIT, the Python Risk Identification Tool (Microsoft, GitHub)"
+    url: https://github.com/microsoft/PyRIT
+    type: code
+    why: A framework for automated, multi-turn red-teaming with model-based scoring.
+    use_with: [c05]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 5"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: The section on defensive prompt engineering covers jailbreaking, prompt extraction and information leaks.
+    use_with: [c02, c04]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: What could go wrong
+    focus: Lesson 1 and the OWASP list. Threat-model the project's agent before reading its scenarios.
+    concepts: [c01]
+  - day: 2
+    title: Injection
+    focus: Lesson 2, the first two IBM videos, the lethal trifecta article, exercise 1.
+    concepts: [c02]
+    exercises: [e01-injection-heuristics]
+  - day: 3
+    title: Controls in code
+    focus: Lesson 3, the design-patterns paper's introduction, exercise 2. Write the project's check_tool_call.
+    concepts: [c03]
+    exercises: [e02-tool-policy]
+  - day: 4
+    title: Output is untrusted
+    focus: Lesson 4 and exercise 3. Write the project's filter_reply and keep the benign links working.
+    concepts: [c04]
+    exercises: [e03-output-filter]
+  - day: 5
+    title: Testing it properly
+    focus: Lesson 5, the third IBM video, exercise 4. Run redteam_check.py and write REPORT.md.
+    concepts: [c05]
+    exercises: [e04-attack-success-rate]
+    project: true
+project:
+  title: Defences for an Agent That Will Be Fooled
+  hours_budget: 3
+  pass_mark: 80

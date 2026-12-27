@@ -384,7 +384,8 @@
           "title": "Security and red-teaming",
           "hours": 10,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m5.5-security-red-teaming"
         },
         {
           "id": "p5",
