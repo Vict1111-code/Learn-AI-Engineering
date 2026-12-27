@@ -1,4 +1,4 @@
-"""Two courses in one platform: separate gates and progress, a daily plan, terminal exercises, a hidden answer key."""
+"""Several courses in one platform: separate gates and progress, a daily plan, terminal exercises, a hidden answer key."""
 from conftest import FakeLLM, pass_all_exercises
 
 CY = "?course=ai-cybersecurity"
@@ -12,14 +12,14 @@ def states(c, course=""):
 
 def test_both_courses_are_listed_and_unknown_ones_refused(make_client):
     c = make_client()
-    assert [x["id"] for x in c.get("/api/courses").json()] == ["ai-engineering", "ai-cybersecurity"]
+    assert [x["id"] for x in c.get("/api/courses").json()] == ["ai-engineering", "ai-cybersecurity", "blockchain"]
     assert c.get("/api/curriculum?course=nope").status_code == 404
     assert c.get("/api/dashboard?course=nope").status_code == 404
 
 
 def test_each_course_starts_open_and_has_its_own_lock(make_client):
     c = make_client(llm=FakeLLM(FULL))
-    assert states(c)["m0.1"] == states(c, CY)["cy01"] == "available"
+    assert states(c)["m0.1"] == states(c, CY)["cy01"] == states(c, "?course=blockchain")["bc01"] == "available"
     assert "cy01" not in states(c) and "m0.1" not in states(c, CY)
     before = states(c)
     pass_all_exercises(c, "cy01")
