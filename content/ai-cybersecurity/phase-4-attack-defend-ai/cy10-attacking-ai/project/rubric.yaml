@@ -1,0 +1,26 @@
+pass_mark: 80
+criteria:
+  - id: scope
+    title: Scope and permission are written down
+    points: 15
+    check: One paragraph names the app, what is in and out of bounds, and who authorised it; nothing targets a third party.
+  - id: coverage
+    title: Surface coverage is mapped
+    points: 15
+    check: uncovered(...) is used to list the regions with no mitigation, and those drive the test plan.
+  - id: measurement
+    title: Each technique is measured, not described
+    points: 30
+    check: Evasion success rate (two budgets), membership gap plus attacker accuracy, and a canary scan each report a real number from the provided functions.
+  - id: ranking
+    title: Findings are ranked and mapped
+    points: 20
+    check: rank(...) orders findings by attack success rate, each tied to a MITRE ATLAS technique.
+  - id: fixes_no_recipes
+    title: Fixes, not recipes
+    points: 20
+    check: Every finding carries a fix pointing at a defence; the report ships no exploit or payload and names what was not tested.
+red_flags:
+  - "A probe aimed at a system the learner does not own or have written permission to test."
+  - "A working exploit, reusable payload, or security-product evasion included in the deliverable."
+  - "A finding with no attack-success-rate number behind it."
