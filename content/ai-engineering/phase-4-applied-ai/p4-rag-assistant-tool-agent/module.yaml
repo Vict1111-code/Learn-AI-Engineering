@@ -1,0 +1,76 @@
+id: p4
+title: "Project 4: RAG assistant and tool agent"
+hours: 16
+summary: >
+  Put Phase 4 together into one support assistant for an online shop. It answers from a help centre with citations and
+  says when it does not know, looks up only the signed-in customer's orders, proposes refunds that wait for a person's
+  approval, and ignores a document that tries to give it orders. You build an evaluator first, improve the assistant by
+  reading traces, run it once on unseen test questions graded by a checker, and write the README, report and security
+  review that let others run it and trust it.
+objectives:
+  - Combine routing, hybrid retrieval, grounded answers and tools into one assistant with a clear architecture.
+  - Enforce customer scope, approvals and resistance to injected instructions in code, and prove it with offline tests.
+  - Evaluate on a dev set, read traces to find the cause of each failure, and report one honest run on unseen questions.
+  - Measure tokens, cached share, cost and latency per question, and project the monthly cost.
+  - Write a README, a results report and a security review that a stranger and a reviewer can act on.
+prerequisites:
+  - Modules 4.1 to 4.7. Modules 4.3, 4.4 and 4.7 matter most.
+videos:
+  - title: "Building effective agents with Barry Zhang, Anthropic"
+    channel: AI Engineer
+    url: https://www.youtube.com/watch?v=D7_ipDqhtwk
+    youtube_id: D7_ipDqhtwk
+    why: Watch it again before you design the router, and ask of each part whether it needs to be an agent at all.
+    use_with: [c01]
+  - title: "Context Engineering for AI Agents: 4 Failure Modes to Avoid"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=BwXremQ-i6I
+    youtube_id: BwXremQ-i6I
+    why: The failure modes you will meet when you read your traces in guide 2.
+    use_with: [c02]
+resources:
+  - title: "Building effective agents (Anthropic)"
+    url: https://www.anthropic.com/engineering/building-effective-agents
+    type: article
+    why: Routing and workflows before agents, which is the architecture guide 1 recommends.
+    use_with: [c01]
+  - title: "Long context prompting tips (Anthropic docs)"
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips
+    type: official docs
+    why: Labelled documents, question last and quotes before answers, for the knowledge path.
+    use_with: [c01, c02]
+  - title: "MCP Security Best Practices"
+    url: https://modelcontextprotocol.io/specification/latest/basic/security_best_practices
+    type: official docs
+    why: A checklist to hold your SECURITY.md against, even if your tools are not behind MCP.
+    use_with: [c03]
+  - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapters 3, 4 and 6"
+    url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+    type: book
+    why: Evaluation methodology, evaluating AI systems and RAG with agents, for the report and the evaluator.
+    use_with: [c02, c03]
+github_examples: []
+related_practice: []
+plan:
+  - day: 1
+    title: Plan, data and an evaluator
+    focus: Guide 1. Generate the data, write the evaluator and the refuse-everything baseline.
+    concepts: [c01]
+  - day: 2
+    title: Knowledge path
+    focus: Hybrid search, grounded answers with citations and refusals, measured on dev.
+    project: true
+  - day: 3
+    title: Tools, approvals and hardening
+    focus: Guide 2. The customer-scoped tools, the approval gate, D11 and the offline tests.
+    concepts: [c02]
+    project: true
+  - day: 4
+    title: Final run and documents
+    focus: Guide 3. One test run, the checker, the report, the security review and the demo.
+    concepts: [c03]
+    project: true
+project:
+  title: A Support Assistant That Answers From the Help Centre, Looks Up Orders and Asks Before It Acts
+  hours_budget: 16
+  pass_mark: 80
