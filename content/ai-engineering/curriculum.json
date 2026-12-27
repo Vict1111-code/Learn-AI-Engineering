@@ -352,7 +352,8 @@
           "title": "Eval design and golden datasets",
           "hours": 12,
           "kind": "module",
-          "status": "planned"
+          "status": "ready",
+          "dir": "m5.1-eval-design-golden-datasets"
         },
         {
           "id": "m5.2",
