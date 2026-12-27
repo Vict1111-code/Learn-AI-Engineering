@@ -1,0 +1,202 @@
+{
+ "pass_mark": 80,
+ "phases": [
+  {
+   "id": "phase-1",
+   "number": 1,
+   "title": "Foundations",
+   "hours": 60,
+   "goal": "Understand the three tools under every blockchain (hashes, keys, signatures), and then how strangers agree on one list of payments.",
+   "dir": "phase-1-foundations",
+   "modules": [
+    {
+     "id": "bc01",
+     "title": "Hashes, keys and signatures",
+     "hours": 30,
+     "kind": "module",
+     "status": "ready",
+     "dir": "bc01-hashes-keys-signatures"
+    },
+    {
+     "id": "bc02",
+     "title": "Blocks, mining and Bitcoin",
+     "hours": 30,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "phase-2",
+   "number": 2,
+   "title": "Ethereum and Solidity",
+   "hours": 140,
+   "goal": "Read a live network with your own code, then write, test and deploy contracts that hold money.",
+   "dir": "phase-2-ethereum-solidity",
+   "modules": [
+    {
+     "id": "bc03",
+     "title": "Talking to Ethereum",
+     "hours": 30,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "bc04",
+     "title": "Solidity by building a savings circle",
+     "hours": 50,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "bc05",
+     "title": "Tokens and vaults",
+     "hours": 60,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "phase-3",
+   "number": 3,
+   "title": "Full-stack dApps",
+   "hours": 120,
+   "goal": "Give contracts a face that ordinary people can use, and a back end that never loses a payment.",
+   "dir": "phase-3-full-stack-dapps",
+   "modules": [
+    {
+     "id": "bc06",
+     "title": "Wallets and dApp front ends",
+     "hours": 35,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "bc07",
+     "title": "NFTs and marketplaces",
+     "hours": 40,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "bc08",
+     "title": "Back ends and indexing",
+     "hours": 45,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "phase-4",
+   "number": 4,
+   "title": "DeFi",
+   "hours": 140,
+   "goal": "Build a swap, a stable coin and a lending market, and know where each of them breaks.",
+   "dir": "phase-4-defi",
+   "modules": [
+    {
+     "id": "bc09",
+     "title": "Swaps and stablecoins",
+     "hours": 55,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "bc10",
+     "title": "Lending markets",
+     "hours": 85,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "phase-5",
+   "number": 5,
+   "title": "Security",
+   "hours": 160,
+   "goal": "Attack your own contracts before others do, then audit code that other people wrote. Only in labs, or with permission.",
+   "dir": "phase-5-security",
+   "modules": [
+    {
+     "id": "bc11",
+     "title": "Attack your own contracts",
+     "hours": 70,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "bc12",
+     "title": "Auditing other people's code",
+     "hours": 90,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "phase-6",
+   "number": 6,
+   "title": "Networks and scaling",
+   "hours": 120,
+   "goal": "Run nodes, move payments off the chain and back, and understand rollups, smart accounts and proofs.",
+   "dir": "phase-6-networks-scaling",
+   "modules": [
+    {
+     "id": "bc13",
+     "title": "Nodes and private networks",
+     "hours": 40,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "bc14",
+     "title": "Payment channels",
+     "hours": 35,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "bc15",
+     "title": "Rollups, smart accounts and proofs",
+     "hours": 45,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  },
+  {
+   "id": "phase-7",
+   "number": 7,
+   "title": "Specialise and get hired",
+   "hours": 300,
+   "goal": "Choose one direction, build one serious product, and show the work to people who hire.",
+   "dir": "phase-7-specialise",
+   "modules": [
+    {
+     "id": "bc16",
+     "title": "Specialisation study",
+     "hours": 100,
+     "kind": "module",
+     "status": "planned"
+    },
+    {
+     "id": "bc17",
+     "title": "Capstone",
+     "hours": 160,
+     "kind": "project",
+     "status": "planned"
+    },
+    {
+     "id": "bc18",
+     "title": "Job preparation",
+     "hours": 40,
+     "kind": "module",
+     "status": "planned"
+    }
+   ]
+  }
+ ]
+}
