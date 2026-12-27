@@ -1,0 +1,112 @@
+id: cy11
+title: Defending AI
+hours: 36
+scratchpad: python
+summary: >
+  Every hole you opened in Module cy10 gets closed here. You take the attacker's measurements, evasion rate,
+  injection recall, the membership gap, poisoning impact, and build the defence that drives each number down, then
+  measure that it did. Defence is layered: no single control is a wall, so you place a control at each point of the
+  attack surface and check the coverage. You harden a model against evasion, stop injection with the Module cy09
+  separations plus a measured guardrail, protect training data and shrink the privacy gap, detect poisoned data, and
+  stand up the monitoring, logging and incident response an AI app needs to run safely. The result is an app whose
+  residual risk you can state in numbers.
+objectives:
+  - "Place a defence at every point of an AI app's attack surface and measure the coverage you achieve."
+  - "Harden a model against evasion and measure the drop in attack success rate."
+  - "Stop prompt injection with layered controls, and measure the residual risk a guardrail leaves."
+  - "Protect training data: keep secrets out, and shrink the confidence gap membership inference rides on."
+  - "Detect poisoned data with an integrity check, and measure its precision and recall."
+  - "Stand up monitoring, logging and incident response for an AI app, with safe, redacted logs."
+prerequisites:
+  - "Module cy10: the attack classes and how each is measured."
+  - "Module cy09: separation of instructions and data, allow-listed tools, output as a stranger."
+  - "Module cy08: precision and recall; how a model is trained and measured."
+plan:
+  - day: 1
+    title: "Defence in depth"
+    focus: "Read lesson 1 and lay a control over every region of the surface you mapped in cy10. No single control is a wall; coverage is the goal. Measure which regions are now covered."
+    concepts: [c01, c02]
+    exercises: [e01-cover-the-surface, e02-flag-the-outlier]
+  - day: 2
+    title: "Stopping injection"
+    focus: "Turn the cy09 separations into a layered defence, add a measured guardrail, and state the residual risk that is left for the human gate."
+    concepts: [c03]
+    exercises: [e03-the-layered-gate]
+  - day: 3
+    title: "Protecting the data"
+    focus: "Keep secrets out of training, and shrink the confidence gap an attacker rides on. Measure the attacker's accuracy before and after."
+    concepts: [c04]
+    exercises: [e04-shrink-the-gap]
+  - day: 4
+    title: "Data integrity"
+    focus: "Catch poisoned points with an outlier check against a trusted reference, and re-check behaviour on a trusted holdout after any retrain."
+    concepts: [c05]
+    exercises: [e05-catch-the-poison, e06-the-trusted-holdout]
+  - day: 5
+    title: "Run it safely"
+    focus: "Monitoring, logging and incident response for an AI app: what to log, how to redact it, and how to triage an incident."
+    concepts: [c06]
+    exercises: [e07-redact-the-log, e08-triage-the-incident]
+  - day: 6
+    title: "Harden the app"
+    focus: "Take the app you red-teamed in cy10, apply a defence to each finding, and re-measure to show the residual risk has dropped."
+    project: true
+videos:
+  - title: "Generative AI's Greatest Flaw"
+    channel: Computerphile (Mike Pound)
+    youtube_id: rAEqP9VEhe8
+    duration: 20 min
+    why: "The injection problem you are defending against in lesson 2, told as a story."
+    use_with: [c03]
+  - title: "[1hr Talk] Intro to Large Language Models"
+    channel: Andrej Karpathy
+    youtube_id: zjkBMFhNj_g
+    duration: 60 min
+    why: "Its security section frames why defence in depth, not one fix, is the only honest answer. Watch with lesson 1."
+    use_with: [c01]
+resources:
+  - title: "MITRE ATLAS"
+    url: https://atlas.mitre.org/
+    type: reference
+    why: "Each ATLAS attack technique lists named mitigations. You will cite one for every defence you build."
+    use_with: [c01, c03, c05]
+  - title: "OWASP Top 10 for Large Language Model Applications"
+    url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    type: official guide
+    why: "Each app-layer risk comes with mitigations, the spine of lessons 2 and 6."
+    use_with: [c03, c06]
+  - title: "OWASP Machine Learning Security Top 10"
+    url: https://owasp.org/www-project-machine-learning-security-top-10/
+    type: official guide
+    why: "The model-level defences against evasion, poisoning and inversion that lessons 1, 3 and 4 build."
+    use_with: [c02, c04, c05]
+  - title: "NIST: Adversarial Machine Learning (AI 100-2)"
+    url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+    type: official guide, free PDF
+    why: "The mitigations half of the standard taxonomy. Your reference for what actually reduces each risk."
+    use_with: [c02, c04, c05]
+  - title: "NIST AI Risk Management Framework"
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    type: official guide
+    why: "How an organisation governs AI risk end to end: map, measure, manage, govern. The frame for lesson 6."
+    use_with: [c06]
+  - title: "Google Secure AI Framework (SAIF)"
+    url: https://saif.google/
+    type: reference
+    why: "A practical, vendor-neutral checklist of AI security controls, readable in an afternoon."
+    use_with: [c01, c06]
+github_examples:
+  - title: MITRE ATLAS (data and tools)
+    url: https://github.com/mitre-atlas
+    why: "The mitigations and case studies behind ATLAS. Read how a real attack was closed."
+    use_with: [c01]
+related_practice:
+  - title: "Vuln hunter"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/12-Cybersecurity/vuln-hunter
+    type: "project, needs Docker, your own machine"
+    why: "After you defend the AI app, point the same assess-and-fix loop at a classic app on your own machine."
+    use_with: [c06]
+project:
+  title: Harden the app you red-teamed
+  hours_budget: 12
+  pass_mark: 80

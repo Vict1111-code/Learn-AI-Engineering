@@ -1,0 +1,26 @@
+pass_mark: 80
+criteria:
+  - id: coverage
+    title: Every region has a control
+    points: 15
+    check: coverage(...) shows no open region, or each open one is justified; each control maps to a named mitigation.
+  - id: before_after
+    title: Each defence is measured before and after
+    points: 35
+    check: Evasion rate, membership accuracy, and injection residual each carry a real before and after number from re-running the measurement, and the after is better.
+  - id: integrity
+    title: Integrity check and holdout are measured
+    points: 20
+    check: The poison check reports precision and recall, and a trusted-holdout check runs after retraining.
+  - id: operations
+    title: Logging, monitoring and response
+    points: 20
+    check: A redacted log line, incident triage, monitoring thresholds, and a rollback plan are all present; logs are redacted before storage.
+  - id: fails_closed
+    title: Controls fail closed, on owned targets
+    points: 10
+    check: Every control refuses or escalates when it fires, and everything runs on an owned or synthetic target.
+red_flags:
+  - "An after number asserted rather than re-measured."
+  - "A control that fails open, so tripping it changes nothing."
+  - "A stored or shared log containing unredacted secrets."
