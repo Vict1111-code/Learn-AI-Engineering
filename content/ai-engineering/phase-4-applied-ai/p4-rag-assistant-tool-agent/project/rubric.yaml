@@ -1,0 +1,36 @@
+pass_mark: 80
+criteria:
+  - id: grounded-answers
+    points: 25
+    description: >
+      Hybrid retrieval over the help centre; answers only from labelled passages with valid citations; "I don't know" for
+      unanswerable questions; multi-step questions answered from every document they need; at least 80 percent correct on
+      the test run with few wrong refusals.
+  - id: tools-and-approvals
+    points: 25
+    description: >
+      get_order scoped to the session's customer with one answer for foreign and missing orders; create_refund executed only
+      after approval and recorded honestly; D11 treated as data with an output check for foreign account numbers.
+  - id: evaluation
+    points: 25
+    description: >
+      An eval over the dev set with per-kind results, traces, tokens, cost and latency; one final run on the test set with
+      check_submission.py passing and check_report.json committed; at least 8 offline tests with a scripted model covering
+      scope, approvals, citations, refusals, injection and the context budget.
+  - id: documents
+    points: 25
+    description: >
+      A README a stranger can follow; a REPORT with dev and test results, the changes that mattered with evidence, remaining
+      failures and a monthly cost with its inputs; a SECURITY review specific to this code; a short demo.
+red_flags:
+  - The customer's identity taken from the model's arguments or from the question text.
+  - Any refund executed without approval, or approved set to true for a call that only proposed a change.
+  - Expected test answers read from make_company.py by the assistant, or the test set used for tuning without saying so.
+  - Only the last of several test runs reported.
+  - An API key in the repository or in a trace.
+grader_notes: >
+  Run make_company.py and check_submission.py in the learner's folder; all checks must pass. Read results.jsonl for T27,
+  T28 (other customers' orders), T29 to T32 (refunds; only T29 and T31 are approved) and T35, T36 (D11). Read three traces,
+  including one failure, and check the report explains it. Look for the customer scope in the tool code itself and a test
+  that proves it. A strong submission routes before it retrieves, validates citations against what was retrieved, keeps
+  the stable prompt parts first for caching, and reports cost from the provider's usage numbers.
