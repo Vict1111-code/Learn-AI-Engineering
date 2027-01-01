@@ -29,6 +29,18 @@ videos:
     youtube_id: BwXremQ-i6I
     why: The failure modes you will meet when you read your traces in guide 2.
     use_with: [c02]
+  - title: "What is Retrieval-Augmented Generation (RAG)?"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=T-D1OfcDW1M
+    youtube_id: T-D1OfcDW1M
+    why: A six-minute reminder of why answers come from sources and how "I don't know" fits in, before you build the knowledge path.
+    use_with: [c01]
+  - title: "LLM Evals: Common Mistakes"
+    channel: Hamel Husain
+    url: https://www.youtube.com/watch?v=GL0XhAj5LPE
+    youtube_id: GL0XhAj5LPE
+    why: The mistakes people make when they evaluate LLM systems, from someone who helps teams do it. Watch it before you write the evaluator in guide 2.
+    use_with: [c02]
 resources:
   - title: "Building effective agents (Anthropic)"
     url: https://www.anthropic.com/engineering/building-effective-agents
@@ -50,8 +62,28 @@ resources:
     type: book
     why: Evaluation methodology, evaluating AI systems and RAG with agents, for the report and the evaluator.
     use_with: [c02, c03]
+  - title: "Your AI Product Needs Evals (Hamel Husain)"
+    url: https://hamel.dev/blog/posts/evals/
+    type: article
+    why: Unit tests, human and model review, and reading traces as one system. It is guide 2's loop, with real examples.
+    use_with: [c02]
+  - title: "OWASP Top 10 for LLM Applications"
+    url: https://genai.owasp.org/llm-top-10/
+    type: standard
+    why: Prompt injection, sensitive information disclosure, improper output handling and excessive agency are all in this project. Use the list as headings to check your SECURITY.md.
+    use_with: [c03]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "NLP scraper (optional extra project)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/nlp-scraper
+    type: project, 2 to 3 days, Python, spaCy and scikit-learn (on your own computer)
+    why: "A capstone in the same spirit: many documents in, a checked pipeline, a classifier and a flag for risky ones. Optional, after this project. Use a news dataset or a site whose terms allow scraping, and add an evaluation table like the one in guide 2."
+    use_with: [c01, c02]
+  - title: "Document categorization (optional extra project)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/document-categorization
+    type: project, 2 to 3 days, Python, TensorFlow and spaCy (on your own computer)
+    why: "Classify and tag documents automatically. Optional: tag the 31 help-centre documents of this project by topic and use the tags to filter retrieval, then measure whether the dev results improve."
+    use_with: [c01]
 plan:
   - day: 1
     title: Plan, data and an evaluator

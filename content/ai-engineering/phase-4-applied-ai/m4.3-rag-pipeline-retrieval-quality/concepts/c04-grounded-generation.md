@@ -4,6 +4,10 @@ title: "Grounded generation: prompts, citations, refusing, and documents that at
 minutes: 65
 ---
 
+## In plain words
+
+A good witness in court says only what they saw, points to the evidence for each claim, and says "I don't know" when they don't. A grounded answer behaves the same way: every sentence comes from a passage you sent, says which one, and the answer is a clear refusal when the passages do not say. And just as a witness must not obey a note slipped into the evidence box, the model must treat text inside a passage as evidence, never as orders. **Remember: answer only from the passages, cite each claim, refuse when they are silent, and check the answer in code.**
+
 ## Concept
 
 Once the right passages are found, the model must use them, **only** them, and show its work. A grounded answer has three properties: every claim comes from a passage you sent; every claim says which passage it came from; and when the passages do not contain the answer, the model says so instead of guessing. None of this happens by itself. You get it through a careful prompt, a clear format, and **code that checks the answer** afterwards.

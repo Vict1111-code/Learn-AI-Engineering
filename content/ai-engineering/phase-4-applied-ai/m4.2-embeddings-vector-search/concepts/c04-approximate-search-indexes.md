@@ -4,6 +4,10 @@ title: "Approximate search: IVF, HNSW and compressed vectors"
 minutes: 75
 ---
 
+## In plain words
+
+Imagine looking for a friend in a stadium of 50,000 people. Checking every seat takes all day, so you ask which section they sit in and only search there. That is the idea of an approximate index: look in a few likely places instead of everywhere. You will sometimes miss someone who sat in the wrong section, and you choose how many sections to check, trading a little accuracy for a lot of speed. Writing shorter seat numbers (compression) lets you carry more of them, as long as you check the final few carefully. **Remember: faster search misses a little, so measure how much before you choose a setting.**
+
 ## Concept
 
 Exact search compares the query with every vector. That is fine for thousands of vectors and too slow, or too expensive, for hundreds of millions. **Approximate nearest neighbour (ANN)** indexes make search much faster by looking at only a small part of the data, and accept that they sometimes miss a true neighbour. You trade a little **recall** for a lot of **speed** and **memory**, and you choose the trade with a few settings.

@@ -4,6 +4,10 @@ title: "Evaluate, read traces, harden"
 minutes: 40
 ---
 
+## In plain words
+
+A football coach does not shout new tactics after every match. They watch the recording, find the exact moment each goal was lost, and train that one thing. Improving your assistant works the same way: run the test questions, read the trace of each wrong answer, find the real cause, fix that, and run everything again to check nothing else broke. The safety rules go in code, like a referee who cannot be argued with. The one thing to remember: read the evidence before you change anything.
+
 ## Concept
 
 Your first full version will get about half the dev questions right. That is normal. The rest of the project is a loop: **run the evaluation, read the failures one by one, fix the cause, run again**. The skill being practised is not writing prompts; it is finding out **why** a question failed from the evidence, and making a change that fixes that kind of failure without breaking others.

@@ -4,6 +4,10 @@ title: "Loading a model, and looking inside it"
 minutes: 60
 ---
 
+## In plain words
+
+Loading an open model is like opening the bonnet of a car someone else built. You find the same parts you built yourself in Module 3.3, an engine of layers, attention and feed-forward parts, only bigger and made by others. With two lines of code you can ask it which words it expects next, and how sure it is. Remember: an open model is not magic, it is your own GPT with more layers and better training, and you can look at every number.
+
 ## Concept
 
 With `transformers`, two lines load a model and its tokenizer: `AutoTokenizer.from_pretrained` and `AutoModelForCausalLM.from_pretrained`. The model is a PyTorch module like your GPT, only larger and trained. Everything you measured in your own model, you can measure in it: the probabilities of the next token, the probability of a whole answer, and the attention of every head in every layer.

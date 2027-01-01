@@ -4,6 +4,10 @@ title: "The training loop, and coming back after a crash"
 minutes: 75
 ---
 
+## In plain words
+
+Cooking a big pot of soup follows the same steps every time: taste, adjust, stir, wait, taste again. A training loop is that routine written down: show a batch, measure the mistake, find the blame, adjust the weights, repeat. If the power goes off in the middle, you want to continue with the same pot, the same fire and the same notes, not start over with a different recipe. A checkpoint is a photo of everything in the kitchen at that moment. The one thing to remember: save the whole kitchen, not only the pot, so that a restart changes nothing.
+
 ## Concept
 
 PyTorch gives you no `fit()` method. You write the loop yourself, about thirty lines, and that is a gift: when something goes wrong, there is no hidden machinery. The loop is almost the same in every project, from a toy to a language model. In this lesson you learn the standard form, the few places where people slip, and how to save a run so that it can continue as if nothing had happened.

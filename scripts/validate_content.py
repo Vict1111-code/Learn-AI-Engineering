@@ -22,6 +22,10 @@ for course in courses:
     ids += [u["id"] for ph in cur["phases"] for u in ph["modules"]]
     if len(ids) != len(set(ids)): err(f"{course['id']}: a module id is used twice (ids are shared by all courses)")
     if cur.get("pass_mark") != 80: err("pass_mark must be 80")
+    for c in cur.get("certifications", []):
+        missing = [k for k in ("title", "provider", "url", "why", "checked") if not c.get(k)]
+        if missing: err(f"certification {c.get('title')!r} lacks {missing}")
+        if not str(c.get("url", "")).startswith("https://"): err(f"certification {c.get('title')!r}: url must be https")
     for ph in cur["phases"]:
         if sum(u["hours"] for u in ph["modules"]) != ph["hours"]:
             err(f"{ph['id']}: module hours {sum(u['hours'] for u in ph['modules'])} != phase hours {ph['hours']}")

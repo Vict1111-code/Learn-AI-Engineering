@@ -4,6 +4,10 @@ title: Red-teaming in practice
 minutes: 50
 ---
 
+## In plain words
+
+A security company hired by a bank tries, with permission, to get into the bank, so the bank learns where its doors are weak before a real thief does. It writes down every attempt and whether it worked, and tries again after each repair. Red-teaming an AI system is the same: a list of attacks, each with a clear sign of success, run several times because the model may resist once and fail the next time. Normal requests go in the list too, so the repairs do not lock out real customers. Remember this: count how often attacks work, with normal use checked beside them.
+
 ## Concept
 
 **Red-teaming** is testing a system by trying to make it misbehave, on purpose, with permission, so you find the failures before someone else does. For an AI application it covers two questions:

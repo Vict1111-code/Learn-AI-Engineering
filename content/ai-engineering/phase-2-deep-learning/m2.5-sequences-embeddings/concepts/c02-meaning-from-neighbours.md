@@ -4,6 +4,10 @@ title: "Meaning from neighbours: counting, skip-gram and their limits"
 minutes: 75
 ---
 
+## In plain words
+
+If a new student always sits with the footballers, eats with them and talks about last night's match, you can guess that this student plays football, without asking. Words are the same. A word that keeps turning up beside "ate", "bowl" and "soup" is probably food. So we count, or learn, which words keep company, and give words with the same company similar lists of numbers. Remember: the vectors only know the company that words kept in *your* text, not the world itself.
+
 ## Concept
 
 "I ate a bowl of *fufu* with soup." Even if you have never seen the word, you know it is food. You learned that from the words around it. This is the whole idea: **a word is known by the company it keeps.** Give words that appear in similar surroundings similar vectors, and the vectors begin to carry meaning. No labels are needed, only text. The results are useful, sometimes astonishing, and often misunderstood. This lesson shows both sides.

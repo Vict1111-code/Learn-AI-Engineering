@@ -4,6 +4,10 @@ title: "Reasoning models and rewards that can be checked"
 minutes: 60
 ---
 
+## In plain words
+
+A maths teacher at a secondary school does not need to like an answer: the teacher checks it against the answer key, and it is right or wrong. If the key is strict, pupils learn to solve the problems. If the key accepts "31 or 32 or 33", pupils learn to write lists. Models trained with rewards from a program are those pupils, and they are very good at finding a loose key. Remember: when a program gives the reward, the program must be strict, because every hole in it becomes a habit of the model.
+
 ## Concept
 
 For many tasks, the best judge is not a person: the answer to a maths problem is right or wrong, and a program passes its tests or it does not. If a program can check the answer, you can train without people and without a reward model. The model writes a solution, the checker gives 1 or 0, and the training pushes the model towards what scored. When the model is allowed to write its thinking before the answer, it learns to think longer, check its own work and try again. These are the **reasoning models**.

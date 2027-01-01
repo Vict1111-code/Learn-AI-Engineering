@@ -4,6 +4,10 @@ title: "Vector databases, filters and hybrid search"
 minutes: 70
 ---
 
+## In plain words
+
+A real shop search needs more than "closest in meaning". A customer wants shoes in size 42, in stock, under a price, and sometimes types an exact product code that must match letter for letter. A vector database keeps the meaning, the labels and the text together, so it can filter and search in one step. Keyword search is the friend who is great with names and codes, meaning search is the friend who understands what you mean, and asking both and merging their lists beats either alone. **Remember: filter inside the search, and combine keywords with meaning.**
+
 ## Concept
 
 A vector index alone answers one question: which vectors are closest? A real search needs more. "Closest *among articles in French*." "Closest *that this customer is allowed to see*." "Closest, but the query contains an order number, so an exact word match must win." A **vector database**, or a vector extension to an ordinary database such as **pgvector** for Postgres, stores the vectors together with the text and its **metadata**, keeps the index up to date as rows change, and lets you combine vector search with filters and ordinary queries.

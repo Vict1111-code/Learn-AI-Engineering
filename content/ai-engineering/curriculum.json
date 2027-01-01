@@ -463,5 +463,61 @@
         }
       ]
     }
+  ],
+  "certifications": [
+    {
+      "title": "AWS Certified Machine Learning Engineer - Associate",
+      "provider": "Amazon Web Services",
+      "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+      "level": "associate",
+      "fits_after": "phase 6",
+      "why": "Training, deploying and watching models on AWS. The new MLA-C02 version adds fine-tuning, RAG and agents; its standard exam is due early 2027.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "AWS Certified Generative AI Developer - Professional",
+      "provider": "Amazon Web Services",
+      "url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional",
+      "level": "professional",
+      "fits_after": "phase 6",
+      "why": "Building generative AI applications on AWS: RAG, agents, evaluation and safety. A 180-minute exam; aim for it after some real project work.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Professional Machine Learning Engineer",
+      "provider": "Google Cloud",
+      "url": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+      "level": "professional",
+      "fits_after": "phase 6",
+      "why": "Designing and running ML and foundation-model solutions on Google Cloud. Google recommends about three years of experience.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)",
+      "provider": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/",
+      "level": "associate",
+      "fits_after": "phase 4",
+      "why": "Building AI apps and agents on Azure. It replaces the Azure AI Engineer Associate (AI-102), which retired on June 30, 2026.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)",
+      "provider": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/",
+      "level": "associate",
+      "fits_after": "phase 3",
+      "why": "A one-hour entry exam on how large language models work, are trained and are served. It fits right after the transformers phase.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Databricks Certified Generative AI Engineer Associate",
+      "provider": "Databricks",
+      "url": "https://www.databricks.com/learn/certification/genai-engineer-associate",
+      "level": "associate",
+      "fits_after": "phase 5",
+      "why": "RAG applications, evaluation and deployment on Databricks. A 90-minute exam.",
+      "checked": "2027-01-01"
+    }
   ]
 }

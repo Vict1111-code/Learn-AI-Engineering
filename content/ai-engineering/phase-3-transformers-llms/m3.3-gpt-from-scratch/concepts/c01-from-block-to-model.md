@@ -4,6 +4,10 @@ title: From a block to a model
 minutes: 60
 ---
 
+## In plain words
+
+Building a GPT is like building a storey house once you can build one floor. At the bottom is a door where each word becomes a row of numbers. Above it, the same floor is built again and again. At the top is a window that looks at the whole list of words and gives each one a score: how likely is it to come next? Remember this: a GPT is a door, a stack of equal floors, and a window, and nothing more.
+
 ## Concept
 
 You have the block. A GPT is surprisingly little more: a table that turns each token into a vector, a stack of blocks, one last normalization, and an output that gives every token of the vocabulary a score. That is all. The model that writes your emails has the same plan, only larger.

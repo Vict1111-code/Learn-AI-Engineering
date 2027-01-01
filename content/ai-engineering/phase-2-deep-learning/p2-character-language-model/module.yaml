@@ -45,6 +45,28 @@ videos:
     duration: about 1 h 15 min
     why: The second of your three models, on another dataset. Watch it before you write the MLP, then close it.
     use_with: [c01]
+  - title: "The spelled-out intro to language modeling: building makemore"
+    channel: Andrej Karpathy
+    youtube_id: PaCmpygFfXo
+    duration: about 2 h
+    why: The first of your three models, the bigram, built from counts and then as a network, with the loss explained from scratch. Example 1 is its first hour in ten lines.
+    use_with: [c01]
+  - title: "Let's build GPT: from scratch, in code, spelled out."
+    channel: Andrej Karpathy
+    youtube_id: kCc8FmEb1nY
+    duration: about 2 h
+    why: The same small transformer on the same Shakespeare text. Try guide 2 alone first; watch it when you are stuck, or afterwards to compare your code with his.
+    use_with: [c02]
+  - title: Attention in transformers, step-by-step | Deep Learning Chapter 6
+    channel: 3Blue1Brown
+    youtube_id: eMlx5fFNoYc
+    why: What queries, keys and values do, and why the mask makes it a language model. The best pictures of the one new piece in guide 2.
+    use_with: [c02]
+  - title: Transformers, the tech behind LLMs | Deep Learning Chapter 5
+    channel: 3Blue1Brown
+    youtube_id: wjZofJX0v4M
+    why: The whole path from tokens to embeddings to the next-token probabilities, and how sampling with a temperature works. A map of your project before you start.
+    use_with: [c01, c02]
 resources:
   - title: Neural Networks, Zero to Hero (all lectures and links)
     url: https://karpathy.ai/zero-to-hero.html
@@ -54,12 +76,35 @@ resources:
     url: https://karpathy.github.io/2019/04/25/recipe/
     type: article
     why: Read it once more before you start the transformer.
+  - title: The Unreasonable Effectiveness of Recurrent Neural Networks
+    url: https://karpathy.github.io/2015/05/21/rnn-effectiveness/
+    type: article
+    why: A character-level model trained on all of Shakespeare, with samples at different temperatures. Compare its samples with yours, and notice how it shows what single units learned.
+    use_with: [c01, c03]
+  - title: The Illustrated Transformer (Jay Alammar)
+    url: https://jalammar.github.io/illustrated-transformer/
+    type: article
+    why: Self-attention, several heads, residual connections and layer norm, drawn step by step. Read the part on self-attention with guide 2.
+    use_with: [c02]
+  - title: Attention Is All You Need (Vaswani and others)
+    url: https://arxiv.org/abs/1706.03762
+    type: paper
+    why: The paper that introduced the transformer. Read section 3 on the model and look at its ablation table; your ablations follow the same idea on a small scale.
+    use_with: [c02, c03]
 github_examples:
   - title: karpathy/nn-zero-to-hero
     url: https://github.com/karpathy/nn-zero-to-hero
     type: course code
     why: Notebooks for every step. Compare them with your code after the checker has passed.
-related_practice: []
+related_practice:
+  - title: "NLP scraper (01 Edu AI project, optional extra)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/nlp-scraper
+    type: optional extra project, 1 to 2 weeks, needs spaCy and scikit-learn
+    why: "A news pipeline: entities, a topic classifier on the labelled BBC files it provides, sentiment and embedding similarity. A good second text project after this one. Use the BBC files instead of scraping a site, and report the topic classifier against a bag-of-words baseline, as you did here."
+  - title: "Document categorization (01 Edu AI piscine, optional extra)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/document-categorization
+    type: optional extra project, 1 to 2 weeks, needs a deep-learning framework
+    why: "Sort documents into categories and tag them, starting from a baseline and then with a pretrained model. Keep it for after Phase 3, when you know fine-tuning; the habit from this project (baseline first, ablations, an honest report) is what makes it good."
 project:
   title: Character-level Language Model
   hours_budget: 16

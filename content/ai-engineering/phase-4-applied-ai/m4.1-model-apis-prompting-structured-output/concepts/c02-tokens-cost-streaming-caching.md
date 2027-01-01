@@ -4,6 +4,10 @@ title: "Tokens, cost, streaming and prompt caching"
 minutes: 60
 ---
 
+## In plain words
+
+A model reads and writes in small pieces called tokens, a bit like a taxi meter that counts every hundred metres. You pay for every piece you send and every piece you get back, and the pieces it writes cost more than the pieces it reads. Streaming is like a waiter bringing dishes one by one as they are ready, instead of making you wait for the whole table. Caching is like the cook keeping the soup base ready, so the same long start of an order costs less the next time. **Remember: count the tokens, because they are both your bill and your users' waiting time.**
+
 ## Concept
 
 You pay for tokens, and your users wait for them. Input tokens (everything you send) are cheaper per token than output tokens (what the model writes), but you usually send far more of them. Two techniques change the picture: **streaming** shows the answer while it is being written, so users see the first words sooner, and **prompt caching** lets the provider reuse the work on a long, unchanged beginning of your prompt, so repeated calls cost less and start faster.

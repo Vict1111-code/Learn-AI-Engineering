@@ -10,7 +10,8 @@ export interface Phase { id: string; number: number; title: string; goal: string
 export interface Course { id: string; title: string; summary: string }
 export interface PlanItem { kind: "concept" | "exercise" | "project"; id: string; done: boolean; title?: string }
 export interface PlanDay { day: number; title: string; focus: string; items: PlanItem[]; done: boolean }
-export interface Curriculum { course_id: string; pass_mark: number; phases: Phase[] }
+export interface Certification { title: string; provider: string; url: string; level?: string; fits_after?: string; why: string; checked: string }
+export interface Curriculum { course_id: string; pass_mark: number; phases: Phase[]; certifications: Certification[] }
 
 export interface Dashboard {
   today: string; streak_days: number; xp: number; units_passed: number; units_total: number;

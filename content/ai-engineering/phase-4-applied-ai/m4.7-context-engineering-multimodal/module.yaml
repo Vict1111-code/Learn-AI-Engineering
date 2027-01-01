@@ -8,7 +8,7 @@ summary: >
   and a budget with priorities; how long conversations and long agent runs stay within budget through tool-result
   clearing, compaction, pinned notes, just-in-time loading and sub-agents; how images and documents become tokens, what
   they cost and when to send text instead; and how audio and video become transcripts, timestamps and sampled frames,
-  with privacy and injection risks handled. The four exercises run in the browser; the project is a claims assistant that
+  with privacy and injection risks handled. The eight exercises run in the browser; the project is a claims assistant that
   answers questions about long email threads and receipts accurately within a budget.
 objectives:
   - Explain context rot and the costs of long prompts, and write a token budget with priorities for a real assistant.
@@ -45,6 +45,18 @@ videos:
     youtube_id: lOD_EE96jhM
     why: How an image is turned into tokens a language model can read, and where vision models still struggle.
     use_with: [c04]
+  - title: "LLM Chronicles #6.3: Multi-Modal LLMs for Image, Sound and Video"
+    channel: Donato Capitella
+    url: https://www.youtube.com/watch?v=_sGwL6RAsUc
+    youtube_id: _sGwL6RAsUc
+    why: How images, audio and video are turned into tokens a language model can read. Watch it with lessons 4 and 5.
+    use_with: [c04, c05]
+  - title: "Word Error Rate (WER) Explained - Measuring the performance of speech recognition systems"
+    channel: DataMListic
+    url: https://www.youtube.com/watch?v=hoEWRdHi7dI
+    youtube_id: hoEWRdHi7dI
+    why: Substitutions, deletions and insertions on a worked example, which is exercise 7.
+    use_with: [c05]
 resources:
   - title: "Effective context engineering for AI agents (Anthropic)"
     url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
@@ -91,24 +103,49 @@ resources:
     type: book
     why: Prompt engineering, context length and retrieval, with the trade-offs between long context and RAG.
     use_with: [c01, c03]
+  - title: "Context Engineering for AI Agents: Lessons from Building Manus"
+    url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+    type: article
+    why: A production team's lessons on cache hit rate, a stable prefix, files as memory and a to-do list kept near the end. Read it after lessons 2 and 3.
+    use_with: [c02, c03]
+  - title: "Speech and Language Processing (Jurafsky and Martin, 3rd edition draft)"
+    url: https://web.stanford.edu/~jurafsky/slp3/
+    type: free book
+    why: The standard free textbook. Chapter 2 has minimum edit distance and chapter 16 automatic speech recognition, the ideas behind exercise 7.
+    use_with: [c05]
+  - title: "Whisper (OpenAI)"
+    url: https://github.com/openai/whisper
+    type: source code
+    why: The open speech recognition model from lesson 5's paper. Run it on your own computer on a recording of your own voice and measure its WER with exercise 7.
+    use_with: [c05]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "NLP (exercise 7: bag of words)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/nlp
+    type: exercise, 1 to 2 hours, Python with scikit-learn and pandas (on your own computer)
+    why: "Word counts for a set of texts with CountVectorizer: the representation behind exercise 5's passage picker. Afterwards, rank the tweets by overlap with a question of your own."
+    use_with: [c02]
+  - title: "string_tokenizer_count"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/string-tokenizer-count
+    type: exercise, 20 minutes, Python
+    why: "Lowercase, remove punctuation and count words: the same cleaning that exercises 5 and 7 start with. Note that words are not tokens; a model's tokenizer counts differently."
+    use_with: [c01]
 plan:
   - day: 1
     title: The budget
-    focus: Lessons 1 and 2, Anthropic's context engineering article and the caching pages. Exercises 1 and 4.
+    focus: Lessons 1 and 2, Anthropic's context engineering article and the caching pages. Exercises 1 and 4, then 5 (passages in reading order) and 6 (the cache bill over a day).
     concepts: [c01, c02]
-    exercises: [e01-a-context-budget, e04-cache-friendly-prompts]
+    exercises: [e01-a-context-budget, e04-cache-friendly-prompts, e05-pick-passages-by-word-overlap, e06-cache-bill-with-expiry]
   - day: 2
     title: Long conversations
-    focus: Lesson 3 and the LangChain talk. Exercise 2 compacts a conversation without losing pinned facts.
+    focus: Lesson 3 and the LangChain talk. Exercise 2 compacts a conversation without losing pinned facts; exercise 8 keeps the claim notes.
     concepts: [c03]
-    exercises: [e02-compact-a-conversation]
+    exercises: [e02-compact-a-conversation, e08-claim-notes-that-last]
   - day: 3
     title: Images, audio and video
-    focus: Lessons 4 and 5 and the vision docs. Exercise 3 plans image inputs within a budget.
+    focus: Lessons 4 and 5 and the vision docs. Exercise 3 plans image inputs within a budget; exercise 7 measures a transcript.
     concepts: [c04, c05]
-    exercises: [e03-plan-image-inputs]
+    exercises: [e03-plan-image-inputs, e07-word-error-rate]
   - day: 4
     title: The claims assistant
     focus: Build the send-everything baseline and the evaluation first, then the builder, notes and compaction, and compare.

@@ -4,6 +4,10 @@ title: "Audio, video and multimodal pipelines: turning media into the right cont
 minutes: 60
 ---
 
+## In plain words
+
+Nobody watches a whole day of shop camera footage to find one argument at the counter. You read the log, jump to the right ten minutes, and look at a few still pictures. Audio and video are the same for a model: too long and too costly to send whole. You turn the recording into a transcript with times, pick a few useful frames, and fetch more only when a question needs it. The one thing to remember: turn media into the smallest useful text and pictures first, then go back to the source for detail.
+
 ## Concept
 
 Audio and video are the most expensive and the least structured inputs you will handle. A 20-minute call is about 3,000 spoken words. A 20-minute video at one frame per second is 1,200 images. Almost never should all of it go to a model at once. The job is the same as in lessons 1 to 4: turn the media into the **smallest set of useful context** (a transcript with timestamps, a few well-chosen frames, a list of segments) and fetch more only when a question needs it.

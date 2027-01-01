@@ -65,3 +65,171 @@ $0.00088 per request, $44.00 per day, $1,320 per month
 | `stopped_because` | `status` and incomplete details | `stop_reason` |
 
 **Scenario.** *Your main provider has an outage.* With one adapter per provider behind the same interface, switching is a config change, and your regression tests tell you within minutes whether the other model is good enough for each prompt.
+
+## Example 6. Why a long chat costs more every turn
+
+The model remembers nothing, so every turn sends the whole conversation again (lesson 1). Here is a bakery chat where the customer asks the same short question twenty times, counted with the rough rule of four characters per token.
+
+```python
+def tokens(text):
+    return max(1, (len(text) + 3) // 4) + 4        # about 4 characters a token, plus 4 per message
+
+
+system = {"role": "system", "content": "You answer for Ada's Bakery in Ikeja. Be brief and polite."}
+question = "Can I change the icing on my order to chocolate, please?"
+answer = "Yes, you can change it until 6 p.m. the day before delivery."
+
+history = [system]
+for turn in range(1, 21):
+    history.append({"role": "user", "content": question})
+    sent = sum(tokens(m["content"]) for m in history)
+    history.append({"role": "assistant", "content": answer})
+    if turn in (1, 5, 10, 20):
+        print(f"turn {turn:2}: {sent:4} input tokens sent")
+
+total = 0
+history = [system]
+for turn in range(1, 21):
+    history.append({"role": "user", "content": question})
+    total += sum(tokens(m["content"]) for m in history)
+    history.append({"role": "assistant", "content": answer})
+print("a 20-turn chat sends", total, "input tokens in all")
+```
+
+It prints:
+
+```text
+turn  1:   37 input tokens sent
+turn  5:  185 input tokens sent
+turn 10:  370 input tokens sent
+turn 20:  740 input tokens sent
+a 20-turn chat sends 7770 input tokens in all
+```
+
+The twentieth turn sends twenty times as much as the first, and the whole chat sends 7,770 tokens although the customer typed about 300. The cost of a chat grows with the square of its length, not in a straight line.
+
+**Scenario.** *A customer keeps a support chat open all afternoon.* Without a limit, each new question costs more than the one before. Exercise 5 gives you `trim_history`, which keeps the system message and only the newest turns that fit a budget.
+
+*What if* the chat also attached a 2,000-token order history to the system message? Every turn would pay for it again, so it would add 40,000 tokens to this chat. That is where prompt caching (lesson 2) earns its money: a long, unchanged beginning is cheaper the second time.
+
+## Example 7. Retries with jitter, against a model that fails on purpose
+
+A fake model is just a function. This one fails with the statuses you plan, then answers. The sleep is injected, so the example records the waits instead of waiting, and the random numbers come from a seeded generator, so you get the same waits every time.
+
+```python
+import random
+
+
+class APIError(Exception):
+    def __init__(self, status):
+        super().__init__(f"HTTP {status}")
+        self.status = status
+
+
+def flaky_model(script):
+    """A fake model: fails with the planned statuses, then answers."""
+    plan = list(script)
+
+    def call(prompt):
+        if plan:
+            raise APIError(plan.pop(0))
+        return f"answer to {prompt!r}"
+    return call
+
+
+def call_with_retries(call, prompt, sleep, rng, max_retries=3, base=0.5, cap=8.0):
+    for attempt in range(max_retries + 1):
+        try:
+            return call(prompt)
+        except APIError as e:
+            if e.status not in (429, 500, 503) or attempt == max_retries:
+                raise
+            wait = min(cap, base * 2 ** attempt) * (0.5 + 0.5 * rng.random())
+            sleep(wait)
+
+
+waits = []
+rng = random.Random(7)
+print(call_with_retries(flaky_model([503, 429]), "opening hours", waits.append, rng))
+print("waited", [round(w, 2) for w in waits])
+
+waits.clear()
+try:
+    call_with_retries(flaky_model([401]), "opening hours", waits.append, rng)
+except APIError as e:
+    print("gave up at once on", e, "after", len(waits), "waits")
+
+waits.clear()
+try:
+    call_with_retries(flaky_model([503] * 9), "opening hours", waits.append, rng)
+except APIError as e:
+    print("gave up on", e, "after", len(waits), "waits:", [round(w, 2) for w in waits])
+```
+
+It prints:
+
+```text
+answer to 'opening hours'
+waited [0.33, 0.58]
+gave up at once on HTTP 401 after 0 waits
+gave up on HTTP 503 after 3 waits: [0.41, 0.54, 1.54]
+```
+
+Three cases, three behaviours: two busy errors are retried with growing, jittered waits; a 401 is never retried, because a wrong key stays wrong; and a provider that stays down gets three retries and then an honest error.
+
+**Scenario.** *Your provider has a bad minute at lunchtime.* A thousand clients retry together. With jitter, their retries spread out instead of landing at the same moment and knocking the service down again.
+
+*What if* you retried the 401 as well? Each request would wait about 2.5 seconds before failing anyway, and your logs would say "temporary error" while the real problem, a revoked key, went unnoticed. This is Example 1 in code.
+
+## Example 8. A prompt with a version number
+
+A prompt template lives under a name and a version, so every answer can be traced to the exact words that produced it (lesson 5). The fake model below behaves like a real one does with a vague scale: it invents its own.
+
+```python
+import json
+from string import Template
+
+PROMPTS = {
+    ("ticket", "v1"): Template("Turn this message into JSON with category and urgency (1-5):\n$message"),
+    ("ticket", "v2"): Template("Turn this message into JSON with category (billing, delivery, other) "
+                               "and urgency (1 = can wait, 5 = needed today):\n$message"),
+}
+
+
+def fake_model(prompt):
+    """Pretend model: it only uses the words 'needed today' when the prompt explains the scale."""
+    urgent = "today" in prompt.lower()
+    explained = "needed today" in prompt
+    urgency = 5 if urgent and explained else (9 if urgent else 2)
+    return json.dumps({"category": "delivery", "urgency": urgency})
+
+
+def run(name, version, message):
+    prompt = PROMPTS[(name, version)].substitute(message=message)
+    reply = json.loads(fake_model(prompt))
+    ok = 1 <= reply["urgency"] <= 5
+    print(f"{name}@{version}: urgency={reply['urgency']} valid={ok}")
+
+
+for version in ("v1", "v2"):
+    run("ticket", version, "My cake never arrived and the party is today!")
+
+try:
+    PROMPTS[("ticket", "v2")].substitute(mesage="typo in the name")
+except KeyError as e:
+    print("missing value:", e)
+```
+
+It prints:
+
+```text
+ticket@v1: urgency=9 valid=False
+ticket@v2: urgency=5 valid=True
+missing value: 'message'
+```
+
+Version 1 never says what the numbers mean, so the model answers 9 on a scale of 1 to 5. Version 2 explains the scale, and the answer is valid. `Template.substitute` raises `KeyError` for a misspelt name, so a typo fails in your code instead of reaching the model as the literal text `$message`.
+
+**Scenario.** *A teammate edits the ticket prompt on Friday.* Because the version is in every log line, Monday's odd urgencies can be traced to `ticket@v3` in one query, and rolled back to `v2` by changing one name.
+
+*What if* the prompt were glued together with `+` and f-strings in three different files? Nobody could say which words a given answer came from, and a regression test (exercise 4) would have nothing fixed to test.

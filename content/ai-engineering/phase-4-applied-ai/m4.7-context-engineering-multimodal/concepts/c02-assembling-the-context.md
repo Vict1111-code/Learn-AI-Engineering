@@ -4,6 +4,10 @@ title: "Assembling the context: structure, order, budgets and caching"
 minutes: 65
 ---
 
+## In plain words
+
+Packing a bag for a long bus journey is a good picture. You label the pouches so you can find things, you put the things you use every trip at the bottom where they stay, and the snack for today on top. When the bag is too small, you decide in advance what stays home, instead of finding out at the door. A context builder does the same for every model call: clear labels, steady parts first, and a planned way to drop or shorten things. The one thing to remember: one tested function should build every call, so nothing is left to chance.
+
 ## Concept
 
 Once you know what should go into a call, you still have to put it together. The same material, arranged differently, gives different answers and different bills. Three decisions matter on every call:

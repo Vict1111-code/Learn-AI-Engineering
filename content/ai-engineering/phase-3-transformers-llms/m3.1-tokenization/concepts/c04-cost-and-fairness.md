@@ -4,6 +4,10 @@ title: "The price of a language: tokens, limits and fairness"
 minutes: 60
 ---
 
+## In plain words
+
+A bus company charges by the seat, and some passengers have to buy two or three seats for the same trip. With language models, the seat is a token. A sentence in English may need 20 tokens, and the same sentence in Yoruba or Hausa may need 50 or more. Those users pay more, wait longer for the answer, and can fit less into the model's memory. Remember this: the tokenizer decides who pays how much, so measure it for the languages of your users.
+
 ## Concept
 
 You pay for language models per token. The context limit is counted in tokens, and the waiting time grows with every token of the answer. So the tokenizer decides about money, memory and speed. And it does not treat everybody equally: a text in Yoruba can cost several times as many tokens as the same text in English. The users with the longer texts pay more, wait longer, and can show the model less. This lesson gives you real numbers, the reasons behind them, and what an engineer can do.

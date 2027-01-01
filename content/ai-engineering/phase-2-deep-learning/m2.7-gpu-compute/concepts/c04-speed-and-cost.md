@@ -4,6 +4,10 @@ title: "Speed and cost: find the bottleneck before you pay"
 minutes: 60
 ---
 
+## In plain words
+
+At a busy restaurant, buying a faster stove is useless if the cook waits most of the evening for the vegetables to arrive. First you watch one service with a clock: how long for the delivery, the cutting, the cooking, the plating. Then you fix the slowest part. A training step has stages too: loading the data, moving it to the GPU, the forward and backward pass, the update. Measure each one before you spend money. Remember: only the slowest stage is worth speeding up, and the GPU is not always the slowest.
+
 ## Concept
 
 GPU time costs money, and a surprising part of it is spent waiting: for data, for a `print`, for one slow operation. The rule for making things faster is old and still ignored: **measure first**. A training step has a few stages, one of them is the slowest, and only that one is worth your work. This lesson shows you how to measure correctly, which is harder on a GPU than you think, and how to decide whether a faster machine would help at all.

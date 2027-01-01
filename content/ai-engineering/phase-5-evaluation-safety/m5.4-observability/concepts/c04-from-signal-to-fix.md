@@ -4,6 +4,10 @@ title: From a signal to a fix, and back into evals
 minutes: 50
 ---
 
+## In plain words
+
+When a generator in an estate keeps cutting out, a good electrician does not guess. She asks when it started, which houses are affected, and what changed that day, then tests one cause at a time. After the fix she watches that it stays fixed, and adds a check so she will hear about it sooner next time. Incidents in an AI system are handled the same way: notice, narrow down, read a few examples, fix, confirm, and turn what you learned into new tests. Remember this: narrow the problem by time and by kind before you read the details.
+
 ## Concept
 
 Observability earns its keep during incidents: something moved, and you need to know what, since when, why, and how to stop it happening again. A repeatable path helps more than clever tools:

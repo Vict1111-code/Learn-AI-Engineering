@@ -4,6 +4,10 @@ title: Personal data in logs and traces
 minutes: 45
 ---
 
+## In plain words
+
+A clinic keeps records, but it does not pin patients' phone numbers on the notice board. Customers type their emails, phone numbers and worries into a chat box, and if you record everything, your logs become that notice board. So you record only what you need, remove private details before they are stored, decide who may read the logs, and throw them away after a set time. Keep the order numbers you need for fixing problems. Remember this: logs are for fixing the system, not for keeping people's private details.
+
 ## Concept
 
 AI apps log more personal data than most software, because the input is whatever people type. Users paste their email address, phone number, card details, medical worries and other people's names into a chat box. If your traces capture prompts and replies, your tracing backend now holds all of it, often with wider access and longer retention than the product database.

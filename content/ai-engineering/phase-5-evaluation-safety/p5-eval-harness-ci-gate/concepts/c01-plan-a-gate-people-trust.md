@@ -4,6 +4,10 @@ title: "The plan: a release gate people trust"
 minutes: 40
 ---
 
+## In plain words
+
+At a factory gate, every lorry is checked against the same list before it leaves: the weight, the seal, the papers. The guard does not decide by mood, and the list is written down where everybody can read it. An eval harness and a release gate are that guard for changes to an AI assistant. The harness runs the same test cases on the new version and the old one; the gate decides from written rules whether the change may go out. Remember this: the same checks, the same rules, every change, with the reason written down.
+
 ## Concept
 
 An **eval harness** is the code that runs your system on a fixed set of cases, scores every output the same way, and produces numbers you can compare. A **release gate** is a set of rules on top of it that turns those numbers into a decision: this change may ship, or it may not, and here is why.

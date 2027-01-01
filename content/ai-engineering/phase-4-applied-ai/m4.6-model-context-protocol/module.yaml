@@ -9,7 +9,7 @@ summary: >
   paged tools/list and tools/call, and the difference between protocol errors and tool errors; build servers with the
   official Python SDK and design their tools for models; connect your own agent to several servers with prefixed,
   allow-listed tools; and defend against poisoned tool descriptions, rug pulls, over-powered tokens and token passthrough.
-  The four exercises run in the browser; the project is a help-centre MCP server with access control, an agent that uses
+  The eight exercises run in the browser; the project is a help-centre MCP server with access control, an agent that uses
   it safely, and a security review.
 objectives:
   - Explain host, client and server, choose between tools, resources and prompts, and choose stdio or Streamable HTTP.
@@ -40,6 +40,18 @@ videos:
     youtube_id: kQmXtrmQ5Zg
     why: "The long workshop from one of MCP's builders: servers, clients, agents and where the protocol is going. It predates the stateless version, so its handshake is the legacy initialize of lesson 2."
     use_with: [c03, c04]
+  - title: "MCP vs API: Simplifying AI Agent Integration with External Data"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=7j1t3UZA1TY
+    youtube_id: 7j1t3UZA1TY
+    why: How MCP differs from calling a REST API directly, with discovery and one shape for every tool. Watch it after lesson 1.
+    use_with: [c01, c04]
+  - title: "MCP Security Fundamentals Course"
+    channel: freeCodeCamp.org
+    url: https://www.youtube.com/watch?v=gYXLRMycVMk
+    youtube_id: gYXLRMycVMk
+    why: About two hours on how agents with tools get attacked and how to defend them, with the "lethal trifecta" of private data, untrusted content and a way out. Watch it in parts with lesson 5.
+    use_with: [c05]
 resources:
   - title: "Model Context Protocol specification (latest)"
     url: https://modelcontextprotocol.io/specification/latest
@@ -76,24 +88,49 @@ resources:
     type: book
     why: The tools and agents sections give the background on tool design and tool-use failures that MCP servers inherit.
     use_with: [c03, c05]
+  - title: "JSON-RPC 2.0 Specification"
+    url: https://www.jsonrpc.org/specification
+    type: standard
+    why: The short standard under MCP. Read the sections on request, notification, response and error objects; they are exercises 1 and 7.
+    use_with: [c02]
+  - title: "JSON Schema reference"
+    url: https://json-schema.org/understanding-json-schema/reference
+    type: official docs
+    why: Types, enum, string and number limits, required and additionalProperties, the keywords that exercise 5 checks.
+    use_with: [c03]
+  - title: "Model Context Protocol has prompt injection security problems (Simon Willison)"
+    url: https://simonwillison.net/2025/Apr/9/mcp-prompt-injection/
+    type: article
+    why: Rug pulls, shadowing and hidden instructions in tool descriptions, explained by the person who named prompt injection. Read it with lesson 5.
+    use_with: [c05]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "object_to_json"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/object-to-json
+    type: exercise, 30 minutes, Python
+    why: "Check that a JSON registration has the keys it needs, then turn an object back into JSON. A warm-up for exercise 5; return a clear error instead of an empty object when keys are missing."
+    use_with: [c03]
+  - title: "credentials_searches"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/credentials-searches
+    type: exercise, 45 minutes, Python
+    why: "Find password and secret keys anywhere in nested JSON. Exercise 6 does the same walk to redact them. The original copies the values into a new file; in real systems, report where a secret is, never its value."
+    use_with: [c05]
 plan:
   - day: 1
     title: Why MCP, and the messages
-    focus: Lessons 1 and 2 with the codebasics and IBM videos. Exercise 1 parses and answers JSON-RPC lines.
+    focus: Lessons 1 and 2 with the codebasics and IBM videos. Exercise 1 parses and answers JSON-RPC lines; exercise 7 is the client that matches the replies.
     concepts: [c01, c02]
-    exercises: [e01-json-rpc-messages]
+    exercises: [e01-json-rpc-messages, e07-a-client-that-matches-replies]
   - day: 2
     title: Building a server
-    focus: Lesson 3 and the SDK docs. Exercise 2 builds discover, paged listing and validated calls.
+    focus: Lesson 3 and the SDK docs. Exercise 2 builds discover, paged listing and validated calls; exercise 5 checks arguments against the schema.
     concepts: [c03]
-    exercises: [e02-a-minimal-server]
+    exercises: [e02-a-minimal-server, e05-check-tool-arguments]
   - day: 3
     title: Hosts and security
-    focus: Lessons 4 and 5 and the security best practices page. Exercises 3 and 4 build the host adapter and the audit.
+    focus: Lessons 4 and 5 and the security best practices page. Exercises 3 and 4 build the host adapter and the audit; 6 and 8 clean and label what servers send back.
     concepts: [c04, c05]
-    exercises: [e03-a-host-tool-adapter, e04-audit-tool-descriptions]
+    exercises: [e03-a-host-tool-adapter, e04-audit-tool-descriptions, e06-redact-secrets-in-results, e08-mark-untrusted-resources]
   - day: 4
     title: The help-centre server
     focus: Get mcp_smoke.py passing on one tool, add access control and tests, then connect your agent and write SECURITY.md.

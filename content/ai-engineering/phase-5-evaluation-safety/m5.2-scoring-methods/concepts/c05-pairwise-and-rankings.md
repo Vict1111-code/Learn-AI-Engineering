@@ -4,6 +4,10 @@ title: Pairwise judging, position bias and ratings
 minutes: 45
 ---
 
+## In plain words
+
+At a tasting, people find it easy to say which of two jollof rice pots they prefer, and hard to give one pot a mark out of ten. Comparing two answers side by side works the same way for people and for model judges. But a judge, like a tired taster, may favour whichever pot it tries first, or the bigger portion. So you show each pair in both orders and count draws honestly. Remember this: compare in both orders, or the order may be what you are measuring.
+
 ## Concept
 
 Sometimes "does this pass?" is the wrong question. For "which answer is clearer?" or "which summary would a customer prefer?", people find it far easier to **compare two outputs** than to grade one on an absolute scale, and so do model judges. This is **pairwise** evaluation: show the judge (or a person) answer A and answer B for the same input, and ask which is better, or whether they are tied.

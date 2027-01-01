@@ -4,6 +4,10 @@ title: "Better retrieval: query rewriting, reranking, diversity and the token bu
 minutes: 70
 ---
 
+## In plain words
+
+Asking a librarian "and that one?" gets you nowhere; asking "Do you have the 2024 edition of the tax guide?" gets you the book. Rewriting the question first is the same idea. Then the librarian brings twenty books, and a careful helper reads the first page of each and puts the best ones on top, which is reranking. Your bag only holds five books, so you skip copies of the same book and take five different useful ones. **Remember: improve the question before the search, and choose carefully what reaches the model after it.**
+
 ## Concept
 
 Module 4.2 gave you hybrid search. In a RAG system you can do better still, because you control what happens **before** the search (the query) and **after** it (which of the candidates reach the model). Three techniques carry most of the gain:

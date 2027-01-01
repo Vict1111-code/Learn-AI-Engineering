@@ -4,6 +4,10 @@ title: "Recurrent networks: reading with a memory"
 minutes: 60
 ---
 
+## In plain words
+
+Picture a conductor at the bus park who calls out the stops one by one and keeps a small notebook. At each stop he reads the next name, looks at his notebook, and writes a new short note that mixes the two. He uses the same habit at every stop, so the route can be as long as you like. A recurrent network reads a text the same way: one token, one updated note, again and again. Remember: the note (the hidden state) is the network's only memory, and it is rewritten at every step.
+
 ## Concept
 
 To understand a sentence you read from left to right and keep the important things in mind. A **recurrent neural network (RNN)** does the same. It has a **hidden state**, a list of numbers that serves as its memory. At every step it looks at the next token and at its memory, and writes a new memory. The same weights are used at every step, so it can read a text of any length. If it must guess the *next* token at each step, you have a **language model**. And a language model can write.

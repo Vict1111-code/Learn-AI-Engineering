@@ -8,7 +8,7 @@ summary: >
   You turn traces into the golden signals, plus cost and quality, report percentiles instead of averages, and set SLOs
   with error budgets and alerts that use baselines, traffic minimums and persistence. You keep personal data out of
   telemetry with redaction at the source, retention and access rules. Finally you work an incident from signal to
-  cause to fix, and feed it back into your evals. The four exercises run in the browser; the project finds three
+  cause to fix, and feed it back into your evals. The eight exercises run in the browser; the project finds three
   incidents in a week of traces and produces an export that is safe to share.
 objectives:
   - Read a trace as a span tree and say where its time and cost went.
@@ -45,6 +45,11 @@ videos:
     youtube_id: E3ReKuJ8ewA
     why: SLIs, SLOs and error budgets in four minutes, from the team that wrote the SRE book.
     use_with: [c02]
+  - title: "SLIs, SLOs, SLAs, oh my! (class SRE implements DevOps)"
+    channel: Google Cloud Tech
+    youtube_id: tEylFyxbDLE
+    why: Two Google engineers on what to measure, what to promise and what happens when the error budget runs out. Watch it after the four-minute SLO video.
+    use_with: [c02]
 resources:
   - title: "Inside the LLM Call: GenAI Observability with OpenTelemetry (OpenTelemetry blog)"
     url: https://opentelemetry.io/blog/2026/genai-observability/
@@ -76,28 +81,52 @@ resources:
     type: book
     why: Monitoring, observability and user feedback for AI applications, including implicit feedback signals.
     use_with: [c02, c04]
+  - title: "Alerting on SLOs (Google SRE workbook, chapter 5)"
+    url: https://sre.google/workbook/alerting-on-slos/
+    type: book
+    why: Six ways to alert on an SLO, from a plain threshold to burn rates over two windows, each judged by precision, recall and detection time, the scorecard of exercise 8. Free online.
+    use_with: [c02]
+  - title: "Logging Cheat Sheet (OWASP)"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+    type: official docs
+    why: What to log for investigations and what to keep out (session ids, secrets, personal and card data), with masking and hashing as the alternatives.
+    use_with: [c03]
+  - title: "hmac: keyed hashing (Python docs)"
+    url: https://docs.python.org/3/library/hmac.html
+    type: official docs
+    why: The standard library module behind exercise 7's pseudonyms. Read the note on compare_digest too.
+    use_with: [c03]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: train-and-evalute-machine-learning-models (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models
+    type: extra practice, one day, needs scikit-learn
+    why: "Its warning about imbalanced data is exercise 8's lesson: incident hours are rare, so accuracy flatters any alert. Do exercises 2 and 4 on your own computer, then score one of your own alerts with precision and recall."
+    use_with: [c02]
 plan:
   - day: 1
     title: Reading traces
-    focus: Lesson 1, the two OpenTelemetry videos, exercise 1. Run make_traces.py and print three traces as trees.
+    focus: Lesson 1, the two OpenTelemetry videos, exercises 1 and 5. Run make_traces.py, print three traces as trees and work out what each one cost.
     concepts: [c01]
-    exercises: [e01-span-tree]
+    exercises: [e01-span-tree, e05-cost-from-traces]
   - day: 2
     title: Signals and promises
-    focus: Lesson 2, the SLO video, SRE chapter 6, exercises 2 and 4. Compute the project's daily metrics.
+    focus: Lesson 2, the two SLO videos, SRE chapter 6, exercises 2, 4 and 8. Compute the project's daily metrics, then score your alert against a week of incidents.
     concepts: [c02]
-    exercises: [e02-latency-slo, e04-hourly-alerts]
+    exercises: [e02-latency-slo, e04-hourly-alerts, e08-alert-scorecard]
   - day: 3
     title: Keeping people's data out
-    focus: Lesson 3 and exercise 3. Write the project's redacted export and test it on every phone format.
+    focus: Lesson 3, exercises 3 and 7. Write the project's redacted export, test it on every phone format, and keep user ids as pseudonyms.
     concepts: [c03]
-    exercises: [e03-redaction]
+    exercises: [e03-redaction, e07-pseudonymise]
   - day: 4
-    title: The incidents
-    focus: Lesson 4 and the LangChain video. Find the three incidents, read their traces, write REPORT.md.
+    title: Narrowing an incident
+    focus: Lesson 4 and the LangChain video. Exercise 6, then run it on the project's week of traces to find the three suspects.
     concepts: [c04]
+    exercises: [e06-localise-incident]
+  - day: 5
+    title: The incidents
+    focus: Read the affected traces for each incident, write the fixes and the new eval cases, and finish REPORT.md.
     project: true
 project:
   title: A Week of Traces, Three Incidents

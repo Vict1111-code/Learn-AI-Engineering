@@ -4,6 +4,10 @@ title: "Text is bytes: what a model really reads"
 minutes: 50
 ---
 
+## In plain words
+
+A model cannot read letters, just as a till in a shop cannot read the name of a product. The till reads a barcode: a row of numbers. A computer stores every letter as a small row of numbers too, called bytes. An English letter takes one byte, but the naira sign or a Yoruba letter with a dot takes two or three. Two letters that look the same on the screen can even have different rows of numbers behind them. Remember this: the model reads the numbers, never the look of the letters.
+
 ## Concept
 
 A language model has never seen a letter. It sees numbers. The program that turns your text into these numbers, and the answer back into text, is the **tokenizer**. It is not part of the network, it is trained separately, and it is responsible for a surprising number of strange behaviours: wrong letter counts, poor arithmetic, high prices for some languages. To understand it, you must first know how a computer stores text at all. The answer is: as **bytes**, and not always in the way you expect.

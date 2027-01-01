@@ -4,6 +4,10 @@ title: "Byte pair encoding: a vocabulary that grows by itself"
 minutes: 60
 ---
 
+## In plain words
+
+Think of a market trader who writes the same long words in the sales book every day. After a week, the trader invents short signs for the words written most often: one sign for "tomatoes", one for "pepper". Byte pair encoding does the same with text. It looks for the two pieces that stand side by side most often, gives them one new sign, and repeats this thousands of times. Common words end up as one sign, and rare words are spelled from smaller signs. Remember this: the vocabulary is built from what appears often in the training text.
+
 ## Concept
 
 How do you find good parts of words without a linguist, for every language and for program code as well? The idea of **byte pair encoding (BPE)** fits into one sentence: *find the pair of neighbours that occurs most often, make it a new token, and repeat.* After some hundred rounds, frequent syllables appear. After some thousand, whole words. The method was invented for compressing data, and that is a good way to think of it: the tokenizer is a compressor that has learned what your text usually looks like.

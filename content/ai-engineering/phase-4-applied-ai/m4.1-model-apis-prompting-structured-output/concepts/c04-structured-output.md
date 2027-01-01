@@ -4,6 +4,10 @@ title: "Structured output: schemas, Pydantic and repair"
 minutes: 60
 ---
 
+## In plain words
+
+Imagine a market trader who sends you a written order every morning, and a clerk who types it into the stock book. If the trader writes "a few bags, maybe blue", the clerk is stuck. So you give the trader a form with boxes: item, number, colour from a fixed list. Even with a form, someone can write 50 in a box meant for 1 to 5, so the clerk still checks every box before typing it in. When a box is wrong, the clerk sends the form back with a note saying exactly which box to fix. **Remember: ask for a fixed shape, check every answer against it, and send back clear notes when it is wrong.**
+
 ## Concept
 
 Most model output in a product is not read by a person. It is read by code: a router, a database, another service. Code needs structure: the right fields, the right types, allowed values only. You describe the structure once, as a Pydantic model (which produces a JSON schema), and you make sure every answer fits it before your code uses it. Providers can now constrain answers to a schema. You still validate, because the schema cannot express every rule, and answers can still be refused or cut off.

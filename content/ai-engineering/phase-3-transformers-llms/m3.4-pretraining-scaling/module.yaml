@@ -17,9 +17,9 @@ prerequisites:
 plan:
   - day: 1
     title: What pretraining learns
-    focus: Look at the text that models learn from, and clean a small sample yourself.
+    focus: Look at the text that models learn from. Store a small crawl with one ID per article, remove copies, and filter with simple word counts.
     concepts: [c01]
-    exercises: [e03-clean-the-data]
+    exercises: [e05-the-crawl-store, e03-clean-the-data, e06-quality-signals]
   - day: 2
     title: Predict before you pay
     focus: Work out FLOPs and memory for a model, then fit a scaling law to small runs.
@@ -27,8 +27,9 @@ plan:
     exercises: [e01-flops-and-memory, e02-fit-a-scaling-law]
   - day: 3
     title: Spend a budget well
-    focus: Split a fixed budget between model size and data, the compute-optimal way.
+    focus: Split a fixed budget between model size and data, the compute-optimal way. Then turn tokens into steps and a schedule, and a grant into a plan sheet.
     concepts: [c03]
+    exercises: [e07-steps-and-schedule, e08-plan-the-run]
   - day: 4
     title: More knowledge, same work
     focus: Build a tiny mixture of experts and count how much work each token really costs.
@@ -46,6 +47,34 @@ videos:
     duration: about 4 h
     why: A real pretraining run on real GPUs, with the questions of this module. Watch the parts on FLOPs, utilization and the data set.
     use_with: [c01, c03]
+  - title: Deep Dive into LLMs like ChatGPT
+    channel: Andrej Karpathy
+    youtube_id: 7xTGNNLPyMI
+    duration: about 3 h 30 min
+    why: The first part walks through a real pretraining data set (FineWeb), its filters and its tokens, then shows what a base model does with what it read.
+    use_with: [c01]
+  - title: Large Language Models explained briefly
+    channel: 3Blue1Brown
+    youtube_id: LPZh9BOjkQs
+    duration: about 8 min
+    why: Pretraining in eight minutes, and why its scale is hard to imagine. A good start before lesson 1.
+    use_with: [c01]
+  - title: AI can't cross this line and we don't know why.
+    channel: Welch Labs
+    youtube_id: 5eqRuVp65eY
+    why: Scaling laws drawn beautifully, including the floor that no model crosses. Watch it with lesson 2 and E02.
+    use_with: [c02]
+  - title: "[1hr Talk] Intro to Large Language Models"
+    channel: Andrej Karpathy
+    youtube_id: zjkBMFhNj_g
+    duration: about 1 h
+    why: The part on scaling laws explains in plain words why teams plan with small runs and a curve, and what a training run of a large model costs.
+    use_with: [c02, c03]
+  - title: What is Mixture of Experts?
+    channel: IBM Technology
+    youtube_id: sYDlVVyJYn4
+    why: Experts, the router and sparse activation in a few minutes, before the details of lesson 4.
+    use_with: [c04]
 resources:
   - title: Training Compute-Optimal Large Language Models
     url: https://arxiv.org/abs/2203.15556
@@ -71,12 +100,37 @@ resources:
     url: https://arxiv.org/abs/2401.04088
     type: paper
     why: An open MoE model. Section 2 explains its layer in one page.
+  - title: "How to Scale Your Model (Google DeepMind)"
+    url: https://jax-ml.github.io/scaling-book/
+    type: free book
+    why: FLOPs, memory and the real speed of accelerators, explained for people who plan training runs. Read the first chapters with E01, E07 and E08.
+    use_with: [c02, c03]
+  - title: The Ultra-Scale Playbook
+    url: https://huggingface.co/spaces/nanotron/ultrascale-playbook
+    type: free book
+    why: How a training run is spread over many GPUs, with measured numbers. The place to look when your plan needs more than one machine.
+    use_with: [c03]
+  - title: "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity"
+    url: https://arxiv.org/abs/2101.03961
+    type: paper
+    why: The paper that made routing to a single expert work at scale, with the balance loss and the capacity factor of E04.
+    use_with: [c04]
 github_examples:
   - title: huggingface/datatrove
     url: https://github.com/huggingface/datatrove
     type: library
     why: The library behind FineWeb. Look at how its filters and its MinHash deduplication are built.
-related_practice: []
+related_practice:
+  - title: nlp-scraper (01 Edu AI project, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/nlp-scraper
+    type: extra project, several days, needs scraping libraries and spaCy
+    why: "Scrape a week of news into a store with one ID per article, then analyse it. E05 is its first stage. If you do the whole project, scrape only sites whose terms allow it, and keep the data on your own computer."
+    use_with: [c01]
+  - title: natural-language-processing (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/natural-language-processing
+    type: extra practice, one day, needs NLTK and scikit-learn
+    why: Stop words and word counts, the raw material of the quality rules in E06. Compare its list of English stop words with the one you would need for Hausa.
+    use_with: [c01]
 project:
   title: A Training Plan for a Billion Parameters
   hours_budget: 4
