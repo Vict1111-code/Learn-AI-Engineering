@@ -4,6 +4,10 @@ title: "Ingestion and chunking: turning documents into good passages"
 minutes: 70
 ---
 
+## In plain words
+
+Imagine cutting a long recipe book into index cards so a cook can grab just the card they need. If you cut in the middle of a step, one card says "add the" and the next says "pepper and stir", and neither card is any use alone. If the cards are too big, each one mixes three recipes and the cook grabs the wrong one. Good cards hold one idea each, and carry the recipe's name at the top so they make sense on their own. **Remember: each chunk should answer one kind of question and make sense without its neighbours.**
+
 ## Concept
 
 Before anything can be retrieved, your documents must be turned into **chunks**: short passages, each small enough to embed well and to fit several into a prompt, and each large enough to make sense on its own. This step is boring to build and decides a surprising share of your final quality. A chunk that cuts a sentence in half, separates a table from its heading, or mixes two unrelated topics will be found for the wrong questions and missed for the right ones.

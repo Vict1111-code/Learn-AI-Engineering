@@ -4,6 +4,10 @@ title: "The plan: one assistant that reads, looks up and asks before it acts"
 minutes: 40
 ---
 
+## In plain words
+
+Think of a shop's help desk with three trays: questions about the shop's rules, questions about a customer's own order, and requests to change something, like a refund. A good desk sorts each question into the right tray first, answers rules from the handbook with the page number, looks up only that customer's own order, and asks the manager before any refund. This project builds that desk out of the parts from Phase 4. The one thing to remember: sort first, answer from sources, and never act without approval.
+
 ## Concept
 
 Phase 4 gave you the parts one at a time: calling models (4.1), embeddings and search (4.2), grounded answers (4.3), tools (4.4), agents (4.5), MCP (4.6) and context budgets (4.7). This project puts them together into one assistant for **Kora Home**, an online shop for home goods. A customer asks a question; the assistant answers from the help centre with sources, looks up the customer's own orders with a tool, refuses what it should not answer, and proposes refunds that only go through after a person approves.

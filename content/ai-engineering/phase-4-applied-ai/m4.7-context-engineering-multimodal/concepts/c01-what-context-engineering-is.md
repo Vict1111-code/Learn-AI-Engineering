@@ -4,6 +4,10 @@ title: "What context engineering is: the context window as a budget"
 minutes: 50
 ---
 
+## In plain words
+
+Imagine briefing a new colleague who has never met your customer and will forget everything tomorrow. You have five minutes and one sheet of paper. You would not photocopy the whole filing cabinet onto it; you would pick the few facts that matter for today's job, in an order that makes sense. The model's context is that sheet of paper, and context engineering is choosing what goes on it each time. The one thing to remember: the model knows only what is on the sheet, so more is not better, the right things are better.
+
 ## Concept
 
 Everything a model knows about your task at the moment it answers is in its **context**: the system prompt, the tool definitions, the retrieved documents, the conversation so far, any images, and the latest message. The model has no other memory of your user, your company or the last hour. **Context engineering** is the work of deciding what goes into that window on each call, in what form and in what order, so the model has what it needs and as little else as possible.

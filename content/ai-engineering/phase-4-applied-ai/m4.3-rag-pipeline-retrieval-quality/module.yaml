@@ -7,7 +7,7 @@ summary: >
   from them. You learn when RAG is the right tool, how to turn messy documents into good chunks, how query rewriting,
   reranking, MMR and a token budget decide what the model sees, how to write grounded prompts with citations and safe
   refusals, how documents can attack your model and how to defend, and how to measure retrieval and generation separately.
-  The four exercises run in the browser; the project is a policy assistant that cites its sources, refuses honestly and
+  The eight exercises run in the browser; the project is a policy assistant that cites its sources, refuses honestly and
   proves it with an evaluation report.
 objectives:
   - Explain the RAG pipeline step by step, when to use RAG, and when long context, fine-tuning or a tool is better.
@@ -20,6 +20,11 @@ prerequisites:
   - Module 4.2 (embeddings, hybrid search and retrieval metrics).
   - Module 4.1 (prompts, structured output and the model client).
 videos:
+  - title: What is Retrieval-Augmented Generation (RAG)?
+    channel: IBM Technology
+    youtube_id: T-D1OfcDW1M
+    why: A short whiteboard talk on why a model needs retrieved sources and what goes wrong without them. The gentlest start to lesson 1.
+    use_with: [c01]
   - title: "RAG From Scratch: Part 1 (Overview)"
     channel: LangChain
     url: https://www.youtube.com/watch?v=wd7TZ4w1mSw
@@ -74,6 +79,16 @@ videos:
     youtube_id: gTCU9I6QqCE
     why: Search with small summaries and send the full document, the parent-child idea of lesson 2.
     use_with: [c02]
+  - title: What Is a Prompt Injection Attack?
+    channel: IBM Technology
+    youtube_id: jrHRe9lSqqA
+    why: How text hidden in a document or web page can try to steer a model, and the defences. Watch it with the second half of lesson 4.
+    use_with: [c04]
+  - title: "Beginners Guide to RAG Evaluation with Professor Tom Yeh | SingleStore Webinars"
+    channel: SingleStore
+    youtube_id: 2fqs8Nlh5UI
+    why: A long webinar for beginners on how to evaluate a RAG system. Watch it with lesson 5, before exercises 4 and 8.
+    use_with: [c05]
 resources:
   - title: "AI Engineering (Chip Huyen, O'Reilly, 2024), chapter 6: RAG and agents"
     url: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
@@ -120,8 +135,27 @@ resources:
     type: library
     why: A library of RAG metrics (faithfulness, context precision and recall). Read how each metric is computed before you trust it.
     use_with: [c05]
+  - title: Chunking Strategies for LLM Applications (Pinecone)
+    url: https://www.pinecone.io/learn/chunking-strategies/
+    type: article
+    why: Fixed-size, sentence, structure-aware and semantic chunking compared, with the trade-offs of lesson 2.
+    use_with: [c02]
+  - title: Patterns for Building LLM-based Systems & Products (Eugene Yan)
+    url: https://eugeneyan.com/writing/llm-patterns/
+    type: article
+    why: A long, practical essay. Its sections on evals, RAG and guardrails match lessons 1, 4 and 5 and show how teams combine them.
+    use_with: [c01, c04, c05]
+  - title: "Speech and Language Processing (Jurafsky and Martin), free draft: chapter 11, Information Retrieval and RAG"
+    url: https://web.stanford.edu/~jurafsky/slp3/
+    type: free book
+    why: The textbook chapter on search and retrieval-augmented generation, with the theory behind lessons 1 and 3.
+    use_with: [c01, c03]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: nlp-scraper (01 Edu AI project, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/nlp-scraper
+    type: extra project, about a week; needs a news site that allows scraping
+    why: Its scraper stores articles with an id, URL, date, headline and body, the input of exercise 5. Build the scraper, then put this module's pipeline on top and ask it about the week's news. Respect each site's terms and robots.txt.
 plan:
   - day: 1
     title: The whole pipeline
@@ -130,24 +164,24 @@ plan:
     exercises: []
   - day: 2
     title: Good chunks
-    focus: Lesson 2 and the contextual retrieval article. Exercise 1 gives you the project's chunker.
+    focus: Lesson 2 and the contextual retrieval article. Exercise 1 gives you the project's chunker, and exercise 5 cleans a week of news before it is chunked.
     concepts: [c02]
-    exercises: [e01-chunk-a-policy]
+    exercises: [e01-chunk-a-policy, e05-ingest-news-articles]
   - day: 3
     title: What the model sees
-    focus: Lesson 3, the rewriting videos and the reranker article. Exercise 2 decides which passages are sent.
+    focus: Lesson 3, the rewriting videos and the reranker article. Exercise 2 decides which passages are sent; exercise 6 improves the question before the search.
     concepts: [c03]
-    exercises: [e02-choose-the-passages]
+    exercises: [e02-choose-the-passages, e06-rewrite-and-fuse-queries]
   - day: 4
     title: Grounded answers
-    focus: Lesson 4 and the OWASP page. Exercise 3 checks citations in code.
+    focus: Lesson 4 and the OWASP page. Exercise 3 checks citations in code, and exercise 7 wires the whole answer step together.
     concepts: [c04]
-    exercises: [e03-grounded-answers]
+    exercises: [e03-grounded-answers, e07-answer-or-refuse]
   - day: 5
     title: Measuring
-    focus: Lesson 5 and Hamel Husain's article. Exercise 4 is the core of the project's eval command.
+    focus: Lesson 5 and Hamel Husain's article. Exercise 4 is the core of the project's eval command; exercise 8 tells you whether a change is real or luck.
     concepts: [c05]
-    exercises: [e04-rag-report]
+    exercises: [e04-rag-report, e08-is-the-new-pipeline-better]
   - day: 6
     title: The policy assistant
     focus: Generate the data, build the eval command first with the simplest pipeline, then improve one step at a time.

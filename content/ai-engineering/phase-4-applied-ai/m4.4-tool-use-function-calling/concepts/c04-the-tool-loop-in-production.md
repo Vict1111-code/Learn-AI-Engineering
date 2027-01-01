@@ -4,6 +4,10 @@ title: "The tool loop in production: limits, errors, parallel calls and tracing"
 minutes: 60
 ---
 
+## In plain words
+
+A delivery rider runs errands from a list: pick up here, drop off there, come back for the next one. A good dispatcher still sets rules: at most so many stops, back by six, call if a shop is closed, and write down every stop. Without those rules, one confused rider can drive in circles all day. The tool loop is the same: the model suggests the next errand, your code sets the limits, handles the closed shops and keeps the log. **Remember: your code owns the loop and always decides when it stops.**
+
 ## Concept
 
 The loop from lesson 1 fits in ten lines of code. Running it for thousands of real users needs more: a hard limit on steps so a confused model cannot loop forever, budgets on time, tokens and money, a plan for every kind of failure, parallel calls run safely, and a trace of every step so you can see what the model did and why. This lesson turns the toy loop into something you would let customers use.

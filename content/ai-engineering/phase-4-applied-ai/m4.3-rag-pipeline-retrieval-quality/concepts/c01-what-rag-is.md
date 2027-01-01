@@ -4,6 +4,10 @@ title: "What RAG is, when to use it, and the whole pipeline in one picture"
 minutes: 55
 ---
 
+## In plain words
+
+Think of a new customer-service worker on their first day. They speak well, but they do not know the company's rules yet. So before answering each customer, they look up the right page in the company handbook, read it, and answer from that page, pointing to where it says so. That is RAG: first find the pages, then let the model answer from them. If the worker opens the wrong page, even the best speaker gives a wrong answer. **Remember: most bad RAG answers come from finding the wrong pages, not from the model.**
+
 ## Concept
 
 A language model only knows what was in its training data, up to its training date. It does not know your company's refund policy, last week's price list, or the notes from this morning's meeting. **Retrieval-augmented generation (RAG)** fixes this without retraining the model: when a question comes in, your code first **retrieves** the few passages from your own documents that are most likely to contain the answer (the search of Module 4.2), puts them into the prompt, and asks the model to answer **using only those passages**, and to say which ones it used.

@@ -4,6 +4,10 @@ title: "Images and documents: what vision models see, what it costs, and when to
 minutes: 65
 ---
 
+## In plain words
+
+Sending a photo to a model is like sending it through a photocopier that shrinks big pages to a fixed size. Small print can become unreadable, and every copy costs money by its size. Sometimes it is cheaper and clearer to type out the words instead of sending a picture of them; sometimes only the picture carries the meaning, like a chart or a handwritten note. The one thing to remember: before you send an image, ask what size the model will see, what it will cost, and whether text would do the job better.
+
 ## Concept
 
 Modern models accept images alongside text: photos of receipts, screenshots, scanned forms, charts, slides, pages of a PDF. To the model, an image becomes a grid of **visual tokens** that sit in the context like words do, take up budget like words do, and are paid for like words. So everything from lessons 1 to 3 applies to images, plus three questions of their own: **what resolution does the model actually see, what does it cost, and is the image even the best way to send this information?**

@@ -4,6 +4,10 @@ title: "Prompts as code: templates, versions and regression tests"
 minutes: 50
 ---
 
+## In plain words
+
+A prompt is like the recipe card a restaurant gives its cooks. If someone quietly changes "a pinch of salt" to "a spoon of salt", every plate that day tastes different, and nobody knows why. So a good kitchen writes a date and a number on every recipe card, keeps the old cards, and tastes a few test plates before a new card goes to all the cooks. Prompts need the same care: a name, a version, and a small set of test questions that must still come out right. **Remember: treat a prompt change like a code change, with a version and a test.**
+
 ## Concept
 
 A prompt is part of your program. Changing one sentence can change thousands of answers, just like changing a line of code. So prompts get the same care as code: they live in files under version control, they are filled in by templates rather than glued together by hand, every call logs which version it used, and a set of regression tests runs before any change goes live.
