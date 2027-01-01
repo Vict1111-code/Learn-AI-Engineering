@@ -8,7 +8,7 @@ summary: >
   from staging to production, and keep configuration and secrets out of the image. You write Dockerfiles that are
   pinned, cache-friendly, small, non-root and healthy; release gradually with canaries, flags and shadow traffic, and
   roll back automatically when users are hurt; secure the pipeline with read-only tokens, OIDC and pinned actions;
-  and version every part of an AI release, from prompts to indexes. The four exercises run in the browser; the project
+  and version every part of an AI release, from prompts to indexes. The eight exercises run in the browser; the project
   sets up Kora Assist's image, workflow and canary rules.
 objectives:
   - Design a CI/CD pipeline where every safety check blocks the steps after it, and the tested image is the one shipped.
@@ -39,6 +39,18 @@ videos:
     youtube_id: AWVTKBUnoIg
     why: Rolling, blue-green, canary and feature-flag releases with clear diagrams, before lesson 3.
     use_with: [c03]
+  - title: "DevOps CI/CD Explained in 100 Seconds"
+    channel: Fireship
+    url: https://www.youtube.com/watch?v=scEDHsr3APg
+    youtube_id: scEDHsr3APg
+    why: The whole path from commit to production in under two minutes. Watch it first, then draw your own pipeline for lesson 1.
+    use_with: [c01]
+  - title: "Keeping your GitHub Actions and workflows secure - GitHub Checkout"
+    channel: GitHub
+    url: https://www.youtube.com/watch?v=Jn0kfAuJI2o
+    youtube_id: Jn0kfAuJI2o
+    why: GitHub's own engineers on script injection, token permissions and pinning actions. It is lesson 4 with real workflow files.
+    use_with: [c04]
 resources:
   - title: "Building best practices (Docker docs)"
     url: https://docs.docker.com/build/building/best-practices/
@@ -65,8 +77,33 @@ resources:
     type: official docs
     why: What MAJOR, MINOR and PATCH promise, in a page.
     use_with: [c05]
+  - title: "Docker build cache (Docker docs)"
+    url: https://docs.docker.com/build/cache/
+    type: official docs
+    why: How layers are cached and why a changed layer rebuilds every layer after it. Read it with exercise 5.
+    use_with: [c02]
+  - title: "About secret scanning (GitHub docs)"
+    url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+    type: official docs
+    why: How GitHub finds leaked keys in history and pull requests, and why a found key must be revoked. It is exercise 6 at the scale of a whole platform.
+    use_with: [c04]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "play-with-containers"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/play-with-containers
+    type: project, about 2 weeks, needs Docker and a Linux virtual machine
+    why: "Write a Dockerfile per microservice and run them with docker-compose. Apply lesson 2 to every file: a pinned base instead of latest, dependencies before code, no secrets in the image, a non-root user."
+    use_with: [c02]
+  - title: "code-keeper"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/code-keeper
+    type: project, several weeks, needs GitLab CI, Docker, Terraform and a cloud account
+    why: "A full CI/CD pipeline with build, test, scan and staged deploys. It uses GitLab instead of GitHub Actions; lessons 1 and 4 apply unchanged. Keep cloud keys out of the repository and use short-lived credentials where GitLab offers them."
+    use_with: [c01, c04]
+  - title: "credentials-searches"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files/credentials-searches
+    type: exercise, 1 hour, Python
+    why: "Search a nested JSON file for password and secret keys. Exercise 6 grows it into a real secret scanner; never write the found values to a new file, as the original asks. Report masked values only."
+    use_with: [c04]
 plan:
   - day: 1
     title: From commit to production
@@ -77,17 +114,17 @@ plan:
     title: Containers done well
     focus: "Watch the two Docker videos, review a Dockerfile against the rules, then write the project's Dockerfile."
     concepts: [c02]
-    exercises: [e01-dockerfile-review]
+    exercises: [e01-dockerfile-review, e05-layer-cache-order]
   - day: 3
     title: Releasing gradually
     focus: Watch the deployment strategies video and read the SRE chapter. Then write canary.py until every scenario passes.
     concepts: [c03]
-    exercises: [e03-feature-flags]
+    exercises: [e03-feature-flags, e08-canary-evidence]
   - day: 4
     title: Locks and labels
     focus: Pin what the pipeline runs, keep secrets out, and give every release a version. Then write deploy.yml.
     concepts: [c04, c05]
-    exercises: [e02-next-version]
+    exercises: [e02-next-version, e06-secrets-in-config, e07-pin-actions]
   - day: 5
     title: "The project: ship Kora Assist safely"
     focus: Run release_check.py until it passes, then write RELEASE.md and show that a bad release is stopped.

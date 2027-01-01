@@ -4,6 +4,10 @@ title: Multi-tenancy and isolation
 minutes: 50
 ---
 
+## In plain words
+
+Think of a block of flats: one building, many families. They share the walls, the water and the gate, but every flat has its own lock, and the caretaker never gives one family's keys or letters to another family. One family's party should not cut off the water for everybody else. The one thing to remember: many customers can share one service, but every place that holds their things must keep them apart, every time.
+
 ## Concept
 
 A **tenant** is a customer organisation that uses your service: a shop, a school, a law firm. A **multi-tenant** service serves many of them from one deployment. It is cheaper to run than one copy per customer, but it carries one promise above all others: **one tenant never sees another tenant's data**. Break that once and you may lose the customer, and in many industries you have a reportable incident.

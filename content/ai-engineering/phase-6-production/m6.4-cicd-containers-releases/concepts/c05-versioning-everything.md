@@ -4,6 +4,10 @@ title: Versioning everything in an AI release
 minutes: 40
 ---
 
+## In plain words
+
+When a customer at a pharmacy says "last week's medicine made me sick", the pharmacist looks up the batch number on the box. It tells them the factory, the date and the ingredients, so they can find the problem and pull that batch back. An AI answer is made of many parts: the code, the prompt, the model, the search index and the settings. Each part needs its own batch number, and you write down which numbers were live at each time. The thing to remember: if a part can change an answer, it needs a version.
+
 ## Concept
 
 When a customer reports a bad answer from last Tuesday, you need to know exactly what produced it: which code, which prompt, which model, which index, which settings. When a release goes wrong, you need to put all of those back as they were. Both depend on every part of the release having a version, and on recording which versions were live when.

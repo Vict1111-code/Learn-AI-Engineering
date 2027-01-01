@@ -4,6 +4,10 @@ title: Build it, and prove it with a replay
 minutes: 50
 ---
 
+## In plain words
+
+Before a new generator goes into a hospital, the engineers do not just check that it starts. They switch off the mains on purpose, in a test, and see whether the lights stay on and for how long. The launch check does this for your service: it replays a realistic day of customers, breaks the providers on purpose, and measures what the customers would feel. You build one layer, run the replay, then build the next. The thing to remember: prove it with realistic traffic and real failures, not with a single happy request.
+
 ## Concept
 
 The launch check works the way production testing should: it **replays realistic traffic** through the real code with controlled failures, and measures what users and the business care about (answers, cost, quality, isolation), not just whether functions return. You build the service layer by layer and run the check after each one.

@@ -4,6 +4,10 @@ title: Vector storage, indexes and filtering
 minutes: 55
 ---
 
+## In plain words
+
+Think of a library where books are shelved by subject, so books about the same thing sit close together. A quick librarian looks only at the nearest shelves, which is nearly always good enough and much faster than walking the whole building. Now you ask for ten books, but only from the children's section. If the librarian first grabs the forty nearest books and then throws away the grown-up ones, you may go home with three. The one thing to remember: say which books you are allowed before the librarian picks the closest, not after.
+
 ## Concept
 
 Retrieval (Phase 3) needs a place to keep embeddings and find the nearest ones to a query quickly. You have two broad choices:

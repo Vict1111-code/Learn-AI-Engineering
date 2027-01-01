@@ -4,6 +4,10 @@ title: An MLOps pipeline end to end
 minutes: 40
 ---
 
+## In plain words
+
+Think of a bus company's Monday routine. A mechanic checks every bus, writes the results in the same book, fixes what is broken, and sends out only the buses that pass the check. Nobody has to remember to do it, because it happens every Monday in the same order. An MLOps pipeline is that routine for your model: check the data, decide, retrain if needed, test, and promote or refuse. The thing to remember: if you run the same week twice, you should get the same result.
+
 ## Concept
 
 The pieces from the earlier lessons fit into one pipeline. Here is how a small team would run the ticket router for real, with the tools that usually play each part:

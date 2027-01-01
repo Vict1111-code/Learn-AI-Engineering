@@ -4,6 +4,10 @@ title: Memory, weights and the KV cache
 minutes: 55
 ---
 
+## In plain words
+
+Think of a workbench in a tailor's shop. The sewing machine and the tools take a fixed part of the bench. Every garment being worked on needs its own space as well, and a long gown needs more space than a shirt. How many orders the tailor can work on at once depends on the space left after the tools. The one thing to remember: it is not enough that the model fits; the work in progress needs room too.
+
 ## Concept
 
 The first question in serving is whether the model fits, and the answer has two parts.

@@ -4,6 +4,10 @@ title: Storing conversations, messages and feedback
 minutes: 50
 ---
 
+## In plain words
+
+Think of a clinic's patient folders. Every visit note goes into the right patient's folder, in the order the visits happened, with who wrote it and which medicine was given. When a patient comes back with a problem, the doctor can read exactly what happened last Tuesday and why. When a patient leaves the clinic for good, their folder can be found and removed. The one thing to remember: keep every message in order, in the right folder, with a note of how each answer was made.
+
 ## Concept
 
 An AI product remembers more than it seems. Each conversation is a list of messages; each assistant message came from some model, prompt version and set of retrieved sources; users rate replies; admins add documents. Where you put all that decides whether you can show a user their history, debug a bad answer from last Tuesday, build an eval set from real traffic (Module 5.1), delete someone's data when they ask, and keep one customer's data away from another's.

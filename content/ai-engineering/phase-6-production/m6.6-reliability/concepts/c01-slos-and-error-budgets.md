@@ -4,6 +4,10 @@ title: SLOs and error budgets
 minutes: 45
 ---
 
+## In plain words
+
+A bus park promises that 99 buses out of 100 leave on time. That means one bus in a hundred may be late, and that small allowance is the budget. If this month has been smooth, the managers can try a new route or repaint the buses. If many buses have already been late, they stop experimenting and fix the engines. The thing to remember: a clear promise, with a small allowance for failure, tells the team when to move fast and when to slow down.
+
 ## Concept
 
 "Make it reliable" is not a goal anyone can meet, because nothing is 100% reliable and trying to be costs more every step. Site reliability engineering (SRE), the practice Google described in its SRE books, replaces it with three precise ideas:

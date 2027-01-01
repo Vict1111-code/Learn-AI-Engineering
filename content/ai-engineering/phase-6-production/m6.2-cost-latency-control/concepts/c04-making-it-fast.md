@@ -4,6 +4,10 @@ title: Making it fast, and feel fast
 minutes: 45
 ---
 
+## In plain words
+
+Think of a restaurant. Bread that arrives at once makes the wait feel shorter, even if the main dish takes just as long. Cooking the rice and the stew at the same time, instead of one after the other, really does make the meal come sooner. And one trip to the market for everything beats five trips for one thing each. The one thing to remember: show something early, do independent things at the same time, and make fewer trips.
+
 ## Concept
 
 Users judge an AI feature by how quickly something useful appears. Two numbers matter: how long until the **first** useful output (time to first token, or the first sign of progress) and how long until the **whole** answer. Different techniques move each one.
