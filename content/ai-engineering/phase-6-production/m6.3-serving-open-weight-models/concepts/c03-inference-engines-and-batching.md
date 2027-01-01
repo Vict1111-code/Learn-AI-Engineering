@@ -4,6 +4,10 @@ title: Inference engines, prefill, decode and batching
 minutes: 50
 ---
 
+## In plain words
+
+Think of a danfo bus. A trip from Ojota to CMS costs about the same fuel with one passenger or with fourteen, so a good driver fills the seats. A smart driver also picks up a new passenger as soon as one gets off, instead of waiting for the whole bus to empty at the last stop. Each passenger's ride gets only a little slower, and the bus carries many more people a day. The one thing to remember: serve many requests at each step, and fill an empty seat at once.
+
 ## Concept
 
 Generating a reply has two phases with very different costs.

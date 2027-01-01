@@ -8,7 +8,7 @@ summary: >
   API. You work out GPU memory for weights and the KV cache, why grouped-query attention and PagedAttention matter, and
   how prefill and decode differ. You see why decode is limited by memory bandwidth, how continuous batching raises
   throughput, and what quantization (8-bit, 4-bit, GPTQ, AWQ, GGUF) gains and costs. Finally you load-test, autoscale
-  around cold starts, monitor queues and the KV cache, and treat model updates as releases. The four exercises run in
+  around cold starts, monitor queues and the KV cache, and treat model updates as releases. The eight exercises run in
   the browser; the project plans Kora's own model server against latency, quality and cost targets.
 objectives:
   - Decide between a hosted API, a hosted open-weight endpoint and your own GPUs, with a break-even calculation.
@@ -45,6 +45,18 @@ videos:
     youtube_id: mNE_d-C82lI
     why: Loading pre-quantized models in each of the three formats, with the trade-offs between them.
     use_with: [c04]
+  - title: "Should You Use Open Source Large Language Models?"
+    channel: "IBM Technology"
+    url: https://www.youtube.com/watch?v=y9k-U9AuDeM
+    youtube_id: y9k-U9AuDeM
+    why: "The case for and against open models in a few minutes, before the break-even sums of lesson 1."
+    use_with: [c01]
+  - title: "Mastering LLM Inference Optimization From Theory to Cost Effective Deployment: Mark Moyou"
+    channel: "AI Engineer"
+    url: https://www.youtube.com/watch?v=9tvJ_GYJA-o
+    youtube_id: 9tvJ_GYJA-o
+    why: "An NVIDIA engineer on prefill, decode, batching and what a deployment costs: lessons 3 and 5 from the people who build the hardware."
+    use_with: [c03, c05]
 resources:
   - title: "Efficient Memory Management for Large Language Model Serving with PagedAttention (arXiv)"
     url: https://arxiv.org/abs/2309.06180
@@ -71,28 +83,54 @@ resources:
     type: book
     why: Inference optimization end to end, including batching, quantization and the latency metrics to watch.
     use_with: [c02, c03, c04]
+  - title: "Transformer Inference Arithmetic (kipply's blog)"
+    url: https://kipp.ly/transformer-inference-arithmetic/
+    type: article
+    why: "The first-order model of exercise 7 worked out in detail: FLOPs, memory bandwidth, the KV cache and when each one limits you."
+    use_with: [c02, c03]
+  - title: "A Gentle Introduction to 8-bit Matrix Multiplication (Hugging Face blog)"
+    url: https://huggingface.co/blog/hf-bitsandbytes-integration
+    type: article
+    why: "Absmax quantization, why outliers break it, and how LLM.int8() keeps them. The next step after exercise 5."
+    use_with: [c04]
+  - title: "Horizontal Pod Autoscaling (Kubernetes docs)"
+    url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
+    type: official docs
+    why: "The desired-replicas rule, its tolerance and the scale-down stabilization window that exercise 6 imitates."
+    use_with: [c05]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "orchestrator"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/orchestrator
+    type: "project, 1 to 2 weeks, Kubernetes (K3s) and Docker"
+    why: "Deploy services that scale between one and three replicas on CPU use. Exercise 6 is the same rule with GPU cold starts; scale on queue length rather than CPU for a model server."
+    use_with: [c05]
+  - title: "NumPy, exercise 8 (Wine)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-01-python-data-tooling/numpy
+    type: "exercise, 1 hour, Python and NumPy"
+    why: "Load a dataset and shrink it by choosing a smaller dtype, checked with nbytes: the memory half of exercise 5."
+    use_with: [c04]
 plan:
   - day: 1
     title: Should we, and will it fit?
-    focus: Lessons 1 and 2, exercises 1 and 4. Read serving_sim.py and compute memory for each model and GPU by hand.
+    focus: Lessons 1 and 2, the open-models video, exercises 1, 4 and 8. Read serving_sim.py and compute memory for each model and GPU by hand.
     concepts: [c01, c02]
-    exercises: [e01-memory-planner, e04-break-even]
+    exercises: [e01-memory-planner, e04-break-even, e08-paged-kv-blocks]
   - day: 2
     title: Prefill, decode and batching
-    focus: Lesson 3, the two vLLM videos, exercise 2. Plot time per token against batch size for one option.
+    focus: Lesson 3, the two vLLM videos, exercises 2 and 7. Plot time per token against batch size for one option.
     concepts: [c03]
-    exercises: [e02-continuous-batching]
+    exercises: [e02-continuous-batching, e07-prefill-and-decode]
   - day: 3
     title: Fewer bits
-    focus: Lesson 4, the two quantization videos, exercise 3. Add precision to your planner and rule out options.
+    focus: Lesson 4, the two quantization videos, exercises 3 and 5. Add precision to your planner and rule out options.
     concepts: [c04]
-    exercises: [e03-quantization]
+    exercises: [e03-quantization, e05-int8-rows-numpy]
   - day: 4
     title: The plan
-    focus: Lesson 5. Finish planner.py until serving_check.py passes, then write PLAN.md for the CTO.
+    focus: Lesson 5 and exercise 6. Finish planner.py until serving_check.py passes, then write PLAN.md for the CTO.
     concepts: [c05]
+    exercises: [e06-autoscale-with-cold-starts]
     project: true
 project:
   title: Plan Kora's Own Model Server

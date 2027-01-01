@@ -4,6 +4,10 @@ title: Caching and queues
 minutes: 45
 ---
 
+## In plain words
+
+Think of a buka that keeps a big pot of the stew everybody orders, so most plates are served at once. But the old pot must go when the recipe changes, and one customer's special plate must never be handed to somebody else. Big party orders go on a list that the kitchen works through; a dropped order goes back on the list, and one that keeps failing goes to the manager. The one thing to remember: reuse only what is truly the same, and make every job safe to do twice.
+
 ## Concept
 
 Model calls are slow and cost money, and much AI traffic repeats itself: the same questions, the same documents embedded again, the same system prompt at the start of every request. A **cache** remembers results that are safe to reuse. And some AI work is simply too slow for a web request; a **queue** lets the API accept work at once and hand it to workers that do it in the background, retry it when it fails, and set it aside when it keeps failing.

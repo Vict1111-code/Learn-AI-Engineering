@@ -4,6 +4,10 @@ title: The shape of an AI service
 minutes: 50
 ---
 
+## In plain words
+
+Think of a busy restaurant. A waiter takes the orders, the kitchen cooks, the store room holds the food, a warming shelf keeps the dishes that many people order, and a big party order gets a ticket and is cooked later. A good waiter tells you at once when the kitchen cannot make something, and does not cook your order twice because you asked twice. When the kitchen is slow, the waiter still comes back before you give up. The one thing to remember: most of a service is what happens around the cooking, the waiting, the repeating and the polite "sorry, not today".
+
 ## Concept
 
 A notebook that calls a model is a prototype. A **service** is the same idea behind an API that many people and programs call at once, that stays up when one part is slow, and that does the right thing when a request is repeated, cut off half-way or arrives at the same time as another. Most of the work of putting AI into production is this service layer, not the model.

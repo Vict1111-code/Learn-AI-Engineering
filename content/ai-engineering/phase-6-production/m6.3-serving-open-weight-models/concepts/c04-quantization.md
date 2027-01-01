@@ -4,6 +4,10 @@ title: Quantization
 minutes: 45
 ---
 
+## In plain words
+
+Think of writing prices to the nearest naira instead of to the kobo. The numbers take less space and are quicker to read, and for most purposes nobody notices the difference. For a few customers, the rounding matters, so a careful shop checks those customers before it changes every price tag. The one thing to remember: fewer digits save memory and time, but test the quality on your own cases first.
+
 ## Concept
 
 **Quantization** stores weights (and sometimes the KV cache or activations) in fewer bits. Instead of a 16-bit number per weight, you keep an 8-bit or 4-bit integer plus a **scale** shared by a group of weights, and multiply back when you compute. Three things improve at once:

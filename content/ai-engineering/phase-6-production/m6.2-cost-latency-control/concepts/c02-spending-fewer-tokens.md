@@ -4,6 +4,10 @@ title: Spending fewer tokens
 minutes: 45
 ---
 
+## In plain words
+
+Think of sending parcels that you pay for by weight. Before you look for a cheaper courier, take out what the parcel does not need: the thick manual printed again in every box, the old letters nobody will read. Ask the other side to reply on one page, not ten, because a long reply costs more and takes longer to arrive. Parcels that can wait until next week go on the slow, cheap van. The one thing to remember: the cheapest word is the one you never send.
+
 ## Concept
 
 The cheapest token is the one you do not send. Before you change models, look at what each request carries and what each reply produces. Trimming tokens is usually the safest saving there is: done carefully, quality does not change at all, and requests get faster too.
