@@ -4,6 +4,10 @@ title: "The KV cache: never calculate the same thing twice"
 minutes: 60
 ---
 
+## In plain words
+
+Think of a cashier in a busy supermarket who adds up a long receipt. It would be silly to add every item again from the top each time a new item is scanned. A good cashier keeps the running total and only adds the new item. A model that writes one token at a time can do the same: it keeps the notes it made about earlier tokens, the keys and values, and only works on the new token. Remember: the cache changes the speed, never the answer.
+
 ## Concept
 
 Your GPT writes one token at a time. For every new token, the version from Module 3.3 runs the *whole* text through the model again. But the keys and values of the earlier tokens never change: token 5 cannot see token 6, so nothing that comes later changes what was calculated for it. A **KV cache** keeps them. Each step then calculates the keys and values of the new token only, adds them to the cache, and lets the new query look at everything stored.

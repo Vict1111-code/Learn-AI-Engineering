@@ -88,3 +88,94 @@ T5-large  accepts 82% of guesses, 1.7x faster
 | "Only measured with one request at a time." | limitation: names what is missing |
 | "I do not like reinforcement learning." | opinion, not a limitation |
 | "Win rates were judged by GPT-4, checked against a small human study." | limitation with the paper's own answer to it |
+
+## Example 5. How wide is a benchmark score?
+
+An invented model answers 500 questions. Its score, a bootstrap interval as in E04, and two rivals from the same table.
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(0)
+truth = rng.random(500) < 0.70              # invented: which of 500 questions a model gets right
+score = truth.mean()
+boot = truth[rng.integers(0, 500, size=(2000, 500))].mean(axis=1)
+low, high = np.quantile(boot, [0.025, 0.975])
+print(f"score {score:.1%}, 95% interval {low:.1%} to {high:.1%}")
+
+for name, other in [("rival A", 0.689), ("rival B", 0.601)]:
+    se = np.sqrt(score * (1 - score) / 500 + other * (1 - other) / 500)
+    verdict = "a tie" if abs(score - other) <= 1.96 * se else "a real gap"
+    print(f"{name} at {other:.1%}: difference {score - other:+.1%}, noise ±{1.96 * se:.1%}, {verdict}")
+```
+
+It prints:
+
+```text
+score 66.2%, 95% interval 62.2% to 70.2%
+rival A at 68.9%: difference -2.7%, noise ±5.8%, a tie
+rival B at 60.1%: difference +6.1%, noise ±6.0%, a real gap
+```
+
+On 500 questions, a score is only known to about ±4 points, and a difference between two models to about ±6. Rival A is "better" by 2.7 points, which is well inside the noise. Rival B is worse by 6.1 points, just outside it.
+
+**Scenario.** A paper puts rival A in bold as the new best. *What if* you wrote "A beats the model by 2.7 points" in your summary? You would be repeating noise. Write "A and the model are tied on this benchmark of 500 questions", and give the interval.
+
+## Example 6. From FLOPs to GPU-days
+
+GPT-3's paper gives its training compute. What does that mean in chips and weeks? The peaks are from the chips' data sheets, and the utilisation is a guess that you vary.
+
+```python
+flops = 3.14e23                  # GPT-3's training compute, from its paper
+for chip, peak in [("V100, fp16 tensor cores", 125e12), ("A100, bf16", 312e12)]:
+    for mfu in (0.3, 0.5):
+        gpu_days = flops / (peak * mfu) / 86400
+        print(f"{chip:24} at {mfu:.0%} of peak: {gpu_days:9,.0f} GPU-days, "
+              f"{gpu_days / 1024:4.0f} days on 1,024 GPUs")
+```
+
+It prints:
+
+```text
+V100, fp16 tensor cores  at 30% of peak:    96,914 GPU-days,   95 days on 1,024 GPUs
+V100, fp16 tensor cores  at 50% of peak:    58,148 GPU-days,   57 days on 1,024 GPUs
+A100, bf16               at 30% of peak:    38,828 GPU-days,   38 days on 1,024 GPUs
+A100, bf16               at 50% of peak:    23,297 GPU-days,   23 days on 1,024 GPUs
+```
+
+The same number of FLOPs is three months or three weeks, depending on the chip and how well the code uses it. A paper that gives only one of these numbers leaves you to guess the others; E07 turns this into a check of claims like "trained in 21 days on 512 GPUs".
+
+**Scenario.** *A funder asks whether a lab could have trained a GPT-3-sized model in one week on 1,024 A100s.* At 50 % utilisation it takes 23 days. One week would need far more than the peak, so something in the claim is different from what it seems.
+
+## Example 7. Which F1 is in the table?
+
+Invented appendix counts for a classifier with a large class and two small ones, as in E05.
+
+```python
+# Invented appendix counts of a three-class classifier: (tp, fp, fn) per class.
+classes = {"true news": (850, 60, 40), "fake news": (40, 25, 35), "satire": (5, 10, 20)}
+
+
+def f1(tp, fp, fn):
+    p, r = tp / (tp + fp), tp / (tp + fn)
+    return 2 * p * r / (p + r)
+
+
+for name, c in classes.items():
+    print(f"{name:10} F1 {f1(*c):.1%}")
+total = [sum(c[i] for c in classes.values()) for i in range(3)]
+print(f"micro F1 {f1(*total):.1%}, macro F1 {sum(f1(*c) for c in classes.values()) / 3:.1%}")
+```
+
+It prints:
+
+```text
+true news  F1 94.4%
+fake news  F1 57.1%
+satire     F1 25.0%
+micro F1 90.4%, macro F1 58.9%
+```
+
+The same counts give an F1 of 90.4 % or 58.9 %. Micro F1 is dominated by the large class, which is easy. Macro F1 lets the small, hard classes count as much, and satire at 25 % pulls it down.
+
+**Scenario.** A paper reports "F1 90.4" and calls the model good at spotting satire. *What if* you recompute the F1 per class from its appendix? Satire is found a quarter of the time. Your summary says which average the paper used, and what it hides.

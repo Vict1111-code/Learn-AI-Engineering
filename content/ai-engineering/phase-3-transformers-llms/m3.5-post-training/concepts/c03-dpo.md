@@ -4,6 +4,10 @@ title: "DPO: learning from pairs without a reward model"
 minutes: 70
 ---
 
+## In plain words
+
+A tailor learns faster from "this suit is better than that one" than from a score out of ten. DPO uses exactly such pairs, and skips the helper judge of lesson 2: it nudges the model to make the better answer a little more likely and the worse one a little less likely. A leash keeps the model close to where it started, so that it does not forget everything else while chasing the pairs. Remember: DPO learns from pairs directly, and the leash decides how far it may move.
+
 ## Concept
 
 RLHF needs a reward model, a reinforcement learning algorithm, and a lot of care. **Direct preference optimization** (DPO) reaches a similar goal with one loss. Its authors start from the RLHF goal, a high reward and a small distance from the starting model, and show that its best solution can be written down directly. Then the reward model disappears: what is left is a loss on pairs that looks like a classification problem. Its authors call it stable and computationally light, and it needs no sampling from the model during training.

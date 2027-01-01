@@ -4,6 +4,10 @@ title: "From a base model to an assistant: supervised fine-tuning"
 minutes: 60
 ---
 
+## In plain words
+
+A new shop assistant may know every product on the shelves, but on the first day they do not know how to serve a customer: when to greet, how long to talk, when to stop. So the owner shows them many good conversations and says "answer like this". The assistant learns the manner, not new products. Fine-tuning a base model on good chats works the same way. Remember: this step teaches the model how to answer, not what is true.
+
 ## Concept
 
 After pretraining, a model continues text. Ask it "When do I plant maize?" and it may continue with three more questions, because on the web, questions often come in lists. It knows a lot. It does not know that it is supposed to *answer*.
