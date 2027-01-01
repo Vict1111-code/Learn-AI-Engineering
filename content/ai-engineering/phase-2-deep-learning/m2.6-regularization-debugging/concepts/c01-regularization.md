@@ -4,6 +4,10 @@ title: "Regularization: brakes against memorizing"
 minutes: 60
 ---
 
+## In plain words
+
+A student who memorises last year's exam paper word for word scores 100 on that paper and fails the real exam. A network can do the same with its training examples. Regularization is a set of house rules that make memorising harder: cover some of the notes at random (dropout), keep the answers short and simple (weight decay), and stop revising when the practice test stops improving (early stopping). These rules help a little. More and better practice questions help much more. Remember: regularization makes memorising harder, but only good data teaches the real pattern.
+
 ## Concept
 
 A large network can learn its training examples by heart, wrong labels included. That looks like success in training and fails on new data. **Regularization** is everything that makes memorizing harder, so that the network prefers simple patterns: dropout, weight decay, augmentation, early stopping. These tools are useful, and they are oversold. The strongest regularizer has always been the same: more and better data. This lesson teaches you the tools *and* their real size.

@@ -4,6 +4,10 @@ title: "Reading the symptoms: what a loss curve tells you"
 minutes: 60
 ---
 
+## In plain words
+
+When your car makes a strange noise, a good mechanic does not replace parts at random. They listen: is it a squeal when braking, a knock when starting, smoke from the back? Each sound points to a few likely causes. A broken network gives no error message, but it makes "noises" too: a loss that stays flat, one that jumps, a validation score that is too good. Learn which noise goes with which cause, and the quickest way to tell the causes apart. Remember: the curves do not name the bug, they tell you where to look first.
+
 ## Concept
 
 A broken web page shows an error. A broken network shows a slightly worse number. That is why debugging networks feels hard: they **fail silently**. But they do leave traces. The loss curve, the gradient norm and a few counts are like temperature and pulse: they do not give you the diagnosis, but they tell you where to look. This lesson connects each symptom to its usual causes, and to the *cheapest test* that separates them.

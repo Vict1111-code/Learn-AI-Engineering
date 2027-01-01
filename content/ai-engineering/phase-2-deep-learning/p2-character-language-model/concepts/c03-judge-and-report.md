@@ -4,6 +4,10 @@ title: "Judging a language model, and writing it down"
 minutes: 45
 ---
 
+## In plain words
+
+A cook who says "my stew is the best" proves nothing, even if one spoonful tasted good. A fair judge tastes it blind, next to a simple stew, and asks what happens if one ingredient is left out. Judging your model is the same: the loss on text it never saw, samples that you did not pick for their beauty, and experiments where you remove one piece at a time. Then you write it down so clearly that another engineer can repeat it. Remember: a good report shows the numbers, the noise between runs, and what the model cannot do.
+
 ## Concept
 
 A sample that looks like Shakespeare is fun, and proves very little. The model could be copying whole lines. A low loss is a measurement, and it does not tell you what the model *cannot* do. In this last part you judge your model from three sides: the loss on unseen text, the behaviour in samples, and experiments in which you take one piece away. Then you write a report that lets another engineer trust your conclusions without running your code.
