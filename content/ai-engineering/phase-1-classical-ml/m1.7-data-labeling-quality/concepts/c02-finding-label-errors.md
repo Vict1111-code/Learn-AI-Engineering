@@ -4,6 +4,10 @@ title: Finding the wrong labels you already have
 minutes: 55
 ---
 
+## In plain words
+
+A teacher who marks 500 scripts will make a few mistakes. Nobody can mark them all again, but a second reader who never saw the marks can point to the scripts where the grade looks most wrong, and those are checked first. The second reader is sometimes wrong too, so a person makes the final decision, and the strange but correct script stays. Remember: let a model that did not train on a row point at suspicious labels, and let a person decide.
+
 ## Concept
 
 Every real dataset contains wrong labels, including famous ones. A study of ten widely used test sets estimated that at least 3.3% of their labels were wrong on average ([Northcutt, Athalye and Mueller, 2021](https://arxiv.org/abs/2103.14749)). You cannot re-check 50,000 rows by hand, but you do not have to. A model trained on the other rows can point to the ones where it confidently disagrees with the label, and a person checks those first. This lesson explains that method, shows what it is worth, and warns where it goes wrong.

@@ -4,6 +4,10 @@ title: "Tracking: knowing which run you can trust"
 minutes: 55
 ---
 
+## In plain words
+
+A good kitchen writes every experiment on a card: which flour, how long in the oven, who baked it, and how it tasted. Without the card, the best cake of the month can never be baked again. Experiment tracking is that card for models: the settings, the data version, the code version, the seed and the score of every run. Reproducible means that someone else who follows the card gets the same cake. Remember: write it down while you run it, because you will not remember it later.
+
 ## Concept
 
 After two weeks of experiments you will have forty results and one question: "which settings, code and data gave us 0.84, and can we get it again?" **Experiment tracking** writes down, for every run, what went in and what came out. **Reproducibility** means someone else, or you in three months, can run it again and get the same answer. Both are cheap if you begin on day one and nearly impossible to rebuild afterwards. You write a one-file tracker in Exercise E04.
