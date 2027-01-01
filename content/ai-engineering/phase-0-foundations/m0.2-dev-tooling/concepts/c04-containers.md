@@ -4,6 +4,10 @@ title: Containers and Docker basics
 minutes: 40
 ---
 
+## In plain words
+
+A container is like a packed lunch box: the food, the spoon and the napkin travel together, so lunch is the same wherever the box is opened. The image is the box exactly as it was packed at home, and nobody changes it afterwards. A container is one copy of that box being opened and used. The Dockerfile is the written packing list, one step per line, so anybody can pack the same box again. The one thing to remember: if it runs in the box on your laptop, it runs the same way in the box on a server.
+
 ## Concept
 
 A **container** is a running process packaged with everything it needs (the language runtime, libraries and files) and isolated from the rest of the machine. An **image** is the read-only template a container starts from. A **Dockerfile** is the recipe for building an image. A **registry** (such as Docker Hub) stores images you can pull.

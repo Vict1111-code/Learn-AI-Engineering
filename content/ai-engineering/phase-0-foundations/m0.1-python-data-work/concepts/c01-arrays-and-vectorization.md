@@ -4,6 +4,10 @@ title: Arrays and vectorization
 minutes: 35
 ---
 
+## In plain words
+
+Picture two shops changing their prices. In the first, a worker walks along the shelf and rewrites every price tag by hand, one at a time. In the second, the owner prints a new price list with one rule for the whole shelf. A Python list is the first shop: every item can be something different, so Python has to stop and look at each one. A NumPy array is the second: every slot holds the same kind of number, side by side, so one instruction can run over all of them very fast. The one thing to remember: when you are about to write a loop over numbers, ask whether one line on the whole array would do the job.
+
 ## Concept
 
 A Python list is a flexible container: each slot holds a pointer to a full Python object, and the objects can be different types. A NumPy array (`ndarray`) is the opposite. It is a fixed block of memory in which every element has the same type (the `dtype`) and the elements sit next to each other. That one design choice is the reason NumPy is fast.
