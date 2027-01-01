@@ -199,5 +199,25 @@
     }
    ]
   }
- ]
+ ],
+  "certifications": [
+    {
+      "title": "Ethereum Application Developer Certification",
+      "provider": "Ethereum Foundation and BuidlGuidl",
+      "url": "https://eadc.ethereum.org/",
+      "level": "cohort programme",
+      "fits_after": "the smart contract modules",
+      "why": "Graded challenges and real builds that end in an onchain portfolio. It runs in monthly cohorts, mostly for teams.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Blockchain Developer Certification (BDC, exam 312-81)",
+      "provider": "EC-Council",
+      "url": "https://www.eccouncil.org/train-certify/blockchain-developer-courses/",
+      "level": "associate",
+      "fits_after": "the smart contract modules",
+      "why": "A multiple-choice exam on blockchain development. Check the current exam length with EC-Council, because its page lists two versions.",
+      "checked": "2027-01-01"
+    }
+  ]
 }
