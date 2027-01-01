@@ -4,6 +4,10 @@ title: Git as a safety net, and the pull request workflow
 minutes: 45
 ---
 
+## In plain words
+
+Think of Git as a notebook from which no page is ever torn out. Every save is a dated page with a short note that says what changed and why. A branch is a bookmark, so you can try an idea on side pages while the main pages stay clean. A pull request is asking a colleague to read your side pages before they are copied into the main notebook. The one thing to remember: main always works, and every change arrives through a small branch and a review.
+
 ## Concept
 
 Git records the history of a project as a chain of **commits**. A commit is a snapshot of your files plus a message, an author and a pointer to its parent. Because every commit is kept, you can go back, compare, or undo. A **branch** is just a movable label that points at a commit, so creating one is nearly free. A **remote** (such as GitHub) is another copy of the repository that you push to and pull from.

@@ -18,20 +18,22 @@ plan:
     title: Git as a safety net
     focus: Make a branch, break something on purpose, and get back. Then write three commit messages a machine can read.
     concepts: [c01]
-    exercises: [e01-conventional-commits, e04-branch-name-validator]
+    exercises: [e01-conventional-commits, e04-branch-name-validator, e05-next-version]
   - day: 2
     title: Environments and secrets
     focus: Build a fresh virtual environment from a lock file, and keep one fake key out of Git with .env and .gitignore.
     concepts: [c02]
-    exercises: [e02-env-parser, e03-secret-scanner]
+    exercises: [e02-env-parser, e03-secret-scanner, e06-pinned-requirements]
   - day: 3
     title: Tests that run by themselves
     focus: Write the tests first for one small function, then make GitHub Actions run them on every push.
     concepts: [c03]
+    exercises: [e07-pipeline-check]
   - day: 4
     title: Containers
     focus: Build a small image, run it, and make it smaller. Write down the size before and after.
     concepts: [c04]
+    exercises: [e08-dockerfile-lint]
   - day: 5
     title: "The project: a service with CI"
     focus: "Put everything together: tests, lint, a Dockerfile and a green pipeline. Push, and read the log of the run."
@@ -43,9 +45,36 @@ videos:
     duration: about 1 hour
     why: Walks through repositories, commits, branches, pull requests and merge conflicts. Watch before concept 1.
     use_with: [c01]
+  - title: Git Explained in 100 Seconds
+    channel: Fireship
+    youtube_id: hwP7WQkmECE
+    duration: under 2 minutes
+    why: The whole idea of commits, branches and merges in a hundred seconds. Watch it first, then the long course.
+    use_with: [c01]
+  - title: "How Git Works: Explained in 4 Minutes"
+    channel: ByteByteGo
+    youtube_id: e9lnsKot_SQ
+    why: A clear picture of the working directory, the staging area, the local repository and the remote, the four places of lesson 1.
+    use_with: [c01]
+  - title: "Python Tutorial: VENV (Mac & Linux), How to Use Virtual Environments with the Built-In venv Module"
+    channel: Corey Schafer
+    youtube_id: Kg1Yvry_Ydk
+    why: Create an environment, install into it, freeze it to requirements.txt and rebuild it elsewhere. It is lesson 2 and exercise 6 done on screen.
+    use_with: [c02]
+  - title: GitHub Actions Tutorial, Basic Concepts and CI/CD Pipeline with Docker
+    channel: TechWorld with Nana
+    youtube_id: R8_veQiYBjI
+    why: Workflows, jobs, steps and runners, then a pipeline that tests and builds an image. Watch it before exercise 7 and the project's ci.yml.
+    use_with: [c03, c04]
+  - title: Docker in 100 Seconds
+    channel: Fireship
+    youtube_id: Gjnup-PuquQ
+    duration: under 3 minutes
+    why: Dockerfile, image and container in one short picture. Watch it before the long course below.
+    use_with: [c04]
   - title: Docker Tutorial for Beginners (full course)
     channel: TechWorld with Nana
-    url: https://classcentral.com/course/youtube-docker-tutorial-for-beginners-full-course-in-3-hours-108867
+    youtube_id: 3c-iBn73dDE
     duration: about 3 hours
     why: A complete first course on images, containers, volumes and Compose. Use the first hour for concept 4.
     use_with: [c04]
@@ -70,8 +99,48 @@ resources:
     url: https://www.freecodecamp.org/news/git-and-github-crash-course-for-beginners/
     type: article
     why: Written companion to the video.
+  - title: Conventional Commits 1.0.0 and Semantic Versioning 2.0.0
+    url: https://www.conventionalcommits.org/en/v1.0.0/
+    type: specification
+    why: "The short rules behind exercises 1 and 5. The versioning rules are at https://semver.org/: read rule 4 on version 0 and rule 8 on major versions."
+    use_with: [c01]
+  - title: pip documentation, Requirements File Format
+    url: https://pip.pypa.io/en/stable/reference/requirements-file-format/
+    type: official docs
+    why: What a line of requirements.txt may contain (options, extras, markers, comments). Exercise 6 reads the pinned subset of it.
+    use_with: [c02]
+  - title: GitHub Docs, Quickstart for GitHub Actions
+    url: https://docs.github.com/en/actions/get-started/quickstart
+    type: official docs
+    why: Your first workflow file in ten minutes. Then add a pytest step, as in lesson 3.
+    use_with: [c03]
+  - title: Docker Docs, Building best practices
+    url: https://docs.docker.com/build/building/best-practices/
+    type: official docs
+    why: Docker's own list of good habits, including pinned base images, the layer cache, and not running as root. Exercise 8 checks a few of them.
+    use_with: [c04]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "NumPy, exercise 0: Environment and libraries (01 Edu)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/numpy
+    type: exercise, 30 minutes, Python on your own computer
+    why: Create a virtual environment, install libraries and save them to requirements.txt. Pin the versions with == as lesson 2 says, and use a Python version that is still supported, not the old one the text names.
+    use_with: [c02]
+  - title: "skip_secrets and credentials_searches (01 Edu DevOps piscine)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-06-python-data-and-files
+    type: exercises, 1 hour, Python
+    why: Small file tasks about lines that must not be kept and keys that must be found in a JSON log. Good practice for exercise 3; use only invented values.
+    use_with: [c02]
+  - title: "ascii-art-web-dockerize (01 Edu)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/01-Imperative-Go/ascii-art-web/dockerize
+    type: project, 1 day, Go and Docker
+    why: One Dockerfile, one image, one container, with labels and a clean-up of unused objects. You can do it with the Python service of this module's project instead of Go.
+    use_with: [c04]
+  - title: "Code-Keeper, the pipelines part (01 Edu)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/code-keeper
+    type: project, several days, GitLab CI, Docker and a cloud account
+    why: A full build, test, scan and deploy pipeline with staging and production. Keep it for later; exercise 7 trains the same ordering rules on one small file.
+    use_with: [c03, c04]
 project:
   title: Reproducible Python Service with CI
   hours_budget: 3

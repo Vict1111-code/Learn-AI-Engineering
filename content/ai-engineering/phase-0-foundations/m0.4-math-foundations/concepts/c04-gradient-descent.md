@@ -4,6 +4,10 @@ title: Gradient descent and fitting a line
 minutes: 50
 ---
 
+## In plain words
+
+Gradient descent is walking down that hazy hill one step at a time: feel the slope, step downhill, feel again. The learning rate is the length of your stride. Tiny strides get you down, but slowly. Huge strides jump over the valley and up the other side, and each jump can land you higher than before. The one thing to remember: watch the error every few steps; it should keep going down, and if it goes up, shorten your stride.
+
 ## Concept
 
 **Gradient descent** is the algorithm that trains almost every modern model. Start with guessed parameters, measure the loss, compute the gradient, take a small step in the opposite direction, and repeat. The size of the step is the **learning rate**. Fitting a straight line to data is the smallest honest example, and everything in Phase 2 is the same loop with more parameters.
