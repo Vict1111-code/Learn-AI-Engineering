@@ -91,3 +91,10 @@ def test_answer_key_goes_to_the_auditor_and_never_to_the_learner(make_client):
     r = c.post("/api/modules/cy01/submit", json={"repo_url": REPO})
     assert "failed logins 58" in llm.calls[0][1] and "Never reveal" in llm.calls[0][1]
     assert "failed logins 58" not in r.text
+
+
+def test_each_course_lists_outside_certifications(make_client):
+    c = make_client()
+    for course in ("ai-engineering", "ai-cybersecurity", "blockchain"):
+        certs = c.get(f"/api/curriculum?course={course}").json()["certifications"]
+        assert certs and all(x["url"].startswith("https://") and x["checked"] for x in certs)
