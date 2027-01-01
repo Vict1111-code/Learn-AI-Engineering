@@ -4,6 +4,10 @@ title: Securing the pipeline
 minutes: 45
 ---
 
+## In plain words
+
+Your pipeline is like the person who holds the keys to every shop in a market. If a thief fools that one person, the thief can open every shop. So you give each helper only the key for the door they need today, and the key stops working tonight. You check the ID of every tool you let in, and you never read a note from a stranger out loud as if it were an order. The thing to remember: the pipeline can change production, so guard it like production.
+
 ## Concept
 
 Your CI/CD pipeline can build and deploy code to production. That makes it one of the most valuable things an attacker can take over, and one of the easiest places to leak a secret. Securing it comes down to a few habits:

@@ -7,7 +7,7 @@ summary: >
   SLIs and SLOs for availability, latency and answer quality and manage an error budget; protect the service with
   timeouts from the deadline, retry budgets, circuit breakers, fallbacks and bulkheads; survive overload with load
   shedding and backpressure; alert on burn rate with runbooks and a sustainable on-call; and run incidents and
-  blameless postmortems. The four exercises run in the browser; the project keeps Kora Assist answering through a
+  blameless postmortems. The eight exercises run in the browser; the project keeps Kora Assist answering through a
   provider outage, a slowdown and a blip, with alerts that page only for real harm.
 objectives:
   - Write SLIs and SLOs for an AI service, including answer quality, and manage its error budget.
@@ -44,6 +44,12 @@ videos:
     youtube_id: 9JYVOUKNQ3A
     why: A practical walk through a blameless post-mortem meeting, from preparation to actions.
     use_with: [c05]
+  - title: "Postmortem Culture at Google | Ramon Medrano Llamas | Conf42 SRE 2022"
+    channel: Conf42
+    url: https://www.youtube.com/watch?v=qgHWzQ2zcqQ
+    youtube_id: qgHWzQ2zcqQ
+    why: A Google SRE on how blameless postmortems are written and used there, with real examples. Watch it before you write the postmortem in RELIABILITY.md.
+    use_with: [c05]
 resources:
   - title: "Service Level Objectives (Site Reliability Engineering, chapter 4)"
     url: https://sre.google/sre-book/service-level-objectives/
@@ -75,19 +81,44 @@ resources:
     type: book
     why: The book on stability patterns (timeouts, circuit breakers, bulkheads, shedding load) with production war stories.
     use_with: [c02, c03]
+  - title: "Addressing Cascading Failures (Site Reliability Engineering, chapter 22)"
+    url: https://sre.google/sre-book/addressing-cascading-failures/
+    type: book
+    why: Retries with randomised backoff and a retry budget, deadlines passed down the call chain, and load shedding, in one chapter. It is the long version of exercises 5 and 8.
+    use_with: [c02, c03]
+  - title: "Timeouts, retries, and backoff with jitter (Amazon Builders' Library)"
+    url: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
+    type: article
+    why: How Amazon chooses timeouts, why it limits retries with a token bucket, and why jitter matters, from the people who run it at scale.
+    use_with: [c02]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "job-regist"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/quest-04-jobs-and-processes/job-regist
+    type: exercise, 1 hour, Bash on Linux
+    why: "Watch a process and append its status with a timestamp to a log every second. It is the prober of exercise 6; point it at a health check with curl instead of a local job."
+    use_with: [c01, c04]
+  - title: "Backup manager"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/raids/backup_manager
+    type: raid, 2 to 3 days, Python
+    why: "Every action and error written to a log with the time first, and errors caught instead of crashing. Those logs are what a postmortem timeline is built from (exercise 7)."
+    use_with: [c05]
+  - title: "cloud-design"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/cloud-design
+    type: project, several weeks, needs an AWS account and Terraform
+    why: "Deploy microservices on AWS with monitoring, logging and scaling. Add what this module teaches: SLOs, burn-rate alerts instead of CPU alerts, and a runbook for each page. Watch the cloud bill."
+    use_with: [c01, c04]
 plan:
   - day: 1
     title: Promises and error budgets
     focus: Write an SLO for one feature, and work out how many bad minutes the month allows.
     concepts: [c01]
-    exercises: [e01-error-budget]
+    exercises: [e01-error-budget, e06-probe-log]
   - day: 2
     title: Failing gracefully
     focus: Add timeouts, a fallback and a circuit breaker to resilience.py, so one broken dependency does not break everything.
     concepts: [c02]
-    exercises: [e02-circuit-breaker]
+    exercises: [e02-circuit-breaker, e05-retry-budget, e08-deadline-fallback]
   - day: 3
     title: Load and alerts
     focus: Read the SRE Workbook chapter. Shed load before it sheds you, and write alerts.py so it pages only for harm users can feel.
@@ -97,6 +128,7 @@ plan:
     title: When it breaks anyway
     focus: Watch the postmortem video. Write a runbook for one failure and a blameless postmortem for a made-up incident.
     concepts: [c05]
+    exercises: [e07-incident-timeline]
   - day: 5
     title: "The project: keep Kora Assist answering"
     focus: Finish the checks, then write RELIABILITY.md with the runbook and the postmortem.

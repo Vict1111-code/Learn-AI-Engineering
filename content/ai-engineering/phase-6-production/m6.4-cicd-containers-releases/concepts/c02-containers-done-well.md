@@ -4,6 +4,10 @@ title: Containers done well
 minutes: 45
 ---
 
+## In plain words
+
+A container image is like a sealed lunch box. You pack the food, the spoon and the napkin together, so the lunch is the same whether you open it at home, at school or on the bus. If you pack it carefully, it is light, it has nothing in it that should not be there (like the house key), and you can repack it quickly when you change only the sandwich. If you pack it badly, you carry too much and you have to unpack everything for one small change. The thing to remember: pack the parts that rarely change first, and never pack a secret.
+
 ## Concept
 
 A **container image** packages your service with everything it needs to run: the operating system libraries, the Python runtime, your dependencies and your code. The same image runs on a laptop, in CI and in production, which removes a whole class of "works on my machine" problems. A **Dockerfile** is the recipe that builds it, one instruction per step, and each step produces a cached **layer**.

@@ -9,7 +9,7 @@ summary: >
   messages, feedback and documents, store vectors with pgvector or a dedicated store, and learn why filtered
   approximate search can silently return too few results. You add caches and queues without serving stale or
   foreign answers, and keep tenants isolated in every store, with Postgres row-level security as a second wall.
-  The four exercises run in the browser; the project builds a multi-tenant assistant API that passes 29 checks.
+  The eight exercises run in the browser; the project builds a multi-tenant assistant API that passes 29 checks.
 objectives:
   - Pick the right request shape (synchronous, streaming or background job) and set nested timeouts for it.
   - Retry passing failures with backoff and jitter, and make writes safe to repeat with idempotency keys.
@@ -46,6 +46,24 @@ videos:
     youtube_id: vZT1Qx2xUCo
     why: A clear 18-minute talk on policies, USING and WITH CHECK, and the do's and don'ts of RLS.
     use_with: [c05]
+  - title: "What is a Relational Database?"
+    channel: "IBM Technology"
+    url: https://www.youtube.com/watch?v=OqjJjpjDRLc
+    youtube_id: OqjJjpjDRLc
+    why: "Tables, keys and relationships in a few minutes: the ground under lesson 2's schema."
+    use_with: [c02]
+  - title: "Caching Pitfalls Every Developer Should Know"
+    channel: "ByteByteGo"
+    url: https://www.youtube.com/watch?v=wh98s0XhMmQ
+    youtube_id: wh98s0XhMmQ
+    why: "Stampedes, stale entries and cache failures, with clear drawings. Watch it before exercises 3 and 8."
+    use_with: [c04]
+  - title: "What is a Message Queue?"
+    channel: "IBM Technology"
+    url: https://www.youtube.com/watch?v=xErwDaOc-Gs
+    youtube_id: xErwDaOc-Gs
+    why: "Producers, consumers and why a queue lets slow work wait, before exercise 4."
+    use_with: [c04]
 resources:
   - title: "Timeouts, retries, and backoff with jitter (Amazon Builders' Library)"
     url: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
@@ -72,18 +90,54 @@ resources:
     type: book
     why: The architecture of an AI application step by step, including gateways, caches and guardrails.
     use_with: [c01, c04]
+  - title: "We need tool support for keyset pagination (Use The Index, Luke)"
+    url: https://use-the-index-luke.com/no-offset
+    type: article
+    why: "Markus Winand on why OFFSET pages are slow and unstable, and what the seek method does instead. The idea behind exercise 6."
+    use_with: [c02]
+  - title: "Handling Overload (Google SRE book, chapter 21)"
+    url: https://sre.google/sre-book/handling-overload/
+    type: free book chapter
+    why: "How Google limits retries per request and per client so that retries cannot make an overload worse. Read it with exercise 7."
+    use_with: [c01]
+  - title: "GPTCache (GitHub)"
+    url: https://github.com/zilliztech/GPTCache
+    type: open-source library
+    why: "A real semantic cache for model answers. Compare its similarity setting with the threshold you choose in exercise 8."
+    use_with: [c04]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "lets-play"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/15-Java/lets-play
+    type: "project, 2 to 3 days, Java and Spring Boot with MongoDB"
+    why: "A REST API with roles, input validation, no 5xx errors for handled cases and no sensitive fields in responses: exercise 5's rules in a full service. Do it in Python with Flask if you prefer; skip the HTTPS setup."
+    use_with: [c01, c05]
+  - title: "real-time-forum"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/03-Full-Stack-JS/real-time-forum
+    type: "project, 1 to 2 weeks, Go, SQLite and JavaScript"
+    why: "Private chat with history loaded ten messages at a time: exercise 6 in a real app. The throttled scrolling is front-end work; the pagination and privacy rules are this module's."
+    use_with: [c02]
+  - title: "Keep Trying Or Giveup"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-js/quest-05-asynchronous-javascript-and-apis/keep-trying-or-giveup
+    type: "exercise, 1 hour, JavaScript"
+    why: "Retry a failing call a set number of times, and give up after a timeout. Add what exercise 7 adds: backoff, jitter and one shared time budget."
+    use_with: [c01]
+  - title: "CRUD Master Py"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/crud-master-py
+    type: "project, 1 week, Python, PostgreSQL, RabbitMQ and virtual machines"
+    why: "An API gateway, a database service and a billing service fed by a queue. The queue half is lesson 4 with a real broker; make the billing consumer safe to run twice."
+    use_with: [c04]
 plan:
   - day: 1
     title: Requests that survive the real world
-    focus: Lesson 1, the idempotency video and the Amazon article, exercise 1. Sketch the project's API and its time budget.
+    focus: Lesson 1, the idempotency video and the Amazon article, exercises 1, 5 and 7. Sketch the project's API and its time budget.
     concepts: [c01]
-    exercises: [e01-idempotency-keys]
+    exercises: [e01-idempotency-keys, e05-validate-the-request, e07-retry-within-budget]
   - day: 2
     title: Where the conversations live
-    focus: Lesson 2. Write the project's schema and the conversation endpoints, and run api_check.py.
+    focus: Lesson 2 and exercise 6. Write the project's schema and the conversation endpoints, and run api_check.py.
     concepts: [c02]
+    exercises: [e06-page-through-history]
   - day: 3
     title: Vectors and filters
     focus: Lesson 3, the two pgvector videos and the README's filtering section, exercise 2. Add search and documents to the project.
@@ -91,9 +145,9 @@ plan:
     exercises: [e02-tenant-scoped-retrieval]
   - day: 4
     title: Caches and queues
-    focus: Lesson 4 and exercises 3 and 4. Add idempotency to the message endpoint.
+    focus: Lesson 4, the caching and queue videos, exercises 3, 4 and 8. Add idempotency to the message endpoint.
     concepts: [c04]
-    exercises: [e03-response-cache, e04-job-queue]
+    exercises: [e03-response-cache, e04-job-queue, e08-semantic-cache-threshold]
   - day: 5
     title: One tenant never sees another
     focus: Lesson 5 and the RLS talk. Finish the project until api_check.py shows no problems, then write DESIGN.md.

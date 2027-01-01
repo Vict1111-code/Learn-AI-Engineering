@@ -4,6 +4,10 @@ title: From commit to production
 minutes: 45
 ---
 
+## In plain words
+
+Think of a bakery that sells bread to the whole street. Every new recipe goes through the same steps: a taster checks it, one batch is baked, a few customers try it, and only then does every shop shelf get it. Nobody skips the taster because they are in a hurry, and nobody bakes a second, different batch for the shelves. A CI/CD pipeline is that routine for software: the same checks, in the same order, every time. The thing to remember: a check only protects you if the next step has to wait for it.
+
 ## Concept
 
 **Continuous integration (CI)** means every change is built and tested automatically when it is proposed. **Continuous delivery (CD)** means every change that passes can be released to production by the same automated path, with little or no manual work. Together they replace "an engineer builds it on their laptop and copies it to the server" with a pipeline that does the same steps, in the same order, every time.

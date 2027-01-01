@@ -4,6 +4,10 @@ title: Drift and monitoring models in production
 minutes: 50
 ---
 
+## In plain words
+
+A fruit seller learns that most customers at the stall buy oranges. Then a school opens next door, and suddenly children want bananas. The stock is now wrong, even though nothing about oranges changed. Drift is this: the world your model sees slowly stops looking like the world it learned from. You notice it first by watching who comes to the stall, long before you count the unsold oranges at the end of the month. The thing to remember: watch the inputs now, and check the real results as soon as they arrive.
+
 ## Concept
 
 A model learns the patterns in its training data. When the data it sees in production stops looking like that, its quality falls, often quietly. **Drift** is the general name for that change. Three kinds are worth telling apart:

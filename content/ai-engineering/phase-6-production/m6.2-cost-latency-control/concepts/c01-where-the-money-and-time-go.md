@@ -4,6 +4,10 @@ title: Where the money and the time go
 minutes: 45
 ---
 
+## In plain words
+
+Think of a taxi with a meter. You pay for the distance, and the distance also decides how long the ride takes. With a language model, the words you send and the words that come back are that meter, for money and for time together. Before you try to spend less, keep the receipts: who rode, on which route, how far, and whether they got where they wanted. The one thing to remember: measure the cost of each trip that reached its goal, before you change anything.
+
 ## Concept
 
 You cannot cut a cost you have not measured, and with language models the bill and the waiting time both come from the same place: **tokens**. Every request is priced as input tokens times the input price, plus output tokens times the output price. Output tokens are usually several times dearer than input tokens, often four to five times. Prices are quoted per million tokens, so a single request looks free, and a million requests a month is a real line in the budget.
