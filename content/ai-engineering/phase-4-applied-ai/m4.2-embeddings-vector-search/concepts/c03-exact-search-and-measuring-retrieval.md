@@ -4,6 +4,10 @@ title: "Exact search, and how to measure whether search is any good"
 minutes: 65
 ---
 
+## In plain words
+
+Exact search is like a librarian who checks every single book on the shelves before answering. It is slow for a giant library, but it never misses. Before you make the librarian faster, you need a fair test: a list of real questions, each with the books that should come back, so you can count how often the right book is found and how high it comes. Without that list, "it feels better" is all you have. **Remember: start with search that never misses, and measure it with a fixed set of test questions.**
+
 ## Concept
 
 The simplest vector search is to compare the query with **every** stored vector and keep the best few. It is called exact, brute-force or flat search, and it is always right: it finds the true nearest neighbours. With normalised vectors it is one matrix multiplication, and a laptop does it for 100,000 vectors in a few milliseconds. Start here. Only move to the faster, approximate indexes of lesson 4 when you have measured that exact search is too slow.

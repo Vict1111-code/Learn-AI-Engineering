@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   The first module of applied AI engineering: calling hosted models from code you can trust. You learn what a request
   really contains, how tokens become cost, why streaming and prompt caching matter, how to survive errors and rate limits,
-  how to get answers your code can parse with Pydantic and repair loops, and how to test prompts like code. All four
+  how to get answers your code can parse with Pydantic and repair loops, and how to test prompts like code. All eight
   exercises run in the browser with a simulated model, so they need no API key.
 objectives:
   - Build requests for two providers from one provider-neutral conversation, and read stop reasons and usage.
@@ -19,23 +19,24 @@ prerequisites:
 plan:
   - day: 1
     title: What a request contains
-    focus: "Send one request and print all of it: roles, messages, settings and the answer's parts."
+    focus: "Send one request and print all of it: roles, messages, settings and the answer's parts. Exercise 5 checks a conversation and trims it to a budget."
     concepts: [c01]
+    exercises: [e05-check-and-trim-the-conversation]
   - day: 2
     title: Tokens and money
-    focus: Count tokens and cost the same way for every provider, and see what caching saves.
+    focus: Count tokens and cost the same way for every provider, and see what caching saves. Exercise 6 puts a streamed answer back together.
     concepts: [c02]
-    exercises: [e02-token-accounting]
+    exercises: [e02-token-accounting, e06-assemble-a-stream]
   - day: 3
     title: When calls fail
-    focus: Retries with backoff, timeouts and rate limits, tested against a fake model that fails on purpose.
+    focus: Retries with backoff, timeouts and rate limits, tested against a fake model that fails on purpose. Exercise 7 keeps a batch job under the rate limit.
     concepts: [c03]
-    exercises: [e01-retries-with-backoff]
+    exercises: [e01-retries-with-backoff, e07-stay-under-the-rate-limit]
   - day: 4
     title: Answers a program can use
-    focus: Ask for JSON, check it with a schema, and repair it when it is wrong.
+    focus: Ask for JSON, check it with a schema, and repair it when it is wrong. Exercise 8 labels documents and sends doubtful ones to a person.
     concepts: [c04]
-    exercises: [e03-validate-and-repair]
+    exercises: [e03-validate-and-repair, e08-label-documents]
   - day: 5
     title: Prompts as code
     focus: Give every prompt a version and a test, so a change that breaks an answer is caught.
@@ -58,6 +59,26 @@ videos:
     youtube_id: T9aRN5JkmL8
     why: People who write prompts for a living discuss what works and why. Good after lesson 1.
     use_with: [c01, c05]
+  - title: "[1hr Talk] Intro to Large Language Models"
+    channel: Andrej Karpathy
+    youtube_id: zjkBMFhNj_g
+    why: What a model is, how a chat model is made from a text predictor, and why it needs your messages every time. Watch it before lesson 1.
+    use_with: [c01]
+  - title: "Let's build the GPT Tokenizer"
+    channel: Andrej Karpathy
+    youtube_id: zduSFxRajkE
+    why: Where tokens come from, and why the same sentence costs different amounts in different languages. The first 30 minutes are enough for lesson 2.
+    use_with: [c02]
+  - title: Thundering Herd Problem and How not to do API retries
+    channel: Arpit Bhayani
+    youtube_id: 8sTuCPh3s0s
+    why: Why many clients retrying at the same moment knock a service down again, and how backoff with jitter spreads them out. This is exercises 1 and 7.
+    use_with: [c03]
+  - title: "Pydantic is all you need: Jason Liu"
+    channel: AI Engineer
+    youtube_id: yj-wSRJwrrc
+    why: A talk on getting structured answers from models with Pydantic, validators and retries, the idea behind lesson 4 and exercise 3.
+    use_with: [c04]
 resources:
   - title: Structured model outputs (OpenAI)
     url: https://developers.openai.com/api/docs/guides/structured-outputs
@@ -87,6 +108,21 @@ resources:
     url: https://docs.pydantic.dev/latest/
     type: docs
     why: Models, fields, validators and JSON schema, used in E03 and the project.
+  - title: Timeouts, retries, and backoff with jitter (Amazon Builders' Library)
+    url: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
+    type: article
+    why: How Amazon sets timeouts, limits retries and adds jitter in its own services. Read it after lesson 3; it explains why retries can make an outage worse.
+    use_with: [c03]
+  - title: JSON Schema reference
+    url: https://json-schema.org/understanding-json-schema
+    type: docs
+    why: The language behind every structured output and tool definition. Read the pages on types, objects and enums after lesson 4.
+    use_with: [c04]
+  - title: "Speech and Language Processing (Jurafsky and Martin), free draft: chapter 2, Words and Tokens"
+    url: https://web.stanford.edu/~jurafsky/slp3/
+    type: free book
+    why: A careful, free textbook chapter on what a token is and how text is split, for lesson 2.
+    use_with: [c02]
 github_examples:
   - title: openai/openai-python
     url: https://github.com/openai/openai-python
@@ -96,7 +132,11 @@ github_examples:
     url: https://github.com/anthropics/anthropic-sdk-python
     type: library
     why: The same topics for the other provider; compare the two error classes.
-related_practice: []
+related_practice:
+  - title: document-categorization (01 Edu AI piscine project, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/document-categorization
+    type: extra project, 2 to 4 days; needs a dataset of documents
+    why: Sorting and tagging documents. Exercise 8 does it with a model and a checked JSON label; the subject trains a classifier with TensorFlow and spaCy instead. Doing both shows when a prompt is enough and when a trained model pays off.
 project:
   title: A Provider-Agnostic Model Client You Can Trust
   hours_budget: 5

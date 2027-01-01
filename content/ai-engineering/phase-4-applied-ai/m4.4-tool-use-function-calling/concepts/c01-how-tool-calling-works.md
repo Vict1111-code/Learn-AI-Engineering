@@ -4,6 +4,10 @@ title: "How tool calling works: the model asks, your code acts"
 minutes: 60
 ---
 
+## In plain words
+
+Think of a customer at a bank counter and a clerk behind the glass. The customer cannot walk into the vault; they fill in a slip that says what they want, and the clerk checks it, does the work, and passes back the result. A model with tools is the customer: it can only write the slip ("look up order ORD-554433"). Your code is the clerk, who decides whether to do it and hands back the answer. **Remember: the model only asks; your code checks and acts.**
+
 ## Concept
 
 A language model can only produce text. It cannot check a bank balance, look up an order, or book a delivery. **Tool calling** (also called function calling) is how it gets those abilities without ever running anything itself. You describe a few functions to the model: their names, what they do, and what arguments they take. When the model decides that one would help, it does not answer in prose; it replies with a structured request, "call `get_order_status` with `{"order_id": "ORD-554433"}`". **Your code** checks the request, runs the real function, and sends the result back. The model then reads the result and writes its answer, or asks for another tool.

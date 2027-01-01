@@ -7,7 +7,7 @@ summary: >
   and how to compare two of them, how embedding models are trained and chosen, how exact search works and how to score a
   search with a golden set (recall, MRR, nDCG), how approximate indexes (IVF, HNSW, quantization) trade a little recall
   for a lot of speed and memory, and how real systems add filters and keyword search (BM25 with reciprocal rank fusion).
-  The four exercises run in the browser with no API key; the project is a measured search service for a help centre that
+  The eight exercises run in the browser with no API key; the project is a measured search service for a help centre that
   Module 4.3 turns into a question-answering system.
 objectives:
   - Explain embeddings, cosine similarity, dot product and normalisation, and size an index in memory before building it.
@@ -26,6 +26,16 @@ videos:
     youtube_id: wjZofJX0v4M
     why: The best picture of what an embedding is. Watch the part on word embeddings and directions in the space before lesson 1.
     use_with: [c01]
+  - title: Vectoring Words (Word Embeddings) - Computerphile
+    channel: Computerphile
+    youtube_id: gQddtTdmG_8
+    why: A friendly talk on how words become points, and why "king minus man plus woman" lands near "queen". A gentle start before lesson 1.
+    use_with: [c01]
+  - title: "Word Embedding and Word2Vec, Clearly Explained!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: viZrOnJclY0
+    why: How a network learns its map from pairs of words that go together, step by step. The same idea, scaled up to sentences, is how the models of lesson 2 are trained.
+    use_with: [c01, c02]
   - title: "3 Vector-based Methods for Similarity Search (TF-IDF, BM25, SBERT)"
     channel: James Briggs
     url: https://www.youtube.com/watch?v=ziiF1eFM3_4
@@ -119,29 +129,52 @@ resources:
     type: official docs
     why: pgvector on the Postgres that this platform already uses, with HNSW indexes and hybrid search guides.
     use_with: [c05]
+  - title: "Speech and Language Processing (Jurafsky and Martin), free draft: chapter 5, Embeddings"
+    url: https://web.stanford.edu/~jurafsky/slp3/
+    type: free book
+    why: The textbook chapter on words as vectors and how to compare them, with more theory than lessons 1 and 2.
+    use_with: [c01, c02]
+  - title: The Illustrated Word2vec (Jay Alammar)
+    url: https://jalammar.github.io/illustrated-word2vec/
+    type: article
+    why: Drawings of how words become vectors and how the training pulls pairs together. Very easy to follow.
+    use_with: [c01, c02]
+  - title: "Text feature extraction (scikit-learn user guide)"
+    url: https://scikit-learn.org/stable/modules/feature_extraction.html
+    type: docs
+    why: Bag of words, CountVectorizer and tf-idf, the library versions of exercise 5 and of the keyword side of hybrid search.
+    use_with: [c05]
 github_examples:
   - title: pgvector/pgvector
     url: https://github.com/pgvector/pgvector
     type: library
     why: Read the README sections on querying, HNSW and IVFFlat indexes, and filtering. Short and exact.
     use_with: [c05]
-related_practice: []
+related_practice:
+  - title: natural-language-processing (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/natural-language-processing
+    type: extra practice, one day; needs NLTK and scikit-learn on your own computer
+    why: Cleaning text and counting words with NLTK and CountVectorizer. Exercise 5 rebuilds the same ideas by hand; doing the subject shows you the library versions you will meet at work.
+  - title: nlp-scraper (01 Edu AI project, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/nlp-scraper
+    type: extra project, about a week; needs spaCy, NLTK and a news site that allows scraping
+    why: A news pipeline with entities, topics and sentiment. Its scandal-detection step is exercise 6 at full size. Respect each site's terms and robots.txt, and keep only what the task needs.
 plan:
   - day: 1
     title: What an embedding is
-    focus: Read lesson 1 and watch the 3Blue1Brown chapter. Do exercise 1 and check the memory arithmetic by hand.
+    focus: Read lesson 1 and watch the 3Blue1Brown chapter. Do exercise 1 and check the memory arithmetic by hand. Exercise 5 shows what counting words can and cannot find.
     concepts: [c01]
-    exercises: [e01-similarity-and-top-k]
+    exercises: [e01-similarity-and-top-k, e05-bag-of-words-vectors]
   - day: 2
     title: Models and measurement
-    focus: Lessons 2 and 3. Exercise 2 gives you the scoring code that the rest of the module uses.
+    focus: Lessons 2 and 3. Exercise 2 gives you the scoring code that the rest of the module uses. Exercise 6 points exact search at news alerts, and exercise 8 makes sure you never pay twice for a vector.
     concepts: [c02, c03]
-    exercises: [e02-retrieval-metrics]
+    exercises: [e02-retrieval-metrics, e06-flag-risky-articles, e08-embedding-cache-and-versions]
   - day: 3
     title: Fast search
-    focus: Lesson 4 and the HNSW video. In exercise 3, watch recall grow with nprobe.
+    focus: Lesson 4 and the HNSW video. In exercise 3, watch recall grow with nprobe. In exercise 7, watch re-scoring win back what int8 vectors lose.
     concepts: [c04]
-    exercises: [e03-ivf-index]
+    exercises: [e03-ivf-index, e07-int8-vectors-and-rescoring]
   - day: 4
     title: Filters and keywords
     focus: Lesson 5 and the BM25 article. Exercise 4 is the core of the project's hybrid search.

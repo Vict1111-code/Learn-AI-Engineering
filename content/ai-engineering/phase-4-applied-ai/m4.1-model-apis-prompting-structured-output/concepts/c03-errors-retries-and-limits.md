@@ -4,6 +4,10 @@ title: "Errors, retries, timeouts and rate limits"
 minutes: 45
 ---
 
+## In plain words
+
+Calling a model is like phoning a busy office. Sometimes the line is engaged, so you wait a moment and try again, waiting a little longer each time. But if the office says "wrong number", calling again a hundred times will not help. If everyone in town calls back at exactly the same second, the line stays jammed, so each caller waits a slightly different time. And the office only takes so many calls an hour, so a good caller spreads the calls out. **Remember: retry only what might work next time, wait a little longer each time, and stop in time.**
+
 ## Concept
 
 A model API is a service on the other side of the internet. It is sometimes busy, sometimes slow, and sometimes down for a few seconds. Your code will see errors in normal operation, not only on bad days. Reliable code sorts errors into two kinds: those worth trying again (the service is busy or had a hiccup), and those that will fail every time (your request is wrong). It retries the first kind with growing pauses, gives up in time, and reports the second kind at once.
