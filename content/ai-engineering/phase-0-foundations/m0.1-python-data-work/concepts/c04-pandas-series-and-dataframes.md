@@ -4,6 +4,10 @@ title: pandas, Series and DataFrames
 minutes: 45
 ---
 
+## In plain words
+
+A DataFrame is a spreadsheet that Python understands. Every column has a name and holds one kind of value: dates, branch names, amounts. One column on its own is a Series. Instead of going row by row like a cashier counting notes, you ask questions of whole columns: the total per branch, only the sales in March. The one thing to remember: give every column a clear name, and let pandas do the walking through the rows.
+
 ## Concept
 
 When you work with tabular data such as spreadsheets or database tables, pandas is the standard Python tool. Its central object is the **DataFrame**: a table where each column has a name and its own dtype, and each row has an index label. One column is a **Series**. Where NumPy arrays are anonymous grids of numbers, a DataFrame knows what its columns mean, which makes it the natural container for real data.

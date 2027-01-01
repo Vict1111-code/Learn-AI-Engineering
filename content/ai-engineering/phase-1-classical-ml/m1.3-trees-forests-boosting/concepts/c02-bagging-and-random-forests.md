@@ -4,6 +4,10 @@ title: Bagging and random forests
 minutes: 55
 ---
 
+## In plain words
+
+Ask one market woman to guess the weight of a goat and she may be far off. Ask two hundred people, each of whom saw a slightly different set of goats, and the average guess is usually very close. A random forest is that crowd: many trees, each trained on a slightly different sample of the data and allowed to look at different columns, and then they vote. The one thing to remember: many different, imperfect trees voting together beat one clever tree.
+
 ## Concept
 
 A single tree is unstable: change a few training rows and the whole shape can change. **Bagging** (bootstrap aggregating) fixes that by training many trees, each on a different bootstrap sample of the rows (drawn with replacement), and averaging or voting their predictions. A **random forest** adds a second source of randomness: at each split a tree may only consider a random subset of the features, which makes the trees less alike and the average more useful. Forests are strong, forgiving defaults for tabular data.

@@ -4,6 +4,10 @@ title: "Features: showing the model what you already know"
 minutes: 60
 ---
 
+## In plain words
+
+A good loan officer does not look at income and debt separately. The officer asks: how much of the income already goes to debt? Feature engineering is writing that question down as a new column, so the model can see it at a glance. A clock is a circle, so 11 p.m. should sit next to midnight, not far away from it. Every new column must be something you really know at the moment you predict, not something you only learn later. Remember: put what you know about the business into the columns, and use only what is known at prediction time.
+
 ## Concept
 
 A **feature** is a column the model learns from. **Feature engineering** means rewriting raw columns so the useful pattern is easy to see: a ratio instead of two amounts, a day of the week instead of a timestamp, a count of recent events instead of a log file. It is how what you know about the business gets into the model. Simple models gain the most from it, because they can only combine columns in simple ways. A good feature can be worth more than a better algorithm, and it is usually cheaper to run and easier to explain.

@@ -4,6 +4,10 @@ title: Indexing, slicing and boolean masks
 minutes: 30
 ---
 
+## In plain words
+
+Think of a teacher's class register. Slicing is saying "rows 3 to 10" or "only the maths column". A mask is a sheet of ticks and crosses laid over the register: you keep the ticked rows and drop the rest. You make the ticks by asking one question of the whole column at once, such as "did this student score above 50?". The one thing to remember: a mask is an if-statement for a whole array at once.
+
 ## Concept
 
 Indexing is how you pick values out of an array. NumPy extends Python's slicing to many dimensions: `a[row, col]` picks one element, `a[1:3, :]` picks rows 1 and 2 and every column, and `a[:, 0]` picks the first column. A **boolean mask** is an array of `True` and `False` values with the same shape as the data; using it as an index keeps only the positions that are `True`.

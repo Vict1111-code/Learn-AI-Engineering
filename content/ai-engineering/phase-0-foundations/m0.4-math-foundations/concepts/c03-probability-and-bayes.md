@@ -4,6 +4,10 @@ title: Probability, Bayes' rule and maximum likelihood
 minutes: 55
 ---
 
+## In plain words
+
+A rumour that fuel will cost more tomorrow means more from the depot manager than from a stranger at the bus park. Bayes' rule is the careful way to mix what you believed before with how much the new evidence deserves to be trusted. When something is rare, even a good alarm that rings is often a false alarm, because there are so many ordinary cases it can be wrong about. Maximum likelihood is choosing the explanation that makes what you actually saw the least surprising. The one thing to remember: always ask how common the thing was before the evidence arrived.
+
 ## Concept
 
 **Probability** measures how likely an event is, between 0 (impossible) and 1 (certain). Two ideas carry most of the weight in AI. **Conditional probability** `P(A | B)` is the chance of A given that B happened. **Bayes' rule** turns it around: it tells you how to update a belief when you see evidence. **Maximum likelihood** is the principle behind most training: choose the parameters that make the data you actually saw as probable as possible.

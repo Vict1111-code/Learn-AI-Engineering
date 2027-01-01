@@ -4,6 +4,10 @@ title: Cleaning data and writing testable data functions
 minutes: 45
 ---
 
+## In plain words
+
+Raw data is like beans from the market: there are stones, chaff and a few spoilt beans mixed in. Cleaning is picking them out before you cook, and writing down how many stones you removed. Each cleaning step should be a small function that takes a table and gives back a new one, like a sieve that does one job. A small sieve is easy to test: pour in a handful of beans you chose on purpose and look at what comes out. The one thing to remember: count before you change anything, and test every step with a tiny table.
+
 ## Concept
 
 Real data is messy. Prices carry currency symbols and thousands separators, dates come in three formats, names have trailing spaces and different capitalization, rows are duplicated and values are missing. Models trained on dirty data learn the dirt. **Data cleaning** is the work of turning raw input into a trustworthy table, and **testable data code** is how you make sure your cleaning does what you think it does, today and after every future change.

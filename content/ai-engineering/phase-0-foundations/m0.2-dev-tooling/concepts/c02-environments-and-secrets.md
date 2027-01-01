@@ -4,6 +4,10 @@ title: Environments, dependencies and secrets
 minutes: 35
 ---
 
+## In plain words
+
+A recipe that says "some flour" fails in another kitchen. A recipe that says "500 grams of this brand" works anywhere. A virtual environment is a separate kitchen for each project, and the pinned requirements file is the exact shopping list. Secrets, like the code of the shop's safe, are never written in the recipe book that everybody copies; each kitchen keeps its own card, and the recipe reads it when needed. The one thing to remember: write down every version, and never write a secret into the code.
+
 ## Concept
 
 "It works on my machine" is the most expensive sentence in software. It usually means the code depends on something that is not written down: a library version, a Python version, an environment variable, a file that only exists on one laptop. **Reproducibility** is the habit of writing all of that down so that anyone, including you in six months, can recreate the same setup.

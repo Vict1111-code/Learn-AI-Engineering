@@ -4,6 +4,10 @@ title: Metrics that tell the truth about classifiers
 minutes: 60
 ---
 
+## In plain words
+
+A smoke alarm that never rings is right almost every day, because there is almost never a fire. That does not make it a good alarm. To judge an alarm you ask two questions: when it rings, is there really a fire? And when there is a fire, does it ring? Those are precision and recall, and a classifier needs both answered, not just "how often is it right". The one thing to remember: when the thing you look for is rare, accuracy flatters; count the hits and the misses.
+
 ## Concept
 
 A classifier's headline number decides whether anyone trusts it, so the number must answer the question the business is actually asking. **Accuracy** (the share of correct predictions) answers "how often is it right overall?", which is the wrong question whenever one class is rare. This lesson builds the vocabulary you need instead: the **confusion matrix**, **precision**, **recall**, **F-beta**, **ROC AUC** and **average precision**, and how a **threshold** turns a score into a decision.

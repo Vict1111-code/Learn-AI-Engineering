@@ -4,6 +4,10 @@ title: Broadcasting
 minutes: 40
 ---
 
+## In plain words
+
+Imagine a caterer with a list of dishes and a list of tables. To fill in a chart of every dish at every table, nobody writes the dish list out again for each table; you let the one list stretch across. Broadcasting is NumPy doing that stretching for you, without making copies. It lines the two sizes up from the right, and only a size of 1 is allowed to stretch. The one thing to remember: write the two shapes one above the other before you trust the answer.
+
 ## Concept
 
 Broadcasting is the set of rules NumPy uses to combine arrays of different shapes in one operation. In the simplest case you multiply an array by a single number: the number is treated as if it were stretched to the shape of the array. The stretching is only conceptual; NumPy does not actually make copies, so broadcasting is also efficient.

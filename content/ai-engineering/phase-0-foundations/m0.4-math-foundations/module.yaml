@@ -18,7 +18,7 @@ plan:
     title: Vectors and matrices
     focus: Multiply small matrices on paper first, then in NumPy. Say the shape of every result before you run it.
     concepts: [c01]
-    exercises: [e01-matmul-shapes]
+    exercises: [e01-matmul-shapes, e05-a-tiny-network]
   - day: 2
     title: Slopes and the chain rule
     focus: Check a derivative you worked out by hand with two nearby points. When they agree, you understood it.
@@ -28,12 +28,12 @@ plan:
     title: Chance and evidence
     focus: "Work out the medical test question with 1,000 imaginary people before you use Bayes' rule."
     concepts: [c03]
-    exercises: [e03-bayes-update]
+    exercises: [e03-bayes-update, e06-log-loss-and-its-slope]
   - day: 4
     title: Rolling downhill
     focus: Fit a line by gradient descent and watch the loss fall. Then make the step too big and watch it explode.
     concepts: [c04]
-    exercises: [e04-mle-and-line-fit]
+    exercises: [e04-mle-and-line-fit, e07-loss-on-a-grid, e08-read-the-loss-curve]
   - day: 5
     title: "The project: the delivery cost estimator"
     focus: Fit the cost model, explain each number in plain words, and test it on deliveries it has not seen.
@@ -45,11 +45,29 @@ videos:
     duration: 16 short videos
     why: Builds a visual intuition for vectors, matrices and what multiplying by one does. Watch the first four before concept 1.
     use_with: [c01]
+  - title: "Vectors | Chapter 1, Essence of linear algebra"
+    channel: 3Blue1Brown
+    youtube_id: fNk_zzaMoSs
+    duration: about 10 minutes
+    why: A vector as an arrow and as a list of numbers, and why both pictures are useful. The first video of the playlist above, here so it plays inside lesson 1.
+    use_with: [c01]
+  - title: "Matrix multiplication as composition | Chapter 4, Essence of linear algebra"
+    channel: 3Blue1Brown
+    youtube_id: XkY2DOUCWMU
+    duration: about 10 minutes
+    why: Why the order of a matrix product matters and where the shape rule comes from. Watch it before exercises 1 and 5.
+    use_with: [c01]
   - title: Essence of Calculus (playlist)
     channel: 3Blue1Brown
     url: https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr
     duration: 12 short videos
     why: Derivatives as slopes and rates of change. Needed for concept 2.
+    use_with: [c02]
+  - title: "The paradox of the derivative | Chapter 2, Essence of calculus"
+    channel: 3Blue1Brown
+    youtube_id: 9vKqVkMQHKk
+    duration: about 17 minutes
+    why: What "the slope at one point" really means, with a tiny nudge h, which is exactly the numerical check of exercise 2.
     use_with: [c02]
   - title: Visualizing the chain rule and product rule
     channel: 3Blue1Brown
@@ -68,6 +86,18 @@ videos:
     youtube_id: IHZwWFHWa-w
     duration: about 20 minutes
     why: Previews exactly how Phase 2 trains networks.
+    use_with: [c04]
+  - title: "Maximum Likelihood, clearly explained!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: XepXtl9YKwc
+    duration: about 7 minutes
+    why: Slide a distribution along the data until the data looks most probable. Example 7 does the same by trying every rate.
+    use_with: [c03]
+  - title: "Gradient Descent, Step-by-Step"
+    channel: StatQuest with Josh Starmer
+    youtube_id: sDv4f4s2SB8
+    duration: about 24 minutes
+    why: Fits a line by gradient descent with every number on screen, the learning rate and the step size included. It is lesson 4 and exercise 8, slowly.
     use_with: [c04]
   - title: StatQuest (statistics playlists)
     channel: StatQuest with Josh Starmer
@@ -96,8 +126,33 @@ resources:
     url: https://numpy.org/doc/stable/user/basics.broadcasting.html
     type: official docs
     why: Needed again when you write matrix code.
+  - title: Mathematics for Machine Learning (Deisenroth, Faisal and Ong)
+    url: https://mml-book.github.io/
+    type: free book
+    why: The respected book on exactly this module's math, free as a PDF. Chapters 2 (linear algebra), 5 (vector calculus) and 6 (probability) go deeper than the lessons; read them when a later phase needs more.
+    use_with: [c01, c02, c03]
+  - title: Dive into Deep Learning, Preliminaries
+    url: https://d2l.ai/chapter_preliminaries/index.html
+    type: free book chapter
+    why: Linear algebra, calculus, automatic differentiation and probability, each with code you can run. A good bridge to Phase 2.
+    use_with: [c01, c02, c03]
+  - title: "Google Machine Learning Crash Course: Linear regression, Gradient descent"
+    url: https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent
+    type: course lesson
+    why: Loss curves, convergence and a learning rate that is too big or too small, with small interactive exercises.
+    use_with: [c04]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "Linear regression with scikit-learn, exercise 5: Gradient descent (01 Edu)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/linear-regression-with-scikit-learn
+    type: exercise, 2 hours, Python with NumPy and matplotlib
+    why: The grid of losses of exercise 7 and a gradient descent, on data from make_regression, with the plots that this page cannot draw. Do it on your own computer after this module.
+    use_with: [c04]
+  - title: "Neural networks, exercises 1 to 5 (01 Edu)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/neural-networks
+    type: exercises, half a day, Python with NumPy
+    why: The neuron, a small network, the log loss and a forward pass, one class at a time. Exercises 5 and 6 here cover the first three; keep the rest for Phase 2.
+    use_with: [c01, c03]
 project:
   title: Delivery Cost Estimator
   hours_budget: 3

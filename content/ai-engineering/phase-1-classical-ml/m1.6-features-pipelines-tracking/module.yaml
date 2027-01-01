@@ -18,7 +18,7 @@ plan:
     title: Show the model what you know
     focus: Turn dates, text and counts into features, and fit every step on training rows only.
     concepts: [c01]
-    exercises: [e01-fit-on-train-only]
+    exercises: [e01-fit-on-train-only, e07-point-in-time-aggregates]
   - day: 2
     title: One object, no leaks
     focus: Put cleaning, features and the model into one pipeline, so the test set can never leak into training.
@@ -26,14 +26,14 @@ plan:
     exercises: [e03-mini-pipeline]
   - day: 3
     title: Thousands of categories
-    focus: Encode a column with many values using the target, without letting a row see its own answer.
+    focus: One column per value for small lists, one number for ordered ones, and the target for thousands of values, without letting a row see its own answer.
     concepts: [c03]
-    exercises: [e02-target-encoding]
+    exercises: [e05-one-hot-unknown, e06-ordinal-encoder, e02-target-encoding]
   - day: 4
     title: Which run can you trust?
     focus: "Log every run with its data, settings and score, so you can answer 'which model is live?' in ten seconds."
     concepts: [c04]
-    exercises: [e04-run-tracker]
+    exercises: [e04-run-tracker, e08-compare-over-seeds]
   - day: 5
     title: "The project: the leak-proof pipeline"
     focus: Build the pipeline, prove it has no leak with a test, and track every run you make.
@@ -63,6 +63,21 @@ videos:
     duration: a few minutes
     why: What to do when production sends a value you never trained on.
     use_with: [c02, c03]
+  - title: How do I encode categorical features using scikit-learn?
+    channel: Data School
+    youtube_id: irHhDMbw3xo
+    why: One-hot encoding with scikit-learn, step by step, with the reasons. Watch it before Exercise E05.
+    use_with: [c03]
+  - title: One-Hot, Label, Target and K-Fold Target Encoding, Clearly Explained!!!
+    channel: StatQuest with Josh Starmer
+    youtube_id: 589nCGeWG1w
+    why: All the encodings of lesson 3 in one video, including why target encoding leaks and how k-fold encoding stops it. It is Exercise E02 drawn.
+    use_with: [c03]
+  - title: "Machine Learning Fundamentals: Cross Validation"
+    channel: StatQuest with Josh Starmer
+    youtube_id: fSytzGwwBVw
+    why: What the folds are and why every one of them must fit its own copy of the pipeline. Watch it before Exercise E03.
+    use_with: [c02]
 resources:
   - title: scikit-learn, Common pitfalls and recommended practices
     url: https://scikit-learn.org/stable/common_pitfalls.html
@@ -76,6 +91,17 @@ resources:
     url: https://mlflow.org/docs/latest/ml/tracking.html
     type: official docs
     why: How a full tracker organises runs, parameters, metrics and artifacts. Compare it with the one you write in Exercise E04.
+    use_with: [c04]
+  - title: scikit-learn, Preprocessing data (encoding categorical features)
+    url: https://scikit-learn.org/stable/modules/preprocessing.html
+    type: official docs
+    why: Section 8.3.4 covers OneHotEncoder and OrdinalEncoder, unknown values, missing values and rare categories. Exercises E05 and E06 are small versions of these two classes.
+    use_with: [c02, c03]
+  - title: Feature Engineering and Selection (Kuhn and Johnson)
+    url: https://feat.engineering/
+    type: book, readable online
+    why: A whole book on lesson 1 and lesson 3, written by practitioners, with chapters on encoding categories, dates and interactions. Read the chapter on categorical predictors after this module.
+    use_with: [c01, c03]
 github_examples:
   - title: justmarkham/scikit-learn-tips
     url: https://github.com/justmarkham/scikit-learn-tips
@@ -90,6 +116,16 @@ related_practice:
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/model-selection-methodology
     type: extra practice
     why: Cross-validation and search over settings, which work best on a whole pipeline.
+  - title: "Pipeline (01 Edu piscine-ai, quest 3, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/pipeline
+    type: exercises, half a day, scikit-learn and pandas
+    why: "The same drills in the piscine: imputer, scaler, one-hot and ordinal encoders, then one Pipeline. Do them with scikit-learn after Exercises E05 and E06, and compare the outputs with your own classes."
+    use_with: [c02, c03]
+  - title: "Data wrangling with Pandas (01 Edu AI subject, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/data-wrangling-with-pandas
+    type: exercises, half a day, pandas
+    why: "Concatenate, merge, group-by and unstack: the pandas moves behind most features. Exercise E07 is the group-by with a cutoff. When you do exercise 3 (the merge on dates), ask which rows were known on each date."
+    use_with: [c01]
 project:
   title: Leak-Proof Training Pipeline
   hours_budget: 4

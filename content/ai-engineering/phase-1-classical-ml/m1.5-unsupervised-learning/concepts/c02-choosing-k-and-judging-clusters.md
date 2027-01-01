@@ -4,6 +4,10 @@ title: Choosing k and judging clusters
 minutes: 60
 ---
 
+## In plain words
+
+A tailor has to decide how many shirt sizes to sew. Two sizes fit badly; twenty sizes fit everyone, but no shop can stock them. So the tailor asks: does each customer fit their own size much better than the next one? Would the same sizes come out with a different hundred customers? And would random customers look just as neatly sized? Remember: the number of groups is a choice you defend with evidence, and you always compare with data that has no groups at all.
+
 ## Concept
 
 With labels you can score a model against the truth. With clustering there is usually no truth, so "how many clusters?" and "is this clustering any good?" need indirect evidence. This lesson gives you four pieces of evidence (the elbow in inertia, the silhouette score, stability under resampling and usefulness to the business) and one discipline: always run the same checks on **data with no structure at all**, so you know what a meaningless result looks like.

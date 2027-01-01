@@ -4,6 +4,10 @@ title: "Baselines: the model to beat"
 minutes: 45
 ---
 
+## In plain words
+
+Imagine a weather forecaster in a dry season town who says "no rain tomorrow" every single day. She will be right most of the time without knowing anything about weather. Any real forecaster must beat her, or they are not adding anything. A baseline is that lazy forecaster: the simplest guess you can make. The one thing to remember: always ask what doing nothing clever would score, and put that number next to your model's.
+
 ## Concept
 
 A **baseline** is the simplest sensible predictor you can build, and its score is the floor any real model must clear. Baselines tell you whether a result is impressive or empty, they expose imbalanced data, and they often turn out to be good enough to ship while you learn more. Every project report should state the baseline next to the model.

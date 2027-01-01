@@ -24,17 +24,17 @@ plan:
     title: Pick the rows you want
     focus: Slice and mask a week of sensor readings until you can say, without running it, which rows each line keeps.
     concepts: [c02]
-    exercises: [e02-valid-readings]
+    exercises: [e02-valid-readings, e06-fill-missing-marks, e07-five-numbers-and-group-means]
   - day: 3
     title: Shapes that stretch
     focus: Draw the two shapes on paper before every broadcast. Most NumPy bugs are a shape you did not check.
     concepts: [c03]
-    exercises: [e03-broadcasting-shapes]
+    exercises: [e03-broadcasting-shapes, e08-fairest-fixtures]
   - day: 4
     title: Tables with pandas
     focus: Load a small sales file, group it by person and month, and check one total with a calculator.
     concepts: [c04, c05]
-    exercises: [e04-clean-prices-and-names, e05-revenue-report]
+    exercises: [e04-clean-prices-and-names, e05-revenue-report, e09-dates-and-rejects]
   - day: 5
     title: "The project: the sales cleaner"
     focus: "Clean the market's sales file with small functions that each have a test. Finish with a short README that says what you threw away and why."
@@ -51,6 +51,33 @@ videos:
     url: https://classcentral.com/course/youtube-pandas-tutorials-54939
     duration: 11 short parts
     why: Clear walkthrough of loading data, filtering, sorting, grouping and aggregating. Parts 1 to 8 match concepts 4 and 5.
+    use_with: [c04, c05]
+  - title: Losing your Loops, Fast Numerical Computing with NumPy (PyCon 2015)
+    channel: Jake VanderPlas, PyCon US
+    url: https://pyvideo.org/pycon-us-2015/losing-your-loops-fast-numerical-computing-with-n.html
+    duration: about 30 minutes
+    why: Why Python loops are slow, and the four ways NumPy removes them (ufuncs, aggregations, broadcasting, masks). It is lessons 1 to 3 in one talk.
+    use_with: [c01, c02, c03]
+  - title: "Python Pandas Tutorial (Part 4): Filtering, Using Conditionals to Filter Rows and Columns"
+    channel: Corey Schafer
+    youtube_id: Lw2rlcxScZY
+    why: Masks again, this time on a table. Watch it after lesson 2, then once more with lesson 4.
+    use_with: [c02, c04]
+  - title: "Python Pandas Tutorial (Part 8): Grouping and Aggregating"
+    channel: Corey Schafer
+    youtube_id: txMdrV1Ut64
+    why: groupby, sum, mean and value counts, step by step. It is exactly what example 6 and exercise 5 need.
+    use_with: [c04]
+  - title: "Python Pandas Tutorial (Part 9): Cleaning Data, Casting Datatypes and Handling Missing Values"
+    channel: Corey Schafer
+    youtube_id: KdmPHEnPJPs
+    why: Text that should be numbers, missing values and when to drop or fill them. Watch it before the project.
+    use_with: [c05]
+  - title: "Complete Python Pandas Data Science Tutorial!"
+    channel: Keith Galli
+    youtube_id: vmEHCJofslg
+    duration: about 1 hour
+    why: One long, hands-on session on reading, sorting, filtering and grouping a real file. Good revision once the lessons are done.
     use_with: [c04, c05]
 resources:
   - title: NumPy user guide, Broadcasting
@@ -69,20 +96,38 @@ resources:
     url: https://www.freecodecamp.org/news/numpy-python-tutorial/
     type: article
     why: Written outline of the video above, useful for revision.
+  - title: "NumPy: the absolute basics for beginners"
+    url: https://numpy.org/doc/stable/user/absolute_beginners.html
+    type: official docs
+    why: Arrays, shapes, indexing, masks and reductions in the words of the NumPy team, with small pictures of every axis.
+    use_with: [c01, c02]
+  - title: "Python Data Science Handbook (Jake VanderPlas), Computation on Arrays: Broadcasting"
+    url: https://jakevdp.github.io/PythonDataScienceHandbook/02.05-computation-on-arrays-broadcasting.html
+    type: free book chapter
+    why: The clearest drawings of the three broadcasting rules. The chapters just before and after it cover ufuncs, aggregations and masks.
+    use_with: [c01, c03]
+  - title: pandas user guide, Working with missing data
+    url: https://pandas.pydata.org/docs/user_guide/missing_data.html
+    type: official docs
+    why: How pandas marks a missing value in each kind of column, how to find it, and how to drop or fill it on purpose.
+    use_with: [c05]
 github_examples: []
 related_practice:
   - title: numpy (01 Edu AI subject, in your learning-platform repo)
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/numpy
     type: extra practice
-    why: A separate set of NumPy tasks to try after finishing the exercises here.
+    why: A separate set of NumPy tasks to try after finishing the exercises here. Exercises 6, 7 and 8 of this module are rewritten from its exercises 7, 8 and 9; the wine data set of exercise 8 is a good second practice for exercise 7.
+    use_with: [c01, c02, c03]
   - title: pandas (01 Edu AI subject, in your learning-platform repo)
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/pandas
     type: extra practice
-    why: Core pandas tasks that complement concepts 4 and 5.
+    why: Core pandas tasks that complement concepts 4 and 5. Its exercise 4 (missing values) is the same choice as example 4 here; write down why you fill each column the way you do.
+    use_with: [c04, c05]
   - title: data-wrangling-with-pandas (01 Edu AI subject, in your learning-platform repo)
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/data-wrangling-with-pandas
     type: extra practice
-    why: A larger cleaning task, good preparation for the Market Sales Cleaner project.
+    why: A larger cleaning task, good preparation for the Market Sales Cleaner project. Its exercise 4 (winsorizing each group) is a good extra after exercise 7.
+    use_with: [c04, c05]
 project:
   title: Market Sales Cleaner
   hours_budget: 3

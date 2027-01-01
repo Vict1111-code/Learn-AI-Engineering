@@ -4,6 +4,10 @@ title: "Logistic regression: probabilities for yes/no questions"
 minutes: 60
 ---
 
+## In plain words
+
+A loan officer adds up points for good and bad signs: a steady salary adds points, missed payments take points away. A big total is a confident "yes", a very low total a confident "no", and a total near zero means "hard to say". Logistic regression does the same sum, then turns it into a chance between 0% and 100% with a smooth S-shaped curve. The one thing to remember: the weights add up on the log-odds scale, and only the S-curve turns that sum into a probability.
+
 ## Concept
 
 **Logistic regression** answers yes/no questions with a probability. It computes the same kind of weighted sum as linear regression, called the **score** or **log-odds**, and passes it through the **sigmoid** function `1 / (1 + e^-z)`, which squeezes any number into the range 0 to 1. Despite its name it is a classifier, it is trained by minimising **log loss**, and it remains one of the most widely used models in industry because it is quick, stable and interpretable.
