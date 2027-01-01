@@ -4,6 +4,10 @@ title: "Evaluating RAG: measure retrieval and generation separately"
 minutes: 70
 ---
 
+## In plain words
+
+When a restaurant gets a bad review, the owner asks two questions: did the kitchen get the right ingredients, and did the cook use them well? Measuring a RAG system is the same. First check that the right passages were found, then check that the answer used them faithfully and refused when it should. Tasting one plate and saying "seems fine" tells you nothing; you test a fixed menu of questions after every change. **Remember: measure finding and answering separately, on the same test questions every time.**
+
 ## Concept
 
 "The answers look good" is not an evaluation. A RAG system has two parts that fail in different ways, so you measure them separately:

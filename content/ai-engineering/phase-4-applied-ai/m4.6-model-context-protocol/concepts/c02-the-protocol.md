@@ -4,6 +4,10 @@ title: "The protocol: JSON-RPC messages, versions, listing and calling tools"
 minutes: 70
 ---
 
+## In plain words
+
+Think of a waiter with an order pad. Each order gets a number, and when the kitchen sends food out, it carries the same number so the waiter knows which table it is for. Some notes to the kitchen, like "table 4 has left", need no reply at all. MCP messages work the same way: requests with a number, replies with the same number, and notices with no number that must never be answered. The one thing to remember: a problem with the order itself is a protocol error, but "we have run out of rice" is a normal reply the model should read and work around.
+
 ## Concept
 
 Under every MCP SDK there are only a few kinds of messages, and once you can read them you can debug any server. MCP uses **JSON-RPC 2.0**, a small, old standard for remote calls in JSON. There are three message types:

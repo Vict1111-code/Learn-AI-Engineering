@@ -4,6 +4,10 @@ title: "Building an MCP server: tools, descriptions, validation and testing"
 minutes: 70
 ---
 
+## In plain words
+
+An MCP server is like a small shop counter with a short menu on the wall. The menu says what each item is and what you must tell the shopkeeper to get it, such as the size or the colour. A good counter has a few clear items, checks every order before it starts cooking, and explains plainly when it cannot serve one. The library you use writes the menu for you from your code, but you still decide what is on it. The one thing to remember: the hard part of a server is clear tools and careful checks, not the messages.
+
 ## Concept
 
 An MCP server is a normal program with one job: answer MCP requests about a small, well-defined set of capabilities. You rarely write the JSON-RPC by hand. The official **Python SDK** (`pip install "mcp[cli]"`) turns decorated Python functions into tools, building the name, the description and the input schema from the function's name, docstring and type hints. Knowing what it generates, from lesson 2, is what lets you fix it when something goes wrong.

@@ -4,6 +4,10 @@ title: "Making agents reliable and safe: limits, checkpoints and evaluation"
 minutes: 65
 ---
 
+## In plain words
+
+When you give a new shop assistant the keys, you do not just hope they behave. You set a spending limit on the till, you ask them to call you before big refunds, you let them practise in the back room first, and you look at a week of their work, not one sale. An agent needs the same: limits in code, a person at the risky steps, a safe place for dangerous work, and tests over many whole runs. The one thing to remember: the aim is not an agent that never makes mistakes, but one whose mistakes are small, visible and easy to undo.
+
 ## Concept
 
 An agent combines everything that can go wrong in the earlier modules: retrieval misses, wrong tool calls, injected instructions, runaway loops, and decisions made many steps away from any human. Reliability does not come from a better prompt alone. It comes from engineering around the model: **limits** on what each run may spend and do, **checkpoints** where a person or a test confirms progress, **sandboxes** that contain mistakes, and **evaluations** that measure whole runs, not single answers.

@@ -4,6 +4,10 @@ title: "Long conversations and long tasks: compaction, notes and loading just in
 minutes: 60
 ---
 
+## In plain words
+
+A long meeting fills a notebook quickly. If you tear out the first pages to make room, you lose what the client asked for at the start. Better to write a short summary of the old pages, keep a separate list of the key facts and promises, and send a colleague off to handle a side question and report back in one line. You can also write "see file 12" instead of copying the file in. The one thing to remember: when space runs out, shrink the past on purpose and keep the facts that the next answer needs.
+
 ## Concept
 
 A conversation or an agent run that goes on long enough will outgrow any budget. Cutting the oldest messages is the simplest answer and often the wrong one, because the oldest messages are frequently where the user said what they wanted. Anthropic's context engineering guide names three techniques for long work, and you will use all three:

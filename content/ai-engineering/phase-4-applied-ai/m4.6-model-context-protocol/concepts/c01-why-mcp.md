@@ -4,6 +4,10 @@ title: "Why MCP exists: one protocol between AI apps and the tools they use"
 minutes: 55
 ---
 
+## In plain words
+
+Before phone chargers used one shape of plug, every phone needed its own charger, and every house had a drawer full of cables. MCP is the one shape of plug for AI applications. A company wraps its system, like an order database, once as an MCP server, and every AI application that speaks MCP can use it without a new cable. It is not a product or a model; it is an agreement about the shape of the messages. The one thing to remember: MCP turns many one-off connections into one server per system and one client per application.
+
 ## Concept
 
 In Module 4.4 you wrote tools for one model provider inside one application: a Python function, a JSON schema describing it, and a loop that ran the function when the model asked. That works until a second application needs the same tool. The help-desk bot, the internal coding assistant and the analyst's chat app all want "look up an order". Without a shared standard, each one gets its own copy of the wrapper, with its own schema format, its own authentication and its own bugs.

@@ -4,6 +4,10 @@ title: "What an embedding is, and how to compare two of them"
 minutes: 60
 ---
 
+## In plain words
+
+Picture a huge market where every stall is placed by what it sells, not by who came first. Tomato sellers stand together, pepper sellers stand next to them, and the phone repairers are far away at the other end. An embedding gives every piece of text a spot in such a market: texts that mean similar things stand close together, even if they use different words. You never read one number of the spot on its own; you only ask how close two spots are. **Remember: an embedding turns meaning into a position, and search becomes "who stands nearest?"**
+
 ## Concept
 
 An **embedding** is a list of numbers that stands for the meaning of a piece of text (or an image, or a song). A model reads the text and returns, say, 768 numbers. Texts that mean similar things get lists that point in similar directions, even when they share no words: "my parcel never came" and "the delivery did not arrive" end up close together, while "my parcel is too heavy to lift" ends up further away even though it shares the word "parcel".

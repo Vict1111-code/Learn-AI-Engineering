@@ -4,6 +4,10 @@ title: "Read tools in practice: search, SQL and outside APIs"
 minutes: 55
 ---
 
+## In plain words
+
+Most tools only look things up, like a receptionist who checks the appointment book. Even looking up can go wrong: reading the wrong person's page, reading out the whole book when one line was asked for, or waiting forever for a phone call to another office. A good receptionist looks up only the caller's own booking, reads out just what matters, in a form the caller understands, and says "the line is down, try later" instead of hanging on. **Remember: a read tool returns the right person's data, only what is needed, quickly and honestly.**
+
 ## Concept
 
 Most useful tools only **read**: search the help centre, look up a customer's orders, fetch exchange rates, check stock. Read tools are where tool calling pays for itself, because they give the model fresh, specific facts at the moment it needs them. They are also where many quiet failures happen: the wrong customer's data, a query that returns everything, a slow outside API that freezes every chat, or a result so large that it pushes the real question out of the model's attention.
