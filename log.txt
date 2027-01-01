@@ -1,0 +1,3 @@
+03-m6.2-new-example-runs-in-browser: 4 run buttons; last prints:  80 tokens: without streaming the user stares at a spinner for  2.0 s; with streaming the first words appear after 0.7 s | 300 tokens: without streaming the user stares at a spinner for  5.7 s; with streaming the first words appear after 0.7 s | 900 toke
+04-m6.2-new-exercise-prompt-cache-bill: ✗ 1/6 tests passed
+05-m6.6-new-example-runs-in-browser: 4 run buttons; last prints: as it happened                   3960 bad requests = 4.6% of the month's budget | if the alert took 2 min          2520 bad requests = 2.9% of the month's budget | if the fallback started itself    360 bad requests = 0.4% of the month's budget | 
