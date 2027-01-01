@@ -4,6 +4,10 @@ title: "Reading the evidence: baselines, noise and scale"
 minutes: 50
 ---
 
+## In plain words
+
+When a trader at the market says "this is the best tomato in Kano", you ask: better than which tomatoes, judged by whom, and did you taste one or a whole basket? A results table makes the same kind of claim, and deserves the same questions. A number means little without what it is compared with, how it was measured, how much it would wobble if you measured again, and at what size it was tested. Remember: before you believe a result, find its baseline, its measure, its noise and its scale.
+
 ## Concept
 
 The evidence section of a paper decides whether you believe it. A number on its own means little: 56.9% on a math test is excellent or poor depending on what it is compared with, on how many problems, by whose judgement, and at which model size. This guide gives you five questions to ask of every results table. You will use them in each summary's Evidence and Limitation sections.
