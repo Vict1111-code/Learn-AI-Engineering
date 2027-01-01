@@ -4,6 +4,10 @@ title: Metrics, SLOs and alerts that people trust
 minutes: 55
 ---
 
+## In plain words
+
+A bus park manager does not follow every bus. She watches a few numbers on a board: how many buses left, how late the slowest ones were, how many broke down. She also writes down a promise, such as "nearly every bus leaves within 15 minutes", and rings the owner only when the promise is really at risk, not for every single late bus. Metrics, promises and alerts work the same way for an AI service. Remember this: watch the slow and failed requests, not the average, and only wake people for real trouble.
+
 ## Concept
 
 Traces explain one request. **Metrics** watch all of them. Google's SRE book names four **golden signals** for any service, and they apply to AI apps with a few additions:

@@ -4,6 +4,10 @@ title: "Comparing two systems fairly: paired tests, intervals and repeated runs"
 minutes: 60
 ---
 
+## In plain words
+
+Two bus drivers each took the Lagos to Ibadan road once, and one arrived ten minutes earlier. That does not prove he is faster: the traffic was different. To compare them fairly, you send both on the same days, at the same hours, many times, and compare each day's pair. Comparing two AI systems works the same way: run both on the same cases, count the cases one fixed and the other broke, and ask whether the gap is bigger than luck would give. Remember this: compare on the same cases, and ask how much of the gap could be chance.
+
 ## Concept
 
 Most eval questions are comparisons: is the new prompt better than the old one? Should we switch to the cheaper model? Is retrieval with re-ranking worth its latency? Two numbers, 80% and 85%, look like an answer, but on a few hundred cases a 5-point gap can come from chance, and LLM outputs vary from run to run even with the same inputs. This lesson gives you the few statistical tools that answer "is this difference real?" without a statistics degree. Evan Miller's paper "Adding Error Bars to Evals" makes the same case: treat evals as experiments.

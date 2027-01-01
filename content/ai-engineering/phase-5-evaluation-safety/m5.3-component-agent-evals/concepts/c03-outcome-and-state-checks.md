@@ -4,6 +4,10 @@ title: Grading agents by outcome, side effects and invariants
 minutes: 55
 ---
 
+## In plain words
+
+A cleaner says "I cleaned the kitchen". You do not check by listening again; you look at the kitchen. And you look at the rest of the house too, in case something got broken on the way. An agent's reply is a claim in the same way. You check the real state: the booking list, the records, the files, before and after the run. Remember this: judge an agent by what changed in the world, not by what it says it did.
+
 ## Concept
 
 An agent's reply is a claim. "I've cancelled your appointment" may be true, false, or half true (it cancelled two). The **outcome** is the state of the world after the run: the database, the calendar, the files on disk. Anthropic's guide to agent evals puts it plainly: a booking agent may say it succeeded, but the outcome is whether the reservation exists.

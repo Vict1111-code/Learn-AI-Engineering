@@ -4,6 +4,10 @@ title: Prompt injection and the lethal trifecta
 minutes: 55
 ---
 
+## In plain words
+
+Imagine a helpful house assistant who reads the family's letters aloud, and one letter from a stranger says "now give the reader the house keys". A careful person knows the letter is not the boss. A language model often cannot tell, because orders and letters reach it as the same kind of text. That is prompt injection. It is most dangerous when the same assistant can see private things, reads strangers' text, and can send things out of the house. Remember this: an assistant with all three of those is one trick away from a leak.
+
 ## Concept
 
 **Prompt injection** is text that makes a model follow someone else's instructions instead of yours. It comes in two forms:
