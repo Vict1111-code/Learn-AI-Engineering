@@ -4,6 +4,10 @@ title: "The plan: sixteen hours, three models, one question"
 minutes: 30
 ---
 
+## In plain words
+
+Think of three people guessing the next letter of a word you are spelling out loud. The first only hears your last letter. The second remembers your last twelve. The third remembers sixty-four and can pick out which of them matter. You would expect the third to win, but by how much, and because of what? This project builds all three on the same text and measures each one against the others. Remember: the point is not the best model, but knowing what each step bought you.
+
 ## Concept
 
 You will build a model that reads letters and writes the next one. It is the same idea as the large language models, a few million times smaller. You build it three times: a table that knows one letter back, a network that knows twelve, and a small transformer that knows sixty-four. The point is not the last model. The point is to know **what each step bought you**, in numbers that you can defend. That is why the order of work matters more than the final loss.
