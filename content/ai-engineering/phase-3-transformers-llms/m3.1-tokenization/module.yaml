@@ -18,14 +18,14 @@ prerequisites:
 plan:
   - day: 1
     title: Text is bytes
-    focus: Write one word in three languages and count the bytes of each. The model reads those bytes, not letters.
+    focus: Write one word in three languages and count the bytes of each. The model reads those bytes, not letters. Then see what a vocabulary of whole words, and old-style cleaning, throw away.
     concepts: [c01]
-    exercises: [e01-bytes-and-pairs]
+    exercises: [e01-bytes-and-pairs, e05-words-and-bags, e06-cleaning-that-loses]
   - day: 2
     title: A vocabulary that grows
-    focus: Run byte pair encoding by hand for five merges, then train your own tokenizer.
+    focus: Run byte pair encoding by hand for five merges, then train your own tokenizer. Cut words with a finished vocabulary, and find where the greedy cut is not the best.
     concepts: [c02]
-    exercises: [e02-train-bpe]
+    exercises: [e02-train-bpe, e07-greedy-longest-match]
   - day: 3
     title: Special tokens
     focus: Find out why a model cannot count the letters in a word, and where special tokens keep parts apart.
@@ -33,9 +33,9 @@ plan:
     exercises: [e03-chunks-and-special-tokens]
   - day: 4
     title: The price of a language
-    focus: Count the tokens of the same sentence in English, Yoruba and Hausa, and work out what each one costs.
+    focus: Count the tokens of the same sentence in English, Yoruba and Hausa, and work out what each one costs. Turn the counts into a monthly bill and a list of targets.
     concepts: [c04]
-    exercises: [e04-tokens-in-production]
+    exercises: [e04-tokens-in-production, e08-the-language-bill]
   - day: 5
     title: "The project: a fairer tokenizer"
     focus: Train a tokenizer that is fairer to the languages you care about, and measure the cost with numbers.
@@ -48,6 +48,28 @@ videos:
     duration: about 2 h 13 min
     why: The same tokenizer, built live, with a look at those of real models. Do E01 to E03 first, then compare.
     use_with: [c02, c03]
+  - title: Large Language Models explained briefly
+    channel: 3Blue1Brown
+    youtube_id: LPZh9BOjkQs
+    duration: about 8 min
+    why: The whole journey in eight minutes, from text to tokens to vectors to the next word. Watch it first, to see where the tokenizer sits.
+    use_with: [c01]
+  - title: Byte Pair Encoding Tokenization
+    channel: Hugging Face
+    youtube_id: HEikzVL-lZU
+    why: A short animation of the merge loop of lesson 2. Pause after each merge and do the next one yourself.
+    use_with: [c02]
+  - title: Glitch Tokens - Computerphile
+    channel: Computerphile
+    youtube_id: WO2X3oZEJOA
+    why: Tokens that appeared in the tokenizer's training text but almost never in the model's, and the strange answers they cause. A real case of lesson 3.
+    use_with: [c03]
+  - title: Deep Dive into LLMs like ChatGPT
+    channel: Andrej Karpathy
+    youtube_id: 7xTGNNLPyMI
+    duration: about 3 h 30 min
+    why: Watch the first part, on pretraining data and tokenization, with real tokens shown in a live tool. The rest belongs to later modules.
+    use_with: [c01, c04]
 resources:
   - title: Neural Machine Translation of Rare Words with Subword Units
     url: https://arxiv.org/abs/1508.07909
@@ -57,12 +79,37 @@ resources:
     url: https://arxiv.org/pdf/2305.15425.pdf
     type: paper
     why: The measurement of lesson 4 for the tokenizers of many real models. Read the introduction and look at the figures before Part B.
+  - title: "Hugging Face LLM Course: Byte-Pair Encoding tokenization"
+    url: https://huggingface.co/learn/llm-course/chapter6/5
+    type: free course
+    why: The same training loop written out step by step in Python, with the pre-tokenization that lesson 2 calls chunks.
+    use_with: [c02]
+  - title: "Python docs: unicodedata"
+    url: https://docs.python.org/3/library/unicodedata.html
+    type: official docs
+    why: normalize, combining and name, the three functions behind lesson 1, E01 and E06.
+    use_with: [c01]
+  - title: openai/tiktoken
+    url: https://github.com/openai/tiktoken
+    type: library
+    why: A fast BPE tokenizer used with real models. Its README shows how to count the tokens of a text, the way lesson 4 measures prices. Run it on your own computer.
+    use_with: [c04]
 github_examples:
   - title: karpathy/minbpe
     url: https://github.com/karpathy/minbpe
     type: library
     why: A small and clean BPE in Python. Compare it with yours after your tests pass, above all how it handles special tokens.
 related_practice:
+  - title: natural-language-processing (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/natural-language-processing
+    type: extra practice, one day, needs NLTK and scikit-learn
+    why: "Lowercase, punctuation, word tokens, stop words, stemming and a bag of words: the classic pipeline. E05 and E06 train the same skills. Do it on your own computer, then write one paragraph on what each step throws away."
+    use_with: [c01]
+  - title: "Piscine AI, quest 5: NLP (01 Edu)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/nlp
+    type: extra practice, one day, needs NLTK and scikit-learn
+    why: The piscine version of the same day, with a tweet data set. Compare the size of its word vocabulary with the number of tokens of your BPE on the same tweets.
+    use_with: [c01, c04]
   - title: natural-language-processing-with-spacy (01 Edu AI subject, in your learning-platform repo)
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/natural-language-processing-with-spacy
     type: extra practice

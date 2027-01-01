@@ -4,6 +4,10 @@ title: "Special tokens, and why models cannot spell"
 minutes: 60
 ---
 
+## In plain words
+
+Imagine a friend who only ever sees words as whole stickers, never as letters. Ask how many "r" are in the sticker "strawberry", and the friend has to guess, because the letters are hidden inside the sticker. A language model is in the same place: it sees pieces of words as single numbers. Chat models also use a few special stickers that mean "the user speaks now" or "the answer ends here", and nobody outside should be able to print them. Remember this: many strange answers come from what the tokenizer lets the model see.
+
 ## Concept
 
 Ask a language model how many times the letter "r" occurs in "strawberry", and it may fail, although it can explain quantum physics. This is not stupidity. The model sees the word as two or three numbers and has never seen its letters. Many odd behaviours have the same root: the tokenizer decides **what the model can see**. In this lesson you connect the symptoms with the cause. You also learn about the tokens that are not text at all: the signals that separate a user from an assistant, and that an attacker would like to imitate.
