@@ -4,6 +4,10 @@ title: "Decision trees: asking the best question first"
 minutes: 55
 ---
 
+## In plain words
+
+Think of the game where one person thinks of an animal and the other asks yes or no questions: "Does it fly? Is it bigger than a goat?" Good players ask the question that splits the remaining choices most cleanly. A decision tree plays that game with data, choosing the question that best separates the yes cases from the no cases, again and again. If you let it ask too many questions, it starts memorising the quirks of the past. The one thing to remember: a few good questions generalise; a hundred questions memorise.
+
 ## Concept
 
 A **decision tree** predicts by asking a chain of yes/no questions about the features, such as "is the applicant's income above 120,000?", until it reaches a leaf that holds a prediction. It learns the questions itself: at every step it picks the feature and threshold that make the two resulting groups as *pure* as possible. Trees need no feature scaling, handle mixed units and interactions naturally, and can be read like a flowchart. Their weakness is that an unrestricted tree memorises noise.

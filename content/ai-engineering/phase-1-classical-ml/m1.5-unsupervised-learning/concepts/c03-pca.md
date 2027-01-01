@@ -4,6 +4,10 @@ title: "PCA: fewer columns, most of the information"
 minutes: 55
 ---
 
+## In plain words
+
+Think of photographing a long market stall. From the front you see almost everything; from the side you only see the end. PCA looks for the front view of your data: the direction in which the rows spread out most, then the next best direction at a right angle to it. Columns that move together, like rainfall and humidity, tell one story, so a few views can keep most of what the data says. A column written in bigger units looks more spread out only because of its units. Remember: put the columns on the same scale first, and always say how much of the spread you kept.
+
 ## Concept
 
 When many columns move together, you do not really have that many independent pieces of information. **Principal component analysis (PCA)** finds new axes, called principal components, that are combinations of the original columns. The first axis points in the direction where the data varies most, the second in the direction of most remaining variation at right angles to the first, and so on. Keeping the first few gives a compact summary you can plot, feed to another model, or use to remove noise. This lesson builds PCA from the singular value decomposition, shows what "explained variance" means, and explains when PCA helps and when it quietly misleads.

@@ -16,19 +16,19 @@ prerequisites:
 plan:
   - day: 1
     title: Straight lines
-    focus: Fit a line by hand with least squares, then read the residuals. A high R2 can still hide a bad model.
+    focus: Fit a line by hand with least squares, then find the same line by walking downhill. Read the residuals; a high R2 can still hide a bad model.
     concepts: [c01]
-    exercises: [e01-least-squares]
+    exercises: [e01-least-squares, e05-grid-versus-gradient]
   - day: 2
     title: Features that copy each other
-    focus: Add a near copy of one feature and watch the weights go wild. Then tame them with ridge.
+    focus: Add a near copy of one feature and watch the weights go wild. Tame them with ridge, on columns scaled with training rows only.
     concepts: [c02]
-    exercises: [e02-ridge]
+    exercises: [e02-ridge, e07-scale-on-train]
   - day: 3
     title: Yes or no questions
-    focus: Build logistic regression from scratch and turn log-odds into probabilities on paper once.
+    focus: Build logistic regression from scratch, find where it changes its mind, and turn log-odds into probabilities and odds ratios on paper once.
     concepts: [c03]
-    exercises: [e03-logistic-from-scratch]
+    exercises: [e03-logistic-from-scratch, e06-sigmoid-and-boundary, e08-odds-ratios]
   - day: 4
     title: From a probability to a decision
     focus: Write down what a wrong yes and a wrong no cost, then choose the threshold that costs least.
@@ -54,6 +54,31 @@ videos:
     duration: many short videos
     why: Find "Linear Regression, Clearly Explained" and the regularisation videos for concepts 1 and 2.
     use_with: [c01, c02]
+  - title: "Linear Regression, Clearly Explained!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: nk2CQITm_eo
+    why: "Least squares, R2 and what the p-value says, step by step. Watch it before lesson 1."
+    use_with: [c01]
+  - title: "Gradient Descent, Step-by-Step"
+    channel: StatQuest with Josh Starmer
+    youtube_id: sDv4f4s2SB8
+    why: "Walks downhill on the loss of a straight line, one step at a time: exactly exercise E05."
+    use_with: [c01, c03]
+  - title: "Regularization Part 1: Ridge (L2) Regression"
+    channel: StatQuest with Josh Starmer
+    youtube_id: Q81RR3yKn30
+    why: "Why a small penalty on the weights helps with few rows and correlated columns. Watch it with lesson 2."
+    use_with: [c02]
+  - title: "Odds and Log(Odds), Clearly Explained!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: ARfXDSkQf1Y
+    why: "The difference between odds and probability, which example 8 and exercise E08 depend on."
+    use_with: [c03]
+  - title: "Logistic Regression Details Pt1: Coefficients"
+    channel: StatQuest with Josh Starmer
+    youtube_id: vN5cNN2-HWE
+    why: "How to read a logistic weight as a change in log-odds. Watch it after the first StatQuest logistic video."
+    use_with: [c03]
 resources:
   - title: scikit-learn, Linear Models (user guide)
     url: https://scikit-learn.org/stable/modules/linear_model.html
@@ -67,6 +92,16 @@ resources:
     url: https://developers.google.com/machine-learning/crash-course/logistic-regression
     type: course
     why: Sigmoid, log loss and why regularisation matters. About 35 minutes. Read for concept 3.
+  - title: "An Introduction to Statistical Learning (James, Witten, Hastie, Tibshirani)"
+    url: https://www.statlearning.com/
+    type: free book
+    why: "Chapter 3 (linear regression), chapter 4 (logistic regression) and section 6.2 (ridge and lasso) are the long version of this module. PDFs of the Python and R editions are on the site."
+    use_with: [c01, c02, c03]
+  - title: "scikit-learn, Common pitfalls in the interpretation of coefficients of linear models"
+    url: https://scikit-learn.org/stable/auto_examples/inspection/plot_linear_model_coefficient_interpretation.html
+    type: official docs
+    why: "A worked example of why weights depend on scale, and how correlated columns make them lie. Read it after exercises E07 and E08."
+    use_with: [c02, c03]
 github_examples: []
 related_practice:
   - title: linear-regression-with-scikit-learn (01 Edu AI subject, in your learning-platform repo)
@@ -77,6 +112,11 @@ related_practice:
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/classification-with-scikit-learn
     type: extra practice
     why: Classification practice that complements concepts 3 and 4.
+  - title: "credit-scoring (01 Edu AI project)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/credit-scoring
+    type: optional extra project, several days, scikit-learn and pandas
+    why: "Predict the probability of default on real, larger data, with AUC as the target. Do it after this module's project; use your threshold and odds-ratio code, and never use a classroom model for real lending."
+    use_with: [c03, c04]
 project:
   title: Loan Default Scorer
   hours_budget: 5

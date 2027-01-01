@@ -4,6 +4,10 @@ title: "Many categories: target encoding without cheating"
 minutes: 55
 ---
 
+## In plain words
+
+A dispatch office has 800 drivers. One column per driver would give 800 columns that are almost all empty. Instead you can write each driver's usual late rate as one number. But if a parcel's own lateness is part of its driver's number, the column already contains the answer, and a driver with one parcel looks perfectly predictable. So each row gets a number computed from the other rows, and drivers with few parcels are pulled towards the overall average. Remember: a row must never see its own answer in its features.
+
 ## Concept
 
 Some of the most useful columns are categories with hundreds or thousands of values: driver, shop, postcode, product. One-hot encoding would create a column for each, most of them nearly empty. **Target encoding** replaces each value with one number: the average outcome for that value, such as this driver's late rate. It is compact and often powerful. It is also built from the answers, so doing it carelessly hands the model the solution. This lesson shows the safe version, which you write in Exercise E02.

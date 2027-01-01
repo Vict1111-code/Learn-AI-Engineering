@@ -4,6 +4,10 @@ title: Vectors, matrices and shapes
 minutes: 45
 ---
 
+## In plain words
+
+A vector is one line of a delivery record: distance, number of stops, weight, always in the same order. A matrix is a whole stack of those lines, one line per delivery. Multiplying by a matrix of weights is like applying a price list to every record at once: each answer is a weighted sum of the numbers on that line. The shapes tell you whether the pieces fit, like checking that the price list has one price for every column of the record. The one thing to remember: the two inside sizes must match, and the two outside sizes give the size of the answer.
+
 ## Concept
 
 A **vector** is an ordered list of numbers: the 5 features of a delivery order, or the 768 numbers that represent a sentence. A **matrix** is a grid of numbers with rows and columns. A dataset of 1,000 orders with 5 features each is a `(1000, 5)` matrix: one row per order, one column per feature.

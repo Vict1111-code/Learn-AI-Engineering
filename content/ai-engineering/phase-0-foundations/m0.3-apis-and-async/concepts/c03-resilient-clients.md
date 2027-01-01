@@ -4,6 +4,10 @@ title: Retries, timeouts, backoff and rate limits
 minutes: 40
 ---
 
+## In plain words
+
+When the bank's network is down, a sensible customer does not bang on the door every second. They wait a little and try again, then wait longer, and after a few tries they come back tomorrow. They refuse to stand in a queue forever, and they do not send the whole family to the counter at once. Timeouts, retries with growing waits, a little randomness and a rate limit are those same habits written in code. The one thing to remember: retry only what might work next time, and wait longer each time you try.
+
 ## Concept
 
 Networks and remote services fail in ordinary ways: a request times out, a server restarts, a provider throttles you. A **resilient client** expects this. Four tools handle most of it: **timeouts** (never wait forever), **retries** (try again when failure is probably temporary), **backoff with jitter** (wait longer each time, with a bit of randomness) and **rate limiting** (stay under the provider's allowed request rate).

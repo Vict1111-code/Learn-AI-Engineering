@@ -24,7 +24,7 @@ def test_curriculum_initial_states(make_client):
     cur = c.get("/api/curriculum").json()
     assert cur["pass_mark"] == 80
     mods = {m["id"]: m for ph in cur["phases"] for m in ph["modules"]}
-    assert mods["m0.1"]["status"] == "available" and mods["m0.1"]["exercises_total"] == 5
+    assert mods["m0.1"]["status"] == "available" and mods["m0.1"]["exercises_total"] == 9
     assert mods["m0.2"]["status"] == "locked" and mods["m1.1"]["status"] == "locked"
 
 

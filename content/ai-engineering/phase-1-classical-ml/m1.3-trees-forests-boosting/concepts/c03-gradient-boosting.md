@@ -4,6 +4,10 @@ title: Gradient boosting
 minutes: 60
 ---
 
+## In plain words
+
+A tailor does not cut a perfect suit in one go. The first fitting shows the sleeves are long, so they are shortened a little; the second fitting shows the waist is loose, so it is taken in a little. Gradient boosting works like these fittings: each new small tree fixes a bit of what the model still gets wrong. The learning rate is how boldly each fix is made. The one thing to remember: many small corrections win, but stop the fittings before you start tailoring to noise.
+
 ## Concept
 
 **Gradient boosting** builds a model as a sum of many small trees, each one trained to correct the mistakes of the model so far. Where a forest averages independent deep trees, boosting grows *shallow* trees one after another, and every tree is a small step that reduces the loss. A **learning rate** scales each step. On tabular data, gradient boosted trees are often the most accurate classical model, and tools such as scikit-learn's `HistGradientBoosting`, XGBoost and LightGBM are workhorses in industry.

@@ -4,6 +4,10 @@ title: "From problem to plan: eight hours, well spent"
 minutes: 30
 ---
 
+## In plain words
+
+Before cooking for a wedding, a caterer asks how many guests are coming, what the budget is and whether anyone has an allergy. Only then is the menu chosen. A project works the same way: turn the question into a number you can measure, build the simplest thing that answers it, and compare it with a plain rule. Stop when the answer is good enough for the decision. Remember: most of the time goes into the question, the data and the checks, not into the fanciest model.
+
 ## Concept
 
 In the modules, each task told you which tool to use. Here nobody does. The skill you are practising is **choosing**: turning a business question into something you can measure, building the simplest thing that answers it, and stopping when the answer is good enough. Most portfolio projects fail by spending seven hours on the model and one on everything else. This guide gives you an order of work that avoids that.

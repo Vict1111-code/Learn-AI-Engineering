@@ -4,6 +4,10 @@ title: Linear regression and least squares
 minutes: 55
 ---
 
+## In plain words
+
+A bus driver in Lagos knows that a trip takes about ten minutes to start, plus a few minutes for every kilometre and every stop. That rule of thumb is a straight-line model: a starting amount plus a little for each thing. Linear regression finds the best starting amount and the best "little for each thing" from past trips. Then you check where the rule is wrong, because a rule can be right on average and still be late every rush hour. The one thing to remember: fit the line, then look at the mistakes it makes.
+
 ## Concept
 
 **Linear regression** predicts a number as a weighted sum of features plus an intercept: `prediction = w0 + w1*x1 + w2*x2 + ...`. **Least squares** chooses the weights that make the sum of squared errors on the training rows as small as possible. It is the oldest model in this course and still the first one a good engineer tries, because it is fast, stable, easy to explain to a manager and a strong baseline for anything fancier.

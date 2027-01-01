@@ -4,6 +4,10 @@ title: Automated tests and continuous integration
 minutes: 40
 ---
 
+## In plain words
+
+A test is tasting the soup before the plate leaves the kitchen. CI is a taster who stands at the kitchen door and tastes every plate, every time, with a clean spoon. Because the taster never gets tired and never skips a plate, the cook can change the recipe without fear. The one thing to remember: a check that is not automatic will be skipped one day, usually on the busiest day.
+
 ## Concept
 
 A **test** is a small program that checks that your code does what you claim. **Continuous integration (CI)** runs those tests automatically on every push or pull request on a clean machine. Together they turn "I think it works" into "it worked on a fresh machine ten seconds ago", and they let you change code without fear.

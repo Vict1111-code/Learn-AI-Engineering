@@ -20,19 +20,19 @@ plan:
     concepts: [c01]
   - day: 2
     title: Splits and leaks
-    focus: Split the data with a seed, then hunt for a column that gives the answer away.
+    focus: Split the data with a seed, hunt for a column that gives the answer away, and check that the test set looks like the rest.
     concepts: [c02]
-    exercises: [e01-seeded-split, e03-leak-detector]
+    exercises: [e01-seeded-split, e03-leak-detector, e05-representative-split]
   - day: 3
     title: The model to beat
-    focus: Build the dumbest models first. If your real model cannot beat them, it has learned nothing.
+    focus: Build the dumbest models first, then a rule of thumb. If your real model cannot beat them, it has learned nothing.
     concepts: [c03]
-    exercises: [e02-baselines]
+    exercises: [e02-baselines, e07-rule-baseline]
   - day: 4
     title: Too simple, too complex
-    focus: Train a model five times on five folds and look at how much the score moves.
+    focus: Train a model five times on five folds, by row and then by customer, and draw the validation curve that shows where it starts to memorise.
     concepts: [c04]
-    exercises: [e04-kfold-cv]
+    exercises: [e04-kfold-cv, e06-validation-curve, e08-group-kfold]
   - day: 5
     title: "The project: the churn baseline report"
     focus: Build the baselines and one real model for churn, and write a report a manager can read in two minutes.
@@ -50,6 +50,26 @@ videos:
     duration: many short videos
     why: Find the confusion matrix, bias and variance videos here. They preview Module 1.4.
     use_with: [c03, c04]
+  - title: "A Gentle Introduction to Machine Learning"
+    channel: StatQuest with Josh Starmer
+    youtube_id: Gv9_4yMHFhI
+    why: The whole loop in a few minutes, from data to a tested prediction. Watch it before lesson 1.
+    use_with: [c01]
+  - title: "Train, Test, & Validation Sets explained"
+    channel: deeplizard
+    youtube_id: Zi-0rlM4RDs
+    why: A short, clear picture of the three sets and why the test set stays closed. Watch it with lesson 2.
+    use_with: [c02]
+  - title: "Machine Learning Fundamentals: Bias and Variance"
+    channel: StatQuest with Josh Starmer
+    youtube_id: EuBBz3bI-aA
+    why: Underfitting and overfitting with one simple picture. It is the idea behind the validation curve of exercise E06.
+    use_with: [c04]
+  - title: "Machine Learning Fundamentals: The Confusion Matrix"
+    channel: StatQuest with Josh Starmer
+    youtube_id: Kdsp6soqA7o
+    why: "Why \"87% accurate\" can mean \"finds no churner\": the four counts behind accuracy. Watch it with lesson 3 and example 6."
+    use_with: [c03]
 resources:
   - title: scikit-learn, Common pitfalls and recommended practices
     url: https://scikit-learn.org/stable/common_pitfalls.html
@@ -67,8 +87,33 @@ resources:
     url: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
     type: course
     why: Why a separate test set matters and how to partition.
+  - title: "Rules of Machine Learning (Martin Zinkevich, Google)"
+    url: https://developers.google.com/machine-learning/guides/rules-of-ml
+    type: guide
+    why: Forty-three rules from people who ship ML. Rules 1 to 4 say to launch something simple first and keep it as the baseline; read them with lesson 3.
+    use_with: [c01, c03]
+  - title: "scikit-learn, Cross-validation: evaluating estimator performance"
+    url: https://scikit-learn.org/stable/modules/cross_validation.html
+    type: official docs
+    why: Every kind of fold with pictures, including GroupKFold and TimeSeriesSplit. Read it after exercises E04 and E08.
+    use_with: [c02, c04]
+  - title: "An Introduction to Statistical Learning (James, Witten, Hastie, Tibshirani)"
+    url: https://www.statlearning.com/
+    type: free book
+    why: The standard first book. Chapter 2 (the bias-variance trade-off) and chapter 5 (cross-validation and the bootstrap) fit this module. PDFs of the Python and R editions are on the site.
+    use_with: [c04]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "model-selection-methodology (01 Edu AI subject)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/model-selection-methodology
+    type: exercises, half a day, scikit-learn
+    why: "K-fold by hand, cross_validate, a grid search and validation and learning curves. Exercise E06 here is its exercise 4 without scikit-learn; do the rest with scikit-learn to see the same ideas in the library."
+    use_with: [c04]
+  - title: "classification-with-scikit-learn (01 Edu AI subject)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/classification-with-scikit-learn
+    type: exercises, half a day, scikit-learn
+    why: "Exercise 4 is the sorted-file trap of E05 here; exercise 5 asks for the accuracy of always predicting the common class, which is lesson 3's baseline."
+    use_with: [c02, c03]
 project:
   title: Churn Baseline Report
   hours_budget: 4
