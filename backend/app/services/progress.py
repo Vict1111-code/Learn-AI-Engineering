@@ -117,7 +117,8 @@ def curriculum_view(db: Session, user_id: str, content: ContentStore, course_id:
             })
         phases.append({"id": ph["id"], "number": ph["number"], "title": ph["title"], "goal": ph["goal"],
                        "hours": ph["hours"], "modules": mods})
-    return {"course_id": course_id or content.default_course, "pass_mark": content.pass_mark(course_id), "phases": phases}
+    return {"course_id": course_id or content.default_course, "pass_mark": content.pass_mark(course_id), "phases": phases,
+            "certifications": content.certifications(course_id)}
 
 
 def streak_days(db: Session, user_id: str, today: date) -> int:

@@ -52,6 +52,10 @@ class ContentStore:
     def pass_mark(self, course_id: str | None = None) -> int:
         return int(self._courses[course_id or self.default_course]["cur"].get("pass_mark", 80))
 
+    def certifications(self, course_id: str | None = None) -> list[dict]:
+        """Outside certifications that fit the course, each checked by hand on its provider's own page (see `checked`)."""
+        return self._courses[course_id or self.default_course]["cur"].get("certifications", [])
+
     def phases(self, course_id: str | None = None) -> list[dict]:
         return self._courses[course_id or self.default_course]["cur"]["phases"]
 

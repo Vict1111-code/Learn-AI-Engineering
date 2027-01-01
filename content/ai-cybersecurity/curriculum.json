@@ -145,5 +145,43 @@
     }
    ]
   }
- ]
+ ],
+  "certifications": [
+    {
+      "title": "CC - Certified in Cybersecurity",
+      "provider": "ISC2",
+      "url": "https://www.isc2.org/certifications/cc",
+      "level": "foundational",
+      "fits_after": "phase 2",
+      "why": "An entry-level certificate that needs no work experience. A good first badge after the security basics.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "CompTIA Security+ (V8, SY0-801)",
+      "provider": "CompTIA",
+      "url": "https://www.comptia.org/en-us/certifications/security/v8/",
+      "level": "core",
+      "fits_after": "phase 2",
+      "why": "The entry certificate that most security job adverts ask for. V8 is the current version; the English V7 exam retires on June 11, 2027.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "CompTIA SecAI+ (CY0-001)",
+      "provider": "CompTIA",
+      "url": "https://www.comptia.org/en-au/certifications/secai/",
+      "level": "intermediate",
+      "fits_after": "phase 4",
+      "why": "Securing AI systems and using AI in security work, launched in February 2026. CompTIA suggests Security+ and a few years of experience first.",
+      "checked": "2027-01-01"
+    },
+    {
+      "title": "Advanced in AI Security Management (AAISM)",
+      "provider": "ISACA",
+      "url": "https://www.isaca.org/resources/news-and-trends/isaca-now-blog/2025/isaca-advanced-in-ai-security-management-aaism-faqs",
+      "level": "advanced",
+      "fits_after": "later in your career",
+      "why": "For security managers who already hold CISM or CISSP and now govern AI risk. A long-term goal, not a first step.",
+      "checked": "2027-01-01"
+    }
+  ]
 }

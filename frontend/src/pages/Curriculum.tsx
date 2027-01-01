@@ -33,6 +33,22 @@ export default function CurriculumPage({ course }: { course: string }) {
           </div>
         </section>
       ))}
+      {c.certifications?.length > 0 && (
+        <section>
+          <h2 className="text-lg font-semibold">Outside certifications you can aim for</h2>
+          <p className="mb-3 text-sm text-slate-600">Exams run by other organisations, which employers know. They are optional and cost money. Each one was checked on its provider's own page on the date shown; check the page again before you book.</p>
+          <div className="grid gap-3 md:grid-cols-2">
+            {c.certifications.map((x) => (
+              <Card key={x.url}>
+                <div className="text-xs text-slate-500">{x.provider}{x.level ? ` · ${x.level}` : ""}{x.fits_after ? ` · fits after ${x.fits_after}` : ""}</div>
+                <a className="font-medium text-sky-700 underline" href={x.url} target="_blank" rel="noopener noreferrer">{x.title} ↗</a>
+                <p className="mt-1 text-sm text-slate-600">{x.why}</p>
+                <p className="mt-1 text-xs text-slate-400">Checked {x.checked}</p>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
