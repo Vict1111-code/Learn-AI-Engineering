@@ -4,6 +4,10 @@ title: "The plan: from prototype to a service you can launch"
 minutes: 40
 ---
 
+## In plain words
+
+A food stall that feeds your friends is not yet a restaurant that feeds a town. A restaurant needs a door that checks who comes in, separate orders for each table, a plan for when the gas runs out, a price that covers the bill, and a logbook for when something goes wrong. The cooking is often the easy part. This project takes a prototype that only answers and adds everything around it, so strangers can depend on it. The thing to remember: launching is mostly about what happens around the model.
+
 ## Concept
 
 A prototype answers the question "can this work?". A production service answers a different one: "can people depend on it?". The gap between them is almost never the model. It is everything around it: who is calling, what they may see, what happens when a request is retried, when a provider fails, when traffic spikes, when the bill arrives, and when someone needs to know what went wrong at 3 a.m.

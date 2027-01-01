@@ -4,6 +4,10 @@ title: Safe releases, canaries and rollback
 minutes: 50
 ---
 
+## In plain words
+
+A restaurant with a new dish does not put it on every table on the first night. It gives the dish to a few tables, watches their faces, and compares them with the tables that ate the old dish. If people push their plates away, the new dish comes off the menu at once. If they are happy, more tables get it the next night. A canary release works the same way with a new version of your service. The thing to remember: show a change to a few people first, compare, and keep a quick way back.
+
 ## Concept
 
 Tests and evals catch many problems before release, but not all. Real users ask things your eval set never imagined, real traffic is heavier, and real dependencies behave differently. So the last line of defence is **how** you release: expose a change to a small share of users first, compare them with everyone else, and undo it quickly when it hurts.

@@ -6,7 +6,7 @@ summary: >
   How to keep a model healthy after it ships. You record every training run with its parameters, data fingerprint,
   code version and metrics; register models with their lineage and status; monitor inputs, outputs and quality for
   drift with signals such as the out-of-vocabulary rate, PSI and KS; and retrain on clear triggers through a gate that
-  refuses a worse model. The four exercises run in the browser; the project builds the weekly pipeline that keeps
+  refuses a worse model. The eight exercises run in the browser; the project builds the weekly pipeline that keeps
   Kora's ticket router accurate through a product launch.
 objectives:
   - Describe a model's lifecycle in production and the MLOps maturity levels, and choose what to automate first.
@@ -43,6 +43,12 @@ videos:
     youtube_id: NgWujOrCZFo
     why: Andrew Ng's opening lesson on the gap between a model in a notebook and one in production; the playlist goes deeper.
     use_with: [c01, c04]
+  - title: "Population Stability Index for Monitoring Machine Learning Models"
+    channel: Rajistics - data science, AI, and machine learning
+    url: https://www.youtube.com/watch?v=XLiidDU6c_Y
+    youtube_id: XLiidDU6c_Y
+    why: A short, clear walk through PSI with bins and the usual thresholds. Watch it before exercise 3, then compute one by hand.
+    use_with: [c03]
 resources:
   - title: "MLOps: Continuous delivery and automation pipelines in machine learning (Google Cloud)"
     url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
@@ -69,8 +75,38 @@ resources:
     type: book
     why: Chapter 8 on distribution shifts and monitoring and chapter 9 on continual learning are the best long read for lessons 3 and 4.
     use_with: [c03, c04]
+  - title: "MLflow Model Registry (MLflow docs)"
+    url: https://mlflow.org/docs/latest/ml/model-registry/
+    type: official docs
+    why: Versions, aliases and stages in a widely used registry. Compare its ideas with the registry you write in exercise 5.
+    use_with: [c02]
+  - title: "Rules of Machine Learning (Google for Developers)"
+    url: https://developers.google.com/machine-learning/guides/rules-of-ml
+    type: official docs
+    why: Martin Zinkevich's rules from Google. Rules 29 to 37 are about training-serving skew, the problem of exercise 6.
+    use_with: [c02, c03]
+  - title: "Data drift (Evidently AI, ML in production guide)"
+    url: https://www.evidentlyai.com/ml-in-production/data-drift
+    type: article
+    why: The kinds of drift and the usual ways to detect them (statistical tests, PSI and other distances), from the makers of an open-source monitoring tool.
+    use_with: [c03]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "Machine Learning Pipeline"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/machine-learning-pipeline
+    type: exercises, 1 day, Python with scikit-learn
+    why: "Imputer, scaler, encoders and scikit-learn's Pipeline. The key line for MLOps: the preprocessing is fitted on the training set and applied unchanged to new data. Exercise 6 is the same rule, saved next to the model."
+    use_with: [c02]
+  - title: "Backup manager"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-devops/raids/backup_manager
+    type: raid, 2 to 3 days, Python
+    why: "A scheduled service with a schedule file, a log with the time first, and errors handled instead of crashing. Exercise 8 is the same idea for ML jobs; in the raid, also make a missed job run later instead of being skipped."
+    use_with: [c05]
+  - title: "Forest Cover Type Prediction"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/forest-cover-type-prediction
+    type: project, 1 week, Python with scikit-learn
+    why: "A full training project that saves the trained model as a file. Add what lesson 2 asks: a run record, a data fingerprint and a registry entry for every model you save."
+    use_with: [c02]
 plan:
   - day: 1
     title: What MLOps is
@@ -80,16 +116,17 @@ plan:
     title: Runs, data and the registry
     focus: Track every run and fingerprint the data, so you can rebuild any model you shipped. In the project, write the fingerprint and the run log.
     concepts: [c02]
-    exercises: [e01-run-tracker, e02-dataset-fingerprint]
+    exercises: [e01-run-tracker, e02-dataset-fingerprint, e05-model-registry, e06-frozen-preprocessing]
   - day: 3
     title: Drift and retraining
     focus: Measure drift week by week, and decide with rules when a new model may replace the old one. Look at weeks 3 to 6 before you choose thresholds.
     concepts: [c03, c04]
-    exercises: [e03-drift-psi, e04-retrain-policy]
+    exercises: [e03-drift-psi, e04-retrain-policy, e07-shadow-compare]
   - day: 4
     title: The weekly pipeline
     focus: "Put it together in pipeline.py: train, check, promote or refuse, every week, with no person in the loop."
     concepts: [c05]
+    exercises: [e08-scheduled-pipeline]
   - day: 5
     title: "The project: keep the ticket router healthy"
     focus: Run mlops_check.py until it passes, then write MLOPS.md and show the week your pipeline caught the problem.

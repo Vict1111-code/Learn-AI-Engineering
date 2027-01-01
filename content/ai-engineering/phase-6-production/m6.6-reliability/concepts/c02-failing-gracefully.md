@@ -4,6 +4,10 @@ title: Failing gracefully when dependencies fail
 minutes: 50
 ---
 
+## In plain words
+
+When the power goes off in a Lagos shop, a good shop owner does not close the shop and wait. A generator starts, the lights stay on, and only the air conditioner waits until the grid power is back. The owner also does not keep flicking the main switch every second to check, because that could damage the wiring. A reliable service does the same when a supplier fails: it stops waiting, switches to plan B, and checks now and then whether the supplier is back. The thing to remember: decide in advance what you do when each thing you depend on breaks.
+
 ## Concept
 
 An AI service depends on things it does not control: the model provider, the vector database, a search API, the payments service. Each will fail sometimes, by erroring, by slowing down, or by refusing extra traffic. A reliable service is one that keeps doing something useful when they do. Four tools cover most of it:

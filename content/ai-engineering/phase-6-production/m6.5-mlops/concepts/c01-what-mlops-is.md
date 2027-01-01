@@ -4,6 +4,10 @@ title: What MLOps is, and where it fits in an AI product
 minutes: 40
 ---
 
+## In plain words
+
+A model is like a new shop assistant who learned the shop in January. In June the shop sells new products, and the assistant still gives January answers. Nobody notices at first, because the assistant still sounds confident. MLOps is the routine that keeps the assistant useful: write down how they were trained, watch how they answer, and retrain them when the shop changes. The thing to remember: a model starts getting older the day it ships.
+
 ## Concept
 
 **MLOps** (machine learning operations) is the set of practices for running models in production as reliably as the rest of your software: training them repeatably, knowing exactly what is deployed, watching how they behave, and updating them safely. It borrows from DevOps (Module 6.4) and adds what is special about models: their behaviour depends on data as much as on code, and the world they were trained for keeps changing.

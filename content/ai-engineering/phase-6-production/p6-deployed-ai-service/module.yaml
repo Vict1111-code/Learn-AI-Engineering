@@ -32,6 +32,12 @@ videos:
     youtube_id: AWVTKBUnoIg
     why: A quick refresher on canary and blue-green releases for the rollout plan in your launch review.
     use_with: [c03]
+  - title: "Principles every developer should know (The Twelve-Factor App)"
+    channel: Software Developer Diaries
+    url: https://www.youtube.com/watch?v=QBSKSihFt-I
+    youtube_id: QBSKSihFt-I
+    why: The twelve factors with short examples. Config in the environment, logs as a stream and disposable processes are all things the launch check looks for.
+    use_with: [c01, c02]
 resources:
   - title: "The Evolving SRE Engagement Model (Site Reliability Engineering, chapter 32)"
     url: https://sre.google/sre-book/evolving-sre-engagement-model/
@@ -53,8 +59,38 @@ resources:
     type: book
     why: Chapter 9 (inference optimization) and chapter 10 (AI engineering architecture) tie routing, caching and guardrails together.
     use_with: [c02]
+  - title: "Reliable Product Launches at Scale (Site Reliability Engineering, chapter 27)"
+    url: https://sre.google/sre-book/reliable-product-launches/
+    type: book
+    why: How Google's launch coordination engineers run launches with a checklist, gradual rollouts and feature flags. Read it before you write the rollout part of LAUNCH.md.
+    use_with: [c03]
+  - title: "Launch Coordination Checklist (Site Reliability Engineering, appendix E)"
+    url: https://sre.google/sre-book/launch-checklist/
+    type: checklist
+    why: "Google's own pre-launch questions: architecture, capacity, failover, monitoring, security, rollout. Check your LAUNCH.md against it and note which questions Kora Assist does not need yet."
+    use_with: [c03]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "code-keeper (optional extra project)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/code-keeper
+    type: project, several weeks, needs GitLab CI, Docker, Terraform and a cloud account
+    why: "After this project: build the same gated pipeline for real, with infrastructure as code for staging and production. Keep the rules of module 6.4: one image promoted, no long-lived keys, every check in the path."
+    use_with: [c03]
+  - title: "play-with-containers (optional extra project)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/play-with-containers
+    type: project, about 2 weeks, needs Docker
+    why: "Several services, each with its own Dockerfile, wired together with docker-compose. Package Kora Assist the same way, with its database beside it, and run the launch check against the containers."
+    use_with: [c02, c03]
+  - title: "orchestrator (optional extra project)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/orchestrator
+    type: project, several weeks, needs Vagrant and K3s
+    why: "Run microservices on a small Kubernetes cluster with deployments, services and an API gateway. Add readiness probes that behave like /readyz in example 3, and a rolling update you can stop."
+    use_with: [c03]
+  - title: "cloud-design (optional extra project)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/14-Cloud-DevOps/cloud-design
+    type: project, several weeks, needs an AWS account and Terraform
+    why: "Deploy, monitor and scale a microservices application on AWS. Bring this project's SLOs, burn-rate alerts and cost estimate with you, and set a billing alarm first."
+    use_with: [c03]
 plan:
   - day: 1
     title: The plan

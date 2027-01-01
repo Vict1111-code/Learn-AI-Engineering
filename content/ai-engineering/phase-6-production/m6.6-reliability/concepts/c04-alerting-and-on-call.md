@@ -4,6 +4,10 @@ title: Alerting on what users feel, and being on call
 minutes: 45
 ---
 
+## In plain words
+
+A smoke alarm that rings every time someone makes toast soon gets its battery taken out. Then it is silent on the day of a real fire. A good alarm rings for smoke that keeps growing, and stops when the smoke clears. Alerts for a service are the same: they should wake a person only when users are really being hurt and something must be done now. The thing to remember: every alert that wakes someone must matter, or people stop listening to all of them.
+
 ## Concept
 
 An alert should wake someone only when users are being hurt, or soon will be, and something must be done now. Every other alert teaches people to ignore alerts. The SRE Workbook's chapter on alerting on SLOs recommends alerting on the **error budget burn rate**: how fast the service is spending its budget, measured over two windows at once.
