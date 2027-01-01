@@ -4,6 +4,10 @@ title: "Mixture of experts: more knowledge for the same work"
 minutes: 50
 ---
 
+## In plain words
+
+A big hospital has many specialists, but a patient does not see all of them. A nurse at the front desk sends each patient to the two doctors who fit best. The hospital knows a great deal, yet each visit costs only two doctors' time. A mixture of experts is that hospital: many expert parts, a small router at the desk, and only a few experts at work for each token. The trouble comes when the nurse sends everybody to the same favourite doctor. Remember this: an MoE stores a lot but uses only a little per token, as long as the work is shared out.
+
 ## Concept
 
 In a normal model, every token passes through every parameter. A **mixture of experts** (MoE) breaks this rule in the feed-forward part. Instead of one, each block has many, the experts, and a small router chooses a few of them for each token. The model can store much more, because it has many experts. It is not slower, because each token uses only a few.

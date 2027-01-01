@@ -4,6 +4,10 @@ title: "Compute-optimal training: how to spend a budget"
 minutes: 70
 ---
 
+## In plain words
+
+You have a fixed amount of money for a school. You can hire a very clever teacher who only has time for two lessons, or an ordinary one who teaches all year. Neither extreme is best: the best school balances teacher and teaching time. A training budget is split the same way, between the size of the model and the amount of text it reads. A rule of thumb says about 20 tokens of text for every parameter. Remember this: for a fixed budget, a smaller model that reads more often beats a huge one that reads little.
+
 ## Concept
 
 You have a fixed budget, in GPU-hours or in money. You can spend it on a large model that reads little, or a small model that reads a lot. One of them is the best choice, and for years most teams chose wrongly: their models were too large for their data. The answer has a simple rule of thumb, and a large but.

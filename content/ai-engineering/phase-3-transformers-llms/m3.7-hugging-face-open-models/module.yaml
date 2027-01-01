@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   From your own GPT to models trained by others. You read model cards, licences and config files, load open-weight models
   with transformers, look at their probabilities and attention, run their tokenizers and chat templates, control generation
-  without hidden defaults, and compare two models in a way that survives a second look. Two exercises run in the browser and
+  without hidden defaults, and compare two models in a way that survives a second look. Six exercises run in the browser and
   two on your own computer.
 objectives:
   - Read a model card and config before downloading, and give a first answer on licence, size and memory.
@@ -26,17 +26,17 @@ plan:
     title: Look inside a model
     focus: Load a small model, count its layers and parameters, and find its config.
     concepts: [c02]
-    exercises: [e01-look-inside-a-model]
+    exercises: [e01-look-inside-a-model, e07-read-a-safetensors-header]
   - day: 3
     title: Tokenizers and templates
     focus: Print the exact text a chat template makes, special tokens included, then generate the Hugging Face way.
     concepts: [c03]
-    exercises: [e02-generate-the-hugging-face-way]
+    exercises: [e02-generate-the-hugging-face-way, e05-render-a-chat-template, e08-pin-the-generation-settings]
   - day: 4
     title: A fair comparison
     focus: Compare two models with the same prompts, settings and seeds, and write the rules down first.
     concepts: [c04]
-    exercises: [e04-compare-two-models-fairly]
+    exercises: [e04-compare-two-models-fairly, e06-score-answers-fairly]
   - day: 5
     title: "The project: two models, ten questions"
     focus: Run the comparison, read every answer, and give an honest verdict with its limits.
@@ -56,6 +56,24 @@ videos:
     duration: short
     why: What from_pretrained reads from the config and the weights, before you open a model yourself.
     use_with: [c01, c02]
+  - title: Navigating the Model Hub
+    channel: Hugging Face
+    youtube_id: XvSGPZFEjDY
+    duration: short
+    why: "A tour of the Hub by its makers: filters, model pages, files and versions. Watch it before you read three cards on day 1."
+    use_with: [c01]
+  - title: The tokenization pipeline
+    channel: Hugging Face
+    youtube_id: Yffk5aydLzg
+    duration: short
+    why: What a tokenizer does between your text and the numbers the model sees, special tokens included.
+    use_with: [c03]
+  - title: Bootstrapping Main Ideas!!!
+    channel: StatQuest with Josh Starmer
+    youtube_id: Xz0x-8-cgaQ
+    duration: about 10 min
+    why: The idea behind the bootstrap interval of E04, in plain pictures. Watch it before you decide whether a difference is luck.
+    use_with: [c04]
 resources:
   - title: Model cards (Hugging Face Hub documentation)
     url: https://huggingface.co/docs/hub/model-cards
@@ -73,6 +91,21 @@ resources:
     url: https://huggingface.co/docs/transformers/llm_tutorial
     type: docs
     why: generate, generation settings and common pitfalls, in the library's own words.
+  - title: "LLM Course, chapter 2: Using Transformers (Hugging Face)"
+    url: https://huggingface.co/learn/llm-course/chapter2/1
+    type: free course
+    why: The official course chapter on pipelines, models and tokenizers. It is lessons 2 and 3 with more examples and short videos.
+    use_with: [c02, c03]
+  - title: Chat templates (transformers documentation)
+    url: https://huggingface.co/docs/transformers/chat_templating
+    type: official docs
+    why: apply_chat_template, add_generation_prompt and the traps of tokenizing twice. Read it with E05.
+    use_with: [c03]
+  - title: Safetensors documentation
+    url: https://huggingface.co/docs/safetensors/index
+    type: official docs
+    why: "The file format of E07, and why it is safe to open: it holds a JSON table and numbers, never code."
+    use_with: [c01, c02]
 github_examples:
   - title: huggingface/transformers
     url: https://github.com/huggingface/transformers
@@ -82,7 +115,12 @@ github_examples:
     url: https://github.com/huggingface/huggingface_hub
     type: library
     why: The client that downloads files and reads model information, used in lesson 1.
-related_practice: []
+related_practice:
+  - title: natural-language-processing (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/natural-language-processing
+    type: extra practice, 1 day, NLTK and scikit-learn
+    why: Lowercasing, punctuation, tokenization, stop words and bag of words with NLTK. E06 uses the same cleaning to score answers. The word tokenizers there are much simpler than the subword tokenizers of lesson 3; notice the difference.
+    use_with: [c03, c04]
 project:
   title: Two Open Models, Ten Questions, One Honest Answer
   hours_budget: 3

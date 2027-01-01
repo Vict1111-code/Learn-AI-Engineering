@@ -4,6 +4,10 @@ title: "The transformer block: a stream with two workers"
 minutes: 70
 ---
 
+## In plain words
+
+Think of a kitchen with a long counter, one plate for each guest. Two cooks walk along it. The first looks at all the plates and moves a little from one plate to another where it helps. The second works on each plate alone and adds something to it. Neither cook throws a plate away and starts again: they only add. A model is this pair of cooks repeated many times along the same counter. Remember this: each part adds to the stream, it never replaces it.
+
 ## Concept
 
 A transformer is one block, repeated many times. Imagine a stream of numbers that flows from the bottom to the top, one lane for each token. In each block, two workers read from the stream and **add** something to it:

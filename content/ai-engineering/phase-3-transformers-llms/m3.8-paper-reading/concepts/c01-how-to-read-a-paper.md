@@ -4,6 +4,10 @@ title: "How to read a paper in three passes"
 minutes: 45
 ---
 
+## In plain words
+
+Nobody reads a newspaper from the first word to the last. You read the headlines, then the articles that matter to you, and only a few of those line by line. A research paper is read the same way, in passes: first the title, abstract and figures to see what it claims, then the main parts to see how, and only for the papers you really need, every detail. After each pass you stop and ask whether you know enough. Remember: read in passes, and stop as soon as you can say the problem, the idea, the evidence and the weak point.
+
 ## Concept
 
 A research paper is not a textbook chapter. It is an argument: here is a problem, here is our idea, here is the evidence that it works. Reading one from the first word to the last is slow and often confusing. Engineers who read many papers read each one several times, a little deeper each pass, and stop as soon as they have what they need. For each of the seven papers in this unit, you need four answers: the **problem**, the **idea**, the **evidence**, and the **limitation**.

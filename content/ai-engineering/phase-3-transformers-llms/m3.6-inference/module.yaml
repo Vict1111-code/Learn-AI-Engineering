@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   How a trained model answers quickly and for many users at once. You add a KV cache to your own GPT and prove that nothing
   changes except the speed, write the three samplers every API offers, and learn why reading the prompt and writing the answer
-  are very different jobs. Three exercises run in the browser and one on your own computer.
+  are very different jobs. Seven exercises run in the browser and one on your own computer.
 objectives:
   - Implement a KV cache with correct positions and masks, and prove that the outputs equal those without it.
   - Implement temperature, top-k and top-p, and choose settings by measuring repetition and unlikely picks.
@@ -20,22 +20,22 @@ plan:
     title: Never calculate twice
     focus: Build a KV cache by hand and count how much work it saves for 100 tokens.
     concepts: [c01]
-    exercises: [e02-kv-cache-by-hand]
+    exercises: [e02-kv-cache-by-hand, e05-pages-for-the-cache]
   - day: 2
     title: Choosing the next token
     focus: Write three samplers and run the same prompt with each. Read the outputs side by side.
     concepts: [c02]
-    exercises: [e01-samplers]
+    exercises: [e01-samplers, e07-stop-the-loops]
   - day: 3
     title: Two different jobs
     focus: Time prefill and decode separately, and say which one limits your users.
     concepts: [c03]
-    exercises: [e03-kv-cache-for-your-gpt]
+    exercises: [e03-kv-cache-for-your-gpt, e06-prefill-and-decode-on-paper]
   - day: 4
     title: Many users at once
     focus: Trade latency against throughput with batching, and draw the curve.
     concepts: [c04]
-    exercises: [e04-latency-and-throughput]
+    exercises: [e04-latency-and-throughput, e08-static-or-continuous-batching]
   - day: 5
     title: "The project: fast and still your GPT"
     focus: Make your GPT faster, and prove with tests that it still writes exactly the same text.
@@ -48,6 +48,30 @@ videos:
     duration: about 1 h 10 min
     why: Every part of your block in a real model. Watch the KV cache part from 40:22 and grouped-query attention from 54:00.
     use_with: [c01]
+  - title: "The KV Cache: Memory Usage in Transformers"
+    channel: Efficient NLP
+    youtube_id: 80bIUggRJf4
+    duration: short
+    why: What the cache stores and how fast it grows with layers, heads and tokens. Watch it before E02 and E05.
+    use_with: [c01]
+  - title: Transformers, the tech behind LLMs | Deep Learning Chapter 5
+    channel: 3Blue1Brown
+    youtube_id: wjZofJX0v4M
+    duration: about 27 min
+    why: The end of the video shows how the last layer becomes probabilities, and what temperature does to them, with the best pictures there are.
+    use_with: [c02]
+  - title: "Mastering LLM Inference Optimization From Theory to Cost Effective Deployment: Mark Moyou"
+    channel: AI Engineer
+    youtube_id: 9tvJ_GYJA-o
+    duration: about 35 min
+    why: Prefill and decode, memory-bound and compute-bound, and what that means for cost, from an engineer who sizes real deployments.
+    use_with: [c03, c04]
+  - title: Fast LLM Serving with vLLM and PagedAttention
+    channel: Anyscale
+    youtube_id: 5ZlavKF_98U
+    duration: about 30 min
+    why: The authors of vLLM on cache blocks and continuous batching, the two ideas of E05 and E08.
+    use_with: [c04]
 resources:
   - title: The Curious Case of Neural Text Degeneration
     url: https://arxiv.org/abs/1904.09751
@@ -65,6 +89,21 @@ resources:
     url: https://arxiv.org/abs/2305.13245
     type: paper
     why: Why many query heads can share a few key-value heads, and what it saves in the cache.
+  - title: "LLM Inference Performance Engineering: Best Practices"
+    url: https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices
+    type: article
+    why: Time to first token, time per output token, memory bandwidth and batching, measured on real models. The best companion to lessons 3 and 4.
+    use_with: [c03, c04]
+  - title: Generation strategies (transformers documentation)
+    url: https://huggingface.co/docs/transformers/generation_strategies
+    type: official docs
+    why: Greedy, sampling and beam search as Hugging Face implements them, and the settings that turn each one on.
+    use_with: [c02]
+  - title: vLLM documentation
+    url: https://docs.vllm.ai/en/latest/
+    type: official docs
+    why: The serving engine behind lesson 4. Its feature list (PagedAttention, continuous batching, prefix caching) is a map of this module.
+    use_with: [c01, c04]
 github_examples:
   - title: vllm-project/vllm
     url: https://github.com/vllm-project/vllm
