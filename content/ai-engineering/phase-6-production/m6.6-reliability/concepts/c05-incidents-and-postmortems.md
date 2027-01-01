@@ -4,6 +4,10 @@ title: Incidents, runbooks and postmortems
 minutes: 40
 ---
 
+## In plain words
+
+When a market stall catches fire, the first job is to put out the fire, not to find out who left the stove on. Afterwards, the traders sit down and ask calmly what happened, why the fire spread, and what would stop it next time, like a fire bucket at every corner. If they only shout at one trader, the others will hide their own mistakes, and the market learns nothing. The thing to remember: stop the harm first, then learn from it without blame.
+
 ## Concept
 
 Incidents will happen; what separates reliable teams is how quickly they **detect** them, how calmly they **respond**, and how much they **learn** afterwards.

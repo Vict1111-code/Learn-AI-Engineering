@@ -4,6 +4,10 @@ title: Retraining and promoting models safely
 minutes: 45
 ---
 
+## In plain words
+
+A football coach does not change the team every week. The coach changes it when players are tired or when the other teams have changed how they play. Before a new player starts, the coach tests them in training with the same drills the old player did. If the new player is worse at the basics, they do not start, even if they scored in one match. The thing to remember: retrain for a clear reason, and let the new model in only if it is not worse where it matters.
+
 ## Concept
 
 When the world moves, the fix is usually to retrain the model on recent data. **Continuous training** means the pipeline does this itself, on a trigger, and promotes the new model only if it passes a gate. Google Cloud's MLOps guide lists the common triggers: on demand, on a schedule, when new labelled data is available, when model performance degrades, and when data distributions change significantly.

@@ -4,6 +4,10 @@ title: Tracking runs, data and models
 minutes: 45
 ---
 
+## In plain words
+
+A good cook writes down each attempt at a new soup: how much pepper, which pot, which market the tomatoes came from, and how it tasted. Months later, when someone asks for "the soup from the wedding", the cook can make it again. A training run is one attempt, and the tracker is the notebook. The registry is the shelf where the finished soups stand with their labels, and one of them is marked "what we serve today". The thing to remember: if you cannot say how a model was made, you cannot make it again or safely replace it.
+
 ## Concept
 
 To trust a model in production, you must be able to answer: **what is it, and how was it made?** Three records answer that.

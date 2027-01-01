@@ -4,6 +4,10 @@ title: Ship it, and the launch review
 minutes: 45
 ---
 
+## In plain words
+
+Before a new bus route opens, the owner, the drivers and the safety officer walk through the same list: the route, the fares, what happens when a bus breaks down, and who to call at night. Because the list is always the same, nobody has to remember to ask the important questions. A launch review is that walk-through for your service, written down so others can trust it and run it. The thing to remember: if someone else cannot run your service from your document, it is not ready to launch.
+
 ## Concept
 
 A **launch review** (Google calls its version a production readiness review) is a short, honest document and a meeting where the people who will depend on a service, operate it and secure it check that it is ready. It asks the same questions for every launch, so nothing important depends on someone remembering to ask. Your `LAUNCH.md` is that document, and your deploy files are its evidence: the Dockerfile shows how the service is packaged, the workflow shows that nothing reaches users without passing the launch check, and `slo.json` shows what you promise and when someone will be woken.

@@ -4,6 +4,10 @@ title: Overload, backpressure and load shedding
 minutes: 40
 ---
 
+## In plain words
+
+A popular restaurant on a Friday night has only so many tables and cooks. If the host lets everyone in, the kitchen falls behind, every meal comes late and cold, and people leave angry without eating. A good host says "sorry, we are full, come back in an hour" at the door, and keeps a table for the guests who booked. Load shedding is that host for your service. The thing to remember: a quick, polite "no" to some requests is kinder than a slow failure for everyone.
+
 ## Concept
 
 Every service has a capacity: the number of requests it can handle per second before latency climbs. Above it, requests queue. A queue that grows faster than it drains means every request waits longer, more of them pass their deadline, users retry, and the load rises further. Throughput (useful answers per second) can drop to almost nothing while the servers are at 100% busy, doing work for users who have already given up. This is **overload**, and AI services meet it often: model calls are slow and expensive, and providers enforce rate limits.
