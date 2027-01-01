@@ -1,6 +1,7 @@
 id: m4.5
 title: Agents
 hours: 18
+scratchpad: python
 summary: >
   When a model should decide the steps itself, and how to make that safe and measurable. You learn the five workflow
   patterns that solve most problems before an agent is needed, how agents plan and reason (ReAct, plan and execute,

@@ -1,6 +1,7 @@
 id: p1
 title: "Project 1: Tabular predictor"
 hours: 8
+scratchpad: python
 summary: >
   One complete piece of machine learning work, from a business question to a decision a manager can act on. You get a
   messy export from a solar company and must choose which customers its field agents should visit each month. Everything
@@ -13,6 +14,22 @@ objectives:
   - Deliver a repository that a stranger can run and an employer can read.
 prerequisites:
   - All seven Phase 1 modules. Modules 1.4, 1.6 and 1.7 matter most.
+plan:
+  - day: 1
+    title: From problem to plan
+    focus: Pick the question, the metric and the baselines before you touch a model. Write the plan in ten lines.
+    concepts: [c01]
+  - day: 2
+    title: Baselines and the first model
+    focus: Split once, build the baselines, then one honest model. Keep the test set closed.
+  - day: 3
+    title: Make it better, then stop
+    focus: Try two or three ideas, keep a log of each, and stop when the gain is smaller than the noise.
+  - day: 4
+    title: The report and the model card
+    focus: Open the test set once, write the report and the model card, and read them as a stranger would.
+    concepts: [c02]
+    project: true
 videos: []
 resources:
   - title: Model Cards for Model Reporting (the original paper)

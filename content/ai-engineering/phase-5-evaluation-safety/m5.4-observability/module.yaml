@@ -1,6 +1,7 @@
 id: m5.4
 title: Observability
 hours: 7
+scratchpad: python
 summary: >
   How to see what an AI system does with real users. You trace each request as a tree of spans (model calls, tool
   calls, retrieval) with the OpenTelemetry GenAI conventions plus your own attributes such as route and prompt version.

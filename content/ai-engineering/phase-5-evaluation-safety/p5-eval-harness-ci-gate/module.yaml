@@ -1,6 +1,7 @@
 id: p5
 title: "Project 5: Eval harness and CI gate"
 hours: 6
+scratchpad: python
 summary: >
   Put Phase 5 together into the eval gate every change to Kora Home's support assistant must pass. You build a harness
   that scores a candidate and production on the same 160 golden cases, reports overall and per-slice pass rates,
@@ -54,16 +55,19 @@ related_practice: []
 plan:
   - day: 1
     title: The harness
-    focus: Guide 1. Generate the data, write the scorer, and print overall and per-slice rates for all six versions.
+    focus: Read guide 1. Generate the data, write the scorer, and print the overall and per-slice rates for all six versions.
     concepts: [c01]
   - day: 2
-    title: The gate
-    focus: Guide 2. Write gate() with RULES, the fixed and broken lists, and the command line with exit codes.
+    title: Compare versions
+    focus: Read guide 2. Write gate() with its RULES and the lists of fixed and broken cases, and choose each threshold from the noise.
     concepts: [c02]
   - day: 3
-    title: CI and the report
-    focus: Guide 3. Write the workflow, run gate_check.py, and write REPORT.md on the five pull requests.
+    title: Wire it into CI
+    focus: Read guide 3. Write the workflow and the command line with exit codes, then run gate_check.py until it passes.
     concepts: [c03]
+  - day: 4
+    title: Keep it honest
+    focus: Try to sneak a bad change past your own gate. Then write REPORT.md on the five pull requests.
     project: true
 project:
   title: An Eval Harness and a Release Gate

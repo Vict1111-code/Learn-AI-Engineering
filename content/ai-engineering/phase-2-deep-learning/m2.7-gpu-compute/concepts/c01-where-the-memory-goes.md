@@ -37,6 +37,7 @@ minutes: 60
 A small CNN for 64 by 64 colour images. First the estimate on paper, then the measurement.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 from torch import nn
 

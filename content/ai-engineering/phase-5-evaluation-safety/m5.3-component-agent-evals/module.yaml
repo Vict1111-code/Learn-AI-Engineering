@@ -1,6 +1,7 @@
 id: m5.3
 title: Component and agent evals
 hours: 8
+scratchpad: python
 summary: >
   How to evaluate the parts of an AI system and the agents built from them. You score each pipeline component on its
   own (routing, retrieval with recall@k, MRR and nDCG, faithful generation) and attribute end-to-end failures to the

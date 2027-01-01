@@ -57,6 +57,7 @@ More than half of the total progress came in the first 100 steps. The gap betwee
 Eight small batches instead of one large one, with and without the division.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 
 torch.manual_seed(0)

@@ -1,6 +1,7 @@
 id: m1.4
 title: Evaluation and error analysis
 hours: 12
+scratchpad: python
 summary: >
   How to know whether a model is actually good. You build the core metrics from scratch, learn when accuracy and ROC AUC
   mislead, check that probabilities mean what they say, put honest intervals on every number, and take a model's mistakes
@@ -13,6 +14,30 @@ objectives:
   - Slice a metric by group, rank slices by share of errors, and sort errors into fixable buckets.
 prerequisites:
   - Modules 1.1 to 1.3 (splits, baselines, cross-validation, logistic regression, tree ensembles).
+plan:
+  - day: 1
+    title: Metrics that tell the truth
+    focus: Build the confusion matrix on paper for 20 predictions, then compute every metric from it.
+    concepts: [c01]
+    exercises: [e01-confusion-metrics, e02-roc-auc]
+  - day: 2
+    title: Is 0.8 really 80%?
+    focus: Group predictions into buckets and compare what the model said with what happened.
+    concepts: [c02]
+    exercises: [e03-calibration]
+  - day: 3
+    title: How sure are you?
+    focus: "Resample the test set a thousand times. If two models' intervals overlap, you cannot call a winner."
+    concepts: [c03]
+  - day: 4
+    title: Where the model fails
+    focus: Cut the results by group and read twenty wrong answers yourself before you trust any average.
+    concepts: [c04]
+    exercises: [e04-bootstrap-and-slices]
+  - day: 5
+    title: "The project: the model report card"
+    focus: "Write the report card: metrics with intervals, calibration, the weakest slice and what you would do about it."
+    project: true
 videos:
   - title: "ROC and AUC, Clearly Explained!"
     channel: StatQuest with Josh Starmer

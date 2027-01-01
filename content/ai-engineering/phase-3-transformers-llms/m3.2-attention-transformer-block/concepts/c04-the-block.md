@@ -51,6 +51,7 @@ Be careful with the lower half. It does **not** say that these parts are useless
 How much gradient reaches the first of 24 layers? (Only feed-forward layers, at the start of training.)
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 from torch import nn
 

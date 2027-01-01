@@ -1,6 +1,7 @@
 id: m1.2
 title: Linear and logistic regression
 hours: 12
+scratchpad: python
 summary: >
   The two workhorse models of applied ML, built from first principles: least squares, what goes wrong with correlated
   features and how ridge fixes it, logistic regression with log loss, and how to turn probabilities into decisions
@@ -12,6 +13,34 @@ objectives:
   - Choose a decision threshold from error costs on validation data and report the result honestly.
 prerequisites:
   - Module 1.1 (splits, baselines, cross-validation) and Module 0.4 (gradient descent).
+plan:
+  - day: 1
+    title: Straight lines
+    focus: Fit a line by hand with least squares, then read the residuals. A high R2 can still hide a bad model.
+    concepts: [c01]
+    exercises: [e01-least-squares]
+  - day: 2
+    title: Features that copy each other
+    focus: Add a near copy of one feature and watch the weights go wild. Then tame them with ridge.
+    concepts: [c02]
+    exercises: [e02-ridge]
+  - day: 3
+    title: Yes or no questions
+    focus: Build logistic regression from scratch and turn log-odds into probabilities on paper once.
+    concepts: [c03]
+    exercises: [e03-logistic-from-scratch]
+  - day: 4
+    title: From a probability to a decision
+    focus: Write down what a wrong yes and a wrong no cost, then choose the threshold that costs least.
+    concepts: [c04]
+    exercises: [e04-cost-threshold]
+  - day: 5
+    title: The project, the model
+    focus: Build the loan default scorer on training data only, and keep the test set closed.
+  - day: 6
+    title: The project, the decision and the report
+    focus: Choose the threshold from the costs, open the test set once, and explain the result to a loan officer.
+    project: true
 videos:
   - title: "StatQuest: Logistic Regression"
     channel: StatQuest with Josh Starmer

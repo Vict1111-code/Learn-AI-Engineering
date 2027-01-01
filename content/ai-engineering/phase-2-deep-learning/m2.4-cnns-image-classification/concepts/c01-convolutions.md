@@ -37,6 +37,7 @@ A cat in the left corner and a cat in the right corner are the same cat. The net
 We train on digits that always stand in the middle of a larger canvas, and test on digits that stand anywhere.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 from sklearn.datasets import load_digits
 from torch import nn

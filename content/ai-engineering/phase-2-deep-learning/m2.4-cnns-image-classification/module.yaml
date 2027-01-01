@@ -1,6 +1,7 @@
 id: m2.4
 title: CNNs and image classification
 hours: 14
+scratchpad: python
 summary: >
   How computers see, and how to find out what they really look at. You write a convolution by hand, build a residual
   network, reuse a trained network for a new task, and learn to report failures in a way that a manager can act on. Two
@@ -14,6 +15,34 @@ objectives:
 prerequisites:
   - Module 2.3 (your training template, Dataset and checkpoints).
   - Module 1.4 (evaluation and calibration).
+plan:
+  - day: 1
+    title: One small detector
+    focus: Slide a 3x3 filter over a tiny image by hand, then check your numbers with code.
+    concepts: [c01]
+    exercises: [e01-convolution-by-hand]
+  - day: 2
+    title: Deep networks and shortcuts
+    focus: Build a small residual network and compare it with the same network without shortcuts.
+    concepts: [c02]
+    exercises: [e02-residual-network]
+  - day: 3
+    title: More from few images
+    focus: Start from a trained network and teach it a new task with a few hundred images.
+    concepts: [c03]
+    exercises: [e04-transfer-learning]
+  - day: 4
+    title: Where does it fail?
+    focus: Look at the 20 most confident mistakes. They often show a shortcut the model learned.
+    concepts: [c04]
+    exercises: [e03-confusion-and-failures]
+  - day: 5
+    title: The project, the returns desk model
+    focus: Train the classifier for the returns desk and keep a test set it never sees.
+  - day: 6
+    title: The project, the failures report
+    focus: Report accuracy by class, the worst mistakes with pictures, and what the desk should check by hand.
+    project: true
 videos:
   - title: "Building makemore Part 3: Activations & Gradients, BatchNorm"
     channel: Andrej Karpathy

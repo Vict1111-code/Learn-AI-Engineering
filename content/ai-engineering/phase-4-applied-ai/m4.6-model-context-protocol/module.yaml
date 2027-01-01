@@ -1,6 +1,7 @@
 id: m4.6
 title: Model Context Protocol
 hours: 10
+scratchpad: python
 summary: >
   The open protocol that lets any AI application use any tool server. You learn the problem MCP solves (N applications
   times M systems), the roles of host, client and server, and what tools, resources and prompts are for; read the JSON-RPC

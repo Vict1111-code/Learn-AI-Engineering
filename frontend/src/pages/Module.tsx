@@ -49,7 +49,9 @@ export default function ModulePage({ id, item }: { id: string; item?: string }) 
       </nav>
       {tab === "plan" && <Plan m={m} />}
       {tab === "learn" && <Learn m={m} first={item} reload={load} />}
-      {tab === "examples" && <Card><Markdown>{m.examples_markdown || "No examples yet."}</Markdown></Card>}
+      {tab === "examples" && <Card>
+        {m.scratchpad === "python" && runnable(m.examples_markdown).length > 0 && <p className="mb-4 rounded-lg bg-sky-50 p-3 text-sm text-sky-900">Every example with a Run button runs here in your browser. Run it, read what it prints, then change one number and run it again.</p>}
+        <Markdown run={m.scratchpad === "python"}>{m.examples_markdown || "No examples yet."}</Markdown></Card>}
       {tab === "practice" && <Practice m={m} first={item} reload={load} />}
       {tab === "project" && <Project m={m} reload={load} />}
       {tab === "resources" && <Resources m={m} />}
@@ -111,7 +113,7 @@ function Learn({ m, first, reload }: { m: ModuleDetail; first?: string; reload: 
         <Card>
           <h2 className="mb-2 text-xl font-semibold">{c.title}</h2>
           {videos.length > 0 && <div className="mb-5 space-y-3">{videos.map((v) => <VideoCard key={v.title} v={v} />)}</div>}
-          <Markdown>{c.markdown}</Markdown>
+          <Markdown run={m.scratchpad === "python"}>{c.markdown}</Markdown>
           <LessonLinks title="Go further" items={further} />
           {m.exercises.some((e) => e.kind === "shell") && <div className="mt-6"><Terminal key={c.id} spec={EMPTY} title="Try the commands from this lesson" /></div>}
           {m.scratchpad === "python" && runnable(c.markdown).length > 0 && <div className="mt-6"><Scratchpad key={c.id} markdown={c.markdown} /></div>}

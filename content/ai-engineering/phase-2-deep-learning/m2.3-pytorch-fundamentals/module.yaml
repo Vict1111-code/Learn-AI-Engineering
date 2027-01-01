@@ -1,6 +1,7 @@
 id: m2.3
 title: PyTorch fundamentals
 hours: 14
+scratchpad: python
 summary: >
   PyTorch as professionals use it. You learn to read shapes like a second language, build models that register all their
   parts, feed them with your own datasets, and write a training loop that can be stopped and continued without losing a
@@ -14,6 +15,33 @@ objectives:
 prerequisites:
   - Module 2.1 (autograd) and Module 2.2 (optimizers, schedules, clipping).
   - "Python on your own computer with room for PyTorch: pip install torch numpy pytest"
+plan:
+  - day: 1
+    title: Tensors
+    focus: Fix ten shape bugs. For each one, say the shapes out loud before you change anything.
+    concepts: [c01]
+    exercises: [e01-ten-shape-bugs]
+  - day: 2
+    title: Models that know their parts
+    focus: Build a model as an nn.Module, count its parameters, and move it between CPU and GPU.
+    concepts: [c02]
+  - day: 3
+    title: Feeding the model
+    focus: Write your own Dataset and DataLoader, and check one batch by eye before you train.
+    concepts: [c03]
+    exercises: [e02-custom-dataset]
+  - day: 4
+    title: The training loop
+    focus: Write the loop from a blank file, then crash it on purpose and continue from the checkpoint.
+    concepts: [c04]
+    exercises: [e03-training-loop, e04-save-and-resume]
+  - day: 5
+    title: The project, your training template
+    focus: "Turn your loop into a template you will reuse: config, seed, logging and checkpoints."
+  - day: 6
+    title: The project, prove it works
+    focus: Train a real model with the template, resume it once, and show that the curve did not jump.
+    project: true
 videos:
   - title: "Learn PyTorch in a day (freeCodeCamp page with the video)"
     channel: Daniel Bourke

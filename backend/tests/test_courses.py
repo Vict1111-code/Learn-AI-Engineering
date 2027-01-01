@@ -70,7 +70,17 @@ def test_daily_plan_follows_progress(make_client):
     c.post("/api/modules/cy01/exercises/e01-open-a-case-folder/attempts", json={"code": "x", "passed": True})
     assert c.get(f"/api/dashboard{CY}").json()["next_day"]["day"] == 2
     assert [d["done"] for d in c.get("/api/modules/cy01").json()["plan"]] == [True] + [False] * 5
-    assert c.get("/api/dashboard").json()["next_day"] is None                  # the first course has no daily plans
+    first = c.get("/api/dashboard").json()["next_day"]                          # the first course has its own days
+    assert (first["day"], first["module_id"], first["days_done"]) == (1, "m0.1", 0)
+    assert 4 <= first["days_total"] <= 6
+
+
+def test_a_day_of_project_work_is_done_when_the_project_passes():
+    from app.services.progress import plan_view
+    plan = [{"day": 1, "title": "a", "concepts": ["c01"]}, {"day": 2, "title": "project, part one"},
+            {"day": 3, "title": "project, part two", "project": True}]
+    assert [d["done"] for d in plan_view(plan, {"c01"}, set(), passed=False)] == [True, False, False]
+    assert [d["done"] for d in plan_view(plan, {"c01"}, set(), passed=True)] == [True, True, True]
 
 
 def test_answer_key_goes_to_the_auditor_and_never_to_the_learner(make_client):

@@ -1,6 +1,7 @@
 id: m2.6
 title: Regularization and debugging
 hours: 10
+scratchpad: python
 summary: >
   Networks fail without telling you. In this module you learn to notice it, to find the cause, and to prove it. You measure
   what regularization really gives you, read loss curves like a doctor, repair six broken training runs, and write the
@@ -13,6 +14,31 @@ objectives:
   - Write debugging knowledge down so that others can use and verify it.
 prerequisites:
   - Module 2.2 (gradient norm, clipping), Module 2.3 (your template) and Module 2.4 (augmentation).
+plan:
+  - day: 1
+    title: Stop memorising
+    focus: Train on a small set until it memorises, then try four brakes and compare the gap.
+    concepts: [c01]
+    exercises: [e01-regularizers]
+  - day: 2
+    title: Read the curves
+    focus: Sort ten loss curves into their problems before you read the answers.
+    concepts: [c02]
+    exercises: [e02-read-the-curves]
+  - day: 3
+    title: A method for bugs
+    focus: "Fix six broken runs with one method: shrink the problem, check one batch, change one thing."
+    concepts: [c03]
+    exercises: [e03-six-broken-runs]
+  - day: 4
+    title: Hunting NaN
+    focus: Find where the broken numbers are born, and add the five checks you will run before every long job.
+    concepts: [c04]
+    exercises: [e04-sanity-checks]
+  - day: 5
+    title: "The project: the debugging playbook"
+    focus: Write your own playbook from the runs you fixed, with the symptom, the cause and the test for each.
+    project: true
 videos:
   - title: "Building makemore Part 3: Activations & Gradients, BatchNorm"
     channel: Andrej Karpathy

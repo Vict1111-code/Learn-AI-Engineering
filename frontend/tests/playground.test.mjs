@@ -80,6 +80,31 @@ for (const m of [...cyber, ...chain]) for (const f of [...readdirSync(join(root,
   }
   check(`${m.split("/").pop()} ${f}: ${pairs.length} examples in the scratchpad`, wrong.length === 0, wrong.join("\n"));
 }
+// AI Engineering: every Python block that a lesson or the worked examples offer with a Run button must run in the page,
+// and print what the lesson quotes. Blocks that need PyTorch say "real terminal" on their first line and are not offered.
+const aie = join(root, "content/ai-engineering");
+for (const ph of readdirSync(aie).filter((x) => x.startsWith("phase-")).sort()) for (const mod of readdirSync(join(aie, ph)).sort()) {
+  const m = join(aie, ph, mod);
+  const files = [...(existsSync(join(m, "concepts")) ? readdirSync(join(m, "concepts")).sort().map((c) => `concepts/${c}`) : []), "examples.md"].filter((f) => existsSync(join(m, f)));
+  const wrong = [];
+  let count = 0;
+  for (const f of files) {
+    const text = readFileSync(join(m, f), "utf8");
+    const quoted = new Map([...text.matchAll(/```python\n((?:(?!```)[\s\S])*)```((?:(?!```)[\s\S]){0,600}?)```text\n([\s\S]*?)```/g)].map((q) => [q.index, [q[2], q[3]]]));
+    for (const b of text.matchAll(/```python\n((?:(?!```)[\s\S])*)```/g)) {
+      const code = b[1];
+      if (/^#.*(real terminal|needs the internet|not runnable)/i.test(code) || /SystemExit|sys\.exit/.test(code)) continue;
+      count++;
+      await prepare(py, code, wheel);
+      const r = practice(code);
+      const [gap, want] = quoted.get(b.index) ?? ["", undefined];
+      const stops = /It stops with/.test(gap);
+      if (r.ok === stops) wrong.push(`${f}: ${stops ? "should stop but ran" : "did not run"}\n${r.output.slice(-800)}`);
+      else if (want !== undefined && !stops && (/print/.test(gap) || !gap.trim()) && lines(r.output) !== lines(want)) wrong.push(`${f}\nquoted: ${want}\nactual: ${r.output}`);
+    }
+  }
+  if (count) check(`${mod}: ${count} runnable examples run in the page`, wrong.length === 0, wrong.join("\n"));
+}
 check("input() explains itself", practice("name = input('?')").output.includes("cannot ask questions"), "");
 check("sys.exit shows its message", practice("import sys\nsys.exit('no such file')").output.trim() === "no such file", "");
 // A learner may open a website lesson first. Nothing else has then refreshed Python's memory of which packages exist.

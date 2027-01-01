@@ -1,6 +1,7 @@
 id: p6
 title: "Project 6: Deployed AI service"
 hours: 12
+scratchpad: python
 summary: >
   Put Phase 6 together and make Kora Assist ready to launch for two shops. You take a prototype that answers and
   nothing more, and give it authentication and validation, tenant isolation inside retrieval, idempotent retries,
@@ -56,17 +57,23 @@ github_examples: []
 related_practice: []
 plan:
   - day: 1
-    title: The edge and isolation
-    focus: Guide 1. Read kora_world.py, then make the endpoints, auth, validation, logs and tenant isolation checks pass.
+    title: The plan
+    focus: Read guide 1 and kora_world.py, and write down the numbers your launch has to prove.
     concepts: [c01]
   - day: 2
-    title: Retries, limits, cost and failure
-    focus: Guide 2. Idempotency, per-tenant rate limits, routing and the cache, then timeouts, breakers and the fallback, until every service check passes.
-    concepts: [c02]
+    title: The edge and isolation
+    focus: "Make the endpoints, auth, validation, logs and tenant isolation checks pass. One customer must never see another's data."
   - day: 3
-    title: Ship it and review it
-    focus: Guide 3 and the two videos. Write the deploy files and slo.json, then LAUNCH.md.
+    title: Build it and replay it
+    focus: Read guide 2. Idempotency, per-tenant rate limits, routing and the cache, then timeouts, breakers and the fallback, until every service check passes.
+    concepts: [c02]
+  - day: 4
+    title: Ship it
+    focus: Read guide 3 and watch the two videos. Write the deploy files and slo.json.
     concepts: [c03]
+  - day: 5
+    title: The launch review
+    focus: Walk through the launch checks one by one, then write LAUNCH.md, the review you would give a manager.
     project: true
 project:
   title: Launch Kora Assist

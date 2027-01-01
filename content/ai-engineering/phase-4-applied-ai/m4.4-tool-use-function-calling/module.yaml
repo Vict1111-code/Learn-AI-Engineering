@@ -1,6 +1,7 @@
 id: m4.4
 title: Tool use and function calling
 hours: 12
+scratchpad: python
 summary: >
   How a language model gets to act in the world without ever running anything itself. You learn how the tool loop works
   at both major providers, how to design tools a model can use well, how to execute them safely with validation,

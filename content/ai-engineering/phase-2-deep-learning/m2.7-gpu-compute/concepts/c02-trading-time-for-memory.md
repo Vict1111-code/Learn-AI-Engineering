@@ -40,6 +40,7 @@ If the activations do not fit, you have two clean tricks. **Gradient accumulatio
 A network with 16 blocks. We measure what is kept, check that the gradients do not change, and time one step on the CPU. On a GPU the times would be different, and the memory would be the same.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import time
 import torch
 import torch.nn.functional as F

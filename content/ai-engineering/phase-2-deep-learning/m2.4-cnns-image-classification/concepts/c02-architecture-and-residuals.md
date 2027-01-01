@@ -33,6 +33,7 @@ If five layers are good, are fifty better? For a long time the answer was no: be
 The same blocks, with and without the shortcut, in networks of 5, 21 and 41 layers. We measure the size of the gradient at the first block before training, and the training loss after 200 steps.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 from sklearn.datasets import load_digits
 from torch import nn

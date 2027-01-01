@@ -1,6 +1,7 @@
 id: m3.3
 title: Build GPT from scratch
 hours: 20
+scratchpad: python
 summary: >
   Now everything comes together. With your tokenizer and your block you build a complete GPT, check it in a fixed order, train
   it on Wikipedia articles on your own computer, and compare it with a simple counting model. At the end it writes, and you say
@@ -14,6 +15,34 @@ objectives:
 prerequisites:
   - Module 3.1 (your tokenizer) and Module 3.2 (your block).
   - Module 2.6 (debugging step by step).
+plan:
+  - day: 1
+    title: From a block to a model
+    focus: Stack blocks, add embeddings and the output layer, and count the parameters.
+    concepts: [c01]
+    exercises: [e01-the-model]
+  - day: 2
+    title: Data and windows
+    focus: Cut text into windows and work out the loss a model that guesses at random would get.
+    concepts: [c02]
+    exercises: [e02-windows-and-loss]
+  - day: 3
+    title: The training run
+    focus: Add the learning rate schedule, clipping and evaluation, then train for real.
+    concepts: [c03]
+    exercises: [e03-training-tools]
+  - day: 4
+    title: Reach the floor
+    focus: Keep training until your loss reaches the target, and keep the log of every run.
+    exercises: [e04-reach-the-floor]
+  - day: 5
+    title: The project, train your GPT
+    focus: Train your GPT on the text you chose, with checkpoints and a fixed seed.
+  - day: 6
+    title: The project, write and judge
+    focus: Generate text, compare it with the baselines fairly, and write down what it learned and what it did not.
+    concepts: [c04]
+    project: true
 videos:
   - title: "Let's build GPT: from scratch, in code, spelled out."
     channel: Andrej Karpathy

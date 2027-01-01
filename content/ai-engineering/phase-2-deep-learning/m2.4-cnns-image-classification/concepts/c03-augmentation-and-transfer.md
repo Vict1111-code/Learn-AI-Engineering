@@ -47,6 +47,7 @@ It also depends on how *broad* the original training was. A network trained on a
 A network learns the digits 0 to 4 from about 900 images. Then it must learn 5 to 9 from only 3, 10 or 50 examples each. We compare training from zero, frozen features, and fine-tuning, each with 3 seeds.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import copy
 import torch
 from sklearn.datasets import load_digits

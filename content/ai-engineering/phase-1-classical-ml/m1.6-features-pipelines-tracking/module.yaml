@@ -1,6 +1,7 @@
 id: m1.6
 title: Features, pipelines and tracking
 hours: 10
+scratchpad: python
 summary: >
   How to turn raw columns into signals a model can use, without letting the answer leak in. You build a train-only
   scaler, a safe target encoder, a small pipeline and an experiment tracker, then see how badly each one matters.
@@ -12,6 +13,31 @@ objectives:
   - Record parameters, metrics, seeds, and data and code versions for every run, and compare runs fairly.
 prerequisites:
   - Modules 1.1 to 1.4 (splits, leakage, logistic regression, tree ensembles, intervals and fair comparison).
+plan:
+  - day: 1
+    title: Show the model what you know
+    focus: Turn dates, text and counts into features, and fit every step on training rows only.
+    concepts: [c01]
+    exercises: [e01-fit-on-train-only]
+  - day: 2
+    title: One object, no leaks
+    focus: Put cleaning, features and the model into one pipeline, so the test set can never leak into training.
+    concepts: [c02]
+    exercises: [e03-mini-pipeline]
+  - day: 3
+    title: Thousands of categories
+    focus: Encode a column with many values using the target, without letting a row see its own answer.
+    concepts: [c03]
+    exercises: [e02-target-encoding]
+  - day: 4
+    title: Which run can you trust?
+    focus: "Log every run with its data, settings and score, so you can answer 'which model is live?' in ten seconds."
+    concepts: [c04]
+    exercises: [e04-run-tracker]
+  - day: 5
+    title: "The project: the leak-proof pipeline"
+    focus: Build the pipeline, prove it has no leak with a test, and track every run you make.
+    project: true
 videos:
   - title: Use ColumnTransformer to apply different preprocessing to different columns
     channel: Data School (Kevin Markham)

@@ -41,6 +41,7 @@ A `float32` number takes 32 bits. Networks rarely need so much accuracy. With 16
 The limits as numbers, and then the memory surprise on two models.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 from torch import nn
 

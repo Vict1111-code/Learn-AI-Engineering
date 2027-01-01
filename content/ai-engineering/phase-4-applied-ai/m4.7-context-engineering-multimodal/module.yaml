@@ -1,6 +1,7 @@
 id: m4.7
 title: Context engineering and multimodal inputs
 hours: 8
+scratchpad: python
 summary: >
   Deciding what each model call sees. You learn why a bigger context window is not a free lunch (cost, latency, context
   rot and distraction), how to assemble a prompt with clear structure, the right order for quality and for prompt caching,

@@ -44,6 +44,7 @@ A broken web page shows an error. A broken network shows a slightly worse number
 One healthy run and four sick ones, on the same data. We print the training loss at five moments, plus a second number that gives the cause away.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import math
 import torch
 import torch.nn.functional as F

@@ -40,6 +40,7 @@ You will build a model that reads letters and writes the next one. It is the sam
 The first two lines of your evaluation, checked against numbers that you can calculate yourself.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import math
 import torch
 import torch.nn.functional as F

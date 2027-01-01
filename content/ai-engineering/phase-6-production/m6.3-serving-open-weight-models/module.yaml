@@ -1,6 +1,7 @@
 id: m6.3
 title: Serving open-weight models
 hours: 14
+scratchpad: python
 summary: >
   How to run an open-weight model yourself, and how to decide whether you should. You weigh data control, cost at
   volume and latency control against idle GPUs and the work of operating them, and compute the break-even with a hosted

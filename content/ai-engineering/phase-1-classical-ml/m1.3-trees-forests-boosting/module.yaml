@@ -1,6 +1,7 @@
 id: m1.3
 title: Trees, forests and boosting
 hours: 12
+scratchpad: python
 summary: >
   The models that win most tabular problems: decision trees, random forests and gradient boosting. You build the core
   of each from scratch, then learn when they fail: overfitting, no extrapolation and misleading feature importance.
@@ -12,6 +13,31 @@ objectives:
   - "Detect the two big traps: extrapolation failure and biased impurity importance."
 prerequisites:
   - Modules 1.1 and 1.2 (splits, baselines, cross-validation, thresholds and costs).
+plan:
+  - day: 1
+    title: One good question
+    focus: Find the best split of a small table by hand, then let your code find the same one.
+    concepts: [c01]
+    exercises: [e01-best-split]
+  - day: 2
+    title: Grow a tree
+    focus: Grow a tree until it is too deep, then cut it back and compare the test scores.
+    exercises: [e02-build-a-tree]
+  - day: 3
+    title: Many trees vote
+    focus: Train on bootstrap samples and use the rows each tree never saw to score it for free.
+    concepts: [c02]
+    exercises: [e03-bagging-and-oob]
+  - day: 4
+    title: Small corrections
+    focus: "Boosting fixes the last model's mistakes, one small step at a time. Watch the error fall stump by stump."
+    concepts: [c03]
+    exercises: [e04-boosted-stumps]
+  - day: 5
+    title: "The project: the tabular showdown"
+    focus: Compare linear, forest and boosting models fairly on the same splits, and say which one you would ship and why.
+    concepts: [c04]
+    project: true
 videos:
   - title: "Decision and Classification Trees, Clearly Explained!!!"
     channel: StatQuest with Josh Starmer

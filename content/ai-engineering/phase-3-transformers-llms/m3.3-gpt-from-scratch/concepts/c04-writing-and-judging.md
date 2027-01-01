@@ -47,6 +47,7 @@ This is the honest state of a model with 2.6 million parameters that has read 11
 What does the temperature do to four candidates? And what does this mean for a whole text?
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 
 words = [" city", " town", " river", " banana"]

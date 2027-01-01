@@ -37,6 +37,7 @@ On a Mac with Apple silicon the name is `"mps"`. Moving data between CPU and GPU
 Two silent bugs. The first trains the same model with and without the missing `squeeze`. The second turns an image into confetti.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 
 torch.manual_seed(0)

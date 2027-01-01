@@ -1,6 +1,7 @@
 id: m3.7
 title: Hugging Face and open-weight models
 hours: 8
+scratchpad: python
 summary: >
   From your own GPT to models trained by others. You read model cards, licences and config files, load open-weight models
   with transformers, look at their probabilities and attention, run their tokenizers and chat templates, control generation
@@ -15,6 +16,31 @@ objectives:
 prerequisites:
   - Module 3.3 (your GPT) and Module 3.6 (generation and samplers).
   - Module 3.1 (tokenizers) for lesson 3.
+plan:
+  - day: 1
+    title: The Hub
+    focus: Read three model cards and their licences before you download anything.
+    concepts: [c01]
+    exercises: [e03-model-cards-and-configs]
+  - day: 2
+    title: Look inside a model
+    focus: Load a small model, count its layers and parameters, and find its config.
+    concepts: [c02]
+    exercises: [e01-look-inside-a-model]
+  - day: 3
+    title: Tokenizers and templates
+    focus: Print the exact text a chat template makes, special tokens included, then generate the Hugging Face way.
+    concepts: [c03]
+    exercises: [e02-generate-the-hugging-face-way]
+  - day: 4
+    title: A fair comparison
+    focus: Compare two models with the same prompts, settings and seeds, and write the rules down first.
+    concepts: [c04]
+    exercises: [e04-compare-two-models-fairly]
+  - day: 5
+    title: "The project: two models, ten questions"
+    focus: Run the comparison, read every answer, and give an honest verdict with its limits.
+    project: true
 videos:
   - title: "What happens inside the pipeline function? (PyTorch)"
     channel: Hugging Face

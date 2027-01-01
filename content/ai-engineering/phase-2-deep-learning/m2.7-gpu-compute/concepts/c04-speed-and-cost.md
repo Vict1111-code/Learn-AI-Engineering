@@ -37,6 +37,7 @@ GPU time costs money, and a surprising part of it is spent waiting: for data, fo
 A pretend training step with a slow loader. We measure each stage, find the bottleneck, and predict what three possible investments would bring. Then we make the best repair and check the prediction. The loader and the model only wait, so that the example behaves the same on every computer.
 
 ```python
+# Run this in a real terminal on your own computer: it needs threads, which the browser does not have.
 import time
 from concurrent.futures import ThreadPoolExecutor
 from statistics import median

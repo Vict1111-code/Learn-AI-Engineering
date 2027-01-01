@@ -1,6 +1,7 @@
 id: m1.1
 title: ML workflow and baselines
 hours: 10
+scratchpad: python
 summary: >
   How a machine learning project is actually run: frame the decision, split the data without leaking, set a baseline
   before any clever model, and measure with cross-validation so one lucky split cannot fool you.
@@ -12,6 +13,30 @@ objectives:
   - Run k-fold cross-validation and report mean and spread.
 prerequisites:
   - Phase 0, especially M0.1 (NumPy and pandas) and M0.4 (loss, gradient descent).
+plan:
+  - day: 1
+    title: The whole loop once
+    focus: "Follow one problem from question to decision on paper: what is predicted, from what, and who acts on it."
+    concepts: [c01]
+  - day: 2
+    title: Splits and leaks
+    focus: Split the data with a seed, then hunt for a column that gives the answer away.
+    concepts: [c02]
+    exercises: [e01-seeded-split, e03-leak-detector]
+  - day: 3
+    title: The model to beat
+    focus: Build the dumbest models first. If your real model cannot beat them, it has learned nothing.
+    concepts: [c03]
+    exercises: [e02-baselines]
+  - day: 4
+    title: Too simple, too complex
+    focus: Train a model five times on five folds and look at how much the score moves.
+    concepts: [c04]
+    exercises: [e04-kfold-cv]
+  - day: 5
+    title: "The project: the churn baseline report"
+    focus: Build the baselines and one real model for churn, and write a report a manager can read in two minutes.
+    project: true
 videos:
   - title: "Machine Learning Fundamentals: Cross Validation"
     channel: StatQuest with Josh Starmer

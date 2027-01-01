@@ -1,6 +1,7 @@
 id: m6.2
 title: Cost and latency control
 hours: 10
+scratchpad: python
 summary: >
   How to make an AI feature cheaper and faster without customers noticing anything but the speed. You build a cost
   ledger and measure cost per successful outcome, where input and output tokens go, and what dominates time to first

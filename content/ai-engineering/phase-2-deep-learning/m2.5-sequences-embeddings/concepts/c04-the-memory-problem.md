@@ -35,6 +35,7 @@ The update is `cell = forget * cell + input * new`. Look at the plus sign. It is
 The hardest easy task: the first token is a 0, 1, 2 or 3. Then comes a row of distracting tokens. At the end, name the first one. Guessing gives 0.25. We compare a plain RNN, an LSTM, and a single attention step with a learned query. Each number is the mean accuracy over 3 seeds.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 from torch import nn
 

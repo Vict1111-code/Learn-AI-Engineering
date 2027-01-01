@@ -1,6 +1,7 @@
 id: p4
 title: "Project 4: RAG assistant and tool agent"
 hours: 16
+scratchpad: python
 summary: >
   Put Phase 4 together into one support assistant for an online shop. It answers from a help centre with citations and
   says when it does not know, looks up only the signed-in customer's orders, proposes refunds that wait for a person's

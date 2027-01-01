@@ -43,6 +43,7 @@ A plain tensor on `self` is *not* registered. It stays on the CPU when the model
 The list bug. Both models run without errors, and both improve.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 from torch import nn
 

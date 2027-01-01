@@ -29,6 +29,7 @@ You have the block. A GPT is surprisingly little more: a table that turns each t
 The first loss for three spreads, and the number of parameters by calculation. To keep it short, there are no blocks here: the token goes from the table directly to the output.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import math
 import torch
 import torch.nn.functional as F

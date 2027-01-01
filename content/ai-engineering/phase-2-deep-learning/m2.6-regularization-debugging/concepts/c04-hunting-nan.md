@@ -39,6 +39,7 @@ minutes: 60
 Three suspects. For each, the value and the gradient, once naive and once safe.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 
 def show(name, f, x):

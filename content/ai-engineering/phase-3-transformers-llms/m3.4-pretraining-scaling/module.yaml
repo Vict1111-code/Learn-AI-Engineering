@@ -1,6 +1,7 @@
 id: m3.4
 title: Pretraining and scaling
 hours: 10
+scratchpad: python
 summary: >
   How large models are planned before anybody pays for them. You learn what pretraining data needs, fit scaling laws to your own
   runs, calculate FLOPs, memory and GPU-hours, and see why a mixture of experts can know more for the same work. All four
@@ -13,6 +14,30 @@ objectives:
   - Explain routing, balance and capacity in a mixture of experts, and plan with total and active parameters.
 prerequisites:
   - Module 3.3 (your GPT and its training run).
+plan:
+  - day: 1
+    title: What pretraining learns
+    focus: Look at the text that models learn from, and clean a small sample yourself.
+    concepts: [c01]
+    exercises: [e03-clean-the-data]
+  - day: 2
+    title: Predict before you pay
+    focus: Work out FLOPs and memory for a model, then fit a scaling law to small runs.
+    concepts: [c02]
+    exercises: [e01-flops-and-memory, e02-fit-a-scaling-law]
+  - day: 3
+    title: Spend a budget well
+    focus: Split a fixed budget between model size and data, the compute-optimal way.
+    concepts: [c03]
+  - day: 4
+    title: More knowledge, same work
+    focus: Build a tiny mixture of experts and count how much work each token really costs.
+    concepts: [c04]
+    exercises: [e04-mixture-of-experts]
+  - day: 5
+    title: "The project: a plan for a billion parameters"
+    focus: "Write the training plan: data, size, tokens, GPUs, days and money, with every number explained."
+    project: true
 videos:
   - title: "Let's reproduce GPT-2 (124M)"
     channel: Andrej Karpathy

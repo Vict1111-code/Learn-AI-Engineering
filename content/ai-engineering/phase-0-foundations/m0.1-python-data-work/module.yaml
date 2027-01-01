@@ -1,6 +1,7 @@
 id: m0.1
 title: Python for data work
 hours: 10
+scratchpad: python
 summary: >
   Learn to think in arrays and tables. You will use NumPy and pandas to replace
   slow Python loops with vectorized operations, clean a messy real-world dataset,
@@ -13,6 +14,31 @@ objectives:
   - Write data functions that are pure, typed and covered by pytest tests.
 prerequisites:
   - Comfortable with Python functions, lists, dictionaries and imports.
+plan:
+  - day: 1
+    title: Arrays instead of loops
+    focus: "Time a Python loop and the same sum with NumPy on a million numbers, and write both times down. Then price a shop's list with tax in one line."
+    concepts: [c01]
+    exercises: [e01-vat-prices]
+  - day: 2
+    title: Pick the rows you want
+    focus: Slice and mask a week of sensor readings until you can say, without running it, which rows each line keeps.
+    concepts: [c02]
+    exercises: [e02-valid-readings]
+  - day: 3
+    title: Shapes that stretch
+    focus: Draw the two shapes on paper before every broadcast. Most NumPy bugs are a shape you did not check.
+    concepts: [c03]
+    exercises: [e03-broadcasting-shapes]
+  - day: 4
+    title: Tables with pandas
+    focus: Load a small sales file, group it by person and month, and check one total with a calculator.
+    concepts: [c04, c05]
+    exercises: [e04-clean-prices-and-names, e05-revenue-report]
+  - day: 5
+    title: "The project: the sales cleaner"
+    focus: "Clean the market's sales file with small functions that each have a test. Finish with a short README that says what you threw away and why."
+    project: true
 videos:
   - title: Python NumPy Tutorial for Beginners
     channel: freeCodeCamp.org (Keith Galli)
