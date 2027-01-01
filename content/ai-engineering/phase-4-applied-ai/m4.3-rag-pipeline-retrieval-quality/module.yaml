@@ -1,6 +1,7 @@
 id: m4.3
 title: RAG pipeline and retrieval quality
 hours: 18
+scratchpad: python
 summary: >
   Retrieval-augmented generation from start to finish: how to give a model your own documents and make it answer only
   from them. You learn when RAG is the right tool, how to turn messy documents into good chunks, how query rewriting,

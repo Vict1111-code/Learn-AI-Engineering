@@ -94,8 +94,9 @@ def plan_view(plan: list[dict], concepts: set[str], exercises: set[str], passed:
         items = ([{"kind": "concept", "id": c, "done": c in concepts} for c in d.get("concepts") or []]
                  + [{"kind": "exercise", "id": e, "done": e in exercises} for e in d.get("exercises") or []]
                  + ([{"kind": "project", "id": "project", "done": passed}] if d.get("project") else []))
+        # A day with nothing to tick is a day of project work, so it is done when the project has passed.
         out.append({"day": d["day"], "title": d["title"], "focus": d.get("focus", ""), "items": items,
-                    "done": bool(items) and all(i["done"] for i in items)})
+                    "done": all(i["done"] for i in items) if items else passed})
     return out
 
 

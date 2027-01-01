@@ -1,6 +1,7 @@
 id: m5.1
 title: Eval design and golden datasets
 hours: 12
+scratchpad: python
 summary: >
   How to know whether an AI system works, and whether a change made it better. You learn the evaluation-driven loop and
   its three levels (assertions, human and model grading, A/B tests), how to write success criteria that are specific and

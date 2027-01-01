@@ -1,6 +1,7 @@
 id: m2.2
 title: Optimization and training stability
 hours: 12
+scratchpad: python
 summary: >
   How to make a network actually train. You write the optimizers that everybody uses, find a good learning rate by looking
   instead of guessing, protect a run against bad batches, and keep the numbers in every layer in a healthy range. At the
@@ -14,6 +15,30 @@ objectives:
 prerequisites:
   - Module 2.1 (backpropagation and stable losses).
   - Module 1.4 (fair comparison and uncertainty).
+plan:
+  - day: 1
+    title: Rolling down the valley
+    focus: Run plain SGD and SGD with momentum on the same bowl and draw both paths.
+    concepts: [c01]
+    exercises: [e01-optimizers]
+  - day: 2
+    title: A step size for every weight
+    focus: "Follow Adam's numbers for three steps by hand, then compare with the code."
+    concepts: [c02]
+  - day: 3
+    title: Start gently, land softly
+    focus: Add warmup, a schedule and clipping, then sweep the learning rate and find where training breaks.
+    concepts: [c03]
+    exercises: [e02-schedule-and-clipping, e03-learning-rate-sweep]
+  - day: 4
+    title: Keep every layer in range
+    focus: Watch activations grow or vanish with bad initialisation, and fix them with normalisation.
+    concepts: [c04]
+    exercises: [e04-normalization]
+  - day: 5
+    title: "The project: which optimizer wins?"
+    focus: Compare optimizers fairly, with the same budget and several seeds, and say which wins and by how much.
+    project: true
 videos:
   - title: "Building makemore Part 3: Activations & Gradients, BatchNorm"
     channel: Andrej Karpathy

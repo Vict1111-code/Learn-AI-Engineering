@@ -1,6 +1,7 @@
 id: m0.3
 title: APIs and async
 hours: 6
+scratchpad: python
 summary: >
   Almost every AI product calls a model over HTTP, and those calls are slow, rate-limited and sometimes fail.
   Learn how HTTP APIs work, how async Python lets you wait on many calls at once, and how to build clients that
@@ -14,6 +15,25 @@ objectives:
 prerequisites:
   - Python functions and exceptions.
   - M0.2 concepts on testing.
+plan:
+  - day: 1
+    title: How an API call works
+    focus: Call a public API with curl, read every line of the answer, and find the status code, the headers and the body.
+    concepts: [c01]
+  - day: 2
+    title: Waiting for many things at once
+    focus: Run ten slow calls one after another, then together with asyncio, and compare the times.
+    concepts: [c02]
+    exercises: [e02-bounded-concurrency]
+  - day: 3
+    title: When the server says no
+    focus: Retries with backoff, a timeout and a rate limit. Each one protects you or the server from a different failure.
+    concepts: [c03]
+    exercises: [e01-retry-backoff, e03-timeout-and-fallback, e04-token-bucket]
+  - day: 4
+    title: "The project: a client that does not give up"
+    focus: Build the async client, test it against a fake server that fails on purpose, and show the numbers in the README.
+    project: true
 videos:
   - title: Python Asynchronous Programming, asyncio and async/await
     channel: Tech With Tim

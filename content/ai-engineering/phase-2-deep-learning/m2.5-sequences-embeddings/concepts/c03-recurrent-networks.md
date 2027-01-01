@@ -33,6 +33,7 @@ To understand a sentence you read from left to right and keep the important thin
 An artificial language with four names, three verbs, four crops and three towns. Because we made it ourselves, we know the best possible loss exactly.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import math
 import random
 import torch

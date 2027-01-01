@@ -42,6 +42,7 @@ Neither layer can do this alone. The second uses what the first has written into
 The shapes at every step, and the silent bug.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 
 torch.manual_seed(0)

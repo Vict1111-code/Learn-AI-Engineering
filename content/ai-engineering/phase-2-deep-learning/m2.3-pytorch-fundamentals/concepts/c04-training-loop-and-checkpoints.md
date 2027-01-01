@@ -43,6 +43,7 @@ Add what you learned in Module 2.2: clip between 4 and 5, and call `scheduler.st
 Three small slips, measured: the "copy" that is not a copy, dropout left on during evaluation, and a restart without the optimizer state.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import copy
 import torch
 from torch import nn

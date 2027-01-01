@@ -1,6 +1,7 @@
 id: m0.2
 title: Dev tooling
 hours: 8
+scratchpad: python
 summary: >
   The habits that keep AI projects reproducible and safe: a clean Git workflow, isolated environments,
   secrets that never reach a repository, automated tests in CI, and a first container image.
@@ -12,6 +13,29 @@ objectives:
   - Explain images, containers and Dockerfiles, and containerise a small service.
 prerequisites:
   - Terminal basics (cd, ls, running Python scripts).
+plan:
+  - day: 1
+    title: Git as a safety net
+    focus: Make a branch, break something on purpose, and get back. Then write three commit messages a machine can read.
+    concepts: [c01]
+    exercises: [e01-conventional-commits, e04-branch-name-validator]
+  - day: 2
+    title: Environments and secrets
+    focus: Build a fresh virtual environment from a lock file, and keep one fake key out of Git with .env and .gitignore.
+    concepts: [c02]
+    exercises: [e02-env-parser, e03-secret-scanner]
+  - day: 3
+    title: Tests that run by themselves
+    focus: Write the tests first for one small function, then make GitHub Actions run them on every push.
+    concepts: [c03]
+  - day: 4
+    title: Containers
+    focus: Build a small image, run it, and make it smaller. Write down the size before and after.
+    concepts: [c04]
+  - day: 5
+    title: "The project: a service with CI"
+    focus: "Put everything together: tests, lint, a Dockerfile and a green pipeline. Push, and read the log of the run."
+    project: true
 videos:
   - title: Git and GitHub for Beginners (crash course)
     channel: freeCodeCamp.org (Gwen Faraday)

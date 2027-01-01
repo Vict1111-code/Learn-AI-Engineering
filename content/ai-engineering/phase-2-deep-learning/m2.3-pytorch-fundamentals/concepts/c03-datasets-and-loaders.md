@@ -35,6 +35,7 @@ Training needs a steady supply of random batches. PyTorch splits this job in two
 The same model and data, sorted by class, with and without shuffling. We record the accuracy on each class after the last epoch.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 from torch import nn
 from torch.utils.data import DataLoader, Dataset

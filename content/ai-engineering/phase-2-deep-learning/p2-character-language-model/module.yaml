@@ -1,6 +1,7 @@
 id: p2
 title: "Project 2: Character-level language model"
 hours: 16
+scratchpad: python
 summary: >
   Build a model that writes, letter by letter, three times: a table, a network and a small transformer. The plays of
   Shakespeare are the teacher and a normal laptop is enough. Along the way you measure what every single piece of a
@@ -13,6 +14,29 @@ objectives:
   - Report the result so that another engineer can trust and repeat it.
 prerequisites:
   - All seven Phase 2 modules. Modules 2.3, 2.5 and 2.6 matter most.
+plan:
+  - day: 1
+    title: The plan
+    focus: Choose the data, the three models and the one question your report answers. Set the budget of each model.
+    concepts: [c01]
+  - day: 2
+    title: The baselines
+    focus: Build the counting model and the small network first. They set the floor the transformer has to beat.
+  - day: 3
+    title: A small transformer
+    focus: Build the transformer in five pieces and test each piece alone before you join them.
+    concepts: [c02]
+  - day: 4
+    title: Train it
+    focus: Train with the same data and budget as the baselines. Save checkpoints, and keep a log.
+  - day: 5
+    title: Judge it
+    focus: Compare the three models on the same held-out text, and read their samples yourself.
+    concepts: [c03]
+  - day: 6
+    title: Write it down
+    focus: "Write the report: the question, the numbers with their noise, the samples and what you would do next."
+    project: true
 videos:
   - title: "Building makemore Part 2: MLP"
     channel: Andrej Karpathy

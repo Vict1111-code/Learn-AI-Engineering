@@ -37,6 +37,7 @@ A large network can learn its training examples by heart, wrong labels included.
 Digits again, in two situations. First: only 100 training images, all labelled correctly. Second: 500 images, but 40% of the labels were replaced at random. In each, the same large network with different brakes. Test accuracy, mean over 3 seeds.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import copy
 import torch
 import torch.nn.functional as F

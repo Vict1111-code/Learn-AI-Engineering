@@ -1,6 +1,7 @@
 id: m3.2
 title: Attention and the transformer block
 hours: 16
+scratchpad: python
 summary: >
   The heart of every language model. You build attention by hand and check it against PyTorch, add heads and rotary positions,
   and put everything together into the block that modern models repeat again and again. Then you take it apart piece by piece
@@ -14,6 +15,34 @@ objectives:
 prerequisites:
   - Module 2.3 (PyTorch) and Module 2.5 (embeddings and LSTM).
   - Module 3.1 (tokens).
+plan:
+  - day: 1
+    title: Queries, keys and values
+    focus: Work out attention for three words on paper, then in NumPy. The numbers must match.
+    concepts: [c01]
+    exercises: [e01-scaled-dot-product]
+  - day: 2
+    title: Many heads
+    focus: Split attention into heads and check your answer against PyTorch.
+    concepts: [c02]
+    exercises: [e02-multi-head-attention]
+  - day: 3
+    title: Who stands where
+    focus: Shuffle the words and see that attention does not notice. Then add positions and see that it does.
+    concepts: [c03]
+    exercises: [e03-positions]
+  - day: 4
+    title: The block
+    focus: Join attention, the MLP, the norms and the shortcuts into one block, and test it piece by piece.
+    concepts: [c04]
+    exercises: [e04-transformer-block]
+  - day: 5
+    title: The project, the annotated block
+    focus: Write the block with a comment on every line that says what it does and which shape it has.
+  - day: 6
+    title: The project, the tests and the notes
+    focus: Add the tests, a diagram of the shapes and a short explanation a classmate could follow.
+    project: true
 videos:
   - title: "Let's build GPT: from scratch, in code, spelled out."
     channel: Andrej Karpathy

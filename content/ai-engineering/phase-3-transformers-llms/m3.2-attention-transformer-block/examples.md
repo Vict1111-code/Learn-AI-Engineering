@@ -9,6 +9,7 @@ A query meets three keys with the scores 2, 1 and 1. With `e² = 7.39` and `e¹ 
 ## Example 2. The two meanings of True
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 import torch.nn.functional as F
 

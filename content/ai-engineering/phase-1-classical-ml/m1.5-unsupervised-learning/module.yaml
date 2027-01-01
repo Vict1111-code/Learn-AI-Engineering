@@ -1,6 +1,7 @@
 id: m1.5
 title: Unsupervised learning
 hours: 6
+scratchpad: python
 summary: >
   Finding structure without labels. You build k-means and the silhouette score from scratch, learn why scale and
   initialisation decide the result, how to judge a clustering against a structureless baseline, and how PCA compresses
@@ -13,6 +14,26 @@ objectives:
   - Place PCA inside a pipeline so it is fitted on training rows only.
 prerequisites:
   - Modules 1.1 to 1.4 (splits and leakage, pipelines basics, evaluation habits). Comfort with NumPy arrays.
+plan:
+  - day: 1
+    title: Groups without labels
+    focus: Run k-means by hand on ten points, then in code. Start it twice from different places and compare.
+    concepts: [c01]
+    exercises: [e01-kmeans-from-scratch]
+  - day: 2
+    title: How many groups?
+    focus: Try k from 2 to 8 and let the silhouette and your own eyes decide together.
+    concepts: [c02]
+    exercises: [e02-silhouette]
+  - day: 3
+    title: Fewer columns
+    focus: Squeeze many columns into two with PCA and say how much information you kept.
+    concepts: [c03]
+    exercises: [e03-pca-via-svd]
+  - day: 4
+    title: "The project: the customer segments audit"
+    focus: "Check the marketing team's segments: are they real groups, stable, and useful for a decision?"
+    project: true
 videos:
   - title: "StatQuest: K-means clustering"
     channel: StatQuest with Josh Starmer

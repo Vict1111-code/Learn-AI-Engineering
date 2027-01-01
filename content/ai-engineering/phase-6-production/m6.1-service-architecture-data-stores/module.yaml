@@ -1,6 +1,7 @@
 id: m6.1
 title: Service architecture and data stores
 hours: 14
+scratchpad: python
 summary: >
   How an AI feature becomes a service that many people and programs can call safely. You choose between
   synchronous, streaming and background-job requests, and set timeouts, retries with backoff and jitter, and

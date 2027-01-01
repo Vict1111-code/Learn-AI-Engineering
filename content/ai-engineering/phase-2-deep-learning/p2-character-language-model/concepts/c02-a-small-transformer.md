@@ -43,6 +43,7 @@ The score between two positions is `query · key`. Divide by the square root of 
 One attention head by hand, on five made-up positions. We test the mask the way the checker does: change the future, and see who notices.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 import torch.nn.functional as F
 from torch import nn

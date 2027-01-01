@@ -1,6 +1,7 @@
 id: m3.8
 title: Paper reading (seven papers)
 hours: 10
+scratchpad: python
 summary: >
   The papers behind everything you built in Phase 3. You learn to read a paper in passes, to question its evidence, and to
   check its numbers yourself, then write seven short summaries that each answer four questions: the problem, the idea, the
@@ -13,6 +14,28 @@ objectives:
   - Write summaries in your own words that a colleague can act on.
 prerequisites:
   - Modules 3.1 to 3.7. The papers assume what you built there.
+plan:
+  - day: 1
+    title: Three passes
+    focus: Read one paper in three passes, and stop after each pass to write what you know.
+    concepts: [c01]
+  - day: 2
+    title: Check the numbers
+    focus: Check the numbers in one results table yourself, and find what the baselines hide.
+    concepts: [c02]
+    exercises: [e01-check-the-transformer-table, e03-read-a-results-table]
+  - day: 3
+    title: Scaling by hand
+    focus: "Work out a scaling law from a paper's numbers, then compare your line with theirs."
+    exercises: [e02-scaling-laws-by-hand]
+  - day: 4
+    title: One story
+    focus: Put the seven papers in order and say what each one changed, in two sentences each.
+    concepts: [c03]
+  - day: 5
+    title: "The project: seven papers, four questions each"
+    focus: Write the seven summaries, each with the problem, the idea, the evidence and the weak point.
+    project: true
 videos:
   - title: "Stanford CS230, Lecture 8: Career Advice / Reading Research Papers"
     channel: Stanford Online (Andrew Ng)

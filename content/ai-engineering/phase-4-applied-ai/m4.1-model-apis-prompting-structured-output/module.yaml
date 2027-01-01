@@ -1,6 +1,7 @@
 id: m4.1
 title: Model APIs, prompting and structured output
 hours: 14
+scratchpad: python
 summary: >
   The first module of applied AI engineering: calling hosted models from code you can trust. You learn what a request
   really contains, how tokens become cost, why streaming and prompt caching matter, how to survive errors and rate limits,
@@ -15,6 +16,35 @@ objectives:
 prerequisites:
   - Module 3.6 (sampling settings and the KV cache).
   - Python classes and exceptions (Phase 0).
+plan:
+  - day: 1
+    title: What a request contains
+    focus: "Send one request and print all of it: roles, messages, settings and the answer's parts."
+    concepts: [c01]
+  - day: 2
+    title: Tokens and money
+    focus: Count tokens and cost the same way for every provider, and see what caching saves.
+    concepts: [c02]
+    exercises: [e02-token-accounting]
+  - day: 3
+    title: When calls fail
+    focus: Retries with backoff, timeouts and rate limits, tested against a fake model that fails on purpose.
+    concepts: [c03]
+    exercises: [e01-retries-with-backoff]
+  - day: 4
+    title: Answers a program can use
+    focus: Ask for JSON, check it with a schema, and repair it when it is wrong.
+    concepts: [c04]
+    exercises: [e03-validate-and-repair]
+  - day: 5
+    title: Prompts as code
+    focus: Give every prompt a version and a test, so a change that breaks an answer is caught.
+    concepts: [c05]
+    exercises: [e04-prompt-regression-tests]
+  - day: 6
+    title: "The project: a model client you can trust"
+    focus: Build the client, test it with fake providers, and show that it behaves the same with every one.
+    project: true
 videos:
   - title: "Prompting 101 | Code w/ Claude"
     channel: Anthropic

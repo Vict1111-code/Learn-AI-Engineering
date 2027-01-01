@@ -41,6 +41,7 @@ You write all five in Exercise E04.
 A colleague's model is disappointing on a four-class problem. "Probably too little data," he says. We run three of the checks.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import math
 import torch
 import torch.nn.functional as F

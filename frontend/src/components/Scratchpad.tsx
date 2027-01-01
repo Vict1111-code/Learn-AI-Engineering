@@ -4,7 +4,8 @@ import CodeInput from "./CodeInput";
 import { Button } from "./ui";
 
 /** The lesson's examples that can run in a page. The first line of a block says so if it cannot (docs/CONTENT_GUIDE.md). */
-export const runnable = (markdown: string) => [...markdown.matchAll(/```python\n([\s\S]*?)```/g)].map((m) => m[1]).filter((c) => !/^#.*(real terminal|needs the internet|not runnable)/i.test(c));
+export const canRun = (code: string) => !/^#.*(real terminal|needs the internet|not runnable)/i.test(code);
+export const runnable = (markdown: string) => [...markdown.matchAll(/```python\n([\s\S]*?)```/g)].map((m) => m[1]).filter(canRun);
 
 /** Runs the lesson's own examples, and anything the learner tries, in the page. */
 export default function Scratchpad({ markdown }: { markdown: string }) {

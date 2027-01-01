@@ -1,6 +1,7 @@
 id: m6.4
 title: CI/CD, containers and releases
 hours: 12
+scratchpad: python
 summary: >
   How to take an AI service from a pull request to every customer, the same way every time and without surprises. You
   build a pipeline where tests and the eval gate stand in the path of every release, build one image and promote it
@@ -68,20 +69,28 @@ github_examples: []
 related_practice: []
 plan:
   - day: 1
-    title: The pipeline and the image
-    focus: Lessons 1 and 2, the two Docker videos, exercises 1 and 4. Write the project's Dockerfile.
-    concepts: [c01, c02]
-    exercises: [e01-dockerfile-review, e04-pipeline-stages]
+    title: From commit to production
+    focus: Draw the path from a commit to users, and say what each stage blocks when it fails.
+    concepts: [c01]
+    exercises: [e04-pipeline-stages]
   - day: 2
+    title: Containers done well
+    focus: "Watch the two Docker videos, review a Dockerfile against the rules, then write the project's Dockerfile."
+    concepts: [c02]
+    exercises: [e01-dockerfile-review]
+  - day: 3
     title: Releasing gradually
-    focus: Lesson 3, the deployment strategies video, the SRE chapter, exercise 3. Write canary.py and pass every scenario.
+    focus: Watch the deployment strategies video and read the SRE chapter. Then write canary.py until every scenario passes.
     concepts: [c03]
     exercises: [e03-feature-flags]
-  - day: 3
+  - day: 4
     title: Locks and labels
-    focus: Lessons 4 and 5, exercise 2. Write deploy.yml until release_check.py passes, then RELEASE.md.
+    focus: Pin what the pipeline runs, keep secrets out, and give every release a version. Then write deploy.yml.
     concepts: [c04, c05]
     exercises: [e02-next-version]
+  - day: 5
+    title: "The project: ship Kora Assist safely"
+    focus: Run release_check.py until it passes, then write RELEASE.md and show that a bad release is stopped.
     project: true
 project:
   title: Ship Kora Assist Safely

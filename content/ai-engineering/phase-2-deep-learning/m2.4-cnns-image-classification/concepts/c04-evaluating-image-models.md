@@ -40,6 +40,7 @@ An accuracy of 91% tells you that something is wrong in 9% of the cases, but not
 A network must tell odd digits from even ones. In the training data, a small bright pixel in the corner agrees with the right answer in 98% of the images. Think of a stamp that one laboratory puts on its pictures. For comparison, we also train with a mark that means nothing.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 from sklearn.datasets import load_digits
 from torch import nn

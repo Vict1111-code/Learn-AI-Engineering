@@ -1,6 +1,7 @@
 id: m5.2
 title: Scoring methods
 hours: 12
+scratchpad: python
 summary: >
   How to turn an AI system's outputs into scores you can trust. You learn the three families of scorers and when to use
   each: code-based checks (normalised exact match, token F1, numeric tolerance, schemas and assertions from your failure

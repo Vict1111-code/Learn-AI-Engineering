@@ -31,6 +31,7 @@ A network can only calculate with numbers. So how do you give it the word "maize
 First, the lookup and the one-hot product give the same result. Then a network learns to predict the temperature from the *name* of a month. It is never told that March comes after February. We look at what it learned about the months.
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import math
 import torch
 from torch import nn

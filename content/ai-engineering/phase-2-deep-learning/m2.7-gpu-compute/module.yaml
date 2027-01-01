@@ -1,6 +1,7 @@
 id: m2.7
 title: GPU and compute practice
 hours: 9
+scratchpad: python
 summary: >
   Know what a training run needs before you pay for it. You estimate memory on paper, prove the estimate by measuring what
   PyTorch really stores, train with large batches on small devices, use half precision without losing small numbers, and
@@ -14,6 +15,30 @@ objectives:
   - Time a step correctly, find the bottleneck and calculate whether a faster GPU is worth its price.
 prerequisites:
   - Module 2.3 (training loop, checkpoints) and Module 2.6 (sanity checks, nan).
+plan:
+  - day: 1
+    title: Where the memory goes
+    focus: "Work out the memory of a model by hand: weights, gradients, optimizer and activations."
+    concepts: [c01]
+    exercises: [e01-memory-budget]
+  - day: 2
+    title: Trade time for memory
+    focus: Get a big batch on a small GPU with accumulation, then keep less in memory with checkpointing.
+    concepts: [c02]
+    exercises: [e02-gradient-accumulation, e03-measure-and-checkpoint]
+  - day: 3
+    title: Half the bits
+    focus: Make a small number disappear in 16 bits, then save it with loss scaling.
+    concepts: [c03]
+  - day: 4
+    title: Find the bottleneck
+    focus: Time the parts of a training step honestly before you pay for a bigger GPU.
+    concepts: [c04]
+    exercises: [e04-loss-scaling-and-timing]
+  - day: 5
+    title: "The project: the memory budget calculator"
+    focus: Build the calculator, check it against two real runs, and say which GPU you would rent and why.
+    project: true
 videos: []
 resources:
   - title: Hugging Face, GPU memory usage (model training anatomy)

@@ -1,6 +1,7 @@
 id: m3.1
 title: Tokenization
 hours: 10
+scratchpad: python
 summary: >
   The first step of every language model, and the hidden cause of many of its odd behaviours. You build a tokenizer from
   bytes, find out why models cannot spell and why some languages cost several times more than others, and repair a part of
@@ -14,6 +15,31 @@ objectives:
 prerequisites:
   - Module 2.5 (vocabulary and embeddings).
   - Project 2 (a language model with single characters as tokens).
+plan:
+  - day: 1
+    title: Text is bytes
+    focus: Write one word in three languages and count the bytes of each. The model reads those bytes, not letters.
+    concepts: [c01]
+    exercises: [e01-bytes-and-pairs]
+  - day: 2
+    title: A vocabulary that grows
+    focus: Run byte pair encoding by hand for five merges, then train your own tokenizer.
+    concepts: [c02]
+    exercises: [e02-train-bpe]
+  - day: 3
+    title: Special tokens
+    focus: Find out why a model cannot count the letters in a word, and where special tokens keep parts apart.
+    concepts: [c03]
+    exercises: [e03-chunks-and-special-tokens]
+  - day: 4
+    title: The price of a language
+    focus: Count the tokens of the same sentence in English, Yoruba and Hausa, and work out what each one costs.
+    concepts: [c04]
+    exercises: [e04-tokens-in-production]
+  - day: 5
+    title: "The project: a fairer tokenizer"
+    focus: Train a tokenizer that is fairer to the languages you care about, and measure the cost with numbers.
+    project: true
 videos:
   - title: "Let's build the GPT Tokenizer"
     channel: Andrej Karpathy

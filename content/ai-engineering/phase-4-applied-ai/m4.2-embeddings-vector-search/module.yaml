@@ -1,6 +1,7 @@
 id: m4.2
 title: Embeddings and vector search
 hours: 14
+scratchpad: python
 summary: >
   How a computer finds "texts that mean the same thing", and how you prove that it works. You learn what an embedding is
   and how to compare two of them, how embedding models are trained and chosen, how exact search works and how to score a

@@ -1,6 +1,7 @@
 id: m2.5
 title: Sequences and embeddings
 hours: 10
+scratchpad: python
 summary: >
   How text becomes numbers, and how a network reads in order. You learn word vectors in two ways, find out what they know
   and what they only seem to know, build a network that writes letter by letter, and run into the memory problem that made
@@ -13,6 +14,26 @@ objectives:
   - Show why recurrent networks forget, what an LSTM improves and what attention changes.
 prerequisites:
   - Module 2.3 (Dataset, training loop) and Module 2.4 (residual connections).
+plan:
+  - day: 1
+    title: Text into numbers
+    focus: Turn a paragraph into token ids and training pairs by hand before you write the code.
+    concepts: [c01]
+    exercises: [e01-vocabulary-and-pairs]
+  - day: 2
+    title: Meaning from neighbours
+    focus: Count which words appear together, then train skip-gram and compare the nearest neighbours.
+    concepts: [c02]
+    exercises: [e02-meaning-by-counting, e03-skip-gram]
+  - day: 3
+    title: Reading with a memory
+    focus: Train a small network that writes letter by letter, and watch it learn to spell.
+    concepts: [c03, c04]
+    exercises: [e04-char-rnn]
+  - day: 4
+    title: "The project: the embedding explorer"
+    focus: Build the explorer, find three neighbours that make sense and one that does not, and explain why.
+    project: true
 videos:
   - title: "Building makemore Part 2: MLP"
     channel: Andrej Karpathy

@@ -1,6 +1,7 @@
 id: m0.4
 title: Math foundations
 hours: 9
+scratchpad: python
 summary: >
   Only the math that the rest of the course leans on: shapes and matrix multiplication, derivatives and the chain rule,
   probability and Bayes' rule, maximum likelihood, and gradient descent. Every idea is tied to code you write.
@@ -12,6 +13,31 @@ objectives:
   - Fit a line with gradient descent and diagnose a bad learning rate.
 prerequisites:
   - School algebra. Comfort with NumPy arrays from M0.1.
+plan:
+  - day: 1
+    title: Vectors and matrices
+    focus: Multiply small matrices on paper first, then in NumPy. Say the shape of every result before you run it.
+    concepts: [c01]
+    exercises: [e01-matmul-shapes]
+  - day: 2
+    title: Slopes and the chain rule
+    focus: Check a derivative you worked out by hand with two nearby points. When they agree, you understood it.
+    concepts: [c02]
+    exercises: [e02-numeric-gradient]
+  - day: 3
+    title: Chance and evidence
+    focus: "Work out the medical test question with 1,000 imaginary people before you use Bayes' rule."
+    concepts: [c03]
+    exercises: [e03-bayes-update]
+  - day: 4
+    title: Rolling downhill
+    focus: Fit a line by gradient descent and watch the loss fall. Then make the step too big and watch it explode.
+    concepts: [c04]
+    exercises: [e04-mle-and-line-fit]
+  - day: 5
+    title: "The project: the delivery cost estimator"
+    focus: Fit the cost model, explain each number in plain words, and test it on deliveries it has not seen.
+    project: true
 videos:
   - title: Essence of Linear Algebra (playlist)
     channel: 3Blue1Brown

@@ -1,6 +1,7 @@
 id: m6.5
 title: MLOps
 hours: 8
+scratchpad: python
 summary: >
   How to keep a model healthy after it ships. You record every training run with its parameters, data fingerprint,
   code version and metrics; register models with their lineage and status; monitor inputs, outputs and quality for
@@ -72,19 +73,26 @@ github_examples: []
 related_practice: []
 plan:
   - day: 1
-    title: Runs, data and the registry
-    focus: Lessons 1 and 2, the IBM and Nana videos, exercises 1 and 2. In the project, write the fingerprint and the run log.
-    concepts: [c01, c02]
-    exercises: [e01-run-tracker, e02-dataset-fingerprint]
+    title: What MLOps is
+    focus: Follow one model from training to production and list what can go wrong at each step.
+    concepts: [c01]
   - day: 2
+    title: Runs, data and the registry
+    focus: Track every run and fingerprint the data, so you can rebuild any model you shipped. In the project, write the fingerprint and the run log.
+    concepts: [c02]
+    exercises: [e01-run-tracker, e02-dataset-fingerprint]
+  - day: 3
     title: Drift and retraining
-    focus: Lessons 3 and 4, the drift video, exercises 3 and 4. Look at weeks 3 to 6 before choosing thresholds.
+    focus: Measure drift week by week, and decide with rules when a new model may replace the old one. Look at weeks 3 to 6 before you choose thresholds.
     concepts: [c03, c04]
     exercises: [e03-drift-psi, e04-retrain-policy]
-  - day: 3
+  - day: 4
     title: The weekly pipeline
-    focus: Lesson 5. Finish pipeline.py until mlops_check.py passes, then write MLOPS.md.
+    focus: "Put it together in pipeline.py: train, check, promote or refuse, every week, with no person in the loop."
     concepts: [c05]
+  - day: 5
+    title: "The project: keep the ticket router healthy"
+    focus: Run mlops_check.py until it passes, then write MLOPS.md and show the week your pipeline caught the problem.
     project: true
 project:
   title: Keep the Ticket Router Healthy

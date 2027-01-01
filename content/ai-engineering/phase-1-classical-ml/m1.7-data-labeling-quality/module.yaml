@@ -1,6 +1,7 @@
 id: m1.7
 title: Data labeling and quality
 hours: 7
+scratchpad: python
 summary: >
   The part of machine learning that usually decides the result: whether the labels are right and the data is what you
   think it is. You measure agreement between people, combine their votes, find wrong labels with a model, and build the
@@ -13,6 +14,26 @@ objectives:
   - Prevent duplicates and near-duplicates from crossing the split, and document a dataset on one page.
 prerequisites:
   - Modules 1.1 to 1.6 (splits, evaluation and fair comparison, out-of-fold predictions, data versions).
+plan:
+  - day: 1
+    title: What is the right answer?
+    focus: Write a labelling guide for five tickets, give it to someone else, and see where you disagree.
+    concepts: [c01]
+    exercises: [e01-annotator-agreement, e02-combine-votes]
+  - day: 2
+    title: Wrong labels you already have
+    focus: Let a model point at labels it disagrees with, then check twenty of them yourself.
+    concepts: [c02]
+    exercises: [e03-find-label-errors]
+  - day: 3
+    title: Checks before the model
+    focus: "Write the checks that stop bad data at the door: types, ranges, duplicates and empty values."
+    concepts: [c03]
+    exercises: [e04-data-checks]
+  - day: 4
+    title: "The project: the ticket label audit"
+    focus: Audit the support ticket labels, fix what you can prove, and report how much the model improved.
+    project: true
 videos:
   - title: "Introduction to Data-Centric AI: Label Errors, and Dataset Creation and Curation"
     channel: MIT (course site with lecture videos and notes)

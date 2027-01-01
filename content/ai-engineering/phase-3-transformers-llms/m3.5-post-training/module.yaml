@@ -1,6 +1,7 @@
 id: m3.5
 title: Post-training
 hours: 14
+scratchpad: python
 summary: >
   How a model that continues text becomes an assistant that answers. You turn chats into training data, build a reward model and
   watch it being fooled, write the DPO loss, and write the checker that trains reasoning models. Then you change a behaviour of
@@ -14,6 +15,34 @@ objectives:
 prerequisites:
   - Module 3.3 (your GPT, and how to judge samples honestly).
   - Module 3.4 (what pretraining data teaches).
+plan:
+  - day: 1
+    title: From a base model to an assistant
+    focus: Turn chats into training examples and see which tokens the model learns from.
+    concepts: [c01]
+    exercises: [e01-chat-data]
+  - day: 2
+    title: Rewards and RLHF
+    focus: Train a small reward model, then find an answer that fools it.
+    concepts: [c02]
+    exercises: [e03-reward-model]
+  - day: 3
+    title: Learning from pairs
+    focus: Work out the DPO loss for one pair by hand, then in code.
+    concepts: [c03]
+    exercises: [e02-dpo-loss]
+  - day: 4
+    title: Rewards you can check
+    focus: Write rewards that a program can check, and see why they are harder to fool.
+    concepts: [c04]
+    exercises: [e04-verifiable-rewards]
+  - day: 5
+    title: The project, change one behaviour
+    focus: Pick one behaviour, build the data and train the change.
+  - day: 6
+    title: The project, count the cost
+    focus: Measure what got better and what got worse, and report both honestly.
+    project: true
 videos:
   - title: Deep Dive into LLMs like ChatGPT
     channel: Andrej Karpathy

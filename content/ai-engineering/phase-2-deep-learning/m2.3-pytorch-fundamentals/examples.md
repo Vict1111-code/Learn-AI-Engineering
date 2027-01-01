@@ -11,6 +11,7 @@ With a missing `squeeze`, the loss went from 13.8 to 5.23 and stopped. All three
 ## Example 2. Which shape comes out?
 
 ```python
+# Run this in a real terminal on your own computer: it needs PyTorch, which the browser does not have.
 import torch
 
 a = torch.zeros(8, 1, 5)

@@ -1,6 +1,7 @@
 id: m5.5
 title: Security and red-teaming
 hours: 10
+scratchpad: python
 summary: >
   How to keep an AI application safe when its model will sometimes be fooled. You threat-model an AI feature with the
   OWASP Top 10 for LLM applications (2026 edition), understand direct and indirect prompt injection and the lethal
