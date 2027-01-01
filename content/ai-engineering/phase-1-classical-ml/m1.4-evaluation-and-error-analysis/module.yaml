@@ -17,23 +17,24 @@ prerequisites:
 plan:
   - day: 1
     title: Metrics that tell the truth
-    focus: Build the confusion matrix on paper for 20 predictions, then compute every metric from it.
+    focus: Build the confusion matrix on paper for 20 predictions, then compute every metric from it. End with the metrics for numbers.
     concepts: [c01]
-    exercises: [e01-confusion-metrics, e02-roc-auc]
+    exercises: [e01-confusion-metrics, e02-roc-auc, e05-regression-metrics]
   - day: 2
     title: Is 0.8 really 80%?
-    focus: Group predictions into buckets and compare what the model said with what happened.
+    focus: Group predictions into buckets and compare what the model said with what happened. Then repair the numbers with isotonic calibration.
     concepts: [c02]
-    exercises: [e03-calibration]
+    exercises: [e03-calibration, e06-isotonic-calibration]
   - day: 3
     title: How sure are you?
-    focus: "Resample the test set a thousand times. If two models' intervals overlap, you cannot call a winner."
+    focus: "Resample the test set a thousand times. If two models' intervals overlap, compare them row by row before you call a winner."
     concepts: [c03]
+    exercises: [e07-paired-bootstrap]
   - day: 4
     title: Where the model fails
-    focus: Cut the results by group and read twenty wrong answers yourself before you trust any average.
+    focus: Cut the results by group, find where the errors pile up, and read the twenty most confident wrong answers yourself before you trust any average.
     concepts: [c04]
-    exercises: [e04-bootstrap-and-slices]
+    exercises: [e04-bootstrap-and-slices, e08-error-shares]
   - day: 5
     title: "The project: the model report card"
     focus: "Write the report card: metrics with intervals, calibration, the weakest slice and what you would do about it."
@@ -51,6 +52,26 @@ videos:
     duration: two short videos
     why: The confusion matrix and sensitivity and specificity videos are the prerequisites for the ROC video. Find them in the index.
     use_with: [c01]
+  - title: "Machine Learning Fundamentals: The Confusion Matrix"
+    channel: StatQuest with Josh Starmer
+    youtube_id: Kdsp6soqA7o
+    why: "The four cells that every classifier metric is built from. Watch it before lesson 1."
+    use_with: [c01]
+  - title: "Machine Learning Fundamentals: Sensitivity and Specificity"
+    channel: StatQuest with Josh Starmer
+    youtube_id: vP06aMoz4v8
+    why: "Recall under its medical name, and its partner for the negatives. Watch it before the ROC video."
+    use_with: [c01]
+  - title: "Bootstrapping Main Ideas!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: Xz0x-8-cgaQ
+    why: "Resampling your data to see how much a number could move, in a few minutes. Watch it with lesson 3."
+    use_with: [c03]
+  - title: "Confidence Intervals, Clearly Explained!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: TqOeMYtOc1w
+    why: "What a 95% interval says and what it does not. It makes exercises E04 and E07 easier to explain."
+    use_with: [c03]
 resources:
   - title: scikit-learn, Probability calibration
     url: https://scikit-learn.org/stable/modules/calibration.html
@@ -60,12 +81,32 @@ resources:
     url: https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc
     type: course page
     why: A short, careful second explanation of the ROC curve and AUC to read next to concept 1.
+  - title: "scikit-learn, Metrics and scoring: quantifying the quality of predictions"
+    url: https://scikit-learn.org/stable/modules/model_evaluation.html
+    type: official docs
+    why: "Every metric of this module, classification and regression, with the library's names. Use it to check your from-scratch functions in the project."
+    use_with: [c01]
+  - title: "Google Machine Learning Crash Course, Accuracy, recall, precision and related metrics"
+    url: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    type: course page
+    why: "A short second explanation of why accuracy misleads on rare classes, and which metric to pick when."
+    use_with: [c01]
+  - title: "scikit-learn, Isotonic regression"
+    url: https://scikit-learn.org/stable/modules/isotonic.html
+    type: official docs
+    why: "The problem that exercise E06 solves. The library joins the fitted points with straight lines; the exercise uses steps, which is simpler and behaves the same way in a reliability table."
+    use_with: [c02]
 github_examples: []
 related_practice:
   - title: train-and-evalute-machine-learning-models (01 Edu AI subject, in your learning-platform repo)
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models
     type: extra practice
     why: More drills on classification and regression metrics after you finish the exercises.
+  - title: "credit-scoring (01 Edu AI project)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/credit-scoring
+    type: optional extra project, several days, scikit-learn and pandas
+    why: "A probability-of-default model judged by test AUC. Make a report card for it with this module's tools: an interval on the AUC, a reliability table, and the slice where it is weakest."
+    use_with: [c01, c02, c03]
 project:
   title: Model Report Card
   hours_budget: 5

@@ -4,6 +4,10 @@ title: Train, validation and test splits, and data leakage
 minutes: 55
 ---
 
+## In plain words
+
+A teacher who wants to know if pupils really understand must give them exam questions they have not seen. If the questions leak the night before, every pupil scores 95%, and nobody learns anything about what they know. In machine learning we lock some data away so the model cannot see it while it learns, and then use it as the exam. A leak is any way the answers slip into the classroom early. The one thing to remember: if the model could see it during training, it is not an exam any more.
+
 ## Concept
 
 A model is only useful if it works on data it has not seen. To estimate that honestly you hide part of the data from the training process. The usual arrangement is three sets: a **training set** the model learns from, a **validation set** you use to compare options and tune settings, and a **test set** you touch once at the end. **Data leakage** is any path by which information from the validation or test data, or from the future, reaches the model during training. Leakage makes results look excellent and then collapses in production.

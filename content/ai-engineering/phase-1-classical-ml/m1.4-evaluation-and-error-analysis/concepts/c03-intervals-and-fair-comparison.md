@@ -4,6 +4,10 @@ title: How sure are you? Intervals and fair comparisons
 minutes: 60
 ---
 
+## In plain words
+
+If you taste one spoon of a big pot of jollof, you get an idea of the pot; if you taste ten spoons, you are far more sure. A test score from a small test set is one spoon. The bootstrap is a way to ask "how different could this score have been if I had tasted other spoons?" and gives a range instead of one number. When you compare two pots, taste them from the same spoonfuls of rice. The one thing to remember: every score comes with a range, and two models should be compared on the same rows.
+
 ## Concept
 
 Every evaluation number comes from a finite test set, so it is an *estimate* with noise around it. A test accuracy of 0.84 on 100 rows and 0.84 on 20,000 rows are very different pieces of evidence. This lesson teaches you to attach an **uncertainty interval** to a metric with the **bootstrap**, to compare two models on the same rows with a **paired** comparison, and to decide when a difference is real enough to act on.

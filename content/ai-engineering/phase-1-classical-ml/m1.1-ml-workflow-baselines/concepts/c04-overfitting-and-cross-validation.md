@@ -4,6 +4,10 @@ title: Overfitting, underfitting and cross-validation
 minutes: 55
 ---
 
+## In plain words
+
+A student who memorises last year's past questions word for word can score 100% on them and still fail this year's exam. That is overfitting. A student who only learned the chapter titles fails both; that is underfitting. To know which student you have, you test them on several different sets of questions, not one lucky set. The one thing to remember: judge a model on many unseen slices of data, and look at how much its score moves.
+
 ## Concept
 
 **Overfitting** means the model memorised quirks of the training data and does worse on new data. **Underfitting** means it is too simple to capture the real pattern, so it does poorly everywhere. You detect both by comparing error on training data with error on data the model has not seen. **Cross-validation** repeats that comparison across several splits so that one lucky or unlucky split does not decide your conclusion.

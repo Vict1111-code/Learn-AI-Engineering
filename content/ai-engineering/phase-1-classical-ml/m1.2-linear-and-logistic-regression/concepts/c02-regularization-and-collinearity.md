@@ -4,6 +4,10 @@ title: Collinearity, ridge and lasso
 minutes: 55
 ---
 
+## In plain words
+
+Two traders share one market stall and always arrive together. At the end of the month, nobody can say who brought in the customers, so one gets praised for everything and the other blamed. A model has the same problem when two columns carry the same information: it cannot split the credit, and the weights swing wildly. Ridge is a rule that says "keep every share modest", so the credit is split fairly and stays stable. The one thing to remember: when features copy each other, gently shrink the weights instead of trusting them.
+
 ## Concept
 
 When features are strongly correlated, least squares can no longer decide how to share credit between them. The fitted weights become huge, opposite in sign, and extremely sensitive to which rows you happened to sample. **Regularisation** fixes this by adding a penalty on the size of the weights: **ridge** (L2) shrinks them smoothly, **lasso** (L1) can push some exactly to zero. You pay a little bias on the training data and get much more stable weights and often better predictions on new data.

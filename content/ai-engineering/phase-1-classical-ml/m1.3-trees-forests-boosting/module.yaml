@@ -25,18 +25,22 @@ plan:
     exercises: [e02-build-a-tree]
   - day: 3
     title: Many trees vote
-    focus: Train on bootstrap samples and use the rows each tree never saw to score it for free.
+    focus: Train on bootstrap samples, use the rows each tree never saw to score it for free, and let a small forest vote on several classes.
     concepts: [c02]
-    exercises: [e03-bagging-and-oob]
+    exercises: [e03-bagging-and-oob, e08-forest-of-stumps]
   - day: 4
     title: Small corrections
     focus: "Boosting fixes the last model's mistakes, one small step at a time. Watch the error fall stump by stump."
     concepts: [c03]
     exercises: [e04-boosted-stumps]
   - day: 5
+    title: Choose fairly, and know the traps
+    focus: Tune two settings on validation folds and keep the simplest good model. Then shuffle columns to test importance, and guard the edge of the training range.
+    concepts: [c04]
+    exercises: [e07-grid-search, e05-permutation-importance, e06-range-guard]
+  - day: 6
     title: "The project: the tabular showdown"
     focus: Compare linear, forest and boosting models fairly on the same splits, and say which one you would ship and why.
-    concepts: [c04]
     project: true
 videos:
   - title: "Decision and Classification Trees, Clearly Explained!!!"
@@ -57,11 +61,46 @@ videos:
     duration: several short videos
     why: Gradient boosting is a series of videos. Find the part 1 to part 4 sequence for concept 3.
     use_with: [c03]
+  - title: "StatQuest: Decision Trees, Part 2 - Feature Selection and Missing Data"
+    channel: StatQuest with Josh Starmer
+    youtube_id: wpNl-JwwplA
+    why: "What a tree does with columns that do not help, and with missing values. Watch it after the first tree video."
+    use_with: [c01]
+  - title: "Regression Trees, Clearly Explained!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: g9c66TUylZ4
+    why: "Trees that predict numbers, with leaves that hold averages. It explains why the forest of example 10 cannot go past 20."
+    use_with: [c01, c04]
+  - title: "Gradient Boost Part 1 (of 4): Regression Main Ideas"
+    channel: StatQuest with Josh Starmer
+    youtube_id: 3CC4N4z3GJc
+    why: "Residuals, small trees and the learning rate, exactly like exercise E04. Parts 2 to 4 follow in the same playlist."
+    use_with: [c03]
+  - title: "AdaBoost, Clearly Explained"
+    channel: StatQuest with Josh Starmer
+    youtube_id: LsK-xG1cLYA
+    why: "The older kind of boosting, with stumps that vote with different weights. A good contrast with gradient boosting."
+    use_with: [c03]
 resources:
   - title: scikit-learn, Ensembles (gradient boosting, random forests, bagging)
     url: https://scikit-learn.org/stable/modules/ensemble.html
     type: official docs
     why: Authoritative description of forests and of histogram-based gradient boosting, including early stopping and missing values. Read for concepts 2 and 3.
+  - title: "scikit-learn, Decision Trees (user guide)"
+    url: https://scikit-learn.org/stable/modules/tree.html
+    type: official docs
+    why: "How trees split, their strengths and weaknesses (including poor extrapolation), and every setting that limits overfitting."
+    use_with: [c01, c04]
+  - title: "scikit-learn, Permutation feature importance"
+    url: https://scikit-learn.org/stable/modules/permutation_importance.html
+    type: official docs
+    why: "Exercise E05 in the library, and a clear section on why impurity importance favours columns with many values."
+    use_with: [c04]
+  - title: "scikit-learn, Tuning the hyper-parameters of an estimator"
+    url: https://scikit-learn.org/stable/modules/grid_search.html
+    type: official docs
+    why: "GridSearchCV and RandomizedSearchCV, and the advice to keep a held-out set that the search never sees. Read it with exercise E07."
+    use_with: [c04]
 github_examples: []
 related_practice:
   - title: forest-cover-type-prediction (01 Edu AI subject, in your learning-platform repo)
@@ -72,6 +111,16 @@ related_practice:
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/kaggle-titanic
     type: extra practice
     why: A classic small tabular problem for comparing logistic regression, trees and forests.
+  - title: "train-and-evalute-machine-learning-models (01 Edu AI subject)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models
+    type: exercises, half a day, scikit-learn
+    why: "Exercise 5 compares a tree, a forest and gradient boosting on one dataset, and exercise 6 is a grid search. Use the same folds for every model, as lesson 4 says."
+    use_with: [c04]
+  - title: "model-selection-methodology (01 Edu AI subject)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/model-selection-methodology
+    type: exercises, half a day, scikit-learn
+    why: "A grid search and a validation curve over max_depth for a random forest: exercise E07 with the library. Look for the depth where validation stops improving."
+    use_with: [c02, c04]
 project:
   title: Tabular Showdown
   hours_budget: 5
