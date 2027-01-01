@@ -4,6 +4,10 @@ title: "Backpropagation: who is to blame, and by how much"
 minutes: 75
 ---
 
+## In plain words
+
+A jollof rice stall gets a complaint: the rice was too salty. The owner does not fire everybody. She walks back through the kitchen: the cook added the salt, but the stock from the assistant was already salty, and the supplier's stock cubes were the strongest brand. Each person gets a share of the blame, in proportion to how much they changed the result. Backpropagation is that walk backward, done for every weight of the network at once. Each weight then moves a little in the direction that would have made the mistake smaller. The one thing to remember: the blame flows backward, one step at a time, and each step only needs to know about its neighbour.
+
 ## Concept
 
 The network made a mistake. It has 200,000 weights. How much should each one change? **Backpropagation** answers that for all of them at once, by walking backward from the loss and asking at each step: "if this number had been slightly larger, how much would the loss have changed?" That sensitivity is the **gradient**. The method is the chain rule from Module 0.4, applied in a clever order, and it is what makes training large models affordable.

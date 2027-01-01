@@ -4,6 +4,10 @@ title: "Hunting NaN: where broken numbers are born"
 minutes: 60
 ---
 
+## In plain words
+
+Think of one drop of ink in a bucket of water: soon the whole bucket is grey, and you cannot tell where the drop fell. A `nan` (not a number) in a network is like that drop. One bad calculation, such as zero divided by zero, makes one number `nan`, and every calculation that touches it becomes `nan` too. By the time the loss shows it, the whole network is grey. So you go back, step by step, to find the first bad number. Remember: where you see the `nan` is almost never where it was born.
+
 ## Concept
 
 `nan` means "not a number". It is the result of questions without an answer, such as 0 divided by 0. It is also contagious: everything that touches it becomes `nan`, and after one optimizer step *all* weights are gone. So the place where you *see* it is almost never the place where it was *born*. Hunting `nan` means going back to the first broken number. There are only a few birthplaces, and once you know them, you find most of these bugs in minutes.

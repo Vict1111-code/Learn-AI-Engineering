@@ -4,6 +4,10 @@ title: "Tensors: shapes, types and places"
 minutes: 75
 ---
 
+## In plain words
+
+A crate of eggs has a shape: so many rows, so many eggs in a row. If a buyer asks for "30 eggs" and you hand over a crate turned sideways, the count is still right, but the rows are not what she expected. Tensors are crates of numbers, and the shape says how they are arranged. Most mistakes in deep learning code are crates turned the wrong way. The worst ones do not fail; they just mix up rows with columns and give a wrong answer quietly. The one thing to remember: say the shape of every array out loud before you trust a result.
+
 ## Concept
 
 A **tensor** is a NumPy array with two extra abilities: it can live on a GPU, and it can record what happens to it so that gradients can be computed. Everything you know from Module 0.1 still works. What changes is the price of a mistake. In PyTorch, most bugs are **shape bugs**, and the dangerous ones do not crash. They return a number of the right type and the wrong meaning. This lesson gives you the habits that catch them.

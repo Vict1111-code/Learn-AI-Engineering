@@ -18,19 +18,19 @@ prerequisites:
 plan:
   - day: 1
     title: Why the bend matters
-    focus: Build a network forward pass from matrix products, and show that without activations it is only a straight line.
+    focus: Compute one neuron by hand, then three, then a whole layer with matrix products. Show that without activations the network is only a straight line.
     concepts: [c01]
-    exercises: [e01-forward-pass]
+    exercises: [e01-forward-pass, e05-neuron-and-network]
   - day: 2
     title: Activations and losses
-    focus: Make a loss return NaN on purpose, then write the stable version that never does.
+    focus: Make a loss return NaN on purpose, then write the stable version that never does. Score a network against the laziest model, and count the neurons that stopped listening.
     concepts: [c02]
-    exercises: [e02-stable-losses]
+    exercises: [e02-stable-losses, e06-forward-pass-and-log-loss, e07-dead-and-saturated-units]
   - day: 3
     title: Backpropagation by hand
-    focus: Push one example forward and the blame backward, with pen and paper, for a two-layer network.
+    focus: Push one example forward and the blame backward, with pen and paper, for a two-layer network. Then do it for three classes at once, and check every gradient with numbers from two nearby points.
     concepts: [c03]
-    exercises: [e03-backprop-by-hand]
+    exercises: [e03-backprop-by-hand, e08-softmax-mlp]
   - day: 4
     title: Let the computer do it
     focus: Build a tiny autograd engine and check every gradient against numbers from two nearby points.
@@ -57,6 +57,36 @@ videos:
     duration: about 13 min
     why: Pictures for the idea behind lesson 3. Watch it before you do the algebra.
     use_with: [c03]
+  - title: "But what is a neural network? | Deep learning chapter 1"
+    channel: 3Blue1Brown
+    youtube_id: aircAruvnKk
+    why: "Neurons, layers and weights as pictures, with handwritten digits. Watch it before lesson 1."
+    use_with: [c01]
+  - title: "The Essential Main Ideas of Neural Networks"
+    channel: StatQuest with Josh Starmer
+    youtube_id: CqOfi41LfDw
+    why: "How a few bent lines add up to a curve that fits the data: the reason the activation matters. A calm second view of lesson 1."
+    use_with: [c01]
+  - title: "Neural Networks Pt. 3: ReLU In Action!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: 68BZ5f7P94E
+    why: "The same idea with ReLU, the activation you use most in this course. Watch it with lesson 2 and exercise E07."
+    use_with: [c02]
+  - title: "Neural Networks Pt. 2: Backpropagation Main Ideas"
+    channel: StatQuest with Josh Starmer
+    youtube_id: IN2XmBhILt4
+    why: "The chain rule applied to one weight at a time, slowly and with numbers. Good before exercise E03."
+    use_with: [c03]
+  - title: "Backpropagation calculus | Deep Learning Chapter 4"
+    channel: 3Blue1Brown
+    youtube_id: tIeHLnjs5U8
+    why: "The formulas behind lesson 3, one small network at a time. Watch it after the intuition video."
+    use_with: [c03]
+  - title: "Building makemore Part 4: Becoming a Backprop Ninja"
+    channel: Andrej Karpathy
+    youtube_id: q8SA3rM6ckI
+    why: "Backpropagation written by hand through a real network, tensor by tensor, and checked against PyTorch. Long; do it after exercise E08."
+    use_with: [c03, c04]
 resources:
   - title: CS231n notes, Backpropagation and intuitions
     url: https://cs231n.github.io/optimization-2/
@@ -66,6 +96,21 @@ resources:
     url: https://github.com/karpathy/nn-zero-to-hero
     type: course
     why: Lectures 2 to 7 match later modules of this phase and Phase 3. Bookmark it.
+  - title: "Dive into Deep Learning, section 4.3: Backpropagation"
+    url: https://d2l.ai/chapter_multilayer-perceptrons/backprop.html
+    type: free book
+    why: "Forward pass, backward pass and the computational graph for a one-hidden-layer network, in matrix form. Read it with lesson 3 and exercise E08."
+    use_with: [c03, c04]
+  - title: "Dive into Deep Learning, chapter 4: Multilayer Perceptrons"
+    url: https://d2l.ai/chapter_multilayer-perceptrons/index.html
+    type: free book
+    why: "Hidden layers, activations, forward and backward propagation and numerical stability, with runnable code."
+    use_with: [c01, c02, c03]
+  - title: "Deep Learning (Goodfellow, Bengio, Courville), chapter 6: Deep Feedforward Networks"
+    url: https://www.deeplearningbook.org/
+    type: free book
+    why: "The standard textbook, free to read online. Chapter 6 is the long version of this whole module, including the XOR example."
+    use_with: [c01, c02, c03, c04]
 github_examples:
   - title: karpathy/micrograd
     url: https://github.com/karpathy/micrograd
