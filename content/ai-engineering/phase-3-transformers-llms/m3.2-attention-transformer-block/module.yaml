@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   The heart of every language model. You build attention by hand and check it against PyTorch, add heads and rotary positions,
   and put everything together into the block that modern models repeat again and again. Then you take it apart piece by piece
-  and measure what each part does. Two exercises run in the browser and two on your own computer.
+  and measure what each part does. Six exercises run in the browser and two on your own computer.
 objectives:
   - Explain queries, keys, values, scaling and masks, and implement them without a library.
   - Write multi-head attention that gives the same output as PyTorch, with the correct shape at every step.

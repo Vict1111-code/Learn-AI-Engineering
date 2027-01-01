@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   Now everything comes together. With your tokenizer and your block you build a complete GPT, check it in a fixed order, train
   it on Wikipedia articles on your own computer, and compare it with a simple counting model. At the end it writes, and you say
-  honestly how well. One exercise runs in the browser and three on your own computer.
+  honestly how well. Five exercises run in the browser and three on your own computer.
 objectives:
   - Build a decoder-only model with tied weights and suitable starting values, and count its parameters.
   - Prepare windows for training and measuring, and compare models in bits per character.
