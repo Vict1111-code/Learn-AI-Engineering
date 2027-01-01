@@ -4,6 +4,10 @@ title: "Tokenizers and chat templates"
 minutes: 45
 ---
 
+## In plain words
+
+Every model speaks through its own dictionary and its own letter form. The dictionary (the tokenizer) turns text into numbers, and another model's dictionary gives numbers that mean other words. The letter form (the chat template) says where the greeting goes, who is speaking and where a turn ends, like the fixed layout of an official letter. If you write in a layout the model never saw, it gets confused. Remember: always use the model's own tokenizer and its own template, and look at the text they produce once.
+
 ## Concept
 
 Every model comes with its own tokenizer, and every chat model with its own **chat template**: the exact way messages are turned into one text before the model sees them. Both look like details, and both decide whether the model works. Use the wrong tokenizer and the numbers mean other words. Use the wrong template and an instruction-tuned model sees a format it was never trained on.

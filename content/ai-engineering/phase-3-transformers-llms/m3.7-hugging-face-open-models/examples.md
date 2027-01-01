@@ -70,3 +70,102 @@ p = 0.22
 | Yoruba sentence | 28 tokens | 19 tokens |
 
 **Scenario.** *An offline helper for Yoruba-speaking farmers on cheap phones.* Neither result settles it. Test both on 100 real Yoruba questions, measure on the target phone, and choose the smallest model that is right often enough.
+
+## Example 6. What the model really reads
+
+SmolLM2's template as plain string formatting (E05), for a question without and with your own system prompt.
+
+```python
+def chatml(messages, system="You are a helpful AI assistant named SmolLM, trained by Hugging Face"):
+    if messages[0]["role"] != "system":
+        messages = [{"role": "system", "content": system}] + messages
+    text = "".join(f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n" for m in messages)
+    return text + "<|im_start|>assistant\n"
+
+
+question = [{"role": "user", "content": "What is the capital of Nigeria?"}]
+mine = [{"role": "system", "content": "You are Ada, a tutor for JSS pupils."}] + question
+for chat in (question, mine):
+    text = chatml(chat)
+    print(f"{len(text)} characters, {len(text) - len(question[0]['content'])} besides the question")
+print(chatml(mine))
+```
+
+It prints:
+
+```text
+179 characters, 148 besides the question
+147 characters, 116 besides the question
+<|im_start|>system
+You are Ada, a tutor for JSS pupils.<|im_end|>
+<|im_start|>user
+What is the capital of Nigeria?<|im_end|>
+<|im_start|>assistant
+
+```
+
+The question has 31 characters. Without a system prompt, the template adds 148 more, most of them a system prompt that you never wrote. With your own, the default is gone, and the prompt is shorter too.
+
+**Scenario.** A pupil asks the tutor "What is your name?" and it answers "SmolLM". *What if* you had printed the rendered prompt once? You would have seen the default system prompt, and replaced it with your own.
+
+## Example 7. The settings a run really used
+
+Two models, one test script, and the merge of E08: library defaults, then the model's `generation_config.json`, then the call.
+
+```python
+defaults = {"do_sample": False, "temperature": 1.0, "top_p": 1.0, "max_new_tokens": 20}
+configs = {"model A": {}, "model B": {"do_sample": True, "temperature": 0.7, "top_p": 0.8}}
+call = {"temperature": 0.2, "max_new_tokens": 64}          # what the test script passes
+
+for name, config in configs.items():
+    used = {**defaults, **config, **call}
+    note = "" if used["do_sample"] else "  <- temperature ignored, this is greedy"
+    print(f"{name}: do_sample={used['do_sample']}, temperature={used['temperature']}, "
+          f"top_p={used['top_p']}, max_new_tokens={used['max_new_tokens']}{note}")
+```
+
+It prints:
+
+```text
+model A: do_sample=False, temperature=0.2, top_p=1.0, max_new_tokens=64  <- temperature ignored, this is greedy
+model B: do_sample=True, temperature=0.2, top_p=0.8, max_new_tokens=64
+```
+
+The script asked for a temperature of 0.2 from both. Model A never sampled, so it ran greedy, and model B sampled with its own top-p of 0.8. The two runs differ in two ways you did not choose.
+
+**Scenario.** *Your report says "both models at temperature 0.2".* That is not what happened. Write `do_sample`, `temperature`, `top_p` and the seed into every call, and print the merged settings next to the results.
+
+## Example 8. Follow the licence up the family tree
+
+A fine-tune's card points to its base model with `base_model`. Follow the chain before you answer "may we use it?".
+
+```python
+cards = {   # invented model cards, the header fields only
+    "acme/tutor-ha-1b": {"license": "apache-2.0", "base_model": "lab/base-1b-instruct"},
+    "lab/base-1b-instruct": {"license": "other", "base_model": "lab/base-1b"},
+    "lab/base-1b": {"license": "cc-by-nc-4.0"},
+}
+
+name, chain = "acme/tutor-ha-1b", []
+while name:
+    card = cards.get(name, {})
+    chain.append((name, card.get("license", "missing")))
+    name = card.get("base_model")
+for name, licence in chain:
+    print(f"{name:22} {licence}")
+print("commercial use:", "no, a parent is non-commercial" if any(l.endswith("-nc-4.0") for _, l in chain)
+      else "read every licence in the chain")
+```
+
+It prints:
+
+```text
+acme/tutor-ha-1b       apache-2.0
+lab/base-1b-instruct   other
+lab/base-1b            cc-by-nc-4.0
+commercial use: no, a parent is non-commercial
+```
+
+The model you found says apache-2.0, but it was trained from a model whose own base is non-commercial. A fine-tune cannot give away rights that its parent never had.
+
+**Scenario.** *A start-up wants to sell a Hausa tutor built on `acme/tutor-ha-1b`.* The first answer is no, and the final answer comes from someone who knows the law, after reading the `other` licence in the middle too. This is only a first check, not legal advice.

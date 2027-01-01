@@ -4,8 +4,8 @@ hours: 14
 scratchpad: python
 summary: >
   How computers see, and how to find out what they really look at. You write a convolution by hand, build a residual
-  network, reuse a trained network for a new task, and learn to report failures in a way that a manager can act on. Two
-  exercises run in the browser and two on your own computer.
+  network, reuse a trained network for a new task, and learn to report failures in a way that a manager can act on. Six
+  exercises run in the browser and two (E02 and E04) on your own computer.
 objectives:
   - Compute convolutions, output sizes and receptive fields, and match PyTorch exactly.
   - Build a residual network and explain why the shortcut makes depth possible.
@@ -18,9 +18,9 @@ prerequisites:
 plan:
   - day: 1
     title: One small detector
-    focus: Slide a 3x3 filter over a tiny image by hand, then check your numbers with code.
+    focus: "Slide a 3x3 filter over a tiny image by hand, then check your numbers with code. Plan a whole network on paper: shapes, weights and what each layer can see."
     concepts: [c01]
-    exercises: [e01-convolution-by-hand]
+    exercises: [e01-convolution-by-hand, e07-plan-a-cnn]
   - day: 2
     title: Deep networks and shortcuts
     focus: Build a small residual network and compare it with the same network without shortcuts.
@@ -28,14 +28,14 @@ plan:
     exercises: [e02-residual-network]
   - day: 3
     title: More from few images
-    focus: Start from a trained network and teach it a new task with a few hundred images.
+    focus: Start from a trained network and teach it a new task with a few hundred images. Prepare every photo the way the training photos were prepared, and make new ones with flips and shifts.
     concepts: [c03]
-    exercises: [e04-transfer-learning]
+    exercises: [e04-transfer-learning, e05-crop-and-prepare, e06-flips-and-crops]
   - day: 4
     title: Where does it fail?
-    focus: Look at the 20 most confident mistakes. They often show a shortcut the model learned.
+    focus: Look at the 20 most confident mistakes. They often show a shortcut the model learned. Then move the camera, a few pixels at a time.
     concepts: [c04]
-    exercises: [e03-confusion-and-failures]
+    exercises: [e03-confusion-and-failures, e08-shift-robustness]
   - day: 5
     title: The project, the returns desk model
     focus: Train the classifier for the returns desk and keep a test set it never sees.
@@ -51,6 +51,46 @@ videos:
     duration: about 2 h
     why: Watch the second half again if batch norm in lessons 2 and 3 is not clear yet.
     use_with: [c02, c03]
+  - title: "But what is a convolution?"
+    channel: 3Blue1Brown
+    youtube_id: KuXjwB4LzSA
+    why: "Convolution as sliding and adding, from dice to image blurs and edges. Watch it before lesson 1."
+    use_with: [c01]
+  - title: "Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)"
+    channel: StatQuest with Josh Starmer
+    youtube_id: HGwBXDKFk9I
+    why: "Filters, pooling and a small CNN, step by step with numbers. A calm second view of lesson 1."
+    use_with: [c01]
+  - title: "C4W1L02 Edge Detection Examples"
+    channel: DeepLearningAI
+    youtube_id: XuD4C8vJzEQ
+    why: "A vertical edge filter on a small image, exactly example 7 of this module."
+    use_with: [c01]
+  - title: "C4W1L09 Pooling Layers"
+    channel: DeepLearningAI
+    youtube_id: 8oOgPUO-TBY
+    why: "Max and average pooling, and why pooling has no weights. Watch it with example 8."
+    use_with: [c01]
+  - title: "Lecture 5 | Convolutional Neural Networks"
+    channel: Stanford University School of Engineering
+    youtube_id: bNb2fEVKeEo
+    why: "The CS231n lecture on convolutions, stride, padding and pooling, with the history of CNNs. The long version of lesson 1."
+    use_with: [c01, c02]
+  - title: "C4W2L03 Resnets"
+    channel: DeepLearningAI
+    youtube_id: ZILIbUvp5lk
+    why: "The residual block and why very deep plain networks get worse. Watch it with lesson 2."
+    use_with: [c02]
+  - title: "C4W2L10 Data Augmentation"
+    channel: DeepLearningAI
+    youtube_id: JI8saFjK84o
+    why: "Mirroring, random crops and colour changes, and how they are done while training. Watch it before exercise E06."
+    use_with: [c03]
+  - title: "C4W2L09 Transfer Learning"
+    channel: DeepLearningAI
+    youtube_id: FQM13HkEfBk
+    why: "Freezing a trained network and training only the last layers, and when to unfreeze more. Watch it before exercise E04."
+    use_with: [c03]
 resources:
   - title: CS231n notes, Convolutional Networks
     url: https://cs231n.github.io/convolutional-networks/
@@ -64,6 +104,16 @@ resources:
     url: https://arxiv.org/abs/1512.03385
     type: paper
     why: The residual paper. Read sections 1 and 3 and look at Figure 1, where the deeper plain network has the higher training error.
+  - title: "Dive into Deep Learning, chapter 6: Convolutional Neural Networks"
+    url: https://d2l.ai/chapter_convolutional-neural-networks/index.html
+    type: free book
+    why: "Convolutions for images, padding, stride, channels, pooling and LeNet, with runnable code. Read it with lesson 1."
+    use_with: [c01]
+  - title: "A guide to convolution arithmetic for deep learning (Dumoulin and Visin)"
+    url: https://arxiv.org/abs/1603.07285
+    type: paper
+    why: "Every output-size rule with drawings: padding, stride and pooling. Keep it open while you do exercise E07."
+    use_with: [c01, c02]
 github_examples:
   - title: zalandoresearch/fashion-mnist
     url: https://github.com/zalandoresearch/fashion-mnist
@@ -74,6 +124,11 @@ related_practice:
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/emotions-detector
     type: extra practice
     why: A CNN on faces from a camera. A good second image project. Think about fairness and consent before you use it on real people.
+  - title: "vision-track (01 Edu piscine AI project, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/vision-track
+    type: optional extra project, one to two weeks, PyTorch, a pretrained detector, a video
+    why: "Detect, track and count people in video with a pretrained detector and transfer learning. Do it after this module's project; use videos you have the right to use, and do not keep or share footage of real people."
+    use_with: [c03, c04]
 project:
   title: The Returns Desk
   hours_budget: 5

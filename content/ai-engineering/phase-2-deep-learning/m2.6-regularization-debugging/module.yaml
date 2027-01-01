@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   Networks fail without telling you. In this module you learn to notice it, to find the cause, and to prove it. You measure
   what regularization really gives you, read loss curves like a doctor, repair six broken training runs, and write the
-  playbook that you will reach for in every later project. Two exercises run in the browser and two on your own computer.
+  playbook that you will reach for in every later project. Six exercises run in the browser and two on your own computer.
 objectives:
   - Implement dropout, weight-decay groups, label smoothing and early stopping, and measure when they help.
   - Connect a symptom in the curves to its usual causes and to the cheapest test that separates them.
@@ -19,12 +19,12 @@ plan:
     title: Stop memorising
     focus: Train on a small set until it memorises, then try four brakes and compare the gap.
     concepts: [c01]
-    exercises: [e01-regularizers]
+    exercises: [e01-regularizers, e08-weight-decay-by-hand]
   - day: 2
     title: Read the curves
     focus: Sort ten loss curves into their problems before you read the answers.
     concepts: [c02]
-    exercises: [e02-read-the-curves]
+    exercises: [e02-read-the-curves, e06-scale-on-the-past]
   - day: 3
     title: A method for bugs
     focus: "Fix six broken runs with one method: shrink the problem, check one batch, change one thing."
@@ -34,7 +34,7 @@ plan:
     title: Hunting NaN
     focus: Find where the broken numbers are born, and add the five checks you will run before every long job.
     concepts: [c04]
-    exercises: [e04-sanity-checks]
+    exercises: [e04-sanity-checks, e05-safe-log-loss, e07-the-first-broken-number]
   - day: 5
     title: "The project: the debugging playbook"
     focus: Write your own playbook from the runs you fixed, with the symptom, the cause and the test for each.
@@ -47,6 +47,31 @@ videos:
     duration: about 2 h
     why: Watch the last part, on diagnostic plots of activations, gradients and update sizes. They are the pulse and temperature of lesson 2.
     use_with: [c02]
+  - title: Regularization (C2W1L04)
+    channel: DeepLearningAI
+    youtube_id: 6g0t3Phly2M
+    why: Andrew Ng writes the L2 penalty and its gradient on the board, and shows why it is called weight decay. The same arithmetic as E08.
+    use_with: [c01]
+  - title: Why Regularization Reduces Overfitting (C2W1L05)
+    channel: DeepLearningAI
+    youtube_id: NyG-7nRpsW8
+    why: The intuition behind lesson 1 in seven minutes. Smaller weights make a simpler function.
+    use_with: [c01]
+  - title: Dropout Regularization (C2W1L06)
+    channel: DeepLearningAI
+    youtube_id: D8PJAL-MZv8
+    why: Inverted dropout and why it divides by the keep probability, exactly as in E01 and example 7.
+    use_with: [c01]
+  - title: "Regularization Part 1: Ridge (L2) Regression"
+    channel: StatQuest with Josh Starmer
+    youtube_id: Q81RR3yKn30
+    why: L2 on a regression you can draw, with very few points, as in E08. Watch it if the penalty still feels abstract.
+    use_with: [c01]
+  - title: Vanishing/Exploding Gradients (C2W1L10)
+    channel: DeepLearningAI
+    youtube_id: qhXZsFVxGKo
+    why: Why gradients can grow without limit, the usual way to an inf and then a nan. Watch it with lesson 4.
+    use_with: [c02, c04]
 resources:
   - title: A Recipe for Training Neural Networks
     url: https://karpathy.github.io/2019/04/25/recipe/
@@ -60,12 +85,32 @@ resources:
     url: https://developers.google.com/machine-learning/guides/deep-learning-tuning-playbook/faq?hl=en
     type: guide
     why: How to recognize and treat unstable training. Useful for your entry on exploding runs.
+  - title: "Deep Learning (Goodfellow, Bengio and Courville), chapter 7: Regularization"
+    url: https://www.deeplearningbook.org/contents/regularization.html
+    type: free book chapter
+    why: The full theory of weight decay, early stopping, dropout and data augmentation. Read the sections on L2 and on early stopping after E08.
+    use_with: [c01]
+  - title: "Dive into Deep Learning: Dropout"
+    url: https://d2l.ai/chapter_multilayer-perceptrons/dropout.html
+    type: free book chapter
+    why: Dropout written from scratch, with the rescaling explained. It also has a chapter on weight decay with runnable code.
+    use_with: [c01]
 github_examples:
   - title: google-research/tuning_playbook
     url: https://github.com/google-research/tuning_playbook
     type: guide
     why: A playbook written by professionals. Look at how each section begins with a question.
-related_practice: []
+related_practice:
+  - title: neural-networks (01 Edu AI subject)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/neural-networks
+    type: extra practice, half a day, NumPy
+    why: A neuron, a tiny network, the log loss and a forward pass by hand. Exercise 3 is the log loss of E05; write it with the clipping from E05, and check it with a probability of exactly 0.
+    use_with: [c04]
+  - title: keras-2 (01 Edu AI subject)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/keras-2
+    type: extra practice, 1 day, needs Keras on your own computer
+    why: Regression on a small car dataset with an ordered split and a scaler, as in E06. Its warning to evaluate on the scaled test set is sick run 7 of your playbook. Do it in PyTorch if you prefer.
+    use_with: [c02, c03]
 project:
   title: The Debugging Playbook
   hours_budget: 4

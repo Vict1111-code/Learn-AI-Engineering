@@ -4,6 +4,10 @@ title: The training run
 minutes: 70
 ---
 
+## In plain words
+
+A pilot does not take off and then look for the problem. Before every flight there is a short checklist, in a fixed order, and each check takes a minute. A training run is the same: check the first loss, check that the model can learn one small batch by heart, check the learning rate, and only then start the long run. During the flight, the pilot speeds up gently at the start and slows down gently at the end, and so does the learning rate. Remember this: cheap checks before the run save expensive hours later.
+
 ## Concept
 
 A long training run is like a long flight. Almost all of the work happens before the start. You check the instruments in a fixed order, and each check is cheap. Only then do you take off. Whoever skips the checks finds the mistake after three hours, and does not know which of ten things it was.

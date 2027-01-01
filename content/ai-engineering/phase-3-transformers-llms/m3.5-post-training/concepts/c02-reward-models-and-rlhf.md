@@ -4,6 +4,10 @@ title: "Reward models and RLHF"
 minutes: 60
 ---
 
+## In plain words
+
+Imagine a cooking contest where the judges cannot say how good a soup is, but can always say which of two soups they prefer. After many such choices, you can train a helper who gives every soup a score that agrees with the judges most of the time. Then the cook practises against the helper instead of the busy judges. But the helper has habits of its own: if it learned that the judges like big bowls, the cook will soon serve huge bowls of average soup. Remember: a reward model is a copy of the judges, and the model will find every place where the copy is wrong.
+
 ## Concept
 
 Examples show the model *one* good answer. But for most questions there are many good answers and many bad ones, and it is much easier for a person to say which of two answers is better than to write the perfect one. **Reinforcement learning from human feedback** (RLHF) uses exactly this. People compare answers. A **reward model** learns to predict their choice and gives every answer a score. Then the language model is trained to write answers with high scores, without moving too far from where it started.

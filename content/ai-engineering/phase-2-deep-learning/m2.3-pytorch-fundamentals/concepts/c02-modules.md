@@ -4,6 +4,10 @@ title: "nn.Module: building models that know their own parts"
 minutes: 60
 ---
 
+## In plain words
+
+A good store keeper has an inventory book, and everything in the store is written in it. When the owner asks to count the stock, move it to a new shop, or take a photo of it for insurance, the book makes that easy. An `nn.Module` is that inventory book for a model: it lists every weight, so training, saving and moving work without extra effort. But goods left in an unmarked box at the back are never counted and never moved. The one thing to remember: a weight that is not registered is a weight that is never trained.
+
 ## Concept
 
 A model needs to keep track of its weights: to train them, move them to a GPU, save them and switch between training and prediction. `nn.Module` does this bookkeeping. You create the parts in `__init__`, describe the calculation in `forward`, and PyTorch finds every weight inside, however deeply it is nested. The catch: it only finds the parts you register in the way it expects. A part it cannot see is never trained, and nobody tells you.

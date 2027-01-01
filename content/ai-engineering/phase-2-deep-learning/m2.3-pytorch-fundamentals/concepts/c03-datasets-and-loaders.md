@@ -4,6 +4,10 @@ title: "Dataset and DataLoader: feeding the model"
 minutes: 60
 ---
 
+## In plain words
+
+A restaurant kitchen has a store room and a waiter. The store room knows how many dishes are possible and can fetch any one of them by number. The waiter decides the order, carries several plates at once, and keeps the tables busy. A Dataset is the store room and a DataLoader is the waiter. If the waiter always serves in the same order, the same tables always wait longest, and a model trained that way learns the order instead of the food. The one thing to remember: look at one batch with your own eyes before you train on thousands.
+
 ## Concept
 
 Training needs a steady supply of random batches. PyTorch splits this job in two. A **Dataset** answers two questions: how many examples are there, and what is example number `i`? A **DataLoader** does the rest: it shuffles, collects examples into batches, and can prepare them in the background. You write the first, usually in twenty lines, and configure the second. Many "model problems" are really data-feeding problems, so this is worth learning well.

@@ -4,6 +4,10 @@ title: "Schedules, warmup and clipping: start gently, land softly"
 minutes: 60
 ---
 
+## In plain words
+
+A danfo driver leaving the park in the morning starts slowly, because the engine is cold and the road is crowded. On the expressway he goes fast. Near the last bus stop he slows down again, so he can stop exactly at the right place. A learning rate schedule drives a training run the same way: a gentle start, a fast middle and a soft landing. Gradient clipping is the seat belt: when the bus hits a pothole, it keeps the passengers in their seats. The one thing to remember: start gently, land softly, and never let one bad bump throw the whole run.
+
 ## Concept
 
 One learning rate is rarely right for a whole run. At the start the network is random and fragile, so large steps can wreck it. In the middle you want to move fast. At the end you want small steps to settle into the valley. A **schedule** changes the learning rate over time: a short **warmup** upward, then a slow **decay** downward. **Gradient clipping** is a seat belt: when a single batch gives a huge gradient, it limits the damage.

@@ -18,24 +18,29 @@ prerequisites:
 plan:
   - day: 1
     title: Rolling down the valley
-    focus: Run plain SGD and SGD with momentum on the same bowl and draw both paths.
+    focus: Run plain SGD and SGD with momentum on the same bowl and draw both paths. Then scale the inputs and watch the ravine turn into a round bowl.
     concepts: [c01]
-    exercises: [e01-optimizers]
+    exercises: [e01-optimizers, e05-scale-before-you-descend]
   - day: 2
     title: A step size for every weight
-    focus: "Follow Adam's numbers for three steps by hand, then compare with the code."
+    focus: "Follow Adam's numbers for three steps by hand, then compare with the code. Then see why L2 in Adam is not weight decay."
     concepts: [c02]
+    exercises: [e06-l2-or-weight-decay]
   - day: 3
     title: Start gently, land softly
-    focus: Add warmup, a schedule and clipping, then sweep the learning rate and find where training breaks.
+    focus: Add warmup, a schedule and clipping, then sweep the learning rate and find where training breaks. Build the alarm that spots a bad batch.
     concepts: [c03]
-    exercises: [e02-schedule-and-clipping, e03-learning-rate-sweep]
+    exercises: [e02-schedule-and-clipping, e03-learning-rate-sweep, e07-gradient-norm-alarm]
   - day: 4
     title: Keep every layer in range
     focus: Watch activations grow or vanish with bad initialisation, and fix them with normalisation.
     concepts: [c04]
     exercises: [e04-normalization]
   - day: 5
+    title: A fair judge
+    focus: Write the code that turns sweeps over seeds into a table and an honest sentence, before you have any results to be proud of.
+    exercises: [e08-fair-comparison]
+  - day: 6
     title: "The project: which optimizer wins?"
     focus: Compare optimizers fairly, with the same budget and several seeds, and say which wins and by how much.
     project: true
@@ -46,6 +51,46 @@ videos:
     youtube_id: P6sfmUTpUmc
     duration: about 2 h
     why: Watch activations and gradients misbehave and get repaired, one at a time. Best after lesson 4.
+    use_with: [c04]
+  - title: "Stochastic Gradient Descent, Clearly Explained!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: vMh0zPT0tLI
+    why: "Why a random mini-batch is enough to walk downhill. Watch it before lesson 1."
+    use_with: [c01]
+  - title: "Gradient Descent With Momentum (C2W2L06)"
+    channel: DeepLearningAI
+    youtube_id: k8fTYJPd3_I
+    why: "Andrew Ng on the ravine and the rolling ball of lesson 1, in ten minutes."
+    use_with: [c01]
+  - title: "Adam Optimization Algorithm (C2W2L08)"
+    channel: DeepLearningAI
+    youtube_id: JXQT_vxqwIs
+    why: "Momentum plus a step size per weight, with the bias correction. Watch it before following example 8 by hand."
+    use_with: [c02]
+  - title: "Learning Rate Decay (C2W2L09)"
+    channel: DeepLearningAI
+    youtube_id: QzulmoOg2JE
+    why: "Why the steps should shrink near the end, and several ways to do it. Lesson 3 adds warmup in front."
+    use_with: [c03]
+  - title: "Normalizing Inputs (C2W1L09)"
+    channel: DeepLearningAI
+    youtube_id: FDCfw-YqWTE
+    why: "The round bowl and the stretched one, exactly the picture of exercise E05."
+    use_with: [c01, c04]
+  - title: "Vanishing/Exploding Gradients (C2W1L10)"
+    channel: DeepLearningAI
+    youtube_id: qhXZsFVxGKo
+    why: "The chain of multiplications from lesson 4, and why it blows up or dies out."
+    use_with: [c04]
+  - title: "Normalizing Activations in a Network (C2W3L04)"
+    channel: DeepLearningAI
+    youtube_id: tNIpEZLv_eg
+    why: "Batch normalization from the inside. Watch it before exercise E04."
+    use_with: [c04]
+  - title: "Why Does Batch Norm Work? (C2W3L06)"
+    channel: DeepLearningAI
+    youtube_id: nUUqwaxLnWs
+    why: "A short explanation of what batch norm fixes, and why it behaves differently in training and prediction."
     use_with: [c04]
 resources:
   - title: Why Momentum Really Works (Distill)
@@ -60,12 +105,37 @@ resources:
     url: https://arxiv.org/abs/1711.05101
     type: paper
     why: Why L2 and weight decay differ in Adam. The abstract, section 2 and the algorithm box are enough.
+  - title: "Dive into Deep Learning, chapter 9: Optimization Algorithms"
+    url: https://d2l.ai/chapter_optimization/index.html
+    type: free book
+    why: "Gradient descent, mini-batches, momentum, Adam and AdamW, and schedules, each with code and plots. The long version of lessons 1 to 3."
+    use_with: [c01, c02, c03]
+  - title: "CS231n notes, Neural Networks Part 3: Learning and Evaluation"
+    url: https://cs231n.github.io/neural-networks-3/
+    type: course notes
+    why: "Gradient checks, sanity checks, how to read the loss curve, and the update rules side by side. Read the parts on babysitting the learning process."
+    use_with: [c01, c02, c03]
+  - title: "CS231n notes, Neural Networks Part 2: Setting up the Data and the Loss"
+    url: https://cs231n.github.io/neural-networks-2/
+    type: course notes
+    why: "Data preprocessing on training rows only, weight initialisation and batch normalization. Read it with lesson 4 and exercise E05."
+    use_with: [c04]
 github_examples:
   - title: google-research/tuning_playbook
     url: https://github.com/google-research/tuning_playbook
     type: guide
     why: The whole playbook in one file. The part on fair comparisons matches your project.
-related_practice: []
+related_practice:
+  - title: "keras (01 Edu AI subject, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/keras
+    type: extra practice, half a day, Keras or PyTorch
+    why: "Exercise 4 trains the same network twice, before and after scaling the inputs. Do it in PyTorch with Adam, and compare the curves with exercise E05 here."
+    use_with: [c01, c04]
+  - title: "keras-2 (01 Edu AI subject, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/keras-2
+    type: extra practice, half a day, Keras or PyTorch, pandas
+    why: "Exercise 2 is a regression on car data with a scaler fitted on the training rows. Train it with two optimizers and a learning-rate sweep, as in exercise E03."
+    use_with: [c03, c04]
 project:
   title: Which Optimizer Wins?
   hours_budget: 4
