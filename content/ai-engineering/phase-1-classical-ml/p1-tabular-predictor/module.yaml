@@ -30,7 +30,27 @@ plan:
     focus: Open the test set once, write the report and the model card, and read them as a stranger would.
     concepts: [c02]
     project: true
-videos: []
+videos:
+  - title: ROC and AUC, Clearly Explained!
+    channel: StatQuest with Josh Starmer
+    youtube_id: 4jRBRDbJemM
+    why: How a ranking is scored at every threshold, and why a few visits at the top matter more than the average. Watch it before you choose the metric on day 1, then ask why this project uses average precision instead.
+    use_with: [c01]
+  - title: "StatQuest: Logistic Regression"
+    channel: StatQuest with Josh Starmer
+    youtube_id: yIYKR4sgzI8
+    why: The model that the reference solution uses. A quick refresher before day 2, so that you can explain its risk scores to the manager.
+    use_with: [c01]
+  - title: "Machine Learning Fundamentals: Cross Validation"
+    channel: StatQuest with Josh Starmer
+    youtube_id: fSytzGwwBVw
+    why: Folds, and why every score needs data the model never saw. In this project the folds are months, so keep the order of time.
+    use_with: [c01]
+  - title: "A Chat with Andrew on MLOps: From Model-centric to Data-centric AI"
+    channel: DeepLearningAI
+    youtube_id: 06-AZXmwHjo
+    why: Why an hour on the messy export usually beats an hour on the model. Watch it before you write DATA_NOTES.md.
+    use_with: [c01, c02]
 resources:
   - title: Model Cards for Model Reporting (the original paper)
     url: https://arxiv.org/abs/1810.03993
@@ -40,12 +60,32 @@ resources:
     url: https://scikit-learn.org/stable/common_pitfalls.html
     type: official docs
     why: Re-read it just before you build the pipeline.
+  - title: "Rules of Machine Learning (Martin Zinkevich, Google)"
+    url: https://developers.google.com/machine-learning/guides/rules-of-ml
+    type: guide
+    why: Forty-three rules from building real systems at Google. The first dozen (start simple, get the pipeline right, measure before you improve) are this project's order of work.
+    use_with: [c01]
+  - title: Hugging Face, Model Cards
+    url: https://huggingface.co/docs/hub/model-cards
+    type: official docs
+    why: What a model card holds in practice today (intended use, limits, training data, evaluation), with a template. Compare it with the card of guide 2 before you write yours.
+    use_with: [c02]
 github_examples: []
 related_practice:
   - title: credit-scoring (01 Edu AI subject, in your learning-platform repo)
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/credit-scoring
-    type: extra practice
+    type: optional extra project, 1 to 2 weeks, a large Kaggle dataset
     why: A similar problem at a larger scale. A good second portfolio project once this one has passed.
+  - title: "Kaggle Titanic (01 Edu AI subject, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/kaggle-titanic
+    type: optional extra project, 2 to 3 days, Kaggle account
+    why: "A small, famous table with missing values and a public leaderboard. Use it to practise this project's order of work in a short time: baseline first, one pipeline, cross-validation instead of the leaderboard, and a one-page report."
+    use_with: [c01]
+  - title: "Forest Cover Type Prediction (01 Edu AI subject, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/forest-cover-type-prediction
+    type: optional extra project, 3 to 5 days, scikit-learn
+    why: "Seven classes from map data, with a test set you only open on the last day, as in this project. Good practice in feature engineering (distances and differences) and in model selection that you can repeat."
+    use_with: [c01, c02]
 project:
   title: Tabular Predictor
   hours_budget: 8

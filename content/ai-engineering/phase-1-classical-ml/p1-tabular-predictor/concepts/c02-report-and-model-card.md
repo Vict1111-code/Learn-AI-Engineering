@@ -4,6 +4,10 @@ title: "The report and the model card: being believed"
 minutes: 30
 ---
 
+## In plain words
+
+When a mechanic finishes a job, the owner wants one sentence: is the car safe, what did it cost, and what should I watch? The next mechanic wants the service book: what was changed, and what must not be done. Your report is the first, for the manager. Your model card is the second, for whoever runs or checks the model later. Both fit on one page. Remember: if a busy reader cannot act on your page in two minutes, the work is not finished.
+
 ## Concept
 
 Your code will be read by a few engineers. Your report decides whether anything happens. A **report** answers a manager's question: what should we do, what will it bring, and what could go wrong? A **model card** answers a different reader, the person who has to run or check the model later: what is it for, how was it tested, and where must it not be used? Both are one page. Both are also what a recruiter opens first in your repository.

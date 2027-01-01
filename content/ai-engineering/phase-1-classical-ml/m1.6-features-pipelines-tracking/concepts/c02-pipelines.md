@@ -4,6 +4,10 @@ title: "Pipelines: one object, no leaks"
 minutes: 60
 ---
 
+## In plain words
+
+A baker follows one recipe card: sift, weigh, mix, bake, always in that order. If the baker tasted the customers' cakes to decide how much sugar the recipe needs, the recipe would be cheating. A pipeline is the recipe card for data. Every step that learns something, such as the middle value used to fill gaps or the average used for scaling, learns it from the training rows only, and is then applied the same way to new rows. Because it is one object, nobody can forget a step or run them in the wrong order. Remember: anything that learns from data goes inside the pipeline.
+
 ## Concept
 
 Preparation steps learn from data too. An imputer learns medians, a scaler learns means, a feature selector learns which columns look useful. If they learn from rows that you later test on, your score is a fantasy. A **pipeline** ties the preparation steps and the model into one object with one `fit` and one `predict`. Fit it on training rows and every step learns from training rows only. Use it in production and the same steps run in the same order. You build a small one in Exercise E03.

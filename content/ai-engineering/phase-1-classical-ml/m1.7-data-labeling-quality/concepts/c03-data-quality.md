@@ -4,6 +4,10 @@ title: "Data quality: checks that run before the model does"
 minutes: 55
 ---
 
+## In plain words
+
+A fuel station checks every tanker before pumping its load into the tanks: the right fuel, the right amount, no water. Models never complain about bad data; they quietly learn from it. Data checks are the station's checks for every new file: the right types, sensible ranges, no copies, and numbers that look like last week's. Copies are the sneakiest problem: if the same record is in training and in testing, the test becomes an open-book exam. Remember: check the data at the door, every time, before the model sees it.
+
 ## Concept
 
 Models do not crash on bad data. They quietly learn from it. A price in the wrong unit, a file loaded twice, or a column that stopped updating in March produces a model that trains without errors and is wrong in production. **Data checks** are tests for data: they run every time new data arrives and stop the pipeline when something is off. This lesson covers what to check, the duplicate problem that inflates scores, and the short document that should travel with every dataset.

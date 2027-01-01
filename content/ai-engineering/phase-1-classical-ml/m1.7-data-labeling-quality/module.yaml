@@ -19,7 +19,7 @@ plan:
     title: What is the right answer?
     focus: Write a labelling guide for five tickets, give it to someone else, and see where you disagree.
     concepts: [c01]
-    exercises: [e01-annotator-agreement, e02-combine-votes]
+    exercises: [e01-annotator-agreement, e07-weighted-kappa, e02-combine-votes]
   - day: 2
     title: Wrong labels you already have
     focus: Let a model point at labels it disagrees with, then check twenty of them yourself.
@@ -29,8 +29,13 @@ plan:
     title: Checks before the model
     focus: "Write the checks that stop bad data at the door: types, ranges, duplicates and empty values."
     concepts: [c03]
-    exercises: [e04-data-checks]
+    exercises: [e04-data-checks, e08-join-audit]
   - day: 4
+    title: Copies that cross the split
+    focus: Find the tickets that are the same complaint written twice, group them, and split by group so that no copy is on both sides.
+    concepts: []
+    exercises: [e05-near-duplicates, e06-split-by-group]
+  - day: 5
     title: "The project: the ticket label audit"
     focus: Audit the support ticket labels, fix what you can prove, and report how much the model improved.
     project: true
@@ -41,6 +46,26 @@ videos:
     duration: about an hour per lecture
     why: Two lectures from the people behind confident learning. Watch "Label Errors" before concept 2 and "Dataset Creation and Curation" with concept 1.
     use_with: [c01, c02]
+  - title: "MIT DCAI Lecture 2: Label Errors and Confident Learning"
+    channel: Students for Open and Universal Learning (the MIT Data-Centric AI course)
+    youtube_id: dWXyu2e4yfk
+    why: The lecture behind lesson 2, from the people who wrote the method. It is the video of the 2024 course page linked above.
+    use_with: [c02]
+  - title: "MIT DCAI Lecture 5: Dataset Creation and Curation"
+    channel: Students for Open and Universal Learning (the MIT Data-Centric AI course)
+    youtube_id: wUpliyDY8_E
+    why: How labelled datasets are made and curated, including labels collected from many workers. Watch it with lesson 1 and Exercise E02.
+    use_with: [c01]
+  - title: "MIT DCAI Lecture 4: Class Imbalance, Outliers, and Distribution Shift"
+    channel: Students for Open and Universal Learning (the MIT Data-Centric AI course)
+    youtube_id: 9oXniqJKTqQ
+    why: Rare classes, strange rows and data that changes over time, the problems behind the checks of lesson 3.
+    use_with: [c03]
+  - title: "A Chat with Andrew on MLOps: From Model-centric to Data-centric AI"
+    channel: DeepLearningAI
+    youtube_id: 06-AZXmwHjo
+    why: Andrew Ng's well-known talk on why consistent labels often beat a better model. It is the argument of this whole module, with real cases.
+    use_with: [c01, c03]
 resources:
   - title: Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks
     url: https://arxiv.org/abs/2103.14749
@@ -54,12 +79,32 @@ resources:
     url: https://huggingface.co/learn/cookbook/issues_in_text_dataset
     type: tutorial
     why: The method of concept 2 applied to real text with a ready-made library.
+  - title: "Interrater reliability: the kappa statistic (McHugh, 2012)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/3402032
+    type: paper, free to read
+    why: A short, clear article on what kappa means, why percent agreement misleads, and how to read a value such as 0.6. Read it after Exercise E01.
+    use_with: [c01]
+  - title: Datasheets for Datasets (Gebru and others)
+    url: https://arxiv.org/abs/1803.09010
+    type: paper
+    why: Where the one-page dataset document of lesson 3 comes from. Its list of questions is the outline for the DATASHEET.md of the project.
+    use_with: [c03]
 github_examples:
   - title: cleanlab/cleanlab
     url: https://github.com/cleanlab/cleanlab
     type: library
     why: Mature, tested version of Exercise E03. Compare its results with yours in the project.
-related_practice: []
+related_practice:
+  - title: "Data wrangling with Pandas (01 Edu AI subject, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/data-wrangling-with-pandas
+    type: exercises, half a day, pandas
+    why: "Exercises 2 and 3 are joins. After Exercise E08, do them with pandas and count the rows before and after each merge; merge's validate option (for example validate=\"one_to_one\") is the safe join of E08."
+    use_with: [c03]
+  - title: "Kaggle Titanic (01 Edu AI subject, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/kaggle-titanic
+    type: project, 2 to 3 days, pandas and scikit-learn
+    why: "A small real dataset with missing ages, cabins and fares. Before you model, write the checks of lesson 3 for it, and a one-page datasheet. Read the subject's part on cheating: leaderboard scores far above 85% usually come from copied answers, and they teach nothing."
+    use_with: [c03]
 project:
   title: Support Ticket Label Audit
   hours_budget: 3

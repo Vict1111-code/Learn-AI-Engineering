@@ -4,6 +4,10 @@ title: "Labels: deciding what the right answer is"
 minutes: 60
 ---
 
+## In plain words
+
+Ask three market inspectors to mark stalls as clean or dirty, and they will disagree unless they share a clear rule book. A model learns from whatever the inspectors wrote down, confusion included. So you write the rules, try them on a small pile first, and measure how often people agree beyond what luck would give. When almost every stall is clean, two lazy inspectors who mark everything clean still agree most of the time. Remember: clear rules, and agreement measured beyond chance, come before any model.
+
 ## Concept
 
 A supervised model learns whatever the labels say. If the labels are vague or inconsistent, the model learns to be vague and inconsistent, and no algorithm can repair that. **Labeling** is the work of attaching the right answer to each example. It is not a chore to hand off and forget: it is where you decide what the product actually means by "urgent", "spam" or "good answer". This lesson covers writing instructions people can follow, measuring whether they agree, and combining several opinions into one label. The same skills return later in the course, when you judge the answers of language models.
