@@ -4,6 +4,10 @@ title: "Positions: who stands where"
 minutes: 60
 ---
 
+## In plain words
+
+Pour the words of a sentence into a bag and shake it. "Ada pays Musa" and "Musa pays Ada" give the same bag, yet they mean very different things for Ada's wallet. Attention on its own only sees the bag. So each word gets a stamp that says where it stands, like a seat number on a ticket. Today's models often turn each word's numbers a little further for each step along the sentence, so that the distance between two words shows in how far apart they are turned. Remember this: without positions, the model cannot tell word order at all.
+
 ## Concept
 
 Attention compares contents. It does not know *where* a token is. Without help, "Ada pays Musa" and "Musa pays Ada" give each word exactly the same result. So the position has to be put into the numbers. There are three common ways: a learned vector for each position, a fixed pattern of waves, and turning the vectors by an angle.

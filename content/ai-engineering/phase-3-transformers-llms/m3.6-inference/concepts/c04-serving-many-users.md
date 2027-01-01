@@ -4,6 +4,10 @@ title: "Serving many users: batches, memory and context windows"
 minutes: 60
 ---
 
+## In plain words
+
+A danfo bus in Lagos costs almost the same to drive with two passengers or with fourteen, so the driver waits until it is full. Each passenger waits a little longer, but the bus carries many more people per trip. A GPU serving a model is like that bus: a step costs about the same for one user or for dozens, so the server puts many requests into one batch. The trick of modern servers is to let a new passenger board as soon as someone gets off, instead of waiting for the whole bus to empty. Remember: bigger batches serve more users, and each user waits a little longer, so you choose the balance on purpose.
+
 ## Concept
 
 One user wants the fastest answer. A company wants to serve as many users per GPU as possible. Putting more requests into a batch serves more users at once, and each one waits a little longer. The memory for their caches decides how many fit at all. And the context window, the largest number of tokens a model may see, decides how much memory each one may take.

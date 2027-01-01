@@ -4,6 +4,10 @@ title: "Seven papers, one story, and how to write the summaries"
 minutes: 45
 ---
 
+## In plain words
+
+The papers of this module are like the chapters of one family history. One paper built the house (the Transformer), the next ones made it much bigger and learned how big it should be, later ones taught it manners, and the last one made it serve many guests at once. Each chapter answers a problem that an earlier chapter left open. Reading them as one story helps you remember each one and see why it was written. Remember: for every paper, ask which earlier problem it answers and which new problem it leaves.
+
 ## Concept
 
 The seven papers are not a random reading list. Read in order, they tell how today's language models came to be: an architecture, the discovery that size buys abilities, the rules for spending compute, the methods that make a model follow instructions, a way to get better answers by prompting, and a way to serve all of this to many users. Each summary is short, but together they are your map of the field.
