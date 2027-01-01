@@ -4,6 +4,10 @@ title: "Attention: queries, keys and values"
 minutes: 70
 ---
 
+## In plain words
+
+Picture a busy bus park. Each driver shouts where the bus is going, and each passenger listens for the place they need. A passenger walks mostly to the driver whose shout fits the trip, a little to the others, and not at all to the ones that do not fit. Attention works the same way: every word asks a question, every word offers a label, and each word collects information mostly from the words whose label fits its question. The shares always add up to one whole. Remember this: attention is a weighted average, where the fit between question and label decides the weights.
+
 ## Concept
 
 The word "bank" means something else beside "river" than beside "loan". Your embeddings from Module 2.5 give it one vector for all cases. **Attention** repairs this: every token looks at the other tokens, decides which of them matter, and takes information from them.

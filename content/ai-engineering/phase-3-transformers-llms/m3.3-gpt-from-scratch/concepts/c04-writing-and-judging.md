@@ -4,6 +4,10 @@ title: Writing text, and judging it honestly
 minutes: 50
 ---
 
+## In plain words
+
+Writing with a model is like a game where a friend tells a story one word at a time. After each word, the friend looks at the list of possible next words and picks one. If the friend always picks the safest word, the story goes in circles. If the friend picks wildly, it turns into nonsense. The temperature is the dial between the two. Remember this: the same model can write dull, lively or silly text, depending only on how you choose the next word.
+
 ## Concept
 
 The model gives probabilities for one token. To write a text, you choose one, put it at the end, and ask again. A text of 200 tokens is 200 questions. How you choose decides whether the text is dull, lively or nonsense. The model stays the same.

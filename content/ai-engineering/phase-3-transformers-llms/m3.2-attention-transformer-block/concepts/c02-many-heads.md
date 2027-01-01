@@ -4,6 +4,10 @@ title: "Many heads, and a machine that copies"
 minutes: 60
 ---
 
+## In plain words
+
+A newspaper does not send one reporter to a big football match. One watches the ball, one watches the coach, and one talks to the fans. At the end, the editor puts their notes side by side into one story. The heads of attention are those reporters: each one looks at the same sentence for something different, and a last step joins what they found. Remember this: more heads means more ways of looking at the same words at the same time, not more words.
+
 ## Concept
 
 One attention layer gives each token one mixture. But a word may need several things at the same time: the word before it, its subject, and the place where it appeared last. So the vector is cut into parts, and each part has its own small attention with its own queries, keys and values. These are the **heads**. At the end, their answers are put side by side again and mixed by one more matrix.

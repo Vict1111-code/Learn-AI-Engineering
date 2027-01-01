@@ -4,6 +4,10 @@ title: "Data, windows and a loss that can be compared"
 minutes: 60
 ---
 
+## In plain words
+
+A teacher covers the next word of a story with one hand and asks the class to guess it. Then the hand moves one word on, and the teacher asks again. The story itself holds every right answer, so nobody has to mark anything by hand. To compare two classes fairly, the teacher must give them the same story and count the same way, for example mistakes per letter, not per word. Remember this: the text is its own answer key, and a loss only means something when you know what it is counted per.
+
 ## Concept
 
 The training text is one very long row of token numbers. You cut windows out of it. For each window, the right answer is the same window moved by one place. Nobody has to label anything: the text itself is the teacher.

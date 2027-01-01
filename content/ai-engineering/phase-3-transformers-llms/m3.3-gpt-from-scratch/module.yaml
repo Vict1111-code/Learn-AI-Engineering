@@ -18,14 +18,14 @@ prerequisites:
 plan:
   - day: 1
     title: From a block to a model
-    focus: Stack blocks, add embeddings and the output layer, and count the parameters.
+    focus: Count the parameters of every configuration on paper first (E05), then stack blocks, add embeddings and the output layer.
     concepts: [c01]
-    exercises: [e01-the-model]
+    exercises: [e01-the-model, e05-count-the-gpt]
   - day: 2
     title: Data and windows
-    focus: Cut text into windows and work out the loss a model that guesses at random would get.
+    focus: Cut text into windows and work out the loss a model that guesses at random would get. Then build the counting baseline that your GPT must beat.
     concepts: [c02]
-    exercises: [e02-windows-and-loss]
+    exercises: [e02-windows-and-loss, e06-next-token-loss, e07-bigram-baseline]
   - day: 3
     title: The training run
     focus: Add the learning rate schedule, clipping and evaluation, then train for real.
@@ -40,8 +40,9 @@ plan:
     focus: Train your GPT on the text you chose, with checkpoints and a fixed seed.
   - day: 6
     title: The project, write and judge
-    focus: Generate text, compare it with the baselines fairly, and write down what it learned and what it did not.
+    focus: Build the sampling dials, generate text, measure how much it repeats, compare it with the baselines fairly, and write down what it learned and what it did not.
     concepts: [c04]
+    exercises: [e08-the-sampling-dial]
     project: true
 videos:
   - title: "Let's build GPT: from scratch, in code, spelled out."
@@ -51,6 +52,29 @@ videos:
     duration: about 2 h
     why: Watch it completely now. Write your own version first, and then compare decision by decision.
     use_with: [c01, c03]
+  - title: Decoder-Only Transformers, ChatGPTs specific Transformer, Clearly Explained!!!
+    channel: StatQuest with Josh Starmer
+    youtube_id: bQ5BoolX9Ag
+    why: The model of lesson 1, a decoder-only transformer, taken apart with small numbers. Watch it before E01.
+    use_with: [c01]
+  - title: "The spelled-out intro to language modeling: building makemore"
+    channel: Andrej Karpathy
+    youtube_id: PaCmpygFfXo
+    duration: about 2 h
+    why: The first hour builds the counting bigram model of E07 and its loss, step by step. It is the baseline your GPT must beat.
+    use_with: [c02]
+  - title: "Transformers, the tech behind LLMs | Deep Learning Chapter 5"
+    channel: 3Blue1Brown
+    youtube_id: wjZofJX0v4M
+    duration: about 27 min
+    why: The end of the video shows the unembedding, the softmax and the temperature, the last steps of your model and the dial of lesson 4.
+    use_with: [c01, c04]
+  - title: "[1hr Talk] Intro to Large Language Models"
+    channel: Andrej Karpathy
+    youtube_id: zjkBMFhNj_g
+    duration: about 1 h
+    why: What your small GPT becomes at a very large scale, and what it still cannot do. Good for the honest part of your model card.
+    use_with: [c04]
 resources:
   - title: Language Models are Unsupervised Multitask Learners
     url: https://www.gwern.net/docs/ai/gpt/2019-radford.pdf
@@ -60,12 +84,32 @@ resources:
     url: https://arxiv.org/abs/2305.07759
     type: paper
     why: Small models can write sensible texts if the training text is simple enough. A good idea for your own next experiment.
+  - title: "Hugging Face blog: How to generate text"
+    url: https://huggingface.co/blog/how-to-generate
+    type: article
+    why: Greedy search, beam search, temperature, top-k and top-p, each with an example. The longer version of E08.
+    use_with: [c04]
+  - title: "Dive into Deep Learning: Language Models"
+    url: https://d2l.ai/chapter_recurrent-neural-networks/language-model.html
+    type: free book
+    why: Counting models, smoothing and perplexity in one short section, with code. Read it with E06 and E07.
+    use_with: [c02]
+  - title: "Speech and Language Processing (Jurafsky and Martin), chapter on n-gram language models"
+    url: https://web.stanford.edu/~jurafsky/slp3/
+    type: free book
+    why: The classic chapter on counting models, smoothing and perplexity. It explains why the bigram baseline needs smoothing.
+    use_with: [c02]
 github_examples:
   - title: karpathy/nanoGPT
     url: https://github.com/karpathy/nanoGPT
     type: project
     why: A complete training in two short files. The author now recommends its successor nanochat, but this one is easier to read.
-related_practice: []
+related_practice:
+  - title: neural-networks (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/neural-networks
+    type: extra practice, half a day, plain Python and NumPy
+    why: Its exercise on the log loss is E06 with two answers instead of a whole vocabulary. Check your function against scikit-learn's log_loss there, as the subject asks.
+    use_with: [c02]
 project:
   title: Your Own GPT
   hours_budget: 9
