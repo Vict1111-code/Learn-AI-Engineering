@@ -4,6 +4,10 @@ title: "Autograd: letting the computer do the chain rule"
 minutes: 75
 ---
 
+## In plain words
+
+A careful shop assistant writes every sale in a receipt book as it happens: this item, this price, this discount. At the end of the day, if the till is short, she can read the book backward and find exactly where the money went. Autograd keeps such a receipt book for your calculation. While the numbers move forward, it writes down every step. When you ask for the gradients, it reads the book backward and applies the rule for each step. The one thing to remember: autograd is not magic; it is a written record read backward.
+
 ## Concept
 
 Writing a backward pass by hand teaches you a lot, once. For a network with a hundred kinds of layers it would be slow and full of mistakes. **Autograd** (automatic differentiation) does it for you. While your code runs forward, it writes down every operation. Then it reads that list backward and applies the rule for each step. PyTorch, JAX and TensorFlow are all built around this idea. In Exercise E04 you build it for single numbers, and after that `loss.backward()` is never magic again.

@@ -4,6 +4,10 @@ title: "Adam and AdamW: a step size for every weight"
 minutes: 60
 ---
 
+## In plain words
+
+A tailor makes one suit for a tall customer and another for a short one. Giving everybody the same size would fit nobody well. Adam is a tailor for weights: it watches how big each weight's pushes usually are, and gives each weight a step that fits. Weights that are pushed hard all the time get calmer steps, and weights that are rarely pushed get bolder ones. AdamW adds a small, steady pull that keeps every weight from growing too large, and keeps that pull separate from the fitting. The one thing to remember: Adam gives every weight its own step size, and AdamW keeps the shrinking separate.
+
 ## Concept
 
 SGD uses one learning rate for every weight. But some weights get large gradients all the time, and others get tiny ones. **Adam** gives each weight its own step size. It keeps two running averages: the gradient (which way?) and the squared gradient (how large, usually?). It divides the first by the square root of the second. Every weight then moves by roughly the learning rate, whatever the size of its gradient. **AdamW** is Adam with a corrected way of keeping weights small, and it is the usual starting point for transformers.

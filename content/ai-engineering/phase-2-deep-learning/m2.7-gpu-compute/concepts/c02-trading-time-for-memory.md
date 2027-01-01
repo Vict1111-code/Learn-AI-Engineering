@@ -4,6 +4,10 @@ title: "Trading time for memory: accumulation and checkpointing"
 minutes: 60
 ---
 
+## In plain words
+
+A small pot cannot cook rice for fifty people at once, but it can cook five pots of ten, one after the other, and the guests get exactly the same meal. Gradient accumulation does that: small pieces of the batch, added up before the one update. Checkpointing is like not keeping every cooked dish on the table: you throw some away and cook them again when you need them. Both give the same result and cost only extra time. Remember: when memory is short, you can usually pay with time instead.
+
 ## Concept
 
 If the activations do not fit, you have two clean tricks. **Gradient accumulation**: send the batch through in small pieces and add up the gradients before the step. **Gradient checkpointing**: throw most activations away and compute them again when the backward pass needs them. Both give you *exactly* the same gradients as before (with one exception, batch norm), and both cost only time. They are independent, so you can combine them. Almost every large model is trained with at least one of them.

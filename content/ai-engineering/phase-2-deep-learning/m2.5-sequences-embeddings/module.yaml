@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   How text becomes numbers, and how a network reads in order. You learn word vectors in two ways, find out what they know
   and what they only seem to know, build a network that writes letter by letter, and run into the memory problem that made
-  attention necessary. Two exercises run in the browser and two on your own computer.
+  attention necessary. Six exercises run in the browser and two on your own computer.
 objectives:
   - Build a repeatable vocabulary and explain what an embedding table is and how it learns.
   - Train word vectors by counting and by skip-gram, and compare them with a fixed test.
@@ -19,17 +19,17 @@ plan:
     title: Text into numbers
     focus: Turn a paragraph into token ids and training pairs by hand before you write the code.
     concepts: [c01]
-    exercises: [e01-vocabulary-and-pairs]
+    exercises: [e01-vocabulary-and-pairs, e05-bag-of-words]
   - day: 2
     title: Meaning from neighbours
     focus: Count which words appear together, then train skip-gram and compare the nearest neighbours.
     concepts: [c02]
-    exercises: [e02-meaning-by-counting, e03-skip-gram]
+    exercises: [e02-meaning-by-counting, e03-skip-gram, e06-sentence-similarity]
   - day: 3
     title: Reading with a memory
     focus: Train a small network that writes letter by letter, and watch it learn to spell.
     concepts: [c03, c04]
-    exercises: [e04-char-rnn]
+    exercises: [e04-char-rnn, e07-rnn-by-hand, e08-fading-memory]
   - day: 4
     title: "The project: the embedding explorer"
     focus: Build the explorer, find three neighbours that make sense and one that does not, and explain why.
@@ -42,6 +42,37 @@ videos:
     duration: about 1 h 15 min
     why: A character-level language model with an embedding table, built live. Watch it after E04. It also prepares Project 2.
     use_with: [c01, c03]
+  - title: "The spelled-out intro to language modeling: building makemore"
+    channel: Andrej Karpathy
+    youtube_id: PaCmpygFfXo
+    duration: about 2 h
+    why: A letter-by-letter language model built from counts first, then as a tiny network. Watch the first hour before E07; it is also the first model of Project 2.
+    use_with: [c01, c03]
+  - title: Word Embedding and Word2Vec, Clearly Explained!!!
+    channel: StatQuest with Josh Starmer
+    youtube_id: viZrOnJclY0
+    why: Word vectors and skip-gram with negative sampling, drawn slowly. Watch it before E03.
+    use_with: [c01, c02]
+  - title: Recurrent Neural Networks (RNNs), Clearly Explained!!!
+    channel: StatQuest with Josh Starmer
+    youtube_id: AsNTP8Kwu80
+    why: One RNN unrolled step by step, with the same weights each time, and the reason the gradient vanishes or explodes. It is lesson 3 and E07 in pictures.
+    use_with: [c03, c04]
+  - title: Long Short-Term Memory (LSTM), Clearly Explained
+    channel: StatQuest with Josh Starmer
+    youtube_id: YCzL96nL7j0
+    why: The gates of an LSTM, one at a time, with numbers. Watch it with lesson 4 and the forget-bias part of E08.
+    use_with: [c04]
+  - title: Vanishing/Exploding Gradients (C2W1L10)
+    channel: DeepLearningAI
+    youtube_id: qhXZsFVxGKo
+    why: Andrew Ng shows why a long product of factors shrinks to nothing or blows up. Six minutes, the idea behind example 9 and E08.
+    use_with: [c04]
+  - title: Attention in transformers, step-by-step | Deep Learning Chapter 6
+    channel: 3Blue1Brown
+    youtube_id: eMlx5fFNoYc
+    why: The answer to the memory problem, with the best pictures there are. Watch it at the end of lesson 4, as a preview of Phase 3.
+    use_with: [c04]
 resources:
   - title: Understanding LSTM Networks
     url: https://colah.github.io/posts/2015-08-Understanding-LSTMs/
@@ -51,6 +82,21 @@ resources:
     url: https://arxiv.org/abs/1301.3781
     type: paper
     why: The original paper with skip-gram and the analogy test. Compare its amount of text with yours.
+  - title: Speech and Language Processing (Jurafsky and Martin), chapters on embeddings and RNNs
+    url: https://web.stanford.edu/~jurafsky/slp3/
+    type: free book
+    why: The standard NLP textbook, free as a draft. Its chapter on vector semantics and embeddings explains PPMI, cosine and word2vec with worked numbers; the chapter on RNNs and LSTMs fits lessons 3 and 4.
+    use_with: [c02, c03, c04]
+  - title: The Unreasonable Effectiveness of Recurrent Neural Networks
+    url: https://karpathy.github.io/2015/05/21/rnn-effectiveness/
+    type: article
+    why: Character RNNs trained on Shakespeare, Wikipedia and code, with a look inside single units. Read it after E04; it is also the starting point of Project 2.
+    use_with: [c03]
+  - title: "Stanford CS224N: Natural Language Processing with Deep Learning"
+    url: https://web.stanford.edu/class/cs224n/
+    type: free course
+    why: The slides and notes of the first lectures (word vectors, language models and RNNs) cover this whole module at university level.
+    use_with: [c01, c02, c03, c04]
 github_examples:
   - title: karpathy/nn-zero-to-hero
     url: https://github.com/karpathy/nn-zero-to-hero
@@ -60,7 +106,17 @@ related_practice:
   - title: natural-language-processing (01 Edu AI subject, in your learning-platform repo)
     url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/natural-language-processing
     type: extra practice
-    why: Classic text preparation, such as tokens, stop words and bag of words. Good practice before E01.
+    why: Classic text preparation, such as tokens, stop words and bag of words. Good practice before E01. E05 trains the same skill with NumPy instead of NLTK.
+  - title: natural-language-processing-with-spacy (01 Edu AI subject)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/natural-language-processing-with-spacy
+    type: extra practice, 1 day, needs spaCy and its models on your own computer
+    why: Ready-made word vectors, a heat map of cosine distances and sentence similarity by averaging. E06 trains the same idea with your own vectors. Skip the parts on named entities and part-of-speech tags for now.
+    use_with: [c02]
+  - title: "NLP and computer vision quest: nlp (01 Edu AI piscine)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/nlp
+    type: extra practice, 1 day, needs NLTK and scikit-learn
+    why: The same preprocessing and bag-of-words steps in the piscine's version, with a labelled tweet file. Good extra practice for E05.
+    use_with: [c01]
 project:
   title: The Embedding Explorer
   hours_budget: 4

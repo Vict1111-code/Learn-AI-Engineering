@@ -4,6 +4,10 @@ title: "Mixed precision: half the bits, handled with care"
 minutes: 60
 ---
 
+## In plain words
+
+Imagine writing prices in a notebook with only three digits per number. ₦1,250 is fine, but ₦0.0004 becomes 0, and ₦1,250 plus ₦0.0004 is still ₦1,250. Sixteen-bit numbers are such a small notebook: twice as fast and half the space, but very small numbers vanish and tiny changes are lost. Mixed precision writes most numbers in the small notebook, and keeps the important ones (the weights and the sums) in the big one. Remember: 16 bits are safe for most work, but the weights and their updates stay in 32 bits.
+
 ## Concept
 
 A `float32` number takes 32 bits. Networks rarely need so much accuracy. With 16 bits, the activations take half the space, less data has to travel, and modern GPUs calculate much faster with them. But 16 bits have limits: very small numbers become zero, very large ones become infinite, and adding a tiny number to a large one changes nothing. **Mixed precision** uses 16 bits where it is safe, and 32 where it matters. PyTorch decides this per operation. You need to know what it does, because when it goes wrong, it goes wrong silently.

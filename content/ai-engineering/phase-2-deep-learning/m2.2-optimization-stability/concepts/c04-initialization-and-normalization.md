@@ -4,6 +4,10 @@ title: "Initialization and normalization: keeping every layer in range"
 minutes: 75
 ---
 
+## In plain words
+
+Picture a message passed by whisper along a line of fifty people. If everyone speaks a little louder than they heard, the last person is shouting. If everyone speaks a little softer, the last person hears nothing. Good starting weights tell each person to speak at the same volume they heard. A normalization layer is like a helper halfway down the line who resets the volume to normal, again and again. The one thing to remember: keep the signal at a steady volume in every layer, and a deep network can learn.
+
 ## Concept
 
 A deep network is a long chain of multiplications. If each layer makes the numbers a little larger, they explode after fifty layers. If each makes them a little smaller, they vanish. Two tools keep them in a healthy range. **Initialization** chooses the size of the random starting weights so that the signal starts balanced. **Normalization layers** correct the numbers again and again while the network trains. Together they are a large part of the reason that very deep networks can be trained at all.

@@ -4,6 +4,10 @@ title: "Augmentation and transfer learning: more from few images"
 minutes: 75
 ---
 
+## In plain words
+
+A new worker at a fabric shop learns to recognise ankara prints. If the boss shows her each cloth only once, folded the same way, she learns the fold. If he shows the same cloth turned, shifted and under different lights, she learns the pattern itself. That is augmentation. Transfer learning is hiring someone who already worked at another cloth shop: she already knows threads and colours, and only has to learn your prices and names. The one thing to remember: change what should not matter, and borrow what someone else already learned, then check that both really helped.
+
 ## Concept
 
 Real projects rarely have a million labelled images. They have two hundred. Two methods help. **Augmentation** makes new training images from old ones: flip, shift, crop, change the light. The label stays the same, so the network learns what does *not* matter. **Transfer learning** begins with a network that was trained on another, larger dataset. It already knows edges, textures and shapes, and you only teach it the last step. Both are standard practice, and both can disappoint. This lesson shows you when.

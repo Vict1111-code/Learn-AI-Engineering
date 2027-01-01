@@ -4,6 +4,10 @@ title: "From text to vectors: the embedding table"
 minutes: 50
 ---
 
+## In plain words
+
+Think of a market where every trader wears a badge with a few numbers on it: how much they sell food, how much cloth, how close they are to the motor park. Traders who do similar business end up with similar badges, even though nobody planned it. An embedding gives every word such a badge, a short list of numbers, and training fills it in. The computer then works with the badges, never with the letters. Remember: a word's number is just its row in a table, and the row is learned from how the word is used.
+
 ## Concept
 
 A network can only calculate with numbers. So how do you give it the word "maize"? The first idea is to number the words: maize is 17, yam is 18, Lagos is 19. But then the network would think that yam lies halfway between maize and Lagos. The better idea is to give every word its own small list of numbers, for example 100 of them, and let training choose them. This list is an **embedding**. Words that behave alike end up with similar lists. Every language model begins with exactly this table.
