@@ -4,6 +4,10 @@ title: "Ship it: the final run, the report and the security review"
 minutes: 30
 ---
 
+## In plain words
+
+A good mechanic hands back your car with three things: how to drive it, what was fixed and what it cost, and what to watch out for. Your project ends the same way: a README so a stranger can run it, a REPORT with honest numbers from one final test, and a SECURITY review that says what could go wrong and why it does not. Nobody can trust a system they cannot run or check. The one thing to remember: a working assistant is only finished when someone else can run it, trust it and change it.
+
 ## Concept
 
 The last two hours turn a working assistant into something another engineer can **run, trust and change**. Three documents do that: a README that gets a stranger from a clone to a working demo, a REPORT that says what the assistant achieves and what it costs with evidence, and a SECURITY review that says what could go wrong and why it does not. `check_submission.py` checks the files exist and grades the final run; a reviewer reads them.
