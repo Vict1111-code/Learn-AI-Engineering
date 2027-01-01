@@ -4,6 +4,10 @@ title: "Keeping datasets honest: splits, leakage, versions and privacy"
 minutes: 55
 ---
 
+## In plain words
+
+A teacher who shows the class the exam questions the week before will get perfect marks and learn nothing about who understood. An eval set goes bad the same quiet way: someone tunes the system on the test questions, a test question slips into the examples in the prompt, or an answer goes out of date. Keep a practice set you may look at and a final set you only use to report. Give every version of the set a number, and remove people's private details before anyone shares it. Remember this: a test that has been seen is no longer a test.
+
 ## Concept
 
 An eval set loses its value in quiet ways. Someone tunes the prompt until the test cases pass, and the test set has become a training set. A few test questions also appear, slightly reworded, as few-shot examples in the prompt. Labels go stale when the refund policy changes. A dataset copied from production still contains customers' phone numbers. None of these break anything visibly; they just make the numbers lie. This lesson is about the habits that keep a dataset honest.

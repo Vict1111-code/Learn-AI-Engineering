@@ -4,6 +4,10 @@ title: Designing an LLM judge
 minutes: 50
 ---
 
+## In plain words
+
+When a school has too many exam scripts, it hires extra markers, and gives each marker a clear marking guide with worked examples. A model that grades another model is such an extra marker. It works best with one clear question to answer, pass or fail, a reason written before its verdict, and a correct answer to compare with. Treat it as a new marker on probation, not as the head examiner. Remember this: a model judge is only as good as the one clear question you give it.
+
 ## Concept
 
 An **LLM judge** is a model you prompt to grade another model's output. It can check things code cannot: whether an answer contradicts the policy, whether the tone fits a worried customer, whether a summary leaves out the main point. Judges are how most teams scale evaluation past what people can read.
