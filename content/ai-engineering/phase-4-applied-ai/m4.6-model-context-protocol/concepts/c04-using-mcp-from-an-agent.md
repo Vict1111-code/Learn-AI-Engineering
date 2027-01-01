@@ -4,6 +4,10 @@ title: "Using MCP from your own agent: connect, list, convert, route"
 minutes: 60
 ---
 
+## In plain words
+
+Picture a receptionist in an office building with many companies. Visitors ask for things, and the receptionist knows which floor handles which request, gives each service a clear name on the board, and carries messages up and answers back down. When your code is the host, it is that receptionist: it collects the tool lists from every server, labels them so two tools called "search" do not get mixed up, and sends each call to the right server. The one thing to remember: the host decides which tools the model even sees, and which server each call goes to.
+
 ## Concept
 
 Chat apps and IDEs are MCP hosts already, but you will often build the host yourself: a support agent, a research agent, a back-office tool. Then **your code** is the host. It starts or connects to each server, reads their tool lists, turns them into the tool format your model provider expects, passes the model's tool calls to the right server, and feeds the results back. It is the tool loop of Module 4.4, with the tool definitions and the tool code living in other programs.

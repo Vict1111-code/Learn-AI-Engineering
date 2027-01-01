@@ -7,7 +7,7 @@ summary: >
   patterns that solve most problems before an agent is needed, how agents plan and reason (ReAct, plan and execute,
   reflection), how they keep working memory lean and save task state so they survive crashes without repeating side
   effects, when several agents beat one and how orchestrators brief their workers, and how limits, human checkpoints,
-  sandboxes and trajectory evaluations make agents reliable. The four exercises run in the browser; the project is an agent
+  sandboxes and trajectory evaluations make agents reliable. The eight exercises run in the browser; the project is an agent
   that investigates a rise in complaints, reports the cause with evidence, and is scored over several scenarios and runs.
 objectives:
   - Choose between a workflow and an agent with four questions, and build chaining, routing, voting and evaluator loops.
@@ -38,6 +38,18 @@ videos:
     youtube_id: sal78ACtGTc
     why: Reflection, tool use, planning and multi-agent collaboration as four design patterns, with the evidence that iterating helps.
     use_with: [c02, c04]
+  - title: "What are AI Agents?"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=F8NKVhkZZWI
+    youtube_id: F8NKVhkZZWI
+    why: A short whiteboard talk on compound AI systems and agents that reason, act and observe. A gentle start before lesson 1.
+    use_with: [c01, c02]
+  - title: "How to Build a Multi Agent AI System"
+    channel: IBM Technology
+    url: https://www.youtube.com/watch?v=gUrENDkPw_k
+    youtube_id: gUrENDkPw_k
+    why: Several agents with their own jobs working on one task. Watch it with lesson 4 and ask whether one agent would have done.
+    use_with: [c04]
 resources:
   - title: "Building effective agents (Anthropic)"
     url: https://www.anthropic.com/engineering/building-effective-agents
@@ -84,19 +96,39 @@ resources:
     type: official docs
     why: "Agents as state graphs with persistence, resumption and human-in-the-loop steps, the framework version of lesson 3."
     use_with: [c03]
+  - title: "A practical guide to building agents (OpenAI)"
+    url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+    type: guide (PDF)
+    why: When to build an agent, single and multi-agent designs, handoffs and layered guardrails. Read it with lessons 4 and 5 and exercises 7 and 8.
+    use_with: [c04, c05]
+  - title: "Hugging Face AI Agents Course"
+    url: https://huggingface.co/learn/agents-course/unit0/introduction
+    type: free course
+    why: A free course from the idea of an agent to frameworks and a final project. Unit 1 matches lessons 1 and 2; do the framework units after this module.
+    use_with: [c01, c02]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "NLP (exercises 1 to 6: from lowercase to a preprocessing function)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-05-nlp-and-computer-vision/nlp
+    type: exercises, 2 hours, Python with NLTK (on your own computer)
+    why: "The text cleaning behind exercise 5's cheap router: lowercase, punctuation, tokens, stop words and stemming. Do it with NLTK, then compare its stemmer with the one-rule stemmer of exercise 5."
+    use_with: [c01]
+  - title: "NLP scraper"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/nlp-scraper
+    type: project, 2 to 3 days, Python, spaCy and scikit-learn (on your own computer)
+    why: "A fixed pipeline over news articles: entities, topic, sentiment, then a flag. It is a workflow, not an agent, which is lesson 1's point. Optional: choose a site whose terms allow scraping, or use a public news dataset."
+    use_with: [c01]
 plan:
   - day: 1
     title: Workflow or agent
-    focus: Lesson 1, Anthropic's article and Barry Zhang's talk. Exercise 1 builds the workflow patterns.
+    focus: Lesson 1, Anthropic's article and Barry Zhang's talk. Exercise 1 builds the workflow patterns; exercise 5 is the cheapest router there is.
     concepts: [c01]
-    exercises: [e01-workflow-patterns]
+    exercises: [e01-workflow-patterns, e05-sort-tickets-before-the-agent]
   - day: 2
     title: How agents decide
-    focus: Lesson 2, the ReAct paper's examples and Andrew Ng's talk. Exercise 2 is an agent with notes and a definition of done.
+    focus: Lesson 2, the ReAct paper's examples and Andrew Ng's talk. Exercise 2 is an agent with notes and a definition of done; exercise 6 runs a plan with one re-plan.
     concepts: [c02]
-    exercises: [e02-agent-with-notes]
+    exercises: [e02-agent-with-notes, e06-plan-then-execute]
   - day: 3
     title: Memory and state
     focus: Lesson 3. Exercise 3 makes a plan survive a crash without repeating an email.
@@ -104,9 +136,9 @@ plan:
     exercises: [e03-resume-after-a-crash]
   - day: 4
     title: Many agents, and reliable agents
-    focus: Lessons 4 and 5 and the multi-agent research article. Exercise 4 scores whole runs.
+    focus: Lessons 4 and 5 and the multi-agent research article. Exercise 7 checks hand-offs, exercise 8 puts the limits in code, and exercise 4 scores whole runs.
     concepts: [c04, c05]
-    exercises: [e04-score-trajectories]
+    exercises: [e04-score-trajectories, e07-hand-off-without-losing-facts, e08-limits-in-code]
   - day: 5
     title: The complaint investigator
     focus: Write the evaluator against the truth first, then build the agent and improve it one change at a time.

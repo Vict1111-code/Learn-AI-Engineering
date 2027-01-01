@@ -4,6 +4,10 @@ title: "Workflows and agents: what an agent is, and when you need one"
 minutes: 60
 ---
 
+## In plain words
+
+A workflow is a recipe card in a restaurant kitchen: the cook follows the same steps every time, and the owner wrote them. An agent is the head chef who is told "make something good from what is in the fridge" and decides each step after tasting the last one. The head chef can handle surprises, but costs more, is slower and is harder to check. Most dishes need only a recipe card. The one thing to remember: if you can write the steps down, write a workflow, and keep the agent for the jobs where you cannot.
+
 ## Concept
 
 In Module 4.4 the model called a tool or two and answered. An **agent** goes further: it is given a **goal** instead of a question, and it decides for itself, step by step, what to do next (which tool to call, what to read, when to stop) until the goal is reached. "Find out why customer complaints doubled this week and draft a summary for the manager" is an agent task: nobody can write the exact steps in advance, because each step depends on what the previous one found.

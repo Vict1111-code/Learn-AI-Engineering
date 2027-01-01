@@ -4,6 +4,10 @@ title: "Multi-agent systems: orchestrators, workers and handoffs"
 minutes: 55
 ---
 
+## In plain words
+
+A busy bus park has a manager who sends touts to find passengers for different routes, and each tout comes back with a short count, not the life story of every passenger. That is an orchestrator with workers. A call centre that transfers you from the front desk to billing is a handoff. More people can cover more ground at once, but every extra person costs money, and messages get lost when they are passed along. The one thing to remember: use several agents only when the job really splits into independent parts, and give each one a complete, clear brief.
+
 ## Concept
 
 A **multi-agent system** splits work across several model-driven components, each with its own instructions, tools and context. One common shape is an **orchestrator** that plans and delegates to **workers** (sub-agents), each working on a piece in its own clean context, and then combines what they return. Another is a **handoff**: a front-line agent passes the conversation to a specialist, the way a call centre transfers you to billing.
