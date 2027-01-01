@@ -32,9 +32,9 @@ await go(p, "/module/m0.1/c01"); await runFirst(p, "m0.1 c01 first example"); aw
 await go(p, "/module/m4.2"); await tab(p, "Examples");
 log.push(`m4.2 examples run buttons: ${await p.getByRole("button", { name: "▶ Run this example" }).count()}`);
 await runFirst(p, "m4.2 examples first"); await p.screenshot({ path: `${out}/08-m4.2-worked-example-run.png` });
-await go(p, "/module/m3.2/c02");
-log.push(`m3.2 c02 (PyTorch) run buttons: ${await p.getByRole("button", { name: "▶ Run this example" }).count()}`);
-await p.screenshot({ path: `${out}/09-m3.2-pytorch-lesson-no-run.png`, fullPage: true });
+await go(p, "/module/m2.3/c01");
+log.push(`m2.3 c01 (PyTorch) run buttons: ${await p.getByRole("button", { name: "▶ Run this example" }).count()}`);
+await p.screenshot({ path: `${out}/09-m2.3-pytorch-lesson-no-run-button.png`, fullPage: true });
 await go(p, "/module/bc02"); await p.screenshot({ path: `${out}/10-blockchain-bc02-daily-plan-for-comparison.png`, fullPage: true });
 const phone = await page(390, 844);
 await go(phone, "/module/m1.2"); await phone.screenshot({ path: `${out}/11-phone-m1.2-daily-plan.png`, fullPage: true });
