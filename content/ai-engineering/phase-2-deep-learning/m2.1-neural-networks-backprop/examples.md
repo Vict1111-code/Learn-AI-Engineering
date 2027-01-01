@@ -134,18 +134,19 @@ def rel_error(a, b):
 
 
 N = numeric(W)
-print(f"correct gradient:  largest relative error {rel_error(grad_right(W), N):.1e}")
+err = rel_error(grad_right(W), N)      # the last digits depend on the computer, so we only say how small it is
+print("correct gradient:  largest relative error", "below 1e-9" if err < 1e-9 else f"{err:.1e}")
 print(f"slope forgotten:   largest relative error {rel_error(grad_forgot_slope(W), N):.1e}")
 ```
 
 It prints:
 
 ```text
-correct gradient:  largest relative error 4.4e-10
+correct gradient:  largest relative error below 1e-9
 slope forgotten:   largest relative error 1.0e+00
 ```
 
-**Scenario.** The correct gradient agrees with the numeric one to about ten digits. The broken one has a relative error of 1.0, which means "nothing alike". Nothing crashed in either case, and the broken one would still train a little, as example 4 showed. *What if* the relative error were 1e-4? For float64 that is suspicious: look for a small mistake, such as a missing term at a ReLU kink or a wrong sign on one bias. Below 1e-7 you can trust the gradient.
+**Scenario.** The correct gradient agrees with the numeric one to at least nine digits. The broken one has a relative error of 1.0, which means "nothing alike". Nothing crashed in either case, and the broken one would still train a little, as example 4 showed. *What if* the relative error were 1e-4? For float64 that is suspicious: look for a small mistake, such as a missing term at a ReLU kink or a wrong sign on one bias. Below 1e-7 you can trust the gradient.
 
 ## Example 9. Four points that no straight line can split
 
