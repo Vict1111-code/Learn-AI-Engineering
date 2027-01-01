@@ -4,6 +4,10 @@ title: "Messages, roles and what a request really contains"
 minutes: 55
 ---
 
+## In plain words
+
+Think of ordering at a busy food canteen where the cook has no memory at all. Every time you go back to the counter, you must repeat the whole order from the start: who you are, what you asked for before, and what you want now. The note pinned above the counter, "no credit, pay first", is the system message: the house rules, written by the owner, not by the customer. The customer's words are the user messages, and the cook's earlier replies are the assistant messages. **Remember: the model only knows what you send it this time, so your code carries the whole conversation on every call.**
+
 ## Concept
 
 Every chat model API works the same way underneath: you send a list of **messages**, each with a **role**, and you get one new message back. The model remembers nothing between requests. A "conversation" is just your code sending the whole list again, with the last answer added. Once you see this, many things become clear: why long chats get expensive, why the system prompt matters so much, and why switching providers is mostly a matter of moving fields around.

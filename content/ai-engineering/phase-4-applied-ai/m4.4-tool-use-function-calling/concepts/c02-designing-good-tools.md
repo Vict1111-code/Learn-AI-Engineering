@@ -4,6 +4,10 @@ title: "Designing tools a model can use well"
 minutes: 60
 ---
 
+## In plain words
+
+Imagine leaving a new house-help a list of jobs written on a card, and then going out of reach for the day. If the card says "do the stuff in the kitchen", you will come home to surprises. If it says "wash the plates in the sink, not the glasses in the cupboard", you get what you wanted. A tool definition is that card: the model cannot call you to ask what you meant, so the name, the description and the arguments must say it all, briefly. **Remember: write every tool as if for a smart newcomer who cannot ask a single question.**
+
 ## Concept
 
 A model chooses and fills in tools the way a new colleague uses an unfamiliar internal API: by reading the names and the documentation, and guessing the rest. Clear tools get used correctly; vague ones get misused, called with invented arguments, or ignored. Designing tools for a model is ordinary API design with one twist: **your reader is a model that cannot ask you questions**, and every word of the definition costs tokens on every request.

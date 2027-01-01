@@ -7,7 +7,7 @@ summary: >
   at both major providers, how to design tools a model can use well, how to execute them safely with validation,
   ownership checks, least privilege and human approval, how to run the loop in production with limits, honest errors,
   parallel calls and traces, and how to build read tools for search, databases and outside APIs without leaking data.
-  The four exercises run in the browser; the project is a shop support assistant whose tools are useful and provably safe.
+  The eight exercises run in the browser; the project is a shop support assistant whose tools are useful and provably safe.
 objectives:
   - Explain the tool loop and the request and response shapes of OpenAI's Responses API and Anthropic's Messages API.
   - Design task-shaped tools with clear descriptions, precise schemas, compact results and error messages the model can act on.
@@ -37,6 +37,16 @@ videos:
     youtube_id: gMeTK6zzaO4
     why: Thirty minutes from a first tool to Pydantic schemas and a small agent loop, in code. Use the chapters to jump to what you need.
     use_with: [c02, c04]
+  - title: What Is a Prompt Injection Attack?
+    channel: IBM Technology
+    youtube_id: jrHRe9lSqqA
+    why: How instructions hidden in a message, a page or a tool result can try to steer a model, and the defences. Watch it with lesson 3.
+    use_with: [c03]
+  - title: Hacking Websites with SQL Injection - Computerphile
+    channel: Computerphile
+    youtube_id: _jKylhJtPmI
+    why: How SQL injection works, and why a value glued into SQL text is dangerous. It is the reason exercise 6 uses placeholders for every value a model sends.
+    use_with: [c05]
 resources:
   - title: "Function calling (OpenAI)"
     url: https://developers.openai.com/api/docs/guides/function-calling
@@ -68,6 +78,21 @@ resources:
     type: book
     why: The section on tools covers tool types, planning and failure modes, and leads into Module 4.5.
     use_with: [c01, c04]
+  - title: SQL Injection Prevention Cheat Sheet (OWASP)
+    url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+    type: security guide
+    why: Parameterised queries first, allow-lists for the parts that cannot be parameters, least privilege for the database user. The rules behind exercise 6.
+    use_with: [c05]
+  - title: "sqlite3: How to use placeholders to bind values in SQL queries (Python docs)"
+    url: https://docs.python.org/3/library/sqlite3.html
+    type: docs
+    why: The exact way to pass values with `?` instead of string formatting, used by the safe tool in exercise 6.
+    use_with: [c05]
+  - title: JSON Schema reference
+    url: https://json-schema.org/understanding-json-schema
+    type: docs
+    why: Types, required fields, enums and additionalProperties, the schema language of every tool definition in lesson 2 and exercises 1 and 5.
+    use_with: [c02]
 github_examples:
   - title: openai/openai-python
     url: https://github.com/openai/openai-python
@@ -79,7 +104,15 @@ github_examples:
     type: library
     why: Read how tool_use blocks and tool results appear in the SDK's types.
     use_with: [c01]
-related_practice: []
+related_practice:
+  - title: shop (01 Edu full-stack side-branch project, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/08-Full-Stack-Side-Branch/shop
+    type: extra project, 3 to 5 days; needs Ruby on Rails on your own computer
+    why: Permitted parameters and "only the creator may edit or delete" in a web app. Exercise 7 applies the same two rules to a model's tool calls; doing the subject shows where they live in a normal web framework.
+  - title: graphql (01 Edu full-stack JS project, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/03-Full-Stack-JS/graphql
+    type: extra project, 3 to 5 days; needs access to the school's GraphQL endpoint, or any GraphQL API you may use
+    why: Sign in, get a token, and read only your own data. Exercise 8 is the same contract for a model's read tool. Use your own account only.
 plan:
   - day: 1
     title: How the loop works
@@ -88,19 +121,19 @@ plan:
     exercises: [e04-two-providers]
   - day: 2
     title: Good tools
-    focus: Lesson 2 and Anthropic's article on writing tools. Exercise 1 validates every call.
+    focus: Lesson 2 and Anthropic's article on writing tools. Exercise 1 validates every call, and exercise 5 writes the definitions from your functions.
     concepts: [c02]
-    exercises: [e01-validate-tool-calls]
+    exercises: [e01-validate-tool-calls, e05-tool-definitions-from-functions]
   - day: 3
     title: Safety
-    focus: Lesson 3, the OWASP page and Simon Willison's talk. Exercise 3 is the project's policy gate.
+    focus: Lesson 3, the OWASP page and Simon Willison's talk. Exercise 3 is the project's policy gate. Exercises 7 and 8 put ownership and identity into the tools themselves.
     concepts: [c03]
-    exercises: [e03-policy-gate]
+    exercises: [e03-policy-gate, e07-only-the-seller-may-edit, e08-my-data-only]
   - day: 4
     title: Production loop and read tools
-    focus: Lessons 4 and 5. Exercise 2 is the loop with limits and honest errors.
+    focus: Lessons 4 and 5. Exercise 2 is the loop with limits and honest errors. Exercise 6 guards a SQL tool.
     concepts: [c04, c05]
-    exercises: [e02-run-the-tool-loop]
+    exercises: [e02-run-the-tool-loop, e06-guard-a-sql-tool]
   - day: 5
     title: The support assistant
     focus: Build and test the gate first, then the tools, then the loop, then the evaluation.
