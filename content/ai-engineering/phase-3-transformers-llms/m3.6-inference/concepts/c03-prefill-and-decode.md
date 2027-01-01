@@ -4,6 +4,10 @@ title: "Prefill and decode: two very different jobs"
 minutes: 60
 ---
 
+## In plain words
+
+A new teacher reads a whole class's essays in one sitting, quickly, because all the pages are there at once. Writing the feedback is slower: one sentence at a time, and each sentence must wait for the one before. A model does the same two jobs. Reading the prompt (prefill) handles all its tokens together and keeps the chip busy with arithmetic. Writing the answer (decode) makes one token at a time, and most of that time goes into fetching the model's weights from memory. Remember: reading is limited by arithmetic, writing by memory, so they get faster in different ways.
+
 ## Concept
 
 Reading the prompt and writing the answer use the same model, but they are different kinds of work. In the **prefill**, all tokens of the prompt go through at once: a lot of calculation, done in parallel. In the **decode**, one token goes through per step: very little calculation, but all the weights of the model must still be read from memory, every single step. The first is limited by how fast the chip calculates. The second, by how fast it can read.

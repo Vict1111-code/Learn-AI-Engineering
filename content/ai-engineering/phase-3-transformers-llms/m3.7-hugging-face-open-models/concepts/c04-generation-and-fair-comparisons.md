@@ -4,6 +4,10 @@ title: "Generation settings, and comparing models fairly"
 minutes: 60
 ---
 
+## In plain words
+
+Imagine judging two jollof rice cooks at a competition. It is only fair if both get the same rice, the same pot, the same fire and the same time, and if you taste more than one spoonful each. Comparing two models is the same: the same questions, the same settings, the same seeds, and enough questions that one lucky answer does not decide. Remember: change only the model, write every setting down, and ask whether the difference could be luck.
+
 ## Concept
 
 `model.generate` runs the loop you wrote in Module 3.6: prefill, decode, KV cache, sampler. Its many settings are the same dials as in your E01 there. Two things make it tricky in practice. First, a model can bring its own default settings. Second, comparing two models needs more care than asking both a few questions and counting.

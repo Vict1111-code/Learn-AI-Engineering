@@ -4,6 +4,10 @@ title: "Executing tools safely: validation, permissions and human approval"
 minutes: 65
 ---
 
+## In plain words
+
+Picture a shop assistant who is clever and eager, but who believes every note handed to them, even one a stranger wrote. You would not give them the keys to the safe. You would let them check prices and stock, let them take returns only for the customer standing in front of them, and ask the manager to sign before money goes out. A model with tools is that assistant, and your code is the manager's rule book. **Remember: safety lives in your code, not in the model's good behaviour.**
+
 ## Concept
 
 The moment a model can call tools, it can cause real effects: read private data, send messages, move money, delete records. The model can be wrong, and it can be **manipulated** by text it reads (a customer's message, a web page, a document, even a tool's own result). So the safety of a tool-using system cannot rest on the model behaving well. It rests on **your code**, which sits between the model's request and the real world and decides, every time, whether the call is valid, allowed, and safe to run now.

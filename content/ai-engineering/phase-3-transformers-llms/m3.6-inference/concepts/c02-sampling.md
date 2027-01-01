@@ -4,6 +4,10 @@ title: "Sampling: temperature, top-k and top-p"
 minutes: 50
 ---
 
+## In plain words
+
+The model does not give one next word. It gives a list of words with a chance for each, like a menu with stars next to every dish. Greedy always orders the dish with the most stars, so the meal is the same every day. Sampling rolls a die that follows the stars, so the meal varies. Temperature makes the die fairer or more loyal to the favourite, and top-k and top-p simply tear the least-liked dishes off the menu first. Remember: the model gives chances, and the sampler decides how adventurous the choice is.
+
 ## Concept
 
 The model gives a probability to every token. Which one you take is not decided by the model, but by the **sampler**. The same model writes the same sentence again and again with one setting, and nonsense with another. Three settings appear in almost every API: temperature, top-k and top-p.

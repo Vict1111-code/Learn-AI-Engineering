@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   Know what a training run needs before you pay for it. You estimate memory on paper, prove the estimate by measuring what
   PyTorch really stores, train with large batches on small devices, use half precision without losing small numbers, and
-  find the bottleneck with an honest clock. Two exercises run in the browser and two on your own computer. Only the last
+  find the bottleneck with an honest clock. Six exercises run in the browser and two on your own computer. Only the last
   part of the project needs a GPU, and a free notebook is enough.
 objectives:
   - Estimate weights, gradients, optimizer state and activations, and find the box that is too large.
@@ -20,26 +20,53 @@ plan:
     title: Where the memory goes
     focus: "Work out the memory of a model by hand: weights, gradients, optimizer and activations."
     concepts: [c01]
-    exercises: [e01-memory-budget]
+    exercises: [e01-memory-budget, e06-count-the-parameters]
   - day: 2
     title: Trade time for memory
     focus: Get a big batch on a small GPU with accumulation, then keep less in memory with checkpointing.
     concepts: [c02]
-    exercises: [e02-gradient-accumulation, e03-measure-and-checkpoint]
+    exercises: [e02-gradient-accumulation, e03-measure-and-checkpoint, e07-accumulate-by-hand]
   - day: 3
     title: Half the bits
     focus: Make a small number disappear in 16 bits, then save it with loss scaling.
     concepts: [c03]
+    exercises: [e05-half-precision-traps]
   - day: 4
     title: Find the bottleneck
     focus: Time the parts of a training step honestly before you pay for a bigger GPU.
     concepts: [c04]
-    exercises: [e04-loss-scaling-and-timing]
+    exercises: [e04-loss-scaling-and-timing, e08-epochs-steps-and-the-bill]
   - day: 5
     title: "The project: the memory budget calculator"
     focus: Build the calculator, check it against two real runs, and say which GPU you would rent and why.
     project: true
-videos: []
+videos:
+  - title: Let's reproduce GPT-2 (124M)
+    channel: Andrej Karpathy
+    youtube_id: l8pRSuU81PU
+    duration: about 4 h
+    why: "This module in practice. Watch the part on making training fast (TF32, bfloat16 with autocast, torch.compile, flash attention) and the part where gradient accumulation reaches a batch of about half a million tokens. He times every change, as lesson 4 asks."
+    use_with: [c02, c03, c04]
+  - title: Floating Point Numbers - Computerphile
+    channel: Computerphile
+    youtube_id: PZRI1IfStY0
+    why: How a number is stored as sign, exponent and fraction, and why some numbers cannot be written exactly. Watch it before lesson 3; then the limits of float16 make sense.
+    use_with: [c03]
+  - title: How do Graphics Cards Work?  Exploring GPU Architecture
+    channel: Branch Education
+    youtube_id: h9Z4oGN89MU
+    why: What is physically inside a GPU, and why thousands of simple cores are good at matrix products. A picture to keep in mind during lesson 4.
+    use_with: [c04]
+  - title: CUDA Explained - Why Deep Learning uses GPUs
+    channel: deeplizard
+    youtube_id: 6stDhEA0wFQ
+    why: Why deep learning runs on GPUs, and what CUDA is. Short, and a good start before you time the stages of a step.
+    use_with: [c04]
+  - title: Mini Batch Gradient Descent (C2W2L01)
+    channel: DeepLearningAI
+    youtube_id: 4qJaSmvhxi8
+    why: Epochs, batches and steps, explained by Andrew Ng. It is the vocabulary of E08 and of gradient accumulation.
+    use_with: [c02]
 resources:
   - title: Hugging Face, GPU memory usage (model training anatomy)
     url: https://huggingface.co/docs/transformers/model_memory_anatomy
@@ -57,8 +84,28 @@ resources:
     url: https://huggingface.co/blog/train_memory
     type: article
     why: Pictures of memory over time during a training step. Read it before you use a GPU in Part C.
+  - title: NVIDIA, Train With Mixed Precision
+    url: https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html
+    type: official docs
+    why: The rules of lesson 3 from the company that builds the chips, with the reasons for loss scaling and float32 master weights. Read the first three sections.
+    use_with: [c03]
+  - title: Mixed Precision Training (Micikevicius and others)
+    url: https://arxiv.org/abs/1710.03740
+    type: paper
+    why: The paper behind loss scaling. Its figure of gradient sizes shows how many would vanish in float16 without a scale, exactly as in example 7.
+    use_with: [c03]
+  - title: PyTorch Profiler recipe
+    url: https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
+    type: official docs
+    why: How to see which operations take the time and the memory in a step. The tool to use after your stopwatch has found the slow stage.
+    use_with: [c04]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: keras (01 Edu AI subject)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/keras
+    type: extra practice, half a day, needs Keras on your own computer
+    why: Build small networks and read their summary tables. Count the parameters with your E06 code before you print the summary, and compare. Skip it if you have no Keras; PyTorch's parameter count does the same.
+    use_with: [c01]
 project:
   title: The Memory Budget Calculator
   hours_budget: 4

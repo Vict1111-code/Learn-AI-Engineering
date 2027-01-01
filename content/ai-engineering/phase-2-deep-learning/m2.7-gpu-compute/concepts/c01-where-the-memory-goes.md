@@ -4,6 +4,10 @@ title: "Where the memory goes: four boxes"
 minutes: 60
 ---
 
+## In plain words
+
+Packing for a long bus trip, you know your bag has four things in it: your clothes, a spare set, a bag of snacks for the road, and the things you pick up on the way. If the bag will not close, you first ask which of the four is too big, then you fix that one. Training memory is the same: the weights, their gradients, the optimizer's notes, and the in-between results of the forward pass. You can work out each one on paper before you pay for a GPU. Remember: find the box that is too big first, because each box has its own fix.
+
 ## Concept
 
 "CUDA out of memory" is the most common error in deep learning, and most people treat it by guessing: halve the batch, try again. You can do better. The memory of a training run consists of four boxes: the **weights**, the **gradients**, the **optimizer state**, and the **activations**, the results of the forward pass that are kept for the backward pass. You can estimate all four on paper in two minutes. Then you know which box is too large, and each box has its own remedy.

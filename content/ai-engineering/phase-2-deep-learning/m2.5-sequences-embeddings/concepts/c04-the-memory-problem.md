@@ -4,6 +4,10 @@ title: "LSTMs, and the problem that attention solves"
 minutes: 60
 ---
 
+## In plain words
+
+Imagine passing a message down a long line of people, each one whispering it to the next. After thirty people, little of the first message is left. A plain RNN has the same problem: what it read long ago is whispered through every step, and fades. An LSTM gives the line a notebook with a rule about who may cross things out, so important notes last longer. Attention does something simpler: it keeps every note and lets the reader look back at the one it needs. Remember: fading memory is a property of the design, and training longer does not fix it.
+
 ## Concept
 
 "The **cows** that the farmer who lives behind the old market bought last year **are** ill." To choose "are", you must remember "cows" across a long gap. A plain RNN forgets it. Its memory is rewritten at every step, like a small blackboard that everybody writes on. The **LSTM** adds rules about who may erase what, and remembers longer. **Attention** goes another way: keep *all* notes and look back at the one you need. This lesson makes you feel the problem, because then the transformer of Phase 3 is the obvious answer.

@@ -4,6 +4,10 @@ title: "A method: from 'it does not work' to the line with the bug"
 minutes: 60
 ---
 
+## In plain words
+
+If the lights in a new house do not work, an electrician does not rewire everything. They test one bulb in one socket, then one room, then the next, until the fault shows itself. Debugging a network works the same way. Start with something so small it must work, such as one batch the model should learn by heart, and add one piece at a time. When it breaks, the last piece you added is the suspect. Remember: change one thing at a time, and check before you change the next.
+
 ## Concept
 
 When a network does not work, most people start turning knobs: another learning rate, another optimizer, one more layer. Sometimes the number improves, and the bug stays. Professionals do something less exciting and much faster. They start from something so small that it *must* work, and add one piece at a time. When it breaks, the last piece is guilty. This lesson gives you that path, and five checks that take less than a minute together.

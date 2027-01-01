@@ -4,6 +4,10 @@ title: "SGD and momentum: rolling down the right valley"
 minutes: 60
 ---
 
+## In plain words
+
+Imagine walking down a dark hill to a village at the bottom, feeling the slope with your feet. Plain gradient descent takes one step downhill at a time, and in a narrow valley it keeps bumping from one side to the other. Momentum is like pushing a wheelbarrow: it keeps rolling in the direction it was already going, so the side-to-side bumps cancel out and the forward motion adds up. The length of each step is your stride. Too short and you arrive tomorrow; too long and you jump over the village and up the other hill. The one thing to remember: the stride matters more than anything else, so try several before you trust one.
+
 ## Concept
 
 Backpropagation tells you which way is downhill. The **optimizer** decides how to walk. The simplest one, **stochastic gradient descent (SGD)**, takes a small step against the gradient of each mini-batch. **Momentum** gives the walker some weight: it keeps part of its previous speed, so it rolls through small bumps and stops zigzagging. The size of the step is the **learning rate**, and it is the most important number you will tune. If you have time to tune only one thing, tune this.

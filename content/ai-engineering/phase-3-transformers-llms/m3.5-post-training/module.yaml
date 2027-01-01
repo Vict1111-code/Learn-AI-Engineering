@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   How a model that continues text becomes an assistant that answers. You turn chats into training data, build a reward model and
   watch it being fooled, write the DPO loss, and write the checker that trains reasoning models. Then you change a behaviour of
-  your own GPT with three methods and measure what each one costs. All four exercises run in the browser.
+  your own GPT with three methods and measure what each one costs. All eight exercises run in the browser.
 objectives:
   - Turn chats into tokens with a template and a loss mask, and pack them into rows.
   - Fit a Bradley-Terry reward model, measure its accuracy, and detect reward hacking with best-of-n.
@@ -20,22 +20,22 @@ plan:
     title: From a base model to an assistant
     focus: Turn chats into training examples and see which tokens the model learns from.
     concepts: [c01]
-    exercises: [e01-chat-data]
+    exercises: [e01-chat-data, e05-weigh-the-answer-tokens]
   - day: 2
     title: Rewards and RLHF
     focus: Train a small reward model, then find an answer that fools it.
     concepts: [c02]
-    exercises: [e03-reward-model]
+    exercises: [e03-reward-model, e06-choose-the-leash-by-k-fold]
   - day: 3
     title: Learning from pairs
     focus: Work out the DPO loss for one pair by hand, then in code.
     concepts: [c03]
-    exercises: [e02-dpo-loss]
+    exercises: [e02-dpo-loss, e07-pairs-from-ratings]
   - day: 4
     title: Rewards you can check
     focus: Write rewards that a program can check, and see why they are harder to fool.
     concepts: [c04]
-    exercises: [e04-verifiable-rewards]
+    exercises: [e04-verifiable-rewards, e08-grade-the-checker]
   - day: 5
     title: The project, change one behaviour
     focus: Pick one behaviour, build the data and train the change.
@@ -51,6 +51,36 @@ videos:
     duration: about 3 h 30 min
     why: The whole path from a base model to an assistant and a reasoning model. Watch the parts on fine-tuning and reinforcement learning with this module.
     use_with: [c01, c02, c04]
+  - title: "[1hr Talk] Intro to Large Language Models"
+    channel: Andrej Karpathy
+    youtube_id: zjkBMFhNj_g
+    duration: about 1 h
+    why: The short version of the whole story. The part on the two stages, pretraining and then fine-tuning into an assistant, is lesson 1 in pictures.
+    use_with: [c01]
+  - title: Reinforcement Learning from Human Feedback (RLHF) Explained
+    channel: IBM Technology
+    youtube_id: T_X4XFwKX8k
+    duration: short
+    why: A calm first picture of the reward model and the training loop around it, before the details of lesson 2.
+    use_with: [c02]
+  - title: "Reinforcement Learning from Human Feedback: From Zero to chatGPT"
+    channel: Hugging Face
+    youtube_id: 2MBJOuVq380
+    duration: about 1 h
+    why: A live class by people who build the tools. Watch the part on reward models and the penalty that keeps the model near the reference.
+    use_with: [c02, c03]
+  - title: "Direct Preference Optimization (DPO) explained: Bradley-Terry model, log probabilities, math"
+    channel: Umar Jamil
+    youtube_id: hvGa5Mba4c8
+    duration: about 50 min
+    why: The DPO loss derived step by step from the Bradley-Terry model, with the log-probabilities you compute in E02.
+    use_with: [c02, c03]
+  - title: State of GPT | BRK216HFS
+    channel: Microsoft Developer
+    youtube_id: bZQun8Y4L2A
+    duration: about 45 min
+    why: Andrej Karpathy on the training pipeline behind assistants, from pretraining to SFT, reward models and RLHF. The first half fits this module.
+    use_with: [c01, c02]
 resources:
   - title: Training language models to follow instructions with human feedback
     url: https://arxiv.org/abs/2203.02155
@@ -72,12 +102,37 @@ resources:
     url: https://arxiv.org/abs/2107.03374
     type: paper
     why: Where pass@k and its unbiased estimator come from.
+  - title: Illustrating Reinforcement Learning from Human Feedback (RLHF)
+    url: https://huggingface.co/blog/rlhf
+    type: article
+    why: The three steps of RLHF with clear drawings, from the Hugging Face blog. Read it after lesson 2.
+    use_with: [c02]
+  - title: "Reinforcement Learning from Human Feedback (Nathan Lambert)"
+    url: https://rlhfbook.com/
+    type: free book
+    why: A free book on post-training. Its chapters on reward models, DPO and rewards that a program checks go deeper than this module.
+    use_with: [c02, c03, c04]
+  - title: TRL documentation
+    url: https://huggingface.co/docs/trl/index
+    type: official docs
+    why: The trainers for SFT, reward models, DPO and GRPO. Compare what they ask for with the data you built in E01, E03 and E07.
+    use_with: [c01, c03, c04]
 github_examples:
   - title: huggingface/trl
     url: https://github.com/huggingface/trl
     type: library
     why: The library most teams use for SFT, DPO and GRPO. Compare its DPO trainer with your E02 after the project.
-related_practice: []
+related_practice:
+  - title: model-selection-methodology (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/model-selection-methodology
+    type: extra practice, 1 day, scikit-learn
+    why: K-fold, cross-validation and grid search with scikit-learn. E06 is the same idea for a reward model; do the subject for more practice, on tabular data.
+    use_with: [c02]
+  - title: train-and-evalute-machine-learning-models (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models
+    type: extra practice, 1 day, scikit-learn
+    why: Precision, recall, F1 and the confusion matrix with scikit-learn. E08 uses them to grade a checker; exercise 4 of the subject is more of the same on a real dataset.
+    use_with: [c04]
 project:
   title: Change One Behaviour, and Count the Cost
   hours_budget: 5

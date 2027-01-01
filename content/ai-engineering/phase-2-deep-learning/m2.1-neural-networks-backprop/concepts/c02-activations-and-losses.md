@@ -4,6 +4,10 @@ title: "Activations and losses: keeping the signal alive"
 minutes: 60
 ---
 
+## In plain words
+
+Think of a school where the head teacher sends a correction back down a long line of class teachers. If every teacher passes on only half of the message, the first teacher hears almost nothing. The activation decides how much of the message each teacher passes back. The loss is the report card at the end of the line: one number that says how wrong the whole school was. If the report card is written carelessly, it can show a blank instead of a grade, and then nobody learns anything. The one thing to remember: choose a bend that passes the message back, and a loss that can never turn into a blank.
+
 ## Concept
 
 Two choices decide whether a network can learn at all. The **activation** decides how much of the learning signal survives the trip back through the layers. The **loss** turns "how wrong are we?" into one number, and its slope is where that signal starts. Bad choices do not crash. They give a model that learns nothing in its first layers, or a loss that suddenly reads `nan`.

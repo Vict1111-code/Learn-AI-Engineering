@@ -4,6 +4,10 @@ title: "Scaling laws: predicting the result before you pay"
 minutes: 70
 ---
 
+## In plain words
+
+A farmer who tries small amounts of fertiliser on a few test plots can draw a curve of harvest against fertiliser, and predict the big field before buying a whole lorry load. Language models behave in a similarly regular way: as the model and its data grow, the error falls along a smooth curve. Teams train a few cheap small models, draw the curve, and read off what the big one will reach. The curve flattens at some point, because no amount of money removes every error. Remember this: small runs can predict big runs, if you fit the right curve.
+
 ## Concept
 
 Larger models with more data have lower loss. That alone is no surprise. The surprise is *how regular* it is. Over many powers of ten, the loss falls along a smooth curve, a **power law**. If you know the curve, you can train a few small models cheaply and predict the large one before you pay for it. This is how teams plan runs that cost millions.

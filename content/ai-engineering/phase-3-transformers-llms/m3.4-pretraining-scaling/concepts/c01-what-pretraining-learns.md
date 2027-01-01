@@ -4,6 +4,10 @@ title: What pretraining learns, and from which text
 minutes: 60
 ---
 
+## In plain words
+
+Imagine a child who reads every newspaper, recipe and letter in a huge library and, at every line, tries to guess the next word. To guess well, the child slowly picks up grammar, facts about Lagos and how a recipe is laid out, even though nobody teaches these directly. If half of the library is the same advert copied again and again, the child learns that advert by heart and little else. Remember this: what a model knows comes from the text it reads, so cleaning that text is half of the work.
+
 ## Concept
 
 Pretraining is what you did in Module 3.3, at a very large scale: predict the next token, billions of times, on a huge amount of text. Nothing else. No questions and answers, no rules, no facts in a table. And yet a model that does this well enough has to learn grammar, facts, the style of a recipe and the structure of a program, because all of these help to guess the next token.

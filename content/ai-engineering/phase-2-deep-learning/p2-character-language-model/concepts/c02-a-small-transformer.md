@@ -4,6 +4,10 @@ title: "A small transformer in five pieces"
 minutes: 60
 ---
 
+## In plain words
+
+Picture a meeting where everyone may speak, but each person may only listen to those who spoke before them. Before answering, each person decides whose earlier words matter most for them and mixes those in. That is self-attention with a mask. A transformer block adds a short moment of thinking on your own (the small MLP), a way to keep what you already knew (the residual connection) and a calm voice (the normalization). Stack a few of these blocks and you have the model. Remember: only attention is new here; the other pieces you already know.
+
 ## Concept
 
 You saw in Module 2.5 that attention looks back at any distance in one step. Now you turn this into a model. A transformer sounds like a large machine, but it consists of five small pieces, and you already know four of them: embeddings, a normalization, a small MLP, and residual connections. Only **self-attention** is new. This guide gives you enough to build it. Module 3.2 goes much deeper, so accept a few things here as "it works like this for now".

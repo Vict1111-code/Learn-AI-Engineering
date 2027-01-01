@@ -28,24 +28,47 @@ const check = (name, ok, detail) => { n++; if (!ok) { bad++; console.log(`FAIL $
 // Exercises that need only the standard library (numpy is not bundled) and touch what browsers do differently: asyncio, files.
 const m03 = "content/ai-engineering/phase-0-foundations/m0.3-apis-and-async/exercises";
 const dirs = [...readdirSync(join(root, m03)).sort().map((e) => `${m03}/${e}`),
-  "content/ai-engineering/phase-2-deep-learning/m2.1-neural-networks-backprop/exercises/e04-autograd-engine",
-  "content/ai-engineering/phase-3-transformers-llms/m3.1-tokenization/exercises/e03-chunks-and-special-tokens",
-  "content/ai-engineering/phase-3-transformers-llms/m3.1-tokenization/exercises/e04-tokens-in-production",
-  "content/ai-engineering/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e01-flops-and-memory",
-  "content/ai-engineering/phase-3-transformers-llms/m3.4-pretraining-scaling/exercises/e03-clean-the-data",
-  "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e01-chat-data",
-  "content/ai-engineering/phase-3-transformers-llms/m3.5-post-training/exercises/e04-verifiable-rewards",
   "content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e04-latency-and-throughput",
   "content/ai-engineering/phase-3-transformers-llms/m3.7-hugging-face-open-models/exercises/e03-model-cards-and-configs",
-  "content/ai-engineering/phase-3-transformers-llms/m3.8-paper-reading/exercises/e01-check-the-transformer-table",
-  "content/ai-engineering/phase-3-transformers-llms/m3.8-paper-reading/exercises/e02-scaling-laws-by-hand",
-  "content/ai-engineering/phase-3-transformers-llms/m3.8-paper-reading/exercises/e03-read-a-results-table",
-  "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e01-retries-with-backoff",
-  "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e02-token-accounting",
-  "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e03-validate-and-repair",
   "content/ai-engineering/phase-4-applied-ai/m4.1-model-apis-prompting-structured-output/exercises/e04-prompt-regression-tests"];
 // Modules whose exercises all run on NumPy, pandas or the standard library: every exercise folder is checked.
-const applied = ["phase-0-foundations/m0.1-python-data-work", "phase-0-foundations/m0.2-dev-tooling", "phase-0-foundations/m0.4-math-foundations", "phase-1-classical-ml/m1.1-ml-workflow-baselines", "phase-1-classical-ml/m1.2-linear-and-logistic-regression", "phase-1-classical-ml/m1.3-trees-forests-boosting", "phase-1-classical-ml/m1.4-evaluation-and-error-analysis", "phase-1-classical-ml/m1.5-unsupervised-learning", "phase-1-classical-ml/m1.6-features-pipelines-tracking", "phase-1-classical-ml/m1.7-data-labeling-quality", "phase-4-applied-ai/m4.2-embeddings-vector-search", "phase-4-applied-ai/m4.3-rag-pipeline-retrieval-quality", "phase-4-applied-ai/m4.4-tool-use-function-calling", "phase-4-applied-ai/m4.5-agents", "phase-4-applied-ai/m4.6-model-context-protocol", "phase-4-applied-ai/m4.7-context-engineering-multimodal", "phase-5-evaluation-safety/m5.1-eval-design-golden-datasets", "phase-5-evaluation-safety/m5.2-scoring-methods", "phase-5-evaluation-safety/m5.3-component-agent-evals", "phase-5-evaluation-safety/m5.4-observability", "phase-5-evaluation-safety/m5.5-security-red-teaming", "phase-6-production/m6.1-service-architecture-data-stores", "phase-6-production/m6.2-cost-latency-control", "phase-6-production/m6.3-serving-open-weight-models", "phase-6-production/m6.4-cicd-containers-releases", "phase-6-production/m6.5-mlops", "phase-6-production/m6.6-reliability"].map((m) => `content/ai-engineering/${m}`);
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.3-pytorch-fundamentals/exercises/e05-shape-calculator");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.3-pytorch-fundamentals/exercises/e06-model-summary");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.3-pytorch-fundamentals/exercises/e07-mini-loader");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.3-pytorch-fundamentals/exercises/e08-resume-exactly");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.4-cnns-image-classification/exercises/e05-crop-and-prepare");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.4-cnns-image-classification/exercises/e06-flips-and-crops");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.4-cnns-image-classification/exercises/e07-plan-a-cnn");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.4-cnns-image-classification/exercises/e08-shift-robustness");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.5-sequences-embeddings/exercises/e05-bag-of-words");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.5-sequences-embeddings/exercises/e06-sentence-similarity");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.5-sequences-embeddings/exercises/e07-rnn-by-hand");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.5-sequences-embeddings/exercises/e08-fading-memory");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.6-regularization-debugging/exercises/e05-safe-log-loss");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.6-regularization-debugging/exercises/e06-scale-on-the-past");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.6-regularization-debugging/exercises/e07-the-first-broken-number");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.6-regularization-debugging/exercises/e08-weight-decay-by-hand");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.7-gpu-compute/exercises/e05-half-precision-traps");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.7-gpu-compute/exercises/e06-count-the-parameters");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.7-gpu-compute/exercises/e07-accumulate-by-hand");
+dirs.push("content/ai-engineering/phase-2-deep-learning/m2.7-gpu-compute/exercises/e08-epochs-steps-and-the-bill");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.2-attention-transformer-block/exercises/e05-attention-for-three");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.2-attention-transformer-block/exercises/e06-order-blind");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.2-attention-transformer-block/exercises/e07-feed-forward-by-hand");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.2-attention-transformer-block/exercises/e08-norms-and-shapes");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.3-gpt-from-scratch/exercises/e05-count-the-gpt");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.3-gpt-from-scratch/exercises/e06-next-token-loss");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.3-gpt-from-scratch/exercises/e07-bigram-baseline");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.3-gpt-from-scratch/exercises/e08-the-sampling-dial");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e05-pages-for-the-cache");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e06-prefill-and-decode-on-paper");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e07-stop-the-loops");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.6-inference/exercises/e08-static-or-continuous-batching");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.7-hugging-face-open-models/exercises/e05-render-a-chat-template");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.7-hugging-face-open-models/exercises/e06-score-answers-fairly");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.7-hugging-face-open-models/exercises/e07-read-a-safetensors-header");
+dirs.push("content/ai-engineering/phase-3-transformers-llms/m3.7-hugging-face-open-models/exercises/e08-pin-the-generation-settings");
+const applied = ["phase-4-applied-ai/m4.1-model-apis-prompting-structured-output", "phase-3-transformers-llms/m3.8-paper-reading", "phase-3-transformers-llms/m3.5-post-training", "phase-3-transformers-llms/m3.4-pretraining-scaling", "phase-3-transformers-llms/m3.1-tokenization", "phase-2-deep-learning/m2.2-optimization-stability", "phase-2-deep-learning/m2.1-neural-networks-backprop", "phase-0-foundations/m0.1-python-data-work", "phase-0-foundations/m0.2-dev-tooling", "phase-0-foundations/m0.4-math-foundations", "phase-1-classical-ml/m1.1-ml-workflow-baselines", "phase-1-classical-ml/m1.2-linear-and-logistic-regression", "phase-1-classical-ml/m1.3-trees-forests-boosting", "phase-1-classical-ml/m1.4-evaluation-and-error-analysis", "phase-1-classical-ml/m1.5-unsupervised-learning", "phase-1-classical-ml/m1.6-features-pipelines-tracking", "phase-1-classical-ml/m1.7-data-labeling-quality", "phase-4-applied-ai/m4.2-embeddings-vector-search", "phase-4-applied-ai/m4.3-rag-pipeline-retrieval-quality", "phase-4-applied-ai/m4.4-tool-use-function-calling", "phase-4-applied-ai/m4.5-agents", "phase-4-applied-ai/m4.6-model-context-protocol", "phase-4-applied-ai/m4.7-context-engineering-multimodal", "phase-5-evaluation-safety/m5.1-eval-design-golden-datasets", "phase-5-evaluation-safety/m5.2-scoring-methods", "phase-5-evaluation-safety/m5.3-component-agent-evals", "phase-5-evaluation-safety/m5.4-observability", "phase-5-evaluation-safety/m5.5-security-red-teaming", "phase-6-production/m6.1-service-architecture-data-stores", "phase-6-production/m6.2-cost-latency-control", "phase-6-production/m6.3-serving-open-weight-models", "phase-6-production/m6.4-cicd-containers-releases", "phase-6-production/m6.5-mlops", "phase-6-production/m6.6-reliability"].map((m) => `content/ai-engineering/${m}`);
 for (const m of applied) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));
 const cyber = ["phase-1-computers-code-web/cy02-python-basics", "phase-1-computers-code-web/cy03-python-and-the-web", "phase-2-security/cy04-security-basics", "phase-2-security/cy05-website-weaknesses", "phase-2-security/cy06-computer-weaknesses", "phase-2-security/cy07-defending"].map((m) => `content/ai-cybersecurity/${m}`);
 for (const m of cyber) dirs.push(...readdirSync(join(root, m, "exercises")).sort().map((e) => `${m}/exercises/${e}`));

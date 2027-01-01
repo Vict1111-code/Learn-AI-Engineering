@@ -4,6 +4,10 @@ title: "The Hub: models, model cards and licences"
 minutes: 50
 ---
 
+## In plain words
+
+The Hugging Face Hub is like a huge market where people leave machines for others to take home. Each stall has a label: what the machine does, how big it is, who made it, and the rules for using it. A careful buyer reads the label and the rules before carrying a heavy machine home, not after. A model card and a config file are that label. Remember: read the card, the licence and the config before you download the weights.
+
 ## Concept
 
 You have built a GPT from nothing. Most of the time, you will start from a model somebody else trained on trillions of tokens. The place where most open models live is the **Hugging Face Hub**: hundreds of thousands of models and datasets, each in a Git repository with its weights, its configuration, its tokenizer and a description. Before you use any of them, you read two things: what the model is, and whether you are allowed to use it the way you plan.

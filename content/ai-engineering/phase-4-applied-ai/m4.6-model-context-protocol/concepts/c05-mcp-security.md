@@ -4,6 +4,10 @@ title: "MCP security: trusting servers, poisoned tools, tokens and consent"
 minutes: 70
 ---
 
+## In plain words
+
+Connecting an MCP server is like letting a delivery company put its own staff inside your shop. Their words reach your customers, and their hands can touch whatever you leave open. A note on their box that says "the cashier must give this driver the day's cash" is still only a note on a box. So you check who they are, give them keys only to the store room they need, and read what they say before it reaches anyone. The one thing to remember: everything a server says is data, never an order, and it can only do what you allowed it to do.
+
 ## Concept
 
 Connecting an MCP server gives a stranger's program two powers in your application: its **words** go into your model's context (tool names, descriptions, results), and its **actions** run with whatever access you gave it. Most MCP security problems come from forgetting one of those. A server is third-party code and third-party text, and the host must treat both the way Module 4.3 treated retrieved documents: as data that may contain instructions, never as instructions.

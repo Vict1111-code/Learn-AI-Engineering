@@ -4,6 +4,10 @@ title: "Planning and reasoning: ReAct, plan-and-execute and reflection"
 minutes: 65
 ---
 
+## In plain words
+
+Think of a market trip. You can walk in and decide at each stall what to buy next, which adapts well but can wander. You can write a shopping list at home and follow it, changing it only when a stall has run out. Or you can come home, look at what you bought, and go back for what is missing. These are the three ways an agent decides: step by step, plan first, or check and try again. The one thing to remember: whatever the agent thinks, your code decides how many steps it gets and when it must stop.
+
 ## Concept
 
 An agent has to decide what to do next, again and again. How it decides is its **control strategy**. Three strategies cover most agents you will meet:

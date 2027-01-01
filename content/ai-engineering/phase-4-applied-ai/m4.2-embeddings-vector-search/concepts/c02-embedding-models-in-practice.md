@@ -4,6 +4,10 @@ title: "Embedding models in practice: how they learn, how to choose, how to run 
 minutes: 70
 ---
 
+## In plain words
+
+An embedding model is the person who decides where each stall stands in the market. Different people arrange the market differently, so a position from one arranger means nothing on another arranger's map. Some arrangers are fast and cheap, some are careful and expensive, and some only read the first page of a long letter. You pick one, write down which one you used next to every position, and keep a copy of every position so you never pay to place the same stall twice. **Remember: every vector belongs to the exact model and version that made it.**
+
 ## Concept
 
 An embedding model is a neural network, usually a transformer like the ones in Phase 3, that ends with one vector per text instead of one next token. It learns its map from millions of **pairs** of texts that belong together: a question and its answer, a title and its article, two ways of saying the same thing. Training pulls the vectors of each pair together and pushes them away from everything else in the batch. The result is a model that puts "texts that would answer each other" close together.

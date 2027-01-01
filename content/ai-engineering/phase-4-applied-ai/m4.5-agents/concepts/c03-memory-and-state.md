@@ -4,6 +4,10 @@ title: "Memory and state: what an agent remembers, and how it survives a crash"
 minutes: 60
 ---
 
+## In plain words
+
+A model is like a helper who forgets everything the moment they leave the room. Each time they come back, you hand them a folder with only what they need for the next step. The folder has a size limit, so you keep short notes instead of every old receipt. You also keep a job card on the wall that says which steps are done, so if the lights go out, the next helper starts where the last one stopped and does not pay the same bill twice. The one thing to remember: the agent knows only what your code puts in the folder, and the job card is what lets it survive a crash.
+
 ## Concept
 
 A model remembers nothing between calls (Module 4.1). Everything an agent "knows" during a task is something your code chose to put in front of it: the goal, the conversation, the tool results so far, notes it wrote, a plan. That is the agent's **working memory**, and it has a hard limit: the context window, and in practice a softer limit well before it, where the model starts to miss things and every step gets slower and more expensive.

@@ -4,6 +4,10 @@ title: "Deep networks and the shortcut that made them possible"
 minutes: 60
 ---
 
+## In plain words
+
+Think of a long line of editors improving one article. If each editor must rewrite the whole text from memory, mistakes pile up and the article gets worse with every editor. If each editor instead receives the text and only writes small corrections on top of it, a bad editor can simply change nothing. A residual connection is that second rule: each block passes its input along and adds only its corrections. That is why networks with a hundred layers can still learn. The one thing to remember: let each block add a correction instead of starting over.
+
 ## Concept
 
 If five layers are good, are fifty better? For a long time the answer was no: beyond a certain depth, networks became worse, even on their own training data. The trick that changed this is almost embarrassingly simple. Let the input of a block skip around it and be added to the output: `output = x + block(x)`. This is a **residual connection**. The block only has to learn what to *change*. Today it is in almost every deep network, including every transformer that you will build in Phase 3.
