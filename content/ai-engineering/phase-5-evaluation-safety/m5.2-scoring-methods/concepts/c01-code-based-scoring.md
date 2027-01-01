@@ -4,6 +4,10 @@ title: Code-based scoring
 minutes: 45
 ---
 
+## In plain words
+
+At a shop till, the cashier does not ask a manager whether the change is right; she counts it. Many checks on an AI answer are like counting change: is the order number there, is the amount right, does the reply have the fields it needs? A small piece of code can check these instantly, for free, and the same way every time. Save the expensive judges for what code cannot see. Remember this: if a check can be written as code, write it as code.
+
 ## Concept
 
 A **scorer** is the part of an eval that looks at one output and says how good it is. Module 5.1 gave you a golden dataset; this module is about the scorers you run over it. There are three families, and you should reach for them in this order:

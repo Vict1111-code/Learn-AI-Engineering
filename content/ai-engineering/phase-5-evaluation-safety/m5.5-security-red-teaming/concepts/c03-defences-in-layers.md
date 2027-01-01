@@ -4,6 +4,10 @@ title: Defences in layers, outside the model
 minutes: 60
 ---
 
+## In plain words
+
+A bank teller can be fooled by a good story, so the bank does not rely on the teller alone. The vault has a time lock, large withdrawals need a second signature, and the teller's drawer holds only a little cash. An AI system needs the same: the model may be tricked, so code outside the model decides what is allowed, how much, and when a person must approve. Warnings in the prompt help, like training the teller, but they are not the lock. Remember this: put the hard limits in code, where a fooled model cannot talk its way past them.
+
 ## Concept
 
 Defences against prompt injection fall into two groups:

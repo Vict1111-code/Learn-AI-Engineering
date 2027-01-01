@@ -4,6 +4,10 @@ title: Validating a judge and correcting its numbers
 minutes: 55
 ---
 
+## In plain words
+
+Before a new marker grades real exams, the head teacher gives her scripts that have already been marked and compares. Does she pass the good ones? Does she fail the bad ones? Both matter: a marker who passes everything looks kind but is useless. You check a model judge the same way, on answers people already graded, and you use what you learn to correct the numbers it reports later. Remember this: measure the judge on good and bad answers separately before you trust its score.
+
 ## Concept
 
 Before you trust a judge's pass rate, measure the judge against people. You need human labels (pass or fail) on a set of outputs, split three ways like any model you train:

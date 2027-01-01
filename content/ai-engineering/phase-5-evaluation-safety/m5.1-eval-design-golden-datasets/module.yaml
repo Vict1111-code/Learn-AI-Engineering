@@ -9,7 +9,7 @@ summary: >
   guideline people agree on (Cohen's kappa) and is big enough (Wilson intervals); how to find your system's real failure
   modes through error analysis with open and axial coding; how to keep datasets honest with dev and test splits, leakage
   checks, deduplication, versions and redaction; and how to compare two systems fairly with paired counts, McNemar's test
-  and the bootstrap. The four exercises run in the browser; the project turns a month of support traces into a versioned
+  and the bootstrap. The eight exercises run in the browser; the project turns a month of support traces into a versioned
   golden dataset and a fair comparison report.
 objectives:
   - Write specific, measurable success criteria across quality, safety, cost and latency for an AI feature.
@@ -34,6 +34,21 @@ videos:
     youtube_id: GL0XhAj5LPE
     why: Half an hour on the mistakes lessons 1 to 4 warn about, with real examples. Watch it before you build your dataset.
     use_with: [c02, c04]
+  - title: "Confidence Intervals, Clearly Explained!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: TqOeMYtOc1w
+    why: What an interval is and how it shrinks with more data, the idea behind "big enough" in lesson 2 and the Wilson interval of example 6.
+    use_with: [c02, c05]
+  - title: "Machine Learning Fundamentals: Cross Validation"
+    channel: StatQuest with Josh Starmer
+    youtube_id: fSytzGwwBVw
+    why: Folds and rotating the held-out part, in six minutes. Watch it before exercise 6, then remember that eval cases come in families.
+    use_with: [c04]
+  - title: "Bootstrapping Main Ideas!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: Xz0x-8-cgaQ
+    why: Resampling your own data to see how much a number could move, the paired bootstrap of lesson 5 and exercise 4.
+    use_with: [c05]
 resources:
   - title: "Your AI Product Needs Evals (Hamel Husain)"
     url: https://hamel.dev/blog/posts/evals/
@@ -70,8 +85,33 @@ resources:
     type: book
     why: Evaluation methodology and evaluating AI systems, with the trade-offs between methods.
     use_with: [c01, c05]
+  - title: "scikit-learn user guide: Cross-validation (stratified and group k-fold)"
+    url: https://scikit-learn.org/stable/modules/cross_validation.html
+    type: official docs
+    why: StratifiedKFold keeps each class's share in every fold and GroupKFold keeps a group on one side. Exercises 5 and 6 write the same ideas by hand.
+    use_with: [c02, c04]
+  - title: "Fleiss' kappa (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Fleiss%27_kappa
+    type: reference
+    why: The formula of exercise 7 with a worked table, and the usual warnings about reading kappa as good or bad.
+    use_with: [c02]
+  - title: "Classification: Accuracy, recall, precision, and related metrics (Google ML Crash Course)"
+    url: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    type: free course
+    why: Why accuracy misleads when the positive class is rare, the trap exercise 8 shows with escalations.
+    use_with: [c01, c04]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: model-selection-methodology (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/model-selection-methodology
+    type: extra practice, one day, needs scikit-learn
+    why: "K-fold, cross-validation and grid search on a classic data set. Exercise 6 trains the same splitting idea for eval cases. Do it on your own computer and, in the grid-search part, ask which data the best score was chosen on: that is lesson 4's dev and test rule."
+    use_with: [c04]
+  - title: train-and-evalute-machine-learning-models (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models
+    type: extra practice, one day, needs scikit-learn
+    why: "Regression and classification metrics on train and test sets, with a warning about imbalanced data. Exercise 8 is the same check for an LLM classifier. Compare every metric on train and test and write one sentence on each gap."
+    use_with: [c01, c04]
 plan:
   - day: 1
     title: Why evals
@@ -84,15 +124,20 @@ plan:
     concepts: [c03]
   - day: 3
     title: Building the dataset
-    focus: Lessons 2 and 4. Exercises 2 and 3. Write the labelling guide and measure agreement.
-    concepts: [c02, c04]
-    exercises: [e02-labeller-agreement, e03-leaks-and-duplicates]
+    focus: Lesson 2 and the StatQuest video on intervals. Draw a stratified sample, write the labelling guide and measure agreement with two and with three labellers.
+    concepts: [c02]
+    exercises: [e02-labeller-agreement, e05-stratified-sample, e07-three-labellers]
   - day: 4
+    title: Keeping it honest
+    focus: Lesson 4 and the cross-validation video. Find leaks and duplicates, rotate folds that keep families together, and check the gap between dev and test.
+    concepts: [c04]
+    exercises: [e03-leaks-and-duplicates, e06-family-folds, e08-dev-test-gap]
+  - day: 5
     title: Comparing fairly
-    focus: Lesson 5 and Miller's paper. Exercise 4.
+    focus: Lesson 5, Miller's paper and the bootstrap video. Exercise 4.
     concepts: [c05]
     exercises: [e04-compare-two-systems]
-  - day: 5
+  - day: 6
     title: The golden dataset and report
     focus: Finish the error analysis, build and check the dataset, run the comparison and write the report.
     project: true

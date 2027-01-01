@@ -4,6 +4,10 @@ title: Threat modelling an AI application
 minutes: 50
 ---
 
+## In plain words
+
+Before a shop owner buys locks, she walks through the shop and asks: what is worth stealing, who might try, and which doors and windows could they use? Only then does she decide where the strong locks go. A threat model does this for an AI application: list what is valuable, who might misuse it, and every way text gets in. AI adds a new kind of door, because any text the model reads can try to give it orders. Remember this: know your doors and your valuables before you buy locks.
+
 ## Concept
 
 Security work starts with a simple question: **what could go wrong, and how bad would it be?** A **threat model** answers it on one page:

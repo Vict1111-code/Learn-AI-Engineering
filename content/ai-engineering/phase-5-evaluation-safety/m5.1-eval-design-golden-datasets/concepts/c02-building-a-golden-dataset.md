@@ -4,6 +4,10 @@ title: "Building a golden dataset: sources, coverage, labels and size"
 minutes: 70
 ---
 
+## In plain words
+
+Think of a market inspector who checks one basket of goods to judge a whole market. If the basket holds only tomatoes, she learns nothing about the rice, the fish or the stalls at the back. A golden dataset is that basket: it must hold the kinds of question real customers ask, including the rare and difficult ones, each with the right answer agreed by the people who label it. It must also be big enough that one lucky answer does not change the result. Remember this: a test set is only as good as the questions in it.
+
 ## Concept
 
 A **golden dataset** is the set of inputs, each with what a correct output looks like, that your evals run on. It is the most valuable and most neglected part of an eval. A clever grader on a poor dataset measures the wrong thing precisely. A good dataset has four qualities:

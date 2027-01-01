@@ -4,6 +4,10 @@ title: Traces and spans for AI applications
 minutes: 50
 ---
 
+## In plain words
+
+A courier company can tell you where every parcel went: picked up at 9, sorted at 11, on the van at 12, delivered at 3. If a parcel is late, the record shows which stop held it up. A trace is that record for one request to your AI system: each step, when it started and ended, and what it cost. Steps sit inside other steps, like stops inside one journey. Remember this: to find where time and money went, follow one request step by step.
+
 ## Concept
 
 Offline evals (Modules 5.1 to 5.3) tell you how the system behaves on questions you chose. **Observability** tells you how it behaves on the questions real users ask, while they ask them. It rests on three kinds of telemetry:

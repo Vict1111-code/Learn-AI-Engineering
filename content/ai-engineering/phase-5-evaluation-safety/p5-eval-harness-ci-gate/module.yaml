@@ -29,6 +29,11 @@ videos:
     youtube_id: R8_veQiYBjI
     why: Workflows, events, jobs and runners from the start. The first 15 minutes are all this project needs.
     use_with: [c03]
+  - title: "p-values: What they are and how to interpret them"
+    channel: StatQuest with Josh Starmer
+    youtube_id: vemZtEM63GY
+    why: What the McNemar p-value in your gate summary does and does not say. Watch it before you write the thresholds section of REPORT.md.
+    use_with: [c02]
 resources:
   - title: "Demystifying evals for AI agents (Anthropic Engineering)"
     url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
@@ -50,8 +55,33 @@ resources:
     type: book
     why: Designing an evaluation pipeline, including how to compare systems and choose what to measure.
     use_with: [c02]
+  - title: "About protected branches (GitHub Docs)"
+    url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+    type: official docs
+    why: Required status checks, the setting that turns a red gate into a blocked merge. Example 4's last row.
+    use_with: [c03]
+  - title: "About code owners (GitHub Docs)"
+    url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+    type: official docs
+    why: A CODEOWNERS file makes a named person review every change to the golden set and the thresholds, the ownership rule of guide 3.
+    use_with: [c03]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: kaggle-titanic (01 Edu AI project, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/kaggle-titanic
+    type: optional extra project, one week, needs scikit-learn and a Kaggle account
+    why: "A competition with a hidden test set, which is a release gate run by someone else. Keep your own held-out split and a written rule for when a new model replaces the old one, as in this project."
+    use_with: [c02]
+  - title: credit-scoring (01 Edu AI project, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/credit-scoring
+    type: optional extra project, about two weeks, needs scikit-learn
+    why: "A scoring model that must be explained and evaluated honestly. Add a gate like this one: slices by customer group, a must-pass list and a threshold chosen from the noise, before any model change is accepted."
+    use_with: [c01, c02]
+  - title: forest-cover-type-prediction (01 Edu AI project, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/forest-cover-type-prediction
+    type: optional extra project, one week, needs scikit-learn
+    why: "The test set is released only at the end. Build the harness first, run it in CI on every change of the pipeline, and see how often the gate would have stopped you from overfitting the train set."
+    use_with: [c03]
 plan:
   - day: 1
     title: The harness

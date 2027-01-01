@@ -4,6 +4,10 @@ title: Similarity metrics and their limits
 minutes: 40
 ---
 
+## In plain words
+
+Two recipes can share almost every word and still give different dishes, because one says "add salt" and the other says "do not add salt". Similarity scores count shared words between an answer and a model answer, so they would call those two recipes almost the same. They are cheap and useful when wording really matters, such as a translation. They are poor at telling you whether an answer is right. Remember this: similar words do not mean the same meaning.
+
 ## Concept
 
 Before model judges, the standard way to score generated text was to compare it with a **reference** written by a person. Machine translation used **BLEU** (how many of the output's word sequences appear in the reference); summarisation used **ROUGE** (how many of the reference's word sequences appear in the output). Later came **embedding similarity**: embed both texts (Module 4.2) and take the cosine.

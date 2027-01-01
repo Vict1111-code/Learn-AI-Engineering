@@ -9,7 +9,7 @@ summary: >
   judges, designed as one binary criterion with a critique, a reference and few-shot examples. Then you validate a judge
   like any classifier, with true positive and true negative rates on train, dev and test splits, correct its raw pass rate
   with the Rogan-Gladen formula and a bootstrap interval, and handle position, verbosity and self-preference bias in
-  pairwise judging, ending with Elo and Bradley-Terry ratings. The four exercises run in the browser; the project builds
+  pairwise judging, ending with Elo and Bradley-Terry ratings. The eight exercises run in the browser; the project builds
   and validates a policy judge and reports a corrected weekly pass rate.
 objectives:
   - Choose between code, similarity, model and human scorers for a given check, and justify the choice.
@@ -39,6 +39,21 @@ videos:
     youtube_id: BsWxPI9UM4c
     why: The part on LLM judges explains binary verdicts, critiques and checking judges against a domain expert.
     use_with: [c03, c04]
+  - title: C5W3L06 Bleu Score (Optional)
+    channel: DeepLearningAI
+    youtube_id: DejHQYAGb7Q
+    why: Andrew Ng builds BLEU from clipped precision and the brevity penalty, the two parts you write in exercise 5.
+    use_with: [c02]
+  - title: "Machine Learning Fundamentals: Sensitivity and Specificity"
+    channel: StatQuest with Josh Starmer
+    youtube_id: vP06aMoz4v8
+    why: Sensitivity and specificity are TPR and TNR under other names. Watch it before exercise 2, with "pass" as the positive class.
+    use_with: [c04]
+  - title: ROC and AUC, Clearly Explained!
+    channel: StatQuest with Josh Starmer
+    youtube_id: 4jRBRDbJemM
+    why: What happens to TPR and TNR as you move a threshold, and what the area under the curve means. Exercise 6 does this for a judge's 1 to 10 scores.
+    use_with: [c04]
 resources:
   - title: "Using LLM-as-a-Judge For Evaluation: A Complete Guide (Hamel Husain)"
     url: https://hamel.dev/blog/posts/llm-judge/
@@ -75,29 +90,54 @@ resources:
     type: book
     why: Exact, similarity and AI-as-a-judge evaluation, with comparative evaluation and its limits.
     use_with: [c02, c05]
+  - title: "ROUGE: A Package for Automatic Evaluation of Summaries (Lin, 2004)"
+    url: https://aclanthology.org/W04-1013/
+    type: paper
+    why: The original ROUGE-N and ROUGE-L definitions. Read section 3 on the longest common subsequence after exercise 5.
+    use_with: [c02]
+  - title: "BLEU: a Method for Automatic Evaluation of Machine Translation (Papineni and others, 2002)"
+    url: https://aclanthology.org/P02-1040/
+    type: paper
+    why: Clipped n-gram precision and the brevity penalty, and the claim that they track human judgement of translations, not of correctness.
+    use_with: [c02]
+  - title: "Classification: ROC and AUC (Google ML Crash Course)"
+    url: https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc
+    type: free course
+    why: Reading a ROC curve and choosing a threshold, with interactive figures. Pairs with exercise 6.
+    use_with: [c04]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: train-and-evalute-machine-learning-models (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models
+    type: extra practice, one day, needs scikit-learn
+    why: "Precision, recall, F1, ROC AUC and grid search for a classic classifier. A judge is a classifier too: exercises 2 and 6 use the same metrics on its verdicts. In the grid-search part, note which data chooses the best setting."
+    use_with: [c04]
 plan:
   - day: 1
     title: Code first
-    focus: Lessons 1 and 2. Exercise 1. Write the code checks for your own project's top failure modes.
+    focus: Lessons 1 and 2, the BLEU video. Exercises 1 and 5. Write the code checks for your own project's top failure modes, and see where word overlap gets them wrong.
     concepts: [c01, c02]
-    exercises: [e01-answer-checkers]
+    exercises: [e01-answer-checkers, e05-rouge-and-bleu]
   - day: 2
     title: Designing a judge
     focus: Lesson 3, the IBM video and Hamel's guide. Start the project's judge on the train split.
     concepts: [c03]
   - day: 3
     title: Validating a judge
-    focus: Lesson 4 and exercise 2. Iterate the project's judge on dev.
+    focus: Lesson 4, the StatQuest videos on sensitivity and ROC, exercises 2 and 6. Iterate the project's judge on dev.
     concepts: [c04]
-    exercises: [e02-judge-scorecard]
+    exercises: [e02-judge-scorecard, e06-judge-threshold]
   - day: 4
-    title: Pairs and ratings
-    focus: Lesson 5, Zheng and others' bias section, exercises 3 and 4.
+    title: Pairs and their biases
+    focus: Lesson 5 and Zheng and others' bias section. Exercises 3, 7 and 8, in that order.
     concepts: [c05]
-    exercises: [e03-position-swap, e04-ratings-from-pairs]
+    exercises: [e03-position-swap, e07-pairwise-win-rate, e08-verbosity-bias]
   - day: 5
+    title: Ratings
+    focus: Exercise 4. Turn a week of matches into Elo and Bradley-Terry ratings, and compare them with the win rates of exercise 7.
+    concepts: []
+    exercises: [e04-ratings-from-pairs]
+  - day: 6
     title: The validated judge
     focus: Measure test once, correct the production rate, write the report.
     project: true

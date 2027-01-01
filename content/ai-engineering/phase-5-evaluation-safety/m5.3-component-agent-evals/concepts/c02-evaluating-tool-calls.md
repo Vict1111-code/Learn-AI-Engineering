@@ -4,6 +4,10 @@ title: Evaluating tool calls and trajectories
 minutes: 55
 ---
 
+## In plain words
+
+When you send someone to pay a bill at the bank, you care that they went to the right counter, gave the right account number, and did not stop to withdraw money on the way. An agent's tool calls are those steps. You can check each single call, the whole route it took, and the rules it must never break, such as paying before checking who the customer is. Some tasks need one exact route; others accept any route that does the required steps in order. Remember this: check the steps as well as the result, because some wrong steps do harm even when the end looks fine.
+
 ## Concept
 
 An agent acts through tool calls: `get_order(order_id="K-1042")`, `refund(order_id="K-1042", amount=45.0)`. The list of calls an agent makes on one task, with their results, is its **trajectory**. You can evaluate at three levels:

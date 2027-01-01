@@ -4,6 +4,10 @@ title: "Why evals: turning \"it seems to work\" into numbers you can act on"
 minutes: 55
 ---
 
+## In plain words
+
+A cook who only tastes the soup when she feels like it will miss the day it is too salty. A good kitchen tastes every pot the same way, with the same spoon, before it leaves for the tables. An eval is that tasting habit for an AI system: the same questions, checked the same way, every time something changes. You also decide in advance what "good" means, so nobody argues from feelings after the fact. Remember this: if you do not measure every change the same way, you are guessing.
+
 ## Concept
 
 An **eval** is a repeatable test of how well an AI system does its job: a set of inputs, a way to judge each output, and a number at the end. You have already built small ones in Phase 4 (golden questions for RAG, trajectory scores for agents). This phase makes evaluation a discipline of its own, because in AI engineering it plays the role that unit tests play in ordinary software, and more: the outputs are not deterministic, "correct" is often a matter of degree, and a change that fixes one case silently breaks three others.
