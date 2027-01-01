@@ -17,7 +17,7 @@ with Session(eng) as db:
             if m["id"] not in show:
                 db.add(models.ProjectSubmission(user_id="local", module_id=m["id"], repo_url="https://github.com/demo/demo", score=90, passed=True, report={}))
     db.add(models.ProjectSubmission(user_id="local", module_id="bc01", repo_url="https://github.com/demo/demo", score=90, passed=True, report={}))
-    db.add(models.ConceptRead(user_id="local", module_id="m2.1", concept_id="c01"))
-    db.add(models.ExerciseAttempt(user_id="local", module_id="m2.1", exercise_id="e01-forward-pass", code="# demo", passed=True, tests_passed=6, tests_total=6))
+    db.add(models.ConceptRead(user_id="local", module_id="m3.2", concept_id="c01"))
+    db.add(models.ExerciseAttempt(user_id="local", module_id="m3.2", exercise_id="e01-scaled-dot-product", code="# demo", passed=True, tests_passed=6, tests_total=6))
     db.commit()
 print("seeded")
