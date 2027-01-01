@@ -4,6 +4,10 @@ title: Derivatives, the chain rule and gradients
 minutes: 50
 ---
 
+## In plain words
+
+Imagine walking on a hill in thick harmattan haze. You cannot see the valley, but your feet can feel which way the ground slopes and how steep it is. A derivative is that feeling: if I take a tiny step this way, how much higher or lower do I get? A gradient is the same feeling for every direction at once, one number for every knob you are allowed to turn. The one thing to remember: the gradient points uphill, so to make the error smaller you step the other way.
+
 ## Concept
 
 A **derivative** tells you how fast an output changes when you nudge an input. If `f(x) = x²`, the derivative at `x = 3` is 6: increase `x` by a tiny amount `h` and `f` grows by about `6h`. In machine learning the output is the **loss** (how wrong the model is) and the inputs are the model's parameters. The **gradient** is the vector of derivatives with respect to every parameter. It points in the direction in which the loss increases fastest, so stepping the other way reduces it. That is how models learn.

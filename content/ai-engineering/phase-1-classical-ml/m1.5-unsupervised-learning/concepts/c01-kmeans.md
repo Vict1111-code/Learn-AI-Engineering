@@ -4,6 +4,10 @@ title: "k-means: grouping without labels"
 minutes: 55
 ---
 
+## In plain words
+
+A new bus park has to place three ticket booths so that passengers walk as little as possible. The manager puts the booths down anywhere, sends every passenger to the nearest booth, and then moves each booth to the middle of its own crowd. This repeats until no passenger changes booth. If one direction is measured in metres and the other in kilometres, the booths end up in silly places, and a bad first placement can also get stuck. Remember: the groups you get depend on the columns, their scale and the start, so scale first and try several starts.
+
 ## Concept
 
 **Clustering** groups rows so that rows in the same group are alike and rows in different groups are not, with no labels telling you the right answer. **k-means** is the workhorse: you choose `k`, and it finds `k` centres so that the total squared distance from each row to its nearest centre is as small as possible. It is fast, simple and often useful, and it is also easy to misuse. This lesson covers how it works, the three things that break it (scale, initialisation, shape), and how to treat its output as a hypothesis rather than a fact.

@@ -4,6 +4,10 @@ title: How HTTP APIs work
 minutes: 35
 ---
 
+## In plain words
+
+HTTP is like passing a note across a shop counter and getting a note back. Your note says what you want and where (the method and the address), who you are (the headers), and sometimes it carries a parcel (the body). The shop's note starts with a number that says how it went: 200 means fine, 404 means "we don't have that", 429 means "too many of you, wait", 500 means "our fault". The person at the counter does not remember you, so every note must carry everything they need. The one thing to remember: read the number first, then the headers, then the body.
+
 ## Concept
 
 HTTP is a request and response protocol between a **client** and a **server**. The client sends a request (a method, a URL, headers and sometimes a body); the server sends back a response (a status code, headers and usually a body). Each request is independent: the protocol itself is stateless, so anything the server needs to know (who you are, which page you want) must be in the request, usually in a header such as `Authorization`.

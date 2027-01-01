@@ -4,6 +4,10 @@ title: async and await, and the event loop
 minutes: 45
 ---
 
+## In plain words
+
+A good waiter in a busy restaurant does not stand at the kitchen door waiting for one plate. They take an order, pass it to the kitchen, and serve another table while the soup cooks. asyncio is that waiter: one worker, many orders in progress, moving to another table whenever one order has to wait. It helps when the time goes in waiting, like waiting for an answer from another computer. It does not help when the work itself is heavy, like grinding pepper by hand. The one thing to remember: the waiter can only move to another table at the places where your code says `await`.
+
 ## Concept
 
 Waiting is the main cost in API work. While your program waits for a response (often hundreds of milliseconds, sometimes seconds for an AI model), the CPU is idle. **Asynchronous programming** lets one thread start a request, put it aside while it waits, and use the time to start or finish other work. Python's `asyncio` does this with an **event loop** that runs many **coroutines** and switches between them whenever one hits an `await`.

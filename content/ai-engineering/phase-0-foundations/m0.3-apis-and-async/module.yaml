@@ -20,16 +20,17 @@ plan:
     title: How an API call works
     focus: Call a public API with curl, read every line of the answer, and find the status code, the headers and the body.
     concepts: [c01]
+    exercises: [e05-guest-list-server, e06-read-a-response]
   - day: 2
     title: Waiting for many things at once
     focus: Run ten slow calls one after another, then together with asyncio, and compare the times.
     concepts: [c02]
-    exercises: [e02-bounded-concurrency]
+    exercises: [e02-bounded-concurrency, e07-follow-the-pages]
   - day: 3
     title: When the server says no
     focus: Retries with backoff, a timeout and a rate limit. Each one protects you or the server from a different failure.
     concepts: [c03]
-    exercises: [e01-retry-backoff, e03-timeout-and-fallback, e04-token-bucket]
+    exercises: [e01-retry-backoff, e03-timeout-and-fallback, e04-token-bucket, e08-idempotent-payments]
   - day: 4
     title: "The project: a client that does not give up"
     focus: Build the async client, test it against a fake server that fails on purpose, and show the numbers in the README.
@@ -41,6 +42,33 @@ videos:
     duration: about 30 minutes
     why: A clear first explanation of coroutines, tasks and the event loop. Watch before concept 2.
     use_with: [c02]
+  - title: What is a REST API?
+    channel: IBM Technology
+    youtube_id: lsMQRaeKNDk
+    duration: about 10 minutes
+    why: Resources, methods and statelessness on a whiteboard. A calm start before lesson 1.
+    use_with: [c01]
+  - title: HTTP Crash Course & Exploration
+    channel: Traversy Media
+    youtube_id: iYM2zFP3Zn0
+    why: Methods, status codes and headers, then a look at real requests in the browser's developer tools. Do the same with three sites you use.
+    use_with: [c01]
+  - title: "APIs for Beginners, How to use an API (Full Course)"
+    channel: freeCodeCamp.org
+    youtube_id: WXsD0ZgxjRw
+    duration: about 2.5 hours
+    why: Keys, requests, JSON answers and client libraries, with several real APIs. Watch the first hour, and the rest when you need it in Phase 4.
+    use_with: [c01, c03]
+  - title: "Intro to async Python | Writing a Web Crawler"
+    channel: mCoding
+    youtube_id: ftmdDlwMwwQ
+    why: Coroutines, tasks, gather and a limit on how many run at once, built step by step into a real program. It is exercises 2 and 7 in one video.
+    use_with: [c02]
+  - title: Next-Level Concurrent Programming In Python With Asyncio
+    channel: ArjanCodes
+    youtube_id: GpqAQxH1Afc
+    why: When asyncio helps and when it does not, with clear examples of waiting on I/O. Good after lesson 2.
+    use_with: [c02, c03]
 resources:
   - title: MDN, Overview of HTTP
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
@@ -62,8 +90,33 @@ resources:
     url: https://www.python-httpx.org/
     type: official docs
     why: The HTTP client library used for the project. Read the quickstart and the async section.
+  - title: MDN, HTTP response status codes
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+    type: reference
+    why: Every status code with its meaning. Keep it open while you do exercises 5 and 6, and read the pages for 401, 429 and 503.
+    use_with: [c01]
+  - title: "Exponential Backoff and Jitter (Marc Brooker, AWS Architecture Blog)"
+    url: https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/
+    type: article
+    why: Why many clients retrying at the same moment make an outage worse, and how random jitter spreads them out, with graphs from a simulation.
+    use_with: [c03]
+  - title: Stripe API reference, Idempotent requests
+    url: https://docs.stripe.com/api/idempotent_requests
+    type: official docs
+    why: How a real payment API uses the Idempotency-Key header, and what it does when the same key arrives twice. Compare it with exercise 8.
+    use_with: [c03]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "friend-support, gatecrashers and uninvited (01 Edu JavaScript piscine, quest 9)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-js/quest-09-nodejs-scripts-files-and-http
+    type: exercises, 2 to 3 hours, Node.js
+    why: Write the server side of a small guest-list API with real ports and files, status codes and Basic authentication. Exercise 5 is the same idea as a Python function; do these after it to see a real server answer curl.
+    use_with: [c01]
+  - title: "nlp-scraper (01 Edu)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/nlp-scraper
+    type: project, several days, Python
+    why: Its first part fetches many news pages. Choose a site whose terms and robots.txt allow it, and use a limit on requests at a time and polite waits, as in lessons 2 and 3. Keep the rest (the language models) for Phase 4.
+    use_with: [c02, c03]
 project:
   title: Resilient Async API Client
   hours_budget: 2

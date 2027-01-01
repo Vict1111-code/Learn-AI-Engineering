@@ -4,6 +4,10 @@ title: "From probability to decision: thresholds and costs"
 minutes: 50
 ---
 
+## In plain words
+
+A security guard at a bank decides who to stop for a bag check. Stopping an honest customer wastes a minute; missing a thief loses a lot of money. So the guard stops people even when they are only a little suspicious. A model's probability is the suspicion, and the threshold is the point where the guard acts. The one thing to remember: set the threshold from what each kind of mistake costs, not from the habit of 0.5.
+
 ## Concept
 
 A classifier gives a probability. A business needs an action: approve or decline, call or ignore, flag or pass. The step between them is a **threshold**: act when the probability is at least `t`. The default `t = 0.5` is correct only when both kinds of mistake cost the same and the classes are balanced, which is almost never true. Choosing `t` from the real costs of **false positives** (acting when you should not have) and **false negatives** (missing a real case) is one of the highest-value decisions in an applied project.

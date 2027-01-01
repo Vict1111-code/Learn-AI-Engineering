@@ -17,20 +17,30 @@ prerequisites:
 plan:
   - day: 1
     title: Groups without labels
-    focus: Run k-means by hand on ten points, then in code. Start it twice from different places and compare.
+    focus: Run k-means by hand on ten points, then in code. Start it twice from different places and compare. Then describe each group in one sentence.
     concepts: [c01]
-    exercises: [e01-kmeans-from-scratch]
+    exercises: [e01-kmeans-from-scratch, e08-segment-profiles]
   - day: 2
     title: How many groups?
-    focus: Try k from 2 to 8 and let the silhouette and your own eyes decide together.
+    focus: Try k from 2 to 8 and let the silhouette and your own eyes decide together. Then score the same k on noise.
     concepts: [c02]
-    exercises: [e02-silhouette]
+    exercises: [e02-silhouette, e07-structureless-baseline]
   - day: 3
-    title: Fewer columns
-    focus: Squeeze many columns into two with PCA and say how much information you kept.
-    concepts: [c03]
-    exercises: [e03-pca-via-svd]
+    title: Would the groups come back?
+    focus: Resample the customers twenty times and measure how often the same groups return. Compare groupings, never group numbers.
+    concepts: []
+    exercises: [e06-stability-with-ari]
   - day: 4
+    title: Fewer columns
+    focus: Squeeze many columns into two with PCA and say how much information you kept. Do it twice, through the SVD and through the covariance matrix.
+    concepts: [c03]
+    exercises: [e03-pca-via-svd, e04-pca-by-covariance]
+  - day: 5
+    title: Fill the gaps with a few tastes
+    focus: Use the low-rank idea of PCA to guess missing ratings, and watch the error rise when you keep too many components.
+    concepts: []
+    exercises: [e05-low-rank-ratings]
+  - day: 6
     title: "The project: the customer segments audit"
     focus: "Check the marketing team's segments: are they real groups, stable, and useful for a decision?"
     project: true
@@ -47,6 +57,31 @@ videos:
     duration: about 22 minutes
     why: Builds PCA from the SVD with a worked example and explains variance per component. Watch before concept 3.
     use_with: [c03]
+  - title: "StatQuest: PCA main ideas in only 5 minutes!!!"
+    channel: StatQuest with Josh Starmer
+    youtube_id: HMOI_lkzW08
+    why: The picture behind PCA before any maths. Watch it first if the step-by-step video feels long.
+    use_with: [c03]
+  - title: Eigenvectors and eigenvalues (Essence of linear algebra, chapter 14)
+    channel: 3Blue1Brown
+    youtube_id: PFDu9oVAE-g
+    why: What an eigenvector is, drawn. It is the idea behind Exercise E04, where the components are the eigenvectors of the covariance matrix.
+    use_with: [c03]
+  - title: "Singular Value Decomposition (SVD): Overview"
+    channel: Steve Brunton
+    youtube_id: gXbThCXjZFM
+    why: The first video of a well-known series on the SVD, with the picture of U, S and V. The next videos of the series show why keeping the first few singular values keeps most of a table, which is Exercises E03 and E05.
+    use_with: [c03]
+  - title: "StatQuest: Hierarchical Clustering"
+    channel: StatQuest with Josh Starmer
+    youtube_id: 7xHsRkOdVwo
+    why: Another way to group rows, without choosing k first. Watch it after lesson 1 to see what k-means is not.
+    use_with: [c01, c02]
+  - title: Clustering with DBSCAN, Clearly Explained!!!
+    channel: StatQuest with Josh Starmer
+    youtube_id: RDZUdRSDOok
+    why: The method to try when the groups are long, curved or nested, the shapes that lesson 1 says k-means cannot handle.
+    use_with: [c01]
 resources:
   - title: scikit-learn, Clustering
     url: https://scikit-learn.org/stable/modules/clustering.html
@@ -56,8 +91,34 @@ resources:
     url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html
     type: official docs
     why: The reference definition of the silhouette coefficient you implement in Exercise E02.
+    use_with: [c02]
+  - title: scikit-learn, Decomposing signals in components (PCA and friends)
+    url: https://scikit-learn.org/stable/modules/decomposition.html
+    type: official docs
+    why: Section 2.5.1 on PCA, with the randomized SVD that large tables need. Read it after lesson 3, and compare its variance ratios with yours.
+    use_with: [c03]
+  - title: Google Machine Learning, Clustering
+    url: https://developers.google.com/machine-learning/clustering
+    type: free course
+    why: A short free course (about two hours) on preparing data, measuring similarity and judging a k-means result. It repeats lessons 1 and 2 with other pictures.
+    use_with: [c01, c02]
+  - title: An Introduction to Statistical Learning (James, Witten, Hastie, Tibshirani)
+    url: https://www.statlearning.com/
+    type: free book
+    why: The chapter on unsupervised learning covers PCA, k-means and hierarchical clustering with care. The PDF is on the book's site, in an edition with Python labs.
+    use_with: [c01, c03]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "Spectral Learning (01 Edu piscine-ai, quest 3, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/spectral-learning
+    type: project, 1 to 2 days, NumPy and a public dataset
+    why: "PCA and SVD from scratch on a real dataset, then k-means in the reduced space. Exercises E03 and E04 are its core. Skip the request to write your own SVD routine: use np.linalg.svd, as the lesson does."
+    use_with: [c03]
+  - title: "Matrix Factorization Recommender System (01 Edu piscine-ai, quest 3, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/00-Piscines/piscine-ai/quest-03-models-and-evaluation-pipelines/matrix-factorization
+    type: project, 2 to 3 days, needs a ratings dataset and Streamlit
+    why: "Exercise E05 at full size: SVD and probabilistic factorisation on real ratings, with a dashboard. Hold out ratings per user, as E05 does, and leave the dashboard for last."
+    use_with: [c03]
 project:
   title: Customer Segments Audit
   hours_budget: 3

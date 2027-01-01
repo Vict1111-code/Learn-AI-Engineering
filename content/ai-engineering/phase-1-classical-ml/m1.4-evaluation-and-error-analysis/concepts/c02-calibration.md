@@ -4,6 +4,10 @@ title: "Calibration: when a score is a probability"
 minutes: 55
 ---
 
+## In plain words
+
+If a weather app says "80% chance of rain" on ten days, it should rain on about eight of them. If it rains on only five, the app ranks days well but its numbers are wrong, and you carry an umbrella for nothing. A model's probabilities work the same way. Calibration checks whether "0.8" really means eight out of ten, and fixes the numbers when it does not. The one thing to remember: a good ranking and honest probabilities are two different qualities, and money decisions need the second.
+
 ## Concept
 
 A model that says "0.8" may mean "rank this one high" or it may mean "four out of five of cases like this are positive". Those are different promises. A score is **calibrated** when, among all rows scored about 0.8, about 80% really are positive. Ranking metrics such as ROC AUC cannot see calibration at all, but any decision that multiplies a probability by a cost, such as pricing a loan, setting a reserve or choosing a treatment, depends on it. This lesson shows how to measure calibration, how to repair it, and why you should usually check it before you ship a probability.

@@ -4,6 +4,10 @@ title: Choosing a tabular model, and two traps
 minutes: 55
 ---
 
+## In plain words
+
+Choosing a model is like choosing a vehicle for a route: test each one on the same road, at the same time, and pick the simplest that does the job. Tree models have two blind spots worth knowing. They can only repeat prices they have already seen, like a trader who refuses to quote above last year's highest price. And their own list of "most important columns" favours columns with many different values, even meaningless ones like ID numbers. The one thing to remember: compare fairly, and never trust a tree outside its training range or its importance list without a check.
+
 ## Concept
 
 Trees, forests and boosting are powerful, but a good engineer picks a model with evidence, not habit, and knows where tree models mislead. This lesson gives a simple comparison protocol and two traps that catch experienced people: tree models **cannot extrapolate** beyond the range of their training data, and their built-in **impurity feature importance is biased** toward features with many distinct values.
