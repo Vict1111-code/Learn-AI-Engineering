@@ -38,7 +38,7 @@ n = 600
 X = rng.normal(size=(n, 12))
 y = ((X[:, 0] + rng.normal(scale=1.5, size=n)) > 0).astype(int)      # a weak signal
 copies = rng.integers(1, 5, n)                                       # each record was exported 1 to 4 times
-origin = np.repeat(np.arange(n), copies)
+origin = np.repeat(np.arange(n), copies.tolist())
 Xd = X[origin] + rng.normal(scale=0.01, size=(len(origin), 12))      # almost identical, not exactly
 yd = y[origin]
 print("rows:", len(yd), "  exact duplicate rows:", len(Xd) - len(np.unique(Xd, axis=0)))
