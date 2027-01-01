@@ -4,6 +4,10 @@ title: "Looking at failures: confusion, confidence and shortcuts"
 minutes: 60
 ---
 
+## In plain words
+
+A teacher whose class scores 91% does not stop there. She looks at which questions the students missed, reads the worst answers one by one, and checks whether they only got the right answers by copying the pattern of the last test. A confusion matrix tells you which classes are mixed up. A failure gallery shows you the pictures behind the mistakes, starting with the ones the model was most sure about. A shortcut test asks whether the model looks at the object or only at something next to it. The one thing to remember: always look at the mistakes, not only at the score.
+
 ## Concept
 
 An accuracy of 91% tells you that something is wrong in 9% of the cases, but not what. For images you have a wonderful advantage over tables: you can *look*. This lesson gives you three tools. The **confusion matrix** shows which classes are mixed up. The **failure gallery** shows the images behind the numbers, with the most confident mistakes first. And a test for **shortcuts** asks whether the network looks at the object at all, or at something that happens to be next to it.
