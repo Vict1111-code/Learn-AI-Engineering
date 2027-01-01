@@ -4,6 +4,10 @@ title: The machine learning workflow, end to end
 minutes: 45
 ---
 
+## In plain words
+
+Think of a tailor in Aba. Before cutting any cloth, the tailor asks what the dress is for, takes measurements, and pins a paper pattern. Only then do the scissors come out, and the first fitting shows what to change. Machine learning works the same way: first decide what you want to predict and how you will judge it, then try the simplest thing, then improve it one fitting at a time. The one thing to remember: a clever model for the wrong question is still the wrong dress.
+
 ## Concept
 
 A machine learning project is a loop, not a single act of "training a model". You frame a business question as a prediction problem, gather and inspect data, decide how you will judge success, build the simplest possible reference, and only then try something cleverer. Each lap through the loop either teaches you something about the data or moves the metric. Teams that skip the early steps usually discover, months later, that they solved the wrong problem very accurately.

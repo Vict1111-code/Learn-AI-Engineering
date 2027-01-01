@@ -4,6 +4,10 @@ title: "Error analysis: finding where the model fails"
 minutes: 60
 ---
 
+## In plain words
+
+A school with a good average exam score can still have one class where most pupils fail. The head teacher only finds it by looking class by class, and then by reading the failed scripts to see what went wrong. Error analysis is that habit for models: split the results into groups, find where the mistakes pile up, and read real wrong answers. The one thing to remember: the average hides the problem; the slices and the actual mistakes show you what to fix.
+
 ## Concept
 
 A single score averages over every kind of row, and averages hide failures. **Error analysis** is the habit of taking the model's mistakes apart: who is it wrong for, in what situations, and why. It is the step that turns "accuracy 0.83" into a to-do list (collect more data here, fix this label problem, add this feature) and it is where fairness and safety problems are usually first noticed. This lesson gives you a short, repeatable procedure.
