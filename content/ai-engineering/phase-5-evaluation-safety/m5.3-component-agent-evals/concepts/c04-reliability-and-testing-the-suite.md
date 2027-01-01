@@ -4,6 +4,10 @@ title: Reliability over many runs, and testing the tests
 minutes: 50
 ---
 
+## In plain words
+
+A new okada rider who gets you home safely once has not yet shown that he is safe every day. You want to know how often he gets it right over many trips. Agents are the same: the same task can go right on one run and wrong on the next. So you run each task several times and ask two questions: will at least one try work, and will every try work? And you test your tests by hiding bugs on purpose and seeing whether they catch them. Remember this: one good run is luck until many runs agree.
+
 ## Concept
 
 Run the same agent on the same task twice and you can get two different trajectories. Sampling, tool timing and small context differences all add up. So one run per task tells you what *can* happen, not what *usually* happens. Two numbers describe repeated runs:

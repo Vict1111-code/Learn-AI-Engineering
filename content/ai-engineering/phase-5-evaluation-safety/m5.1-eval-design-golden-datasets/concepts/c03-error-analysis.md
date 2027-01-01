@@ -4,6 +4,10 @@ title: "Error analysis: reading traces until you know how your system fails"
 minutes: 60
 ---
 
+## In plain words
+
+A mechanic does not fix a car by reading the manual. She drives it, listens, and writes down every strange noise in her own words. Later she groups the notes: these three are the brakes, these five are the belt. Error analysis is the same for an AI system: read real conversations, write a short note on each problem, then group the notes and count them. The biggest and most costly groups tell you what to test and fix first. Remember this: read what the system really did before you decide what to measure.
+
 ## Concept
 
 Before writing evals, find out **how your system actually fails**. Generic metrics ("helpfulness", "coherence") are easy to compute and rarely tell you what to fix. The failures that matter are specific to your product: the assistant quotes the old refund policy, forgets the order number after a long chat, answers in English when the customer wrote in Pidgin. You only discover them by reading what the system did.

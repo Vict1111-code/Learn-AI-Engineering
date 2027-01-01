@@ -4,6 +4,10 @@ title: Evaluating a pipeline one component at a time
 minutes: 50
 ---
 
+## In plain words
+
+A restaurant meal can go wrong at the door, in the store room or at the stove: the waiter wrote the wrong order, the store gave the wrong fish, or the cook burned it. Tasting the plate tells you it is bad, not where it went wrong. An AI pipeline is the same: it sorts the question, looks up information, then writes an answer. Test each step on its own, and when the final answer is wrong, find the first step that went wrong. Remember this: test the parts, or you will fix the wrong one.
+
 ## Concept
 
 Most AI products are pipelines, not single model calls. A support assistant might **route** the question (refund, delivery, account), **retrieve** a few policy passages, **generate** an answer from them, and **check** the answer before sending it. An end-to-end eval tells you the final answer got worse. It does not tell you which step broke.

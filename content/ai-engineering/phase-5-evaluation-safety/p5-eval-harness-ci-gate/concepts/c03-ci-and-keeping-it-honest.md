@@ -4,6 +4,10 @@ title: Wiring the gate into CI, and keeping it honest
 minutes: 40
 ---
 
+## In plain words
+
+A fire check that runs only when somebody remembers will be skipped on the busiest day. Good checks run by themselves, every time, and nobody can quietly remove a page from the checklist. In software this is continuous integration: the gate runs on every proposed change, and the change cannot go in until it passes. Changes to the test cases and the limits need a second person to agree, and every exception is written down. Remember this: a gate that anyone can skip or edit quietly is no gate at all.
+
 ## Concept
 
 A gate only protects you if it runs every time, without anyone remembering to run it. That means **continuous integration (CI)**: on every pull request that changes the assistant, a CI job runs the harness, and the pull request cannot merge unless the job passes. On GitHub this is a **workflow** file in `.github/workflows/` plus a **branch protection rule** that marks the job as a required check.

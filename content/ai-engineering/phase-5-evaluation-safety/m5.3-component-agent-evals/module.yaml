@@ -8,7 +8,7 @@ summary: >
   first component that went wrong. Then you grade agents at three levels: single tool calls (tool choice, arguments,
   abstention), trajectories (strict, unordered, subset, superset and in-order matching, plus safety rules), and
   outcomes in the environment's state, with side-effect and invariant checks. Finally you measure reliability over
-  repeated runs with pass@k and pass^k, and test the eval suite itself by planting bugs. The four exercises run in
+  repeated runs with pass@k and pass^k, and test the eval suite itself by planting bugs. The eight exercises run in
   the browser; the project is a mutation-tested eval suite for a clinic booking agent.
 objectives:
   - Score a retriever with recall@k, precision@k, MRR and nDCG, and attribute end-to-end failures to components.
@@ -44,6 +44,11 @@ videos:
     url: https://www.youtube.com/watch?v=BD9TkvEsKwM
     youtube_id: BD9TkvEsKwM
     why: Recall@k, MRR and nDCG explained with worked numbers, the retrieval metrics of lesson 1.
+    use_with: [c01]
+  - title: "Machine Learning Fundamentals: The Confusion Matrix"
+    channel: StatQuest with Josh Starmer
+    youtube_id: Kdsp6soqA7o
+    why: "Rows, columns and what each cell means, in seven minutes. A router is a classifier: exercise 5 builds its confusion matrix."
     use_with: [c01]
 resources:
   - title: "Demystifying evals for AI agents (Anthropic Engineering)"
@@ -81,19 +86,34 @@ resources:
     type: book
     why: The chapters on evaluating RAG pipelines and agents go deeper into component metrics and trajectory reviews.
     use_with: [c01, c03]
+  - title: "scikit-learn user guide: Metrics and scoring (classification metrics)"
+    url: https://scikit-learn.org/stable/modules/model_evaluation.html
+    type: official docs
+    why: The confusion matrix, the classification report, and macro against weighted averages. Compare its numbers with your exercise 5 on the same labels.
+    use_with: [c01]
+  - title: "Mutation testing (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Mutation_testing
+    type: reference
+    why: Where planting bugs to test a test suite comes from, with the usual kinds of mutation and the problem of mutants that change nothing.
+    use_with: [c04]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: train-and-evalute-machine-learning-models (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models
+    type: extra practice, one day, needs scikit-learn
+    why: "Exercise 4 of that day is the confusion matrix and per-class metrics of a classic classifier, and exercise 5 here does the same for the assistant's router. Do it on your own computer and compare sklearn's classification report with yours."
+    use_with: [c01]
 plan:
   - day: 1
     title: One component at a time
-    focus: Lesson 1, the James Briggs video, exercise 1. List the components of your own project's pipeline.
+    focus: Lesson 1, the James Briggs and confusion-matrix videos, exercises 1, 5 and 7. List the components of your own project's pipeline and blame each failure on the first one that broke.
     concepts: [c01]
-    exercises: [e01-retrieval-metrics]
+    exercises: [e01-retrieval-metrics, e05-router-confusion, e07-first-failing-component]
   - day: 2
     title: Tool calls and paths
-    focus: Lesson 2, the two LangChain agent-eval videos, exercise 2.
+    focus: Lesson 2, the two LangChain agent-eval videos, exercises 2 and 6. Whole paths first, then one step at a time, including the steps where no tool is right.
     concepts: [c02]
-    exercises: [e02-trajectory-match]
+    exercises: [e02-trajectory-match, e06-tool-call-grader]
   - day: 3
     title: The state is the truth
     focus: Lesson 3, the τ-bench paper's evaluation section, exercise 3. Start the project's suite.
@@ -101,9 +121,9 @@ plan:
     exercises: [e03-state-diff]
   - day: 4
     title: Many runs, and testing the tests
-    focus: Lesson 4, Anthropic's guide, exercise 4. Finish the suite and run make_report.py.
+    focus: Lesson 4, Anthropic's guide, exercises 4 and 8. Plant bugs in a small agent and see which checks catch them. Finish the suite and run make_report.py.
     concepts: [c04]
-    exercises: [e04-pass-at-k]
+    exercises: [e04-pass-at-k, e08-mutation-score]
   - day: 5
     title: The mutation-tested suite
     focus: Get suite_check.py to pass, diagnose each planted bug from its failing checks, write REPORT.md.

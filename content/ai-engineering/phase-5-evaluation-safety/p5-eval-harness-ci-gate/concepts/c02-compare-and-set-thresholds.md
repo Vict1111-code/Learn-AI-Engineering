@@ -4,6 +4,10 @@ title: Comparing versions and choosing thresholds
 minutes: 50
 ---
 
+## In plain words
+
+Two class averages of 64 and 65 percent say little until you look at the pupils. Maybe the new teacher helped ten pupils and lost nine others, or did well in maths and badly in English. Comparing two versions of an assistant works the same way: look case by case at what got fixed and what broke, look at each kind of question separately, and set limits that are simple to explain. Every limit has cases it cannot see, so know them. Remember this: look at what changed case by case, not only at the total.
+
 ## Concept
 
 Two pass rates, 86.9 and 86.2 percent, tell you little on their own. Is the candidate worse, or is that difference noise? Did it fix some cases and break others? Which kinds of case moved? A good gate answers these with three tools:

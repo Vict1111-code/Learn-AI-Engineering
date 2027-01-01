@@ -4,6 +4,10 @@ title: Output handling and data leaks
 minutes: 50
 ---
 
+## In plain words
+
+A shop does not hand over every parcel the back office prepares without looking inside, because someone might have slipped in a wrong item or a secret note. What the model writes is a parcel like that: it was shaped by everything it read, including strangers' text. So check it before it reaches the screen or another program: remove unsafe links and code, and look for secrets and private data that should never leave. Remember this: treat what the model writes as untrusted, just like what users type.
+
 ## Concept
 
 Everything a model writes was shaped by its input, and its input includes untrusted text. So **model output is untrusted too**. OWASP's LLM10, Improper Output Handling, covers what goes wrong when output is passed on as if it were safe:

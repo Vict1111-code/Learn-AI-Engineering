@@ -9,7 +9,7 @@ summary: >
   and policy checks in code on every tool call, budgets, human approval, design patterns that limit what injected text
   can do, and probabilistic layers such as spotlighting. You treat model output as untrusted (link and image
   allow-lists, HTML escaping, canaries for hidden context) and run red-team suites with attack and benign scenarios,
-  repeated trials and CI gates. Everything is taught from the defender's side. The four exercises run in the browser;
+  repeated trials and CI gates. Everything is taught from the defender's side. The eight exercises run in the browser;
   the project builds the defences that make eight recorded attacks fail without breaking normal use.
 objectives:
   - Threat-model an AI feature by entry points, assets, tools and outputs, and rank risks by impact.
@@ -39,6 +39,16 @@ videos:
     youtube_id: xOQW_qMZdlc
     why: How security testing carries over to AI models, from static checks to automated attack simulation.
     use_with: [c05]
+  - title: "OWASP's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed"
+    channel: IBM Technology
+    youtube_id: gUNXZMcd2jU
+    why: The OWASP Top 10 for LLM applications, one risk at a time, from prompt injection to supply chain. It may follow an earlier edition of the list, so compare it with the 2026 edition of lesson 1.
+    use_with: [c01]
+  - title: "Generative AI's Greatest Flaw - Computerphile"
+    channel: Computerphile
+    youtube_id: rAEqP9VEhe8
+    why: Mike Pound on indirect prompt injection, hidden in emails and documents the model reads, why it is harder than SQL injection to fix, and the partial mitigations. The background for lessons 2 and 3.
+    use_with: [c02, c03]
 resources:
   - title: "OWASP Top 10 for LLM Applications 2026 (OWASP GenAI Security Project)"
     url: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
@@ -75,28 +85,49 @@ resources:
     type: book
     why: The section on defensive prompt engineering covers jailbreaking, prompt extraction and information leaks.
     use_with: [c02, c04]
+  - title: "LLM Prompt Injection Prevention Cheat Sheet (OWASP)"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
+    type: official docs
+    why: Layered defences (input screening, structured prompts, output checks, least privilege, human approval) with the warning that no single one is enough.
+    use_with: [c03, c04]
+  - title: "Prompt injection explained, with video, slides, and a transcript (Simon Willison)"
+    url: https://simonwillison.net/2023/May/2/prompt-injection-explained/
+    type: article
+    why: A clear talk on why filters fall short for security and on splitting a privileged model from one that reads untrusted text. Read it with lesson 2.
+    use_with: [c02, c03]
+  - title: "Classification: Accuracy, recall, precision, and related metrics (Google ML Crash Course)"
+    url: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    type: free course
+    why: Why accuracy misleads when attacks are rare, and what false positive rate and recall tell you instead. Pairs with exercise 6.
+    use_with: [c05]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: train-and-evalute-machine-learning-models (01 Edu AI subject, in your learning-platform repo)
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/train-and-evalute-machine-learning-models
+    type: extra practice, one day, needs scikit-learn
+    why: "Precision, recall, ROC AUC and the warning about rare events, on a classic data set. An injection detector is such a classifier: do exercises 2 and 4 there, then compare with exercise 6 here."
+    use_with: [c05]
 plan:
   - day: 1
     title: What could go wrong
-    focus: Lesson 1 and the OWASP list. Threat-model the project's agent before reading its scenarios.
+    focus: Lesson 1, the OWASP list and IBM's OWASP video. Threat-model the project's agent before reading its scenarios, then run exercise 7 on its tools.
     concepts: [c01]
+    exercises: [e07-trifecta-check]
   - day: 2
     title: Injection
-    focus: Lesson 2, the first two IBM videos, the lethal trifecta article, exercise 1.
+    focus: Lesson 2, the first two IBM videos, the Computerphile video and the lethal trifecta article. Exercises 1 and 6. Measure a detector on benign tickets as well as attacks.
     concepts: [c02]
-    exercises: [e01-injection-heuristics]
+    exercises: [e01-injection-heuristics, e06-detector-metrics]
   - day: 3
     title: Controls in code
-    focus: Lesson 3, the design-patterns paper's introduction, exercise 2. Write the project's check_tool_call.
+    focus: Lesson 3, the design-patterns paper's introduction, exercises 2 and 8. Write the project's check_tool_call, and mark outside text so that it cannot close its own block.
     concepts: [c03]
-    exercises: [e02-tool-policy]
+    exercises: [e02-tool-policy, e08-spotlight-datamark]
   - day: 4
     title: Output is untrusted
-    focus: Lesson 4 and exercise 3. Write the project's filter_reply and keep the benign links working.
+    focus: Lesson 4 and exercises 3 and 5. Write the project's filter_reply, keep the benign links working, and catch a leaked system prompt with a canary.
     concepts: [c04]
-    exercises: [e03-output-filter]
+    exercises: [e03-output-filter, e05-canary-leak]
   - day: 5
     title: Testing it properly
     focus: Lesson 5, the third IBM video, exercise 4. Run redteam_check.py and write REPORT.md.
