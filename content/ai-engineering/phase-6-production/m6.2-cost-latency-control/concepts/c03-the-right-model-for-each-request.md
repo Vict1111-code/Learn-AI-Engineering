@@ -4,6 +4,10 @@ title: The right model for each request
 minutes: 50
 ---
 
+## In plain words
+
+Think of a hospital. Not every patient sees the senior consultant: a nurse handles the simple cases, and the hard ones move up. When the nurse is unsure, the patient sees the consultant as well, which costs more, but only for those few. Where to draw the line between "simple" and "hard" is decided by looking at real past cases, not by guessing. The one thing to remember: match the expert to the problem, and let real cases tell you where the line goes.
+
 ## Concept
 
 The biggest single lever on cost is which model answers. Prices between a provider's smallest and largest models often differ by ten times or more, and smaller models are also faster. But the large model is not ten times better on every question. On easy, common questions ("what are your opening hours?") a small model is as good; on hard ones (an angry customer with a messy refund case) it is not.

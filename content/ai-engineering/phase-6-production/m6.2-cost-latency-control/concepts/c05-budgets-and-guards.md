@@ -4,6 +4,10 @@ title: Budgets, limits and cost in CI
 minutes: 40
 ---
 
+## In plain words
+
+Think of a prepaid electricity meter. A household can only use what it has loaded, and the meter beeps when credit runs low, so one broken heater cannot run up a bill for months. A tap that lets water out only so fast fills a glass quickly but stops a burst pipe from emptying the tank overnight. Nobody waits for the first big bill to fit these things. The one thing to remember: put the limits in place before the surprise, not after it.
+
 ## Concept
 
 Optimising the average request is half the job. The other half is making sure nothing unusual can produce a huge bill: a customer's script stuck in a loop, an agent that keeps calling tools, a prompt change that doubles reply length, someone deliberately flooding your free tier. Unbounded consumption is on the OWASP Top 10 for LLM applications (Module 5.5) for good reason.

@@ -4,6 +4,10 @@ title: Running it in production
 minutes: 45
 ---
 
+## In plain words
+
+Think of a shop that runs on its own generator. You test it with the real load before the busy season, not with one bulb. You start the second generator before the queue forms, because it takes minutes to warm up. You watch the fuel gauge, not only whether the lights are on, and you keep a way to buy power elsewhere if both fail. The one thing to remember: test with real traffic, scale up early, and treat every change as a careful release.
+
 ## Concept
 
 A plan on paper (lessons 1 to 4, and the project) gives you a starting point. Before you commit to hardware, and while you run it, you need evidence and the usual production disciplines, adapted to GPUs:

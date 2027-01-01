@@ -4,6 +4,10 @@ title: Why serve your own model, and when not to
 minutes: 45
 ---
 
+## In plain words
+
+Think of taking a taxi for each trip or buying your own car. If you drive every day, owning is cheaper per trip; if you drive twice a month, the car sits in the garage and still costs insurance and repairs. Owning also means you fix it when it breaks, at night, yourself. Some people buy a car because they do not want strangers driving their things around, whatever the price. The one thing to remember: your own model pays off only when it stays busy and you are ready to look after it.
+
 ## Concept
 
 **Open-weight models** are models whose trained weights you can download and run yourself: families such as Llama, Mistral, Qwen, Gemma and DeepSeek, in sizes from about a billion parameters to several hundred billion. Running one yourself, rather than calling a provider's API, is a real option for many products. It is also a commitment that is easy to underestimate.

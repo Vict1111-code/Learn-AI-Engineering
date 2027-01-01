@@ -8,7 +8,7 @@ summary: >
   token and total time. You cut tokens safely (prompt caching with a stable prefix, output caps, smaller retrieval and
   history, batch for work nobody waits for), match the model to the request with per-route choices and cascades, and
   make answers appear sooner with streaming, parallel calls and fewer round trips. You add budgets, rate limits and
-  cost checks in CI so a runaway client cannot surprise you. The four exercises run in the browser; the project cuts a
+  cost checks in CI so a runaway client cannot surprise you. The eight exercises run in the browser; the project cuts a
   week's bill to a third while keeping quality, must-pass cases and latency.
 objectives:
   - Keep a cost ledger and report cost per successful outcome, per route and per tenant.
@@ -39,6 +39,18 @@ videos:
     youtube_id: GhXQKz5WKSA
     why: A walk through the RouteLLM paper and code. Treat the headline numbers as the paper's benchmarks, not yours.
     use_with: [c03]
+  - title: "Percentile Tail Latency Explained (95%, 99%) Monitor Backend performance with this metric"
+    channel: "Hussein Nasser"
+    url: https://www.youtube.com/watch?v=3JdQOExKtUY
+    youtube_id: 3JdQOExKtUY
+    why: "Why the average hides slow requests and how p95 and p99 are read. Watch it before exercise 5."
+    use_with: [c01]
+  - title: "System Design Interview - Rate Limiting (local and distributed)"
+    channel: "System Design Interview"
+    url: https://www.youtube.com/watch?v=FU4WlwfS3G0
+    youtube_id: FU4WlwfS3G0
+    why: "The token bucket from exercise 4 explained step by step, and what changes when many servers share one limit."
+    use_with: [c05]
 resources:
   - title: "Latency optimization (OpenAI API docs)"
     url: https://developers.openai.com/api/docs/guides/latency-optimization
@@ -70,19 +82,54 @@ resources:
     type: book
     why: Inference optimisation, and where caches, routers and gateways sit in an AI application.
     use_with: [c02, c03, c04]
+  - title: "Service Level Objectives (Google SRE book, chapter 4)"
+    url: https://sre.google/sre-book/service-level-objectives/
+    type: free book chapter
+    why: "Why promises are set on percentiles, not averages, and how to choose them. The background to exercise 5."
+    use_with: [c01]
+  - title: "The Tail at Scale (Dean and Barroso)"
+    url: https://research.google/pubs/the-tail-at-scale/
+    type: paper
+    why: "Why the slowest few requests decide how a system feels when one request fans out to many calls. Read it with exercise 8."
+    use_with: [c04]
+  - title: "Prompt caching (OpenAI API docs)"
+    url: https://developers.openai.com/api/docs/guides/prompt-caching
+    type: official docs
+    why: "The same exact-prefix rule as the Anthropic page, from a second provider: stable content first. Check exercise 7 against it."
+    use_with: [c02]
 github_examples: []
-related_practice: []
+related_practice:
+  - title: "math-skills"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/04-Algorithm/math-skills
+    type: "project, half a day, any language"
+    why: "Average, median, variance and standard deviation of a file of numbers. Exercise 5 uses the same statistics on latencies and adds percentiles; run yours on a day of real timings."
+    use_with: [c01]
+  - title: "linear-stats"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/04-Algorithm/linear-stats
+    type: "project, half a day, any language"
+    why: "A regression line and the Pearson coefficient for a series of numbers: the two numbers behind exercise 6's bill forecast."
+    use_with: [c05]
+  - title: "guess-it-1"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/04-Algorithm/guess-it-1
+    type: "project, 1 day, any language"
+    why: "Predict a range for the next number in a stream. Try it on a stream of hourly spend: a value far outside your range is the spike alert of lesson 5."
+    use_with: [c05]
+  - title: "stock-exchange-sim"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/08-Full-Stack-Side-Branch/stock-exchange-sim
+    type: "project, 1 to 2 weeks, a compiled language"
+    why: "Schedule processes with dependencies to finish as fast as possible. Exercise 8 is the simple case with no shared resources; this project adds them."
+    use_with: [c04]
 plan:
   - day: 1
     title: Measure first
-    focus: Lesson 1, the latency metrics video, exercise 1. Run the baseline in the project and read where the money goes.
+    focus: Lesson 1, the two latency videos, exercises 1 and 5. Run the baseline in the project and read where the money goes.
     concepts: [c01]
-    exercises: [e01-cost-ledger]
+    exercises: [e01-cost-ledger, e05-latency-summary]
   - day: 2
     title: Fewer tokens
-    focus: Lesson 2, the prompt caching video, exercise 2. In the project, take the free wins and trim context.
+    focus: Lesson 2, the prompt caching video, exercises 2 and 7. In the project, take the free wins and trim context.
     concepts: [c02]
-    exercises: [e02-context-budget]
+    exercises: [e02-context-budget, e07-prompt-cache-bill]
   - day: 3
     title: The right model
     focus: Lesson 3, the RouteLLM video, exercise 3. Choose a model per route and sweep the cascade threshold.
@@ -90,9 +137,9 @@ plan:
     exercises: [e03-model-cascade]
   - day: 4
     title: Fast, and safe from surprises
-    focus: Lessons 4 and 5, exercise 4. Finish config.json until cost_check.py passes, then write REPORT.md.
+    focus: Lessons 4 and 5, the rate limiting video, exercises 4, 6 and 8. Finish config.json until cost_check.py passes, then write REPORT.md.
     concepts: [c04, c05]
-    exercises: [e04-spend-guard]
+    exercises: [e04-spend-guard, e06-forecast-the-bill, e08-parallel-steps]
     project: true
 project:
   title: Cut the Bill by Two Thirds, Keep the Customers
