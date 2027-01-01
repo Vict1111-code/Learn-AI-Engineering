@@ -18,7 +18,7 @@ jobs:
       - name: Start the API (local mode, demo progress) and the built site
         env: { DATABASE_URL: "sqlite:////tmp/demo.db" }
         run: |
-          python .github/tmp-shots/seed.py m2.1,m2.3,m2.4
+          python .github/tmp-shots/seed.py m2.1,m2.3
           (cd backend && nohup uvicorn app.main:app_factory --factory --port 8000 > /tmp/api.log 2>&1 &)
           (cd frontend && nohup npx vite preview --port 4173 --strictPort > /tmp/web.log 2>&1 &)
           sleep 6; curl -sf localhost:4173/api/auth/config
