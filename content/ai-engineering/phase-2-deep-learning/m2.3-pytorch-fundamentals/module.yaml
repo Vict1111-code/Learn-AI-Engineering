@@ -5,7 +5,7 @@ scratchpad: python
 summary: >
   PyTorch as professionals use it. You learn to read shapes like a second language, build models that register all their
   parts, feed them with your own datasets, and write a training loop that can be stopped and continued without losing a
-  bit. The result is a template that you will reuse for the rest of the course. The exercises run on your own computer.
+  bit. The result is a template that you will reuse for the rest of the course. Exercises E01 to E04 run on your own computer with PyTorch; E05 to E08 train the same ideas in NumPy and run in the browser.
 objectives:
   - Find and repair shape bugs, including the silent ones, and write tests that expose them.
   - Build nn.Module models whose parameters, buffers and modes behave as expected.
@@ -18,23 +18,24 @@ prerequisites:
 plan:
   - day: 1
     title: Tensors
-    focus: Fix ten shape bugs. For each one, say the shapes out loud before you change anything.
+    focus: Fix ten shape bugs. For each one, say the shapes out loud before you change anything. Then build a shape calculator that says them for you.
     concepts: [c01]
-    exercises: [e01-ten-shape-bugs]
+    exercises: [e01-ten-shape-bugs, e05-shape-calculator]
   - day: 2
     title: Models that know their parts
-    focus: Build a model as an nn.Module, count its parameters, and move it between CPU and GPU.
+    focus: Build a model as an nn.Module, count its parameters, and move it between CPU and GPU. Check the count and the last layer on paper first.
     concepts: [c02]
+    exercises: [e06-model-summary]
   - day: 3
     title: Feeding the model
-    focus: Write your own Dataset and DataLoader, and check one batch by eye before you train.
+    focus: Write your own Dataset and DataLoader, and check one batch by eye before you train. Then write the shuffling and counting yourself, in NumPy.
     concepts: [c03]
-    exercises: [e02-custom-dataset]
+    exercises: [e02-custom-dataset, e07-mini-loader]
   - day: 4
     title: The training loop
-    focus: Write the loop from a blank file, then crash it on purpose and continue from the checkpoint.
+    focus: Write the loop from a blank file, then crash it on purpose and continue from the checkpoint. The result must be the same to the last bit.
     concepts: [c04]
-    exercises: [e03-training-loop, e04-save-and-resume]
+    exercises: [e03-training-loop, e04-save-and-resume, e08-resume-exactly]
   - day: 5
     title: The project, your training template
     focus: "Turn your loop into a template you will reuse: config, seed, logging and checkpoints."
@@ -49,6 +50,46 @@ videos:
     duration: about 25 hours in five parts
     why: Far more than you need. Use the parts on fundamentals and workflow as a second explanation when a lesson is not clear.
     use_with: [c01, c04]
+  - title: "Introduction to PyTorch"
+    channel: PyTorch
+    youtube_id: IC0_FRiX-sw
+    why: "The official first video of PyTorch's beginner series: tensors, autograd, a model and a training loop in one pass."
+    use_with: [c01, c04]
+  - title: "Introduction to PyTorch Tensors"
+    channel: PyTorch Foundation
+    youtube_id: r7QDUPb2dCM
+    why: "Creating tensors, shapes, broadcasting and moving to a GPU, from the people who build PyTorch. Watch it with lesson 1."
+    use_with: [c01]
+  - title: "PyTorch Tutorial 02 - Tensor Basics"
+    channel: Patrick Loeber
+    youtube_id: exaWOE8jvy8
+    why: "A short, hands-on tour of tensor operations, reshape and the link with NumPy."
+    use_with: [c01]
+  - title: "The Fundamentals of Autograd"
+    channel: PyTorch Foundation
+    youtube_id: M0fX15_-xrY
+    why: "What PyTorch records while your model runs forward, in the words of its makers. It is your engine from module 2.1, grown up."
+    use_with: [c02, c04]
+  - title: "Building Models with PyTorch"
+    channel: PyTorch
+    youtube_id: OSqIP-mOWOI
+    why: "nn.Module, parameters and common layers, as in lesson 2."
+    use_with: [c02]
+  - title: "PyTorch Tutorial 09 - Dataset and DataLoader - Batch Training"
+    channel: Patrick Loeber
+    youtube_id: PXOzkkB5eH0
+    why: "A custom Dataset, batches and epochs, step by step. Watch it before exercise E02."
+    use_with: [c03]
+  - title: "Training with PyTorch"
+    channel: PyTorch
+    youtube_id: jF43_wj_DCQ
+    why: "The official walk through a full training loop with validation and saving. Compare it with your loop after exercise E03."
+    use_with: [c04]
+  - title: "PyTorch for Deep Learning & Machine Learning – Full Course"
+    channel: freeCodeCamp.org
+    youtube_id: V_xro1bcAuA
+    why: "Daniel Bourke's long course on YouTube. Use the fundamentals and workflow chapters as a second explanation."
+    use_with: [c01, c04]
 resources:
   - title: PyTorch, Learn the Basics
     url: https://docs.pytorch.org/tutorials/beginner/basics/intro.html
@@ -58,12 +99,37 @@ resources:
     url: https://www.learnpytorch.io/00_pytorch_fundamentals/
     type: free online book
     why: Slow and thorough, with exercises. Good practice before E01.
+  - title: "NumPy, Broadcasting"
+    url: https://numpy.org/doc/stable/user/basics.broadcasting.html
+    type: official docs
+    why: "The broadcasting rule with drawings. PyTorch follows the same rule, so this is the reference for lesson 1 and exercise E05."
+    use_with: [c01]
+  - title: "PyTorch, Datasets & DataLoaders"
+    url: https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html
+    type: official tutorial
+    why: "The official page on Dataset, DataLoader and custom datasets. Read it with lesson 3."
+    use_with: [c03]
+  - title: "PyTorch, Saving and Loading Models"
+    url: https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html
+    type: official tutorial
+    why: "state_dict, and the section on saving a general checkpoint to resume training. Read it with lesson 4 and exercise E04."
+    use_with: [c04]
 github_examples:
   - title: mrdbourke/pytorch-deep-learning
     url: https://github.com/mrdbourke/pytorch-deep-learning
     type: course code
     why: Notebooks for the book above. Compare its training loop with yours after E03.
-related_practice: []
+related_practice:
+  - title: "keras (01 Edu AI subject, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/keras
+    type: extra practice, half a day, do it in PyTorch
+    why: "Dense layers, a model summary and a first training run. Build the same models as nn.Module classes, and compare your parameter counts with exercise E06."
+    use_with: [c02, c04]
+  - title: "keras-2 (01 Edu AI subject, in your learning-platform repo)"
+    url: https://github.com/Vict1111-code/learning-platform/tree/0e88e4c87d960f463293d0ae1dd7b4a582b21ca6/curriculum/09-Artificial-Intelligence/keras-2
+    type: extra practice, half a day, do it in PyTorch
+    why: "Regression and multi-class heads with softmax. Use nn.CrossEntropyLoss on raw logits instead of a softmax layer, as lesson 2 explains."
+    use_with: [c02]
 project:
   title: Your Training Template
   hours_budget: 5

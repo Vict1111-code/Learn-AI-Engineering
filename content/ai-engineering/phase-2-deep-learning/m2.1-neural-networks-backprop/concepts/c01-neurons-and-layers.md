@@ -4,6 +4,10 @@ title: "Neurons and layers: why the bend matters"
 minutes: 60
 ---
 
+## In plain words
+
+A market trader decides whether to restock tomatoes by weighing a few signs: how many crates are left, whether it is Friday, whether rain is coming. Each sign counts for a little or a lot, and when the total passes a certain point, the answer is yes. One neuron is exactly that small habit of weighing signs. A network is many such traders in rows, where the second row listens to the first row instead of looking at the market. The bend in each answer, the "yes only past a point", is what lets the rows build ideas that no single trader has. The one thing to remember: without the bend, a whole crowd of neurons is no smarter than one.
+
 ## Concept
 
 You already know a neural network with no hidden layer: it is the logistic regression from Module 1.2. A **neuron** does what that model does. It multiplies each input by a weight, adds the results and a bias, and passes the sum through a simple function called an **activation**. A **layer** is many neurons looking at the same inputs. A **network** is layers in a row, where each layer reads the output of the one before.

@@ -4,6 +4,10 @@ title: "Convolutions: one small detector, used everywhere"
 minutes: 60
 ---
 
+## In plain words
+
+A security guard at a car park looks for broken windows. He does not need a different rule for every parking space: he carries one picture in his head of what a broken window looks like, and checks it against every car. A convolution is that habit. One small pattern is slid over the whole image, and it writes down how well each place matches. The first layers look for simple things like edges, and later layers combine them into wheels, doors and faces. The one thing to remember: one small detector, used in every place.
+
 ## Concept
 
 A cat in the left corner and a cat in the right corner are the same cat. The networks you have built so far do not know that. They have separate weights for every pixel, so they must learn the cat again for each place. A **convolution** fixes this. It takes one small filter, for example 3 by 3 weights, slides it over the whole image, and writes down how strongly each place matches. One detector, used everywhere. A **convolutional neural network (CNN)** stacks such layers: the first find edges, the next find corners and textures, and later ones find parts of objects.
